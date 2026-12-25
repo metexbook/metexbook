@@ -30,7 +30,7 @@
   <style>
     :root {
       --bg: #eef2ff;
-      --card: rgba(255, 255, 255, 0.9);
+      --card: rgba(255, 255, 255, 0.92);
       --card-elev: #f5f3ff;
       --border: rgba(124, 58, 237, 0.24);
       --text: #0f172a;
@@ -57,7 +57,10 @@
       color: var(--text);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      user-select: none;
     }
+    input, textarea, select, code { -webkit-user-select: text; user-select: text; }
     a { color: inherit; text-decoration: none; }
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
@@ -74,11 +77,6 @@
       border: 1px solid rgba(124, 58, 237, 0.42);
       color: #5b21b6; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
       box-shadow: 0 4px 18px rgba(124, 58, 237, 0.14);
-      animation: p2pBadgePulse 2.8s infinite;
-    }
-    @keyframes p2pBadgePulse {
-      0%, 100% { box-shadow: 0 4px 16px rgba(124, 58, 237, 0.16); }
-      50% { box-shadow: 0 6px 26px rgba(14, 165, 233, 0.34); }
     }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -98,7 +96,7 @@
     .btn-red:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(225, 29, 72, 0.45); }
     .btn-outline {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: rgba(255, 255, 255, 0.85); color: #1e1b4b; font-weight: 700; font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.88); color: #1e1b4b; font-weight: 700; font-size: 0.9rem;
       padding: 11px 22px; border-radius: 999px; border: 1.5px solid rgba(124, 58, 237, 0.35); cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -106,26 +104,22 @@
     .top-tape {
       background: linear-gradient(90deg, rgba(237, 233, 254, 0.96), rgba(224, 242, 254, 0.96));
       border-bottom: 1px solid rgba(124, 58, 237, 0.2);
-      padding: 7px 0;
-      font-size: 0.76rem;
-      color: #334155;
-      overflow: hidden;
+      padding: 7px 0; font-size: 0.76rem; color: #334155; overflow: hidden;
     }
     .tape-inner { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(245, 243, 255, 0.86);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(245, 243, 255, 0.88);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(124, 58, 237, 0.2);
       box-shadow: 0 8px 30px rgba(124, 58, 237, 0.08);
     }
     .nav-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; }
     .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.18rem; color: #0f172a; }
+    .logo-img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1.5px solid #7c3aed; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28); }
     .logo-icon {
       background: linear-gradient(135deg, #7c3aed 0%, #0284c7 100%);
       color: #ffffff; padding: 5px 9px; border-radius: 8px; font-size: 0.82rem; font-weight: 900;
-      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
     }
     .nav-links { display: flex; gap: 26px; color: #334155; font-size: 0.9rem; font-weight: 700; }
     .nav-links a:hover { color: #7c3aed; }
@@ -138,1834 +132,667 @@
       }
       .mob-toggle { display: inline-flex; }
     }
-    .hero { text-align: center; padding: 84px 20px 60px; }
-    .hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.5rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; margin: 20px 0 18px; color: #0f172a; }
-    .hero p { color: #334155; max-width: 620px; margin: 0 auto 30px; font-size: 1.08rem; }
+    .hero { text-align: center; padding: 76px 20px 60px; }
+    .hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.5rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; margin: 18px 0; color: #0f172a; }
+    .hero p { color: #334155; max-width: 640px; margin: 0 auto 28px; font-size: 1.08rem; }
+    .ff-awards-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+    .ff-award-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(224, 242, 254, 0.95));
+      border: 1.5px solid rgba(124, 58, 237, 0.35); border-radius: 14px; padding: 8px 16px;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.12); text-align: left;
+    }
+    .ff-award-pill strong { display: block; font-size: 0.82rem; color: #5b21b6; }
+    .ff-award-pill small { font-size: 0.68rem; color: #475569; font-weight: 600; }
+    .p2p-video-stage {
+      position: relative; max-width: 960px; margin: 34px auto 12px; border-radius: 24px; overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #070b19 85%);
+      border: 2px solid rgba(124, 58, 237, 0.55);
+      box-shadow: 0 28px 80px rgba(124, 58, 237, 0.28), 0 0 45px rgba(56, 189, 248, 0.22);
+    }
+    .p2p-video-stage canvas { width: 100%; height: 360px; display: block; }
+    @media (max-width: 720px) { .p2p-video-stage canvas { height: 260px; } }
+    .p2p-video-hud-top {
+      position: absolute; top: 12px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none; z-index: 3; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+    }
+    .p2p-video-hud-bot {
+      position: absolute; bottom: 12px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none; z-index: 3; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(8px);
+      border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 10px; padding: 7px 12px;
+    }
     .proof-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
-      margin: 45px auto 10px; max-width: 1040px;
+      margin: 40px auto 10px; max-width: 1040px;
     }
     .proof-item {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(240, 249, 255, 0.96));
-      border: 1px solid rgba(124, 58, 237, 0.25); border-radius: 16px; padding: 16px; text-align: center;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(240, 249, 255, 0.97));
+      border: 1.5px solid rgba(124, 58, 237, 0.25); border-radius: 16px; padding: 16px; text-align: center;
       box-shadow: 0 12px 30px rgba(124, 58, 237, 0.08);
     }
     .proof-item strong { display: block; font-size: 1.35rem; color: #7c3aed; margin-bottom: 2px; }
     .proof-item span { font-size: 0.78rem; color: #475569; font-weight: 700; }
-    .sec-head { text-align: center; padding: 70px 20px 42px; }
-    .sec-head h2 { font-size: clamp(1.9rem, 3.8vw, 2.85rem); font-weight: 800; line-height: 1.16; margin: 16px 0 14px; color: #0f172a; }
-    .sec-head p { color: #334155; max-width: 620px; margin: 0 auto; font-size: 0.98rem; }
-    .showcase { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; padding: 52px 0; }
-    .showcase.reverse { grid-template-columns: 1.15fr 1fr; }
-    @media (max-width: 900px) { .showcase, .showcase.reverse { grid-template-columns: 1fr; } }
-    .feat-icon-box { width: 46px; height: 46px; border-radius: 13px; background: rgba(124, 58, 237, 0.14); border: 1px solid rgba(124, 58, 237, 0.35); display: grid; place-items: center; color: #7c3aed; font-size: 1.25rem; margin-bottom: 18px; }
-    .feat-icon-box.red { background: rgba(225, 29, 72, 0.12); border-color: rgba(225, 29, 72, 0.35); color: var(--neon-red); }
-    .showcase h3 { font-size: 1.95rem; font-weight: 800; margin: 0 0 14px; color: #0f172a; }
-    .showcase p { color: #334155; font-size: 0.96rem; margin-bottom: 22px; }
-    .check-list { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 11px; }
-    .check-list li { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; color: #1e293b; font-weight: 500; }
-    .check-dot { width: 19px; height: 19px; border-radius: 50%; background: rgba(124, 58, 237, 0.16); color: #7c3aed; display: grid; place-items: center; font-size: 0.72rem; flex-shrink: 0; font-weight: 800; }
-    .check-dot.red { background: rgba(225, 29, 72, 0.16); color: var(--neon-red); }
-    .mockup-frame, .info-card, .price-card, .contact-form-box, .contact-item, .comp-wrap {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 249, 255, 0.96) 100%);
-      border: 1.5px solid rgba(124, 58, 237, 0.24);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transition: all 0.25s ease;
-    }
-    .mockup-frame { animation: p2pFloatMockup 5.5s ease-in-out infinite; }
-    @keyframes p2pFloatMockup {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-    .mockup-frame:hover, .info-card:hover, .price-card:hover {
-      transform: translateY(-5px);
-      border-color: #0284c7;
-      box-shadow: 0 26px 60px rgba(14, 165, 233, 0.18), 0 0 28px rgba(124, 58, 237, 0.16);
-    }
-    .mock-topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(124, 58, 237, 0.16); padding-bottom: 10px; margin-bottom: 14px; font-size: 0.78rem; color: #475569; }
-    .mock-grid-2 { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
-    .mock-box { background: #f8fafc; border: 1px solid rgba(124, 58, 237, 0.18); border-radius: 10px; padding: 11px; font-size: 0.78rem; }
-    .mock-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-    .mock-kpi { background: #f8fafc; border: 1px solid rgba(124, 58, 237, 0.18); border-radius: 9px; padding: 8px; }
-    .mock-kpi small { color: #64748b; font-size: 0.65rem; display: block; }
-    .p2p-sav-card {
-      background: linear-gradient(145deg, rgba(237, 233, 254, 0.94), rgba(224, 242, 254, 0.94));
-      border: 1.5px solid rgba(124, 58, 237, 0.35);
-      border-radius: 22px; padding: 28px; margin: 0 auto 36px;
-      display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center;
-      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.12);
-    }
-    .p2p-sav-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 11px 14px; background: #ffffff;
-      border: 1px solid rgba(124, 58, 237, 0.2); border-radius: 12px;
-      margin-bottom: 8px; cursor: pointer; font-size: 0.9rem; color: #0f172a; transition: border-color 0.2s;
-    }
-    .p2p-sav-item:hover { border-color: #7c3aed; }
-    @media (max-width: 820px) { .p2p-sav-card { grid-template-columns: 1fr; padding: 20px; } }
-    .comp-wrap { overflow-x: auto; padding: 10px; }
-    .comp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 640px; }
-    .comp-table th, .comp-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(124, 58, 237, 0.14); color: #1e293b; }
-    .comp-table th { color: #475569; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
-    .comp-table tr:last-child td { border-bottom: none; }
-    .col-p2p { background: rgba(124, 58, 237, 0.08); font-weight: 700; }
-    .podium { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 10px; align-items: end; margin: 14px 0; text-align: center; }
-    .podium-card { background: #f5f3ff; border: 1px solid rgba(124, 58, 237, 0.25); border-radius: 12px; padding: 12px 8px; }
-    .podium-card.first { border-color: #7c3aed; padding-bottom: 18px; }
-    .avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #0284c7); color: #ffffff; display: grid; place-items: center; margin: 6px auto; font-weight: 800; font-size: 0.85rem; }
-    .bill-toggle { display: inline-flex; background: rgba(255,255,255,0.85); border: 1px solid rgba(124, 58, 237, 0.25); border-radius: 999px; padding: 4px; gap: 4px; margin-top: 16px; }
-    .bill-btn { border: none; background: transparent; color: #475569; padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
-    .bill-btn.active { background: linear-gradient(135deg, #7c3aed, #0284c7); color: #ffffff; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; padding: 24px 0 70px; }
-    .price-card { padding: 32px 26px; display: flex; flex-direction: column; position: relative; }
-    .price-card.popular { border: 2px solid #7c3aed; box-shadow: 0 24px 60px rgba(124, 58, 237, 0.2); }
-    .pop-tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, #7c3aed, #0284c7); color: #ffffff; font-size: 0.7rem; font-weight: 900; padding: 4px 14px; border-radius: 999px; white-space: nowrap; }
-    .price-amount { font-size: 2.5rem; font-weight: 800; margin: 10px 0 2px; color: #0f172a; }
-    .price-amount span { font-size: 0.9rem; color: #64748b; font-weight: 500; }
-    .price-sub { color: #64748b; font-size: 0.8rem; margin-bottom: 24px; }
-    .price-card .check-list { flex: 1; }
-    .price-btn { width: 100%; padding: 12px; border-radius: 12px; font-weight: 800; cursor: pointer; border: 1px solid rgba(124, 58, 237, 0.3); background: #ede9fe; color: #4c1d95; }
-    .price-card.popular .price-btn { background: linear-gradient(135deg, #7c3aed, #0284c7); color: #ffffff; border: none; }
-    .faq-wrap { max-width: 820px; margin: 0 auto 70px; }
-    details.faq-item { border-bottom: 1px solid rgba(124, 58, 237, 0.18); padding: 20px 0; }
-    details.faq-item summary { list-style: none; cursor: pointer; font-size: 1.08rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; color: #0f172a; }
-    details.faq-item p { color: #334155; font-size: 0.94rem; margin: 12px 0 0; }
-    dialog.learn-modal { background: #ffffff; color: #0f172a; border: 2px solid #7c3aed; border-radius: 20px; padding: 28px 24px; max-width: 640px; width: 94%; }
-    dialog::backdrop { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(6px); }
-    .lm-close-x { float: right; background: #f3e8ff; border: 1px solid rgba(124, 58, 237, 0.3); color: var(--neon-red); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-weight: 700; }
-    .lm-box { background: #f8fafc; border: 1px solid rgba(124, 58, 237, 0.2); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
-    .lm-box ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; color: #334155; font-size: 0.88rem; }
-    .lm-box ul li::before { content: "✓ "; color: #7c3aed; font-weight: 800; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; padding: 50px 0 80px; }
-    @media (max-width: 850px) { .contact-grid { grid-template-columns: 1fr; } }
-    .contact-item { display: flex; align-items: center; gap: 14px; padding: 16px; margin-bottom: 14px; }
-    .field-group { margin-bottom: 16px; }
-    .field-group label { display: block; font-size: 0.82rem; color: #1e293b; margin-bottom: 6px; font-weight: 700; }
-    .field-group input, .field-group textarea { width: 100%; background: #ffffff; border: 1.5px solid rgba(124, 58, 237, 0.28); border-radius: 10px; padding: 12px 14px; color: #0f172a; font-size: 0.92rem; font-family: inherit; }
-    .cta-banner {
-      background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.18), transparent 65%), linear-gradient(135deg, #ede9fe 0%, #e0f2fe 100%);
-      border: 1.5px solid rgba(124, 58, 237, 0.35); border-radius: 26px; text-align: center; padding: 64px 24px; margin: 20px 0 70px;
-      box-shadow: 0 24px 60px rgba(124, 58, 237, 0.14);
-    }
-    footer { border-top: 1px solid rgba(124, 58, 237, 0.2); padding: 60px 0 30px; background: rgba(245, 243, 255, 0.92); }
-    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 36px; margin-bottom: 45px; }
-    @media (max-width: 850px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-    .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; color: #475569; font-size: 0.88rem; }
-    .footer-bottom { border-top: 1px solid rgba(124, 58, 237, 0.18); padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: #475569; font-size: 0.82rem; }
-    .win { color: #059669; font-weight: 800; }
-    .loss { color: #e11d48; font-weight: 800; }
-.p2p-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-.p2p-reveal.in-view { opacity: 1; transform: translateY(0); }
-<body>
-  <div class="top-tape">
-    <div class="container tape-inner mono">
-      <span>XAU/USD <strong class="win">LIVE</strong></span>
-      <span>BTC/USD <strong class="win">24/7 SPOT</strong></span>
-      <span>EUR/USD <strong class="win">LONDON/NY</strong></span>
-      <span>🇦🇪 UAE (GST) &amp; 🇮🇳 IST <strong style="color:#0284c7;">KILLZONE RADAR</strong></span>
-      <span>📱 <strong class="win">INSTALLABLE MOBILE APP</strong></span>
-    </div>
-  </div>
+    .sec-head { text-align: center; padding: 64px 20px 38px; }
+    .sec-head h2 { font-size: clamp(1.9rem, 3.8vw, 2.85rem); font-weight: 800; line-height: 1.16; margin: 14px 0 12px; color: #0f172a; }
+.sec-head p { color: #334155; max-width: 620px; margin: 0 auto; font-size: 0.98rem; }
+.showcase { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; padding: 48px 0; perspective: 1400px; }
+.showcase.reverse { grid-template-columns: 1.15fr 1fr; }
+@media (max-width: 900px) { .showcase, .showcase.reverse { grid-template-columns: 1fr; } }
+.feat-icon-box { width: 46px; height: 46px; border-radius: 13px; background: rgba(124, 58, 237, 0.14); border: 1px solid rgba(124, 58, 237, 0.35); display: grid; place-items: center; color: #7c3aed; font-size: 1.25rem; margin-bottom: 18px; }
+.feat-icon-box.red { background: rgba(225, 29, 72, 0.12); border-color: rgba(225, 29, 72, 0.35); color: var(--neon-red); }
+.showcase h3 { font-size: 1.95rem; font-weight: 800; margin: 0 0 14px; color: #0f172a; }
+.showcase p { color: #334155; font-size: 0.96rem; margin-bottom: 22px; }
+.check-list { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 11px; }
+.check-list li { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; color: #1e293b; font-weight: 500; }
+.check-dot { width: 19px; height: 19px; border-radius: 50%; background: rgba(124, 58, 237, 0.16); color: #7c3aed; display: grid; place-items: center; font-size: 0.72rem; flex-shrink: 0; font-weight: 800; }
+.check-dot.red { background: rgba(225, 29, 72, 0.16); color: var(--neon-red); }
+.mockup-frame, .price-card, .contact-form-box, .contact-item, .comp-wrap {
+background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 249, 255, 0.97) 100%);
+border: 1.5px solid rgba(124, 58, 237, 0.24);
+border-radius: 22px; padding: 20px;
+box-shadow: 0 20px 50px rgba(124, 58, 237, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+transition: all 0.25s ease;
+}
+.mockup-frame:hover, .price-card:hover {
+transform: translateY(-5px); border-color: #0284c7;
+box-shadow: 0 26px 60px rgba(14, 165, 233, 0.18), 0 0 28px rgba(124, 58, 237, 0.16);
+}
+.mock-topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(124, 58, 237, 0.16); padding-bottom: 10px; margin-bottom: 14px; font-size: 0.78rem; color: #475569; }
+.mock-grid-2 { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
+.mock-box { background: #f8fafc; border: 1px solid rgba(124, 58, 237, 0.18); border-radius: 10px; padding: 11px; font-size: 0.78rem; }
+.mock-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.mock-kpi { background: #f8fafc; border: 1px solid rgba(124, 58, 237, 0.18); border-radius: 9px; padding: 8px; }
+.mock-kpi small { color: #64748b; font-size: 0.65rem; display: block; }
+.p2p-sav-card {
+background: linear-gradient(145deg, rgba(237, 233, 254, 0.96), rgba(224, 242, 254, 0.96));
+border: 1.5px solid rgba(124, 58, 237, 0.35);
+border-radius: 22px; padding: 28px; margin: 0 auto 36px;
+display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center;
+box-shadow: 0 20px 50px rgba(124, 58, 237, 0.12);
+}
+.p2p-sav-item {
+display: flex; justify-content: space-between; align-items: center;
+padding: 11px 14px; background: #ffffff;
+border: 1px solid rgba(124, 58, 237, 0.2); border-radius: 12px;
+margin-bottom: 8px; cursor: pointer; font-size: 0.9rem; color: #0f172a;
+}
+@media (max-width: 820px) { .p2p-sav-card { grid-template-columns: 1fr; padding: 20px; } }
+.comp-wrap { overflow-x: auto; padding: 10px; }
+.comp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 640px; }
+.comp-table th, .comp-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(124, 58, 237, 0.14); color: #1e293b; }
+.comp-table th { color: #475569; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.col-p2p { background: rgba(124, 58, 237, 0.08); font-weight: 700; }
+.podium { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 10px; align-items: end; margin: 14px 0; text-align: center; }
+.podium-card { background: #f5f3ff; border: 1px solid rgba(124, 58, 237, 0.25); border-radius: 12px; padding: 12px 8px; }
+.podium-card.first { border-color: #7c3aed; padding-bottom: 18px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #0284c7); color: #ffffff; display: grid; place-items: center; margin: 6px auto; font-weight: 800; font-size: 0.85rem; }
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; padding: 24px 0 70px; }
+.price-card { padding: 32px 26px; display: flex; flex-direction: column; position: relative; }
+.price-card.popular { border: 2px solid #7c3aed; box-shadow: 0 24px 60px rgba(124, 58, 237, 0.2); }
+.pop-tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, #7c3aed, #0284c7); color: #ffffff; font-size: 0.7rem; font-weight: 900; padding: 4px 14px; border-radius: 999px; white-space: nowrap; }
+.price-amount { font-size: 2.5rem; font-weight: 800; margin: 10px 0 2px; color: #0f172a; }
+.price-amount span { font-size: 0.9rem; color: #64748b; font-weight: 500; }
+.price-sub { color: #64748b; font-size: 0.8rem; margin-bottom: 24px; }
+.price-card .check-list { flex: 1; }
+.price-btn { width: 100%; padding: 12px; border-radius: 12px; font-weight: 800; cursor: pointer; border: 1px solid rgba(124, 58, 237, 0.3); background: #ede9fe; color: #4c1d95; }
+.price-card.popular .price-btn { background: linear-gradient(135deg, #7c3aed, #0284c7); color: #ffffff; border: none; }
+.faq-wrap { max-width: 820px; margin: 0 auto 70px; }
+details.faq-item { border-bottom: 1px solid rgba(124, 58, 237, 0.18); padding: 20px 0; }
+details.faq-item summary { list-style: none; cursor: pointer; font-size: 1.08rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; color: #0f172a; }
+details.faq-item p { color: #334155; font-size: 0.94rem; margin: 12px 0 0; }
+dialog.learn-modal { background: #ffffff; color: #0f172a; border: 2px solid #7c3aed; border-radius: 20px; padding: 28px 24px; max-width: 640px; width: 94%; }
+dialog::backdrop { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(6px); }
+.lm-close-x { float: right; background: #f3e8ff; border: 1px solid rgba(124, 58, 237, 0.3); color: var(--neon-red); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+.lm-box { background: #f8fafc; border: 1px solid rgba(124, 58, 237, 0.2); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+.lm-box ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; color: #334155; font-size: 0.88rem; }
+.lm-box ul li::before { content: "✓ "; color: #7c3aed; font-weight: 800; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; padding: 50px 0 80px; }
+@media (max-width: 850px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-item { display: flex; align-items: center; gap: 14px; padding: 16px; margin-bottom: 14px; }
+.field-group { margin-bottom: 16px; }
+.field-group label { display: block; font-size: 0.82rem; color: #1e293b; margin-bottom: 6px; font-weight: 700; }
+.field-group input, .field-group textarea { width: 100%; background: #ffffff; border: 1.5px solid rgba(124, 58, 237, 0.28); border-radius: 10px; padding: 12px 14px; color: #0f172a; font-size: 0.92rem; font-family: inherit; }
+.cta-banner {
+background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.18), transparent 65%), linear-gradient(135deg, #ede9fe 0%, #e0f2fe 100%);
+border: 1.5px solid rgba(124, 58, 237, 0.35); border-radius: 26px; text-align: center; padding: 64px 24px; margin: 20px 0 70px;
+box-shadow: 0 24px 60px rgba(124, 58, 237, 0.14);
+}
+footer { border-top: 1px solid rgba(124, 58, 237, 0.2); padding: 60px 0 30px; background: rgba(245, 243, 255, 0.94); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 36px; margin-bottom: 45px; }
+@media (max-width: 850px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; color: #475569; font-size: 0.88rem; }
+.footer-bottom { border-top: 1px solid rgba(124, 58, 237, 0.18); padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: #475569; font-size: 0.82rem; }
+.win { color: #059669; font-weight: 800; }
+.loss { color: #e11d48; font-weight: 800; }
 
-  <header>
-    <div class="container nav-inner">
-      <a href="#" class="logo">
-        <img src="./metexbook-logo.png" alt="MetexBook" style="width:36px;height:36px;border-radius:9px;border:1.5px solid #7c3aed;object-fit:cover;">
-        <span>METEX<span class="neon-green">BOOK</span></span>
-        <span class="logo-icon">METX</span>
-      </a>
-      <nav id="mainNavLinks" class="nav-links">
-        <a href="#features" onclick="closeNav()">Features</a>
-        <a href="#compare" onclick="closeNav()">Compare</a>
-        <a href="#community" onclick="closeNav()">Community</a>
-        <a href="#pricing" onclick="closeNav()">Pricing</a>
-        <a href="#faq" onclick="closeNav()">FAQ</a>
-        <a href="#contact" onclick="closeNav()">Contact</a>
-      </nav>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <button class="btn-primary" onclick="openJournalApp()">Launch Terminal →</button>
-        <button type="button" class="mob-toggle" onclick="document.getElementById('mainNavLinks').classList.toggle('open')">☰</button>
-      </div>
-    </div>
-  </header>
 
-  <section class="hero container">
-    <div class="pill-badge">TRADE • TRACK • ANALYZE • GROW • BAR REPLAY • PROP FIRM GUARDIAN</div>
-    <h1>Track Trades. <span class="neon-green">Analyze PnL.</span><br><span class="neon-red">Master Markets.</span></h1>
-    <p>Replace $1,200+/yr in separate subscriptions. Cloud-sync trades, paste charts with <strong>Ctrl+V</strong>, replay historical candles free, practice on a $1,000,000 demo desk, and pass prop challenges on <strong>MetexBook</strong>.</p>
-    <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
-      <button class="btn-primary" style="padding: 14px 32px; font-size: 1rem;" onclick="openJournalApp()">Launch MetexBook Terminal →</button>
-      <a href="https://whatsapp.com" target="_blank" rel="noopener" class="btn-red" style="padding: 14px 28px;">💬 Join WhatsApp Community</a>
-    </div>
 
-    <div class="proof-grid">
-      <div class="proof-item"><strong class="mono">$0 / mo</strong><span>100% Free Core &amp; Replay</span></div>
-      <div class="proof-item"><strong class="mono">$1M Demo</strong><span>Live Market Practice Desk</span></div>
-      <div class="proof-item"><strong class="mono">5-Axis AI</strong><span>MetexBook Score &amp; Mistake Radar</span></div>
-      <div class="proof-item"><strong class="mono">GST / IST</strong><span>Live Session Killzone Countdown</span></div>
-    </div>
-  </section>
 
-  <section id="features" class="sec-head container">
-    <div class="pill-badge">INSTITUTIONAL SUITE</div>
-    <h2>Everything Top 10 Platforms Charge For<br><span class="neon-green">Included Free In MetexBook</span></h2>
-    <p>Built to eliminate emotional leaks, pass prop firm evaluations, and turn your trade history into a repeatable edge.</p>
-  </section>
 
-  <section class="container showcase">
-    <div>
-      <div class="feat-icon-box">↺</div>
-      <h3>Free TradingView-Style <span class="neon-green">Bar Replay</span></h3>
-      <p>Slice historical price action on XAUUSD, BTCUSD, EURUSD, and GBPUSD. Step candle-by-candle with live SL/TP execution and log replay sessions straight to your Playbook.</p>
-      <ul class="check-list">
-        <li><span class="check-dot">✓</span><span>Scissor bar-cut replay across 1m to 1D timeframes</span></li>
-        <li><span class="check-dot">✓</span><span>Paper BUY/SELL orders with live SL &amp; TP lines</span></li>
-        <li><span class="check-dot">✓</span><span>1-Click "Log Replay Session to Journal" sync</span></li>
-      </ul>
-      <button class="btn-outline" onclick="openJournalApp()">Try Bar Replay Free →</button>
-    </div>
-    <div class="mockup-frame">
-      <div class="mock-topbar"><span><strong>MetexBook</strong> • Bar Replay • XAUUSD • 15m</span><span class="win mono">+$2,410.00</span></div>
-      <div class="mock-grid-2">
-        <div class="mock-box">
-          <div style="color:#64748b; margin-bottom:8px;">REPLAY CONTROLS</div>
-          <div style="padding:7px; background:#ffffff; border-radius:6px; margin-bottom:6px; color:#0f172a;">Pair: <strong>XAUUSD (Gold)</strong></div>
-          <div style="padding:7px; background:#ffffff; border-radius:6px; margin-bottom:6px; color:#0f172a;">Speed: <strong>2x Replay</strong></div>
-          <div style="padding:7px; background:rgba(5,150,105,0.12); border:1px solid rgba(5,150,105,0.35); border-radius:6px; color:#059669; text-align:center; font-weight:700;">▶ Playing Candle #148</div>
-        </div>
-        <div class="mock-box">
-          <svg viewBox="0 0 260 120" style="width:100%; height:130px;">
-            <path d="M5,95 L35,80 L65,88 L95,55 L125,65 L155,35 L185,48 L220,20 L255,28" fill="none" stroke="#059669" stroke-width="2.5"/>
-            <path d="M95,55 L110,75 L125,65" fill="none" stroke="#e11d48" stroke-width="2"/>
-            <circle cx="155" cy="35" r="4" fill="#059669"/>
-            <circle cx="220" cy="20" r="4" fill="#059669"/>
-            <circle cx="110" cy="75" r="4" fill="#e11d48"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="container showcase reverse">
-    <div class="mockup-frame">
-      <div class="mock-topbar"><span><strong>MetexBook</strong> • Cloud Journal • XAUUSD</span><span class="win mono">+$790.00</span></div>
-      <div class="mock-grid-2">
-        <div class="mock-box">
-          <div style="padding:7px; background:#ffffff; border-left:3px solid #059669; border-radius:4px; margin-bottom:6px;"><strong>XAUUSD</strong> <span class="win mono" style="float:right;">+$790</span><br><small style="color:#64748b;">Liquidity Sweep • 1:3.5 R:R</small></div>
-          <div style="padding:7px; background:#ffffff; border-left:3px solid #059669; border-radius:4px; margin-bottom:6px;"><strong>BTCUSD</strong> <span class="win mono" style="float:right;">+$520</span><br><small style="color:#64748b;">Order Block / FVG</small></div>
-          <div style="padding:7px; background:#ffffff; border-left:3px solid #e11d48; border-radius:4px;"><strong>EURUSD</strong> <span class="loss mono" style="float:right;">-$210</span><br><small style="color:#64748b;">Tagged: FOMO Entry</small></div>
-        </div>
-        <div class="mock-box">
-          <div style="color:#64748b; margin-bottom:6px;">CTRL+V SCREENSHOT &amp; VOICE NOTES</div>
-          <p style="margin:0 0 8px; color:#334155;">Press Ctrl+V to paste TradingView screenshots or dictate notes hands-free with Voice-to-Text.</p>
-          <span style="background:rgba(124,58,237,0.14); color:#7c3aed; padding:3px 8px; border-radius:4px; font-size:0.7rem;">#CtrlVPaste</span>
-          <span style="background:rgba(2,132,199,0.14); color:#0284c7; padding:3px 8px; border-radius:4px; font-size:0.7rem;">#VoiceNotes</span>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div class="feat-icon-box red">▤</div>
-      <h3>Cloud <span class="neon-red">Trade Journaling</span> &amp; Playbooks</h3>
-      <p>Access your trades from any PC or mobile app. Paste chart screenshots with <strong>Ctrl+V</strong>, dictate Voice-to-Text notes, track MAE/MFE heat, and filter across multiple portfolios.</p>
-      <ul class="check-list">
-        <li><span class="check-dot red">✓</span><span>Ctrl+V clipboard chart paste, Voice-to-Text &amp; MAE/MFE</span></li>
-        <li><span class="check-dot red">✓</span><span>Multi-account switcher (Live, Funded, Challenge, Demo)</span></li>
-        <li><span class="check-dot red">✓</span><span>Free MT4/MT5 report file importer &amp; CSV export</span></li>
-      </ul>
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <button class="btn-outline" onclick="document.getElementById('modalJournaling').showModal()">Learn More →</button>
-        <button class="btn-red" onclick="openJournalApp()">Start Journaling →</button>
-      </div>
-    </div>
-  </section>
+XAU/USD LIVE
+BTC/USD 24/7 SPOT
+EUR/USD LONDON/NY
+🇦🇪 UAE (GST) & 🇮🇳 IST KILLZONE RADAR
+📱 INSTALLABLE MOBILE APP
 
-  <section class="container showcase">
-    <div>
-      <div class="feat-icon-box">📊</div>
-      <h3>5-Axis <span class="neon-green">MetexBook Score</span> &amp; "What-If" AI</h3>
-      <p>See how much FOMO and Revenge trades cost you with our "What-If" Disciplined Equity Simulator, 250-Path Monte Carlo Risk of Ruin Engine, and Prop Firm 30% Consistency Auditor.</p>
-      <ul class="check-list">
-        <li><span class="check-dot">✓</span><span>5-Axis Radar Score (Win %, Profit Factor, Consistency, Discipline)</span></li>
-        <li><span class="check-dot">✓</span><span>Prop Firm Challenge &amp; 30% Consistency Rule Auditor</span></li>
-        <li><span class="check-dot">✓</span><span>Anti-Tilt Lockout Guardian after consecutive losses</span></li>
-      </ul>
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <button class="btn-outline" onclick="document.getElementById('modalAnalytics').showModal()">Learn More →</button>
-        <button class="btn-primary" onclick="openJournalApp()">Open Analytics →</button>
-      </div>
-    </div>
-    <div class="mockup-frame">
-      <div class="mock-topbar"><span><strong>MetexBook</strong> • Performance &amp; AI Coach</span><span class="win mono">Score: 86/100</span></div>
-      <div class="mock-kpi-row">
-        <div class="mock-kpi"><small>NET PNL</small><strong class="win mono">+$6,737</strong></div>
-        <div class="mock-kpi"><small>WIN RATE</small><strong class="mono">68.4%</strong></div>
-        <div class="mock-kpi"><small>PROFIT FACTOR</small><strong class="win mono">2.91</strong></div>
-        <div class="mock-kpi"><small>WHAT-IF EDGE</small><strong class="win mono">+$8,120</strong></div>
-      </div>
-      <div class="mock-grid-2">
-        <div class="mock-box">
-          <small style="color:#64748b;">EQUITY GROWTH</small>
-          <svg viewBox="0 0 180 75" style="width:100%; height:75px;">
-            <path d="M0,65 L30,52 L60,58 L90,34 L120,40 L150,18 L180,8" fill="none" stroke="#059669" stroke-width="2.5"/>
-          </svg>
-        </div>
-        <div class="mock-box">
-          <small style="color:#64748b;">MONTHLY HEATMAP</small>
-          <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-top:8px;">
-            <div style="height:16px; border-radius:3px; background:#059669;"></div>
-            <div style="height:16px; border-radius:3px; background:#10b981;"></div>
-            <div style="height:16px; border-radius:3px; background:#e11d48;"></div>
-            <div style="height:16px; border-radius:3px; background:#059669;"></div>
-            <div style="height:16px; border-radius:3px; background:#cbd5e1;"></div>
-            <div style="height:16px; border-radius:3px; background:#059669;"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+METEXBOOK
+METX
 
-  <section id="compare" class="container" style="padding: 30px 0 60px;">
-    <div class="sec-head" style="padding-top:20px; padding-bottom:28px;">
-      <div class="pill-badge">WHY TRADERS SWITCH</div>
-      <h2>MetexBook vs. <span class="neon-green">Top 10 Global Sites</span></h2>
-      <p>Get every tool TradeZella, TraderSync, FX Replay, and Myfxbook charge for—completely free in one terminal.</p>
-    </div>
 
-    <div class="p2p-sav-card">
-      <div>
-        <div class="pill-badge" style="margin-bottom:10px;">💸 SUBSCRIPTION SAVINGS CALCULATOR</div>
-        <h3 style="margin:0 0 8px; font-size:1.45rem; color:#0f172a;">Stop Paying <span class="neon-red">$1,200+/yr</span> Across Multiple Apps</h3>
-        <p style="color:#334155; font-size:0.88rem; margin:0 0 14px;">Toggle the paid trading tools you use today to see how much capital stays in your trading account:</p>
-        <label class="p2p-sav-item"><span>📊 TradeZella / TraderSync Journal ($49/mo)</span><input type="checkbox" class="p2p-tool-chk" value="49" checked style="width:18px;height:18px;accent-color:#7c3aed;" onchange="recalcP2PSavings()"></label>
-        <label class="p2p-sav-item"><span>✂️ FX Replay Backtesting ($35/mo)</span><input type="checkbox" class="p2p-tool-chk" value="35" checked style="width:18px;height:18px;accent-color:#7c3aed;" onchange="recalcP2PSavings()"></label>
-        <label class="p2p-sav-item"><span>🧠 Edgewonk / Tilt Psychology ($19/mo)</span><input type="checkbox" class="p2p-tool-chk" value="19" checked style="width:18px;height:18px;accent-color:#7c3aed;" onchange="recalcP2PSavings()"></label>
-      </div>
-      <div style="text-align:center; background:#ffffff; border:1.5px solid rgba(124,58,237,0.3); border-radius:16px; padding:24px;">
-        <small style="color:#64748b; font-weight:800; letter-spacing:0.08em;">YOUR ANNUAL SAVINGS WITH METEXBOOK</small>
-        <div id="p2pSavedYearAmt" class="mono neon-green" style="font-size:2.7rem; font-weight:900; margin:10px 0;">$1,236 / yr</div>
-        <p style="color:#334155; font-size:0.84rem; margin:0 0 16px;">Every core tool, Bar Replay, Demo Desk &amp; AI Coach is <strong>100% Free Forever</strong>.</p>
-        <button type="button" class="btn-primary" style="width:100%;" onclick="openJournalApp()">Claim Your Free Terminal →</button>
-      </div>
-    </div>
+Features
+Compare
+Community
+Pricing
+FAQ
+Contact
 
-    <div class="comp-wrap">
-      <table class="comp-table">
-        <thead>
-          <tr>
-            <th>Feature / Capability</th>
-            <th class="col-p2p" style="color:#7c3aed;">⚡ MetexBook (METX)</th>
-            <th>TradeZella ($29–$49/mo)</th>
-            <th>TraderSync ($30–$79/mo)</th>
-            <th>FX Replay ($35/mo)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>100% Free Forever Access</strong></td><td class="col-p2p win">✓ $0 / Free Forever</td><td class="loss">✕ No Free Plan</td><td class="loss">✕ 7-Day Trial Only</td><td class="loss">✕ Paid Only</td></tr>
-          <tr><td><strong>Historical Bar Replay Backtester</strong></td><td class="col-p2p win">✓ Built-In Free</td><td class="loss">✕ Not Included</td><td>⚠️ Basic Replay</td><td class="win">✓ Included</td></tr>
-          <tr><td><strong>Ctrl+V Chart Paste &amp; Voice Notes</strong></td><td class="col-p2p win">✓ Paste + Voice Mic</td><td class="win">✓ Paste Only</td><td class="win">✓ Paste Only</td><td class="loss">✕ Not Included</td></tr>
-          <tr><td><strong>Live Chart + $1M Demo Account</strong></td><td class="col-p2p win">✓ Built-In Free</td><td class="loss">✕ Not Included</td><td class="loss">✕ Not Included</td><td class="loss">✕ Not Included</td></tr>
-          <tr><td><strong>Prop Firm 30% Consistency Auditor</strong></td><td class="col-p2p win">✓ Built-In Live</td><td>Basic</td><td class="loss">✕ Not Included</td><td class="loss">✕ Not Included</td></tr>
-          <tr><td><strong>250-Path Monte Carlo &amp; Tilt Guardian</strong></td><td class="col-p2p win">✓ Exclusive Built-In</td><td class="loss">✕ Not Included</td><td>⚠️ Paid Tier</td><td class="loss">✕ Not Included</td></tr>
-          <tr><td><strong>Public Verified Profile &amp; Social Recap</strong></td><td class="col-p2p win">✓ ?trader= Link + Recap</td><td class="win">✓ Share Link</td><td class="win">✓ Share Link</td><td class="loss">✕ Not Included</td></tr>
-UAE (GST) & India (IST) Killzone Radar✓ Built-In Topbar✕ US Time Only✕ US Time Only✕ US Time Only
-	    <section id="community" class="container showcase">
-    <div>
-      <div class="pill-badge" style="margin-bottom:14px;">TRADERS LOUNGE &amp; LEADERBOARD</div>
-      <h3>Trade &amp; Grow With<br><span class="neon-green">MetexBook Community</span></h3>
-      <p>Share setups in our cloud-synced Traders Lounge, copy Admin setups in 1 click, share verified P&amp;L cards, and climb the live community podium.</p>
-      <button class="btn-primary" onclick="openJournalApp()">Enter Traders Lounge →</button>
-    </div>
-    <div class="mockup-frame">
-      <div class="mock-topbar"><span><strong>Community Leaderboard</strong> • Live Cloud Rankings</span><span class="win">● Verified Stats</span></div>
-      <div class="podium">
-        <div class="podium-card">
-          <small style="color:var(--muted);">2ND PLACE</small>
-          <div class="avatar">A</div>
-          <strong style="font-size:0.82rem;">Trader1</strong>
-          <div class="win mono" style="font-size:0.85rem;">+$717.83</div>
-        </div>
-        <div class="podium-card first">
-          <small class="neon-green" style="font-weight:800;">👑 1ST PLACE</small>
-          <div class="avatar">A</div>
-          <strong style="font-size:0.88rem;">Trader2</strong>
-          <div class="win mono" style="font-size:0.95rem;">+$3,985.96</div>
-        </div>
-        <div class="podium-card">
-          <small style="color:var(--muted);">3RD PLACE</small>
-          <div class="avatar">S</div>
-          <strong style="font-size:0.82rem;">Trader3</strong>
-          <div class="win mono" style="font-size:0.85rem;">+$634.10</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="pricing" class="container">
-    <div class="sec-head" style="padding-bottom:10px;">
-      <div class="pill-badge">100% FREE ACCESS</div>
-      <h2>Simple, <span class="neon-green">Transparent</span> Plans</h2>
-      <p>All core journal, AI Coach, Bar Replay, and Demo Desk tools are unlocked free. Optional VIP mentorship plans are available below.</p>
-      <div class="bill-toggle">
-        <button type="button" id="lpYearBtn" class="bill-btn active" onclick="setLandingCycle('y')">Yearly (Save 17%)</button>
-        <button type="button" id="lpMonthBtn" class="bill-btn" onclick="setLandingCycle('m')">Monthly</button>
-      </div>
-    </div>
-    <div class="pricing-grid">
-      <div class="price-card popular">
-        <span class="pop-tag">100% FREE FOREVER</span>
-        <strong class="neon-green">Full Terminal Access</strong>
-        <div class="price-amount mono">$0 <span>/month</span></div>
-        <div class="price-sub">Everything included free for every trader</div>
-        <ul class="check-list">
-          <li><span class="check-dot">✓</span><span>Cloud trade journal, Ctrl+V screenshots &amp; MT5 import</span></li>
-          <li><span class="check-dot">✓</span><span>TradingView-Style Bar Replay &amp; $1M Demo Account</span></li>
-          <li><span class="check-dot">✓</span><span>Prop Firm Drawdown, Monte Carlo &amp; 30% Rule Auditor</span></li>
-          <li><span class="check-dot">✓</span><span>AI Trade Coach, Traders Lounge &amp; Mobile App</span></li>
-        </ul>
-        <button class="price-btn" onclick="openJournalApp()">Launch Free Now →</button>
-      </div>
+Launch Terminal →
+☰
 
-      <div class="price-card">
-        <strong class="neon-green">Pro Support</strong>
-        <div class="price-amount mono"><span id="lpProPrice" style="font-size:2.5rem; color:#0f172a; font-weight:800;">$10.99</span> <span>/month</span></div>
-        <div class="price-sub" id="lpProSub">Optional supporter tier (or $12.99/mo)</div>
-        <ul class="check-list">
-          <li><span class="check-dot">✓</span><span>Priority 1-on-1 MT4/MT5 broker bridge setup</span></li>
-          <li><span class="check-dot">✓</span><span>Pro Trader badge in Traders Lounge &amp; Leaderboard</span></li>
-          <li><span class="check-dot">✓</span><span>Direct WhatsApp priority support desk</span></li>
-        </ul>
-        <button class="price-btn" onclick="openJournalApp()">Get Pro Support</button>
-      </div>
 
-      <div class="price-card">
-        <strong class="neon-red">Elite Mentorship</strong>
-        <div class="price-amount mono"><span id="lpElitePrice" style="font-size:2.5rem; color:#0f172a; font-weight:800;">$19.99</span> <span>/month</span></div>
-        <div class="price-sub" id="lpEliteSub">Optional VIP mentorship (or $24.99/mo)</div>
-        <ul class="check-list">
-          <li><span class="check-dot red">✓</span><span>Everything in Pro Support</span></li>
-          <li><span class="check-dot red">✓</span><span>Weekly live XAUUSD &amp; Forex trade review calls</span></li>
-          <li><span class="check-dot red">✓</span><span>Custom playbook &amp; prop firm evaluation coaching</span></li>
-        </ul>
-        <button class="price-btn" onclick="openJournalApp()">Join Elite VIP</button>
-      </div>
-    </div>
-  </section>
+🏆
+MetexBook Institutional Suite 2026UAE • India • Global Markets
 
-  <section id="faq" class="container">
-    <div class="sec-head" style="padding-bottom:25px;">
-      <div class="pill-badge">FAQ</div>
-      <h2>Frequently Asked <span class="neon-green">Questions</span></h2>
-    </div>
-    <div class="faq-wrap">
-      <details class="faq-item" open><summary>Can I access my trades from any PC or mobile phone? <span>+</span></summary><p>Yes! All your trades, journal notes, Ctrl+V chart screenshots, and daily session plans are cloud-synced to your account so you can log in from any device or standalone mobile app anytime.</p></details>
-      <details class="faq-item"><summary>How can I import my MT4 or MT5 trades for free? <span>+</span></summary><p>Export your Account History as an HTML or CSV report from MT4/MT5 desktop and upload it in 1 click using our Free MT5 Report Importer inside Trades or Settings—at $0 cost.</p></details>
-      <details class="faq-item"><summary>Can I install MetexBook on my phone like an app? <span>+</span></summary><p>Yes! Open the dashboard on Android Chrome or iPhone Safari and tap "Install App" in the top bar (or Add to Home Screen) to launch it full-screen with bottom tab navigation.</p></details>
-      <details class="faq-item"><summary>How do I share my verified track record link? <span>+</span></summary><p>Open Tools → Trader POV inside the dashboard to copy your unique <code>?trader=you</code> link and share your cloud-verified win rate and net P&amp;L on X, Discord, or Telegram.</p></details>
-    </div>
-  </section>
-  <section id="contact" class="container contact-grid">
-    <div>
-      <div class="pill-badge" style="margin-bottom:14px;">CONTACT US</div>
-      <h2 style="margin:0 0 12px;">Get In <span class="neon-green">Touch</span></h2>
-      <p style="color:var(--muted); margin-bottom:24px;">Have questions about MetexBook, community access, or VIP mentorship? Reach out directly.</p>
-      <div class="contact-item">
-        <div class="feat-icon-box" style="margin:0;">✉</div>
-        <div><small style="color:var(--muted);">EMAIL SUPPORT</small><br><strong>pipetoprofit@gmail.com</strong></div>
-      </div>
-      <a href="https://wa.me" target="_blank" rel="noopener" class="contact-item">
-        <div class="feat-icon-box red" style="margin:0;">💬</div>
-        <div><small style="color:var(--muted);">WHATSAPP DIRECT &amp; COMMUNITY</small><br><strong>+91 7506532473</strong></div>
-      </a>
-    </div>
 
-    <form class="contact-form-box" onsubmit="event.preventDefault(); alert('Message received! Our MetexBook team will reply shortly.'); this.reset();">
-      <div class="field-group"><label>Your Name</label><input type="text" placeholder="Enter your name" required></div>
-      <div class="field-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required></div>
-      <div class="field-group"><label>Message</label><textarea rows="4" placeholder="How can we help you?" required></textarea></div>
-      <button type="submit" class="btn-primary" style="width:100%;">Send Message →</button>
-    </form>
-  </section>
+🛡️
+Prop Firm 30% Rule GuardianVerified Cloud Track Records
 
-  <section class="container">
-    <div class="cta-banner">
-      <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem); margin:0 0 12px;">Ready to Trade With <span class="neon-green">Institutional Discipline?</span></h2>
-      <p style="color:var(--muted); max-width:540px; margin:0 auto 26px;">Sign in in 10 seconds and start using your 100% free cloud journal, AI Coach, and Strategy Bar Replay.</p>
-      <button class="btn-primary" style="padding:14px 34px; font-size:1rem;" onclick="openJournalApp()">Launch MetexBook →</button>
-    </div>
-  </section>
+TRADE • TRACK • ANALYZE • GROW • BAR REPLAY • PROP FIRM GUARDIAN
+Track Trades. Analyze PnL.
+Master Markets.
+Replace $1,200+/yr in separate subscriptions. Cloud-sync trades, paste charts with Ctrl+V, replay historical candles free, practice on a $1,000,000 demo desk, and pass prop challenges on MetexBook.
+Launch MetexBook Terminal →
+💬 Join WhatsApp Community
+● LIVE MARKET ENGINE • XAU/USD
+⚡ METEXBOOK ARENA
 
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="#" class="logo" style="margin-bottom:12px;">
-            <img src="./metexbook-logo.png" alt="MetexBook" style="width:32px;height:32px;border-radius:8px;border:1.5px solid #7c3aed;object-fit:cover;">
-            <span>METEX<span class="neon-green">BOOK</span></span>
-            <span class="logo-icon">METX</span>
-          </a>
-          <p style="color:var(--muted); font-size:0.86rem;">All-in-one cloud trading journal, bar replay simulator, prop firm consistency auditor, and AI performance coach.</p>
-        </div>
-        <div class="footer-col">
-          <strong>Product</strong>
-          <ul style="margin-top:12px;">
-            <li><a href="#features">Features</a></li>
-            <li><a href="#compare">Compare</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <strong>Community</strong>
-          <ul style="margin-top:12px;">
-            <li><a href="https://whatsapp.com" target="_blank" rel="noopener">WhatsApp Group</a></li>
-            <li><a href="https://t.me" target="_blank" rel="noopener">Telegram Channel</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <strong>Contact</strong>
-          <ul style="margin-top:12px;">
-            <li>pipetoprofit@gmail.com</li>
-            <li><a href="https://wa.me" target="_blank" rel="noopener">+91 7506532473</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 MetexBook (metexbook.com). All rights reserved.</span>
-        <span>Built for Disciplined Traders Worldwide.</span>
-      </div>
-    </div>
-  </footer>
 
-  <dialog id="modalJournaling" class="learn-modal">
-    <button class="lm-close-x" onclick="document.getElementById('modalJournaling').close()">✕</button>
-    <h3 style="margin-top:0;">Cloud <span class="neon-red">Trade Journaling</span> &amp; Playbooks</h3>
-    <p style="color:var(--muted); font-size:0.92rem;">Document every setup across any PC or mobile browser with zero data loss.</p>
-    <div class="lm-box">
-      <strong>Included Journaling Tools:</strong>
-      <ul>
-        <li>Full trade editing, Ctrl+V chart screenshots, Voice-to-Text &amp; MAE/MFE</li>
-        <li>Morning bias &amp; evening discipline grade planner</li>
-        <li>Multi-account portfolio switcher (Live, Funded, Challenge, Demo)</li>
-      </ul>
-    </div>
-    <button class="btn-red" style="width:100%;" onclick="openJournalApp()">Start Journaling Now →</button>
-  </dialog>
-  <dialog id="modalAnalytics" class="learn-modal">
-    <button class="lm-close-x" onclick="document.getElementById('modalAnalytics').close()">✕</button>
-    <h3 style="margin-top:0;">5-Axis <span class="neon-green">MetexBook Score</span> &amp; AI Insights</h3>
-    <p style="color:var(--muted); font-size:0.92rem;">Identify your strongest session, best playbook, and exact emotional leak cost automatically.</p>
-    <div class="lm-box">
-      <strong>Included Analytics:</strong>
-      <ul>
-        <li>5-Axis Radar Score + Cumulative Equity Curve &amp; Monthly Heatmap</li>
-        <li>"What-If" Disciplined Equity Simulator &amp; 250-Path Monte Carlo</li>
-        <li>Prop Firm Challenge Drawdown &amp; 30% Consistency Rule Auditor</li>
-      </ul>
-    </div>
-    <button class="btn-primary" style="width:100%;" onclick="openJournalApp()">Open Analytics Terminal →</button>
-  </dialog>
 
-  <script>
-    function openJournalApp() {
-      window.location.href = 'auth.html';
-    }
-    function closeNav() {
-      var nav = document.getElementById('mainNavLinks');
-      if (nav) nav.classList.remove('open');
-    }
-    function setLandingCycle(mode) {
-      var isYear = mode === 'y';
-      document.getElementById('lpYearBtn').className = isYear ? 'bill-btn active' : 'bill-btn';
-      document.getElementById('lpMonthBtn').className = !isYear ? 'bill-btn active' : 'bill-btn';
-      document.getElementById('lpProPrice').textContent = isYear ? '$10.99' : '$12.99';
-      document.getElementById('lpProSub').textContent = isYear ? 'Optional supporter tier (or $12.99/mo)' : 'Billed monthly (save 17% yearly)';
-      document.getElementById('lpElitePrice').textContent = isYear ? '$19.99' : '$24.99';
-      document.getElementById('lpEliteSub').textContent = isYear ? 'Optional VIP mentorship (or $24.99/mo)' : 'Billed monthly (save 17% yearly)';
-    }
-    function recalcP2PSavings() {
-      var chks = document.querySelectorAll('.p2p-tool-chk');
-      var monthly = 0;
-      chks.forEach(function(c) { if (c.checked) monthly += parseFloat(c.value) || 0; });
-      var out = document.getElementById('p2pSavedYearAmt');
-      if (out) out.textContent = '$' + (monthly * 12).toLocaleString('en-US') + ' / yr';
-    }
+🐂 BULL MOMENTUM: +68.4%
+XAU/USD 3,542.80 ▲
+🐻 BEAR LIQUIDITY: 31.6%
 
-    (function initLandingAnimations() {
-      var targets = document.querySelectorAll('.proof-item, .showcase, .p2p-sav-card, .comp-wrap, .price-card, .faq-item, .cta-banner');
-      targets.forEach(function(el) { el.classList.add('p2p-reveal'); });
+$0 / mo100% Free Core & Replay
+$1M DemoLive Market Practice Desk
+5-Axis AIMetexBook Score & Mistake Radar
+GST / ISTLive Session Killzone Countdown
+🐂⚔️🐻 GAMIFIED TRADING ARENA
+Daily Quests, Bull vs. Bear Battles & Level-Up Cards
+Every trade powers your RPG progression. Complete Daily Trader Missions for +150 XP, hit $100 Profit to unlock Level 1, climb the 5-Tier Trader Roadmap, and share your watermarked Weekly Battle Card.
+• ✓Daily Trader Missions: Earn +50 XP per completed discipline quest
+• ✓Trader Roadmap: Level 0 Cadet → $100 Level 1 → $3,000 Market Whale
+• ✓Weekly Bull vs. Bear Battle: Downloadable Weekly P&L Card with MetexBook watermark
+Enter the Bull vs. Bear Arena →
 
-      var io = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) entry.target.classList.add('in-view');
-        });
-      }, { threshold: 0.1 });
-      targets.forEach(function(el) { io.observe(el); });
 
-      var svgPaths = document.querySelectorAll('.mockup-frame svg path');
-      svgPaths.forEach(function(path) {
-        try {
-          var len = path.getTotalLength();
-          path.style.strokeDasharray = len;
-          path.style.strokeDashoffset = len;
-          path.style.transition = 'stroke-dashoffset 1.8s ease-out';
-          setTimeout(function() { path.style.strokeDashoffset = '0'; }, 350);
-        } catch (e) {}
-      });
-    })();
-  </script>
-<dialog id="lpIndicatorModal" class="learn-modal">
-  <button class="lm-close-x" onclick="document.getElementById('lpIndicatorModal').close()">✕</button>
-  <div class="pill-badge" style="margin-bottom:10px;">🕯️ TRADINGVIEW PINE SCRIPT v6 • LIFETIME ACCESS</div>
-  <h3 style="margin:0 0 8px;">Unlock <span class="neon-green">MetexBook Strategy v6</span></h3>
-  <p style="color:var(--muted); font-size:0.9rem; margin:0 0 14px;">
-    Get lifetime invite-only access to our institutional TradingView script with automated <strong>Liquidity Sweep Boxes, HTF Strong Zones, Adaptive Consolidation Detection &amp; Auto-Extending R:R Targets</strong>.
-  </p>
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
-    <div class="lm-box" style="margin:0;">
-      <small style="color:var(--accent); font-weight:800;">🇮🇳 INDIA UPI (ONE-TIME)</small>
-      <div class="mono" style="font-size:1.3rem; font-weight:900; margin:4px 0;">₹1,499 INR</div>
-      <small style="color:var(--muted);">UPI: <code>7506532473@kotak</code></small>
-    </div>
-    <div class="lm-box" style="margin:0;">
-      <small style="color:var(--cyan); font-weight:800;">🇦🇪 UAE / GLOBAL (USDT)</small>
-      <div class="mono" style="font-size:1.3rem; font-weight:900; margin:4px 0;">$19.00 USDT</div>
-      <small style="color:var(--muted);">TRC20 / BEP20 (Inside Terminal)</small>
-    </div>
-  </div>
-  <div style="display:flex; flex-direction:column; gap:10px;">
-    <button type="button" class="btn-primary" style="width:100%;" onclick="lpPayIndicatorUpi()">
-      📱 Pay ₹1,499 via UPI App Now
-    </button>
-    <a href="https://wa.me" target="_blank" rel="noopener" class="btn-outline" style="width:100%; border-color:#7c3aed; color:#7c3aed;">
-      ✅ Send Screenshot &amp; TradingView ID on WhatsApp
-    </a>
-  </div>
-</dialog>
+🐂 BULL vs. 🐻 BEAR • Weekly Battle Card⚡ LEVEL 2
 
-<script id="p2p-landing-indicator-showcase">
-(function injectLandingIndicatorShowcase() {
-  var commSec = document.getElementById('community');
-  if (!commSec || document.getElementById('p2pLpIndicatorSec')) return;
 
-  var sec = document.createElement('section');
-  sec.id = 'p2pLpIndicatorSec';
-  sec.className = 'container showcase reverse p2p-reveal in-view';
-  sec.innerHTML =
-    '<div class="mockup-frame">' +
-      '<div class="mock-topbar"><span><strong>TradingView Pine Script v6</strong> • XAUUSD • 15m</span><span class="win mono">1 : 4.2 R:R</span></div>' +
-      '<div class="mock-box" style="margin-bottom:10px;">' +
-        '<svg viewBox="0 0 320 135" style="width:100%; height:135px; display:block;">' +
-          '<rect x="18" y="18" width="110" height="22" rx="4" fill="rgba(225,29,72,0.14)" stroke="#e11d48" stroke-dasharray="3,3"/>' +
-          '<text x="24" y="32" fill="#e11d48" font-size="9" font-family="monospace" font-weight="bold">HTF LIQUIDITY POOL</text>' +
-          '<rect x="145" y="72" width="155" height="36" rx="4" fill="rgba(5,150,105,0.14)" stroke="#059669"/>' +
-          '<text x="152" y="86" fill="#059669" font-size="9" font-family="monospace" font-weight="bold">AUTO TP TARGET (+4.2R)</text>' +
-          '<rect x="145" y="108" width="155" height="16" rx="3" fill="rgba(225,29,72,0.14)" stroke="#e11d48"/>' +
-          '<path d="M12,95 L42,72 L70,84 L98,32 L126,55 L145,106 L178,86 L215,76 L260,52 L298,38" fill="none" stroke="#059669" stroke-width="2.5"/>' +
-          '<circle cx="98" cy="32" r="4" fill="#e11d48"/>' +
-          '<circle cx="145" cy="106" r="4.5" fill="#7c3aed"/>' +
-        '</svg>' +
-      '</div>' +
-      '<div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--muted);">' +
-        '<span>✓ Auto Liquidity Sweep Detection</span>' +
-        '<span class="win">✓ Live R:R Box Extension</span>' +
-      '</div>' +
-    '</div>' +
-    '<div>' +
-      '<div class="pill-badge" style="margin-bottom:14px;">OFFICIAL PINE SCRIPT v6 ADD-ON</div>' +
-      '<h3>Trade With Our <span class="neon-green">MetexBook Strategy</span> Indicator</h3>' +
-      '<p>Stop guessing entries. Add our invite-only TradingView Pine Script v6 indicator directly to your charts to spot institutional liquidity sweeps, HTF strong zones, and auto-extending Risk-to-Reward boxes.</p>' +
-      '<ul class="check-list">' +
-        '<li><span class="check-dot">✓</span><span>Automated Liquidity Sweep &amp; Consolidation Box detection</span></li>' +
-        '<li><span class="check-dot">✓</span><span>Live auto-extending SL &amp; TP Risk-to-Reward overlays</span></li>' +
-        '<li><span class="check-dot">✓</span><span>One-time lifetime unlock (₹1,499 INR / $19 USDT)</span></li>' +
-      '</ul>' +
-      '<div style="display:flex; gap:12px; flex-wrap:wrap;">' +
-        '<button type="button" class="btn-primary" onclick="document.getElementById(\'lpIndicatorModal\').showModal()">🔓 Unlock Indicator (₹1,499 / $19) →</button>' +
-        '<button type="button" class="btn-outline" onclick="openJournalApp()">Preview in Terminal</button>' +
-      '</div>' +
-    '</div>';
 
-  commSec.parentNode.insertBefore(sec, commSec);
 
-  window.lpPayIndicatorUpi = function() {
-    var upiUri = 'upi://pay?pa=7506532473@kotak&pn=MohammadShafee&am=1499.00&cu=INR&tn=MetexBook%20TradingView%20Indicator';
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText('7506532473@kotak').catch(function() {});
-    }
-    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-      window.location.href = upiUri;
-    } else {
-      alert('UPI ID copied: 7506532473@kotak\n\nPay ₹1,499 INR via GPay / PhonePe / Paytm and tap the WhatsApp button to send your screenshot & TradingView username for instant invite-only activation.');
-    }
-  };
+
+🐂 BULLS +$1,420
+NET: +$940.50
+🐻 BEARS -$479
+
+
+
+⚡ VERIFIED BY METEXBOOK • METEXBOOK.COM
+
+INSTITUTIONAL SUITE
+Everything Top 10 Platforms Charge For
+Included Free In MetexBook
+Built to eliminate emotional leaks, pass prop firm evaluations, and turn your trade history into a repeatable edge.
+↺
+Free TradingView-Style Bar Replay
+Slice historical price action on XAUUSD, BTCUSD, EURUSD, and GBPUSD. Step candle-by-candle with live SL/TP execution and log replay sessions straight to your Playbook.
+• ✓Scissor bar-cut replay across 1m to 1D timeframes
+• ✓Paper BUY/SELL orders with live SL & TP lines
+• ✓1-Click "Log Replay Session to Journal" sync
+Try Bar Replay Free →
+
+
+MetexBook • Bar Replay • XAUUSD • 15m+$2,410.00
+
+
+REPLAY CONTROLS
+Pair: XAUUSD (Gold)
+Speed: 2x Replay
+▶ Playing Candle #148
+
+
+
+
+
+
+
+
+
+
+
+MetexBook • Cloud Journal • XAUUSD+$790.00
+
+
+XAUUSD +$790
+Liquidity Sweep • 1:3.5 R:R
+BTCUSD +$520
+Order Block / FVG
+EURUSD -$210
+Tagged: FOMO Entry
+
+
+CTRL+V SCREENSHOT & VOICE NOTES
+Press Ctrl+V to paste TradingView screenshots or dictate notes hands-free with Voice-to-Text.
+#CtrlVPaste
+#VoiceNotes
+
+
+
+
+▤
+Cloud Trade Journaling & Playbooks
+Access your trades from any PC or mobile app. Paste chart screenshots with Ctrl+V, dictate Voice-to-Text notes, track MAE/MFE heat, and filter across multiple portfolios.
+• ✓Ctrl+V clipboard chart paste, Voice-to-Text & MAE/MFE
+• ✓Multi-account switcher (Live, Funded, Challenge, Demo)
+• ✓Free MT4/MT5 report file importer & CSV export
+Learn More →
+Start Journaling →
+
+📊
+5-Axis MetexBook Score & "What-If" AI
+See how much FOMO and Revenge trades cost you with our "What-If" Disciplined Equity Simulator, 250-Path Monte Carlo Risk of Ruin Engine, and Prop Firm 30% Consistency Auditor.
+• ✓5-Axis Radar Score (Win %, Profit Factor, Consistency, Discipline)
+• ✓Prop Firm Challenge & 30% Consistency Rule Auditor
+• ✓Anti-Tilt Lockout Guardian after consecutive losses
+Learn More →
+Open Analytics →
+
+
+
+MetexBook • Performance & AI CoachScore: 86/100
+
+NET PNL+$6,737
+WIN RATE68.4%
+PROFIT FACTOR2.91
+WHAT-IF EDGE+$8,120
+
+
+
+EQUITY GROWTH
+
+
+
+
+
+MONTHLY HEATMAP
+
+
+
+
+
+
+
+
+
+
+WHY TRADERS SWITCH
+MetexBook vs. Top 10 Global Sites
+Get every tool TradeZella, TraderSync, FX Replay, and Myfxbook charge for—completely free in one terminal.
+💸 SUBSCRIPTION SAVINGS CALCULATOR
+Stop Paying $1,200+/yr Across Multiple Apps
+Toggle the paid trading tools you use today to see how much capital stays in your trading account:
+📊 TradeZella / TraderSync Journal ($49/mo)
+✂️ FX Replay Backtesting ($35/mo)
+🧠 Edgewonk / Tilt Psychology ($19/mo)
+YOUR ANNUAL SAVINGS WITH METEXBOOK
+$1,236 / yr
+Every core tool, Bar Replay, Demo Desk & AI Coach is 100% Free Forever.
+Claim Your Free Terminal →
+
+
+Feature / Capability	⚡ MetexBook (METX)	TradeZella ($29–$49/mo)	TraderSync ($30–$79/mo)	FX Replay ($35/mo)
+100% Free Forever Access
+	✓ $0 / Free Forever	✕ No Free Plan	✕ 7-Day Trial Only	✕ Paid Only
+Historical Bar Replay Backtester
+	✓ Built-In Free	✕ Not Included	⚠️ Basic Replay	✓ Included
+Ctrl+V Chart Paste & Voice Notes
+	✓ Paste + Voice Mic	✓ Paste Only	✓ Paste Only	✕ Not Included
+Live Chart + $1M Demo Account
+	✓ Built-In Free	✕ Not Included	✕ Not Included	✕ Not Included
+Prop Firm 30% Consistency Auditor
+	✓ Built-In Live	Basic	✕ Not Included	✕ Not Included
+250-Path Monte Carlo & Tilt Guardian
+	✓ Exclusive Built-In	✕ Not Included	⚠️ Paid Tier	✕ Not Included
+Public Verified Profile & Social Recap
+	✓ ?trader= Link + Recap	✓ Share Link	✓ Share Link	✕ Not Included
+UAE (GST) & India (IST) Killzone Radar
+	✓ Built-In Topbar	✕ US Time Only	✕ US Time Only	✕ US Time Only
+
+Table 1Export to Sheets
+TradingView Pine Script v6 • XAUUSD • 15m1 : 4.2 R:R
+
+
+✓ Auto Liquidity Sweep Detection
+✓ Live R:R Box Extension
+
+
+
+OFFICIAL PINE SCRIPT v6 ADD-ON
+Trade With Our MetexBook Strategy Indicator
+Stop guessing entries. Add our invite-only TradingView Pine Script v6 indicator directly to your charts to spot institutional liquidity sweeps, HTF strong zones, and auto-extending Risk-to-Reward boxes.
+• ✓Automated Liquidity Sweep & Consolidation Box detection
+• ✓Live auto-extending SL & TP Risk-to-Reward overlays
+• ✓One-time lifetime unlock (₹1,499 INR / $19 USDT)
+🔓 Unlock Indicator (₹1,499 / $19) →
+Preview in Terminal
+
+TRADERS LOUNGE & LEADERBOARD
+Trade & Grow With
+MetexBook Community
+Share setups in our cloud-synced Traders Lounge, copy Admin setups in 1 click, share verified P&L cards, and climb the live community podium.
+Enter Traders Lounge →
+
+
+Community Leaderboard • Live Cloud Rankings● Verified Stats
+
+
+2ND PLACE
+A
+Trader1
++$717.83
+
+
+👑 1ST PLACE
+A
+Trader2
++$3,985.96
+
+
+3RD PLACE
+S
+Trader3
++$634.10
+
+
+⚡ START FOR ₹1 • CANCEL ANYTIME
+Start Free or Try Pro for ₹1 for 3 Days
+Begin with our Free Starter journal forever, or unlock Bar Replay, AI Coach, Prop Firm 30% Auditor & Monte Carlo for just ₹1 for 72 hours (renews at ₹350/mo, cancel in 1 click anytime).
+Free Starter
+₹0 / $0 forever
+Core journaling & live demo desk at zero cost
+• ✓Cloud trade journal & Ctrl+V chart paste
+• ✓$1,000 – $1,000,000 Live Demo Account
+• ✓Live Economic Calendar & Killzone Radar
+• ✓Position Size & Compound Calculators
+Start Free Forever →
+🔥 MOST POPULAR • 3-DAY ₹1 TRIAL
+MetexBook Pro Terminal
+₹1 for 3 days
+Then ₹350/mo ($9.99/mo USDT) • Cancel anytime in 1 click
+• ✓TradingView-Style Bar Replay & Playbook sync
+• ✓AI Trade Coach & "What-If" Disciplined Simulator
+• ✓Prop Firm 30% Rule Auditor & 250-Path Monte Carlo
+• ✓VIP Traders Lounge & MT4/MT5 Auto-Sync
+🚀 Try 3 Days for ₹1 →
+VIP Indicator + Elite
+₹1,499 / $19 lifetime
+Official TradingView Pine Script v6 Add-On
+• ✓Lifetime invite-only MetexBook Strategy v6 script
+• ✓Automated Liquidity Sweep & HTF Strong Zones
+• ✓Auto-extending SL & TP Risk-to-Reward boxes
+• ✓Direct WhatsApp setup & priority support
+🔓 Get Indicator Pack
+
+FAQ
+Frequently Asked Questions
+
+
+Can I access my trades from any PC or mobile phone? +Yes! All your trades, journal notes, Ctrl+V chart screenshots, and daily session plans are cloud-synced to your account so you can log in from any device or standalone mobile app anytime.
+How can I import my MT4 or MT5 trades for free? +Export your Account History as an HTML or CSV report from MT4/MT5 desktop and upload it in 1 click using our Free MT5 Report Importer inside Trades or Settings—at $0 cost.
+Can I install MetexBook on my phone like an app? +Yes! Open the dashboard on Android Chrome or iPhone Safari and tap "Install App" in the top bar (or Add to Home Screen) to launch it full-screen with bottom tab navigation.
+How do I share my verified track record link? +Open Tools → Trader POV inside the dashboard to copy your unique ?trader=you link and share your cloud-verified win rate and net P&L on X, Discord, or Telegram.
+CONTACT US
+Get In Touch
+Have questions about MetexBook, community access, or VIP mentorship? Reach out directly.
+✉
+EMAIL SUPPORT
+pipetoprofit@gmail.com
+
+
+💬
+WHATSAPP DIRECT & COMMUNITY
++91 7506532473
+
+Your Name
+Email Address
+Message
+Send Message →
+Ready to Trade With Institutional Discipline?
+Sign in in 10 seconds and start using your 100% free cloud journal, AI Coach, and Strategy Bar Replay.
+Launch MetexBook →
+METEXBOOK
+METX
+All-in-one cloud trading journal, bar replay simulator, prop firm consistency auditor, and AI performance coach.
+Product
+• Features
+• Compare
+• Pricing
+Community
+• WhatsApp Group
+• Telegram Channel
+• FAQ
+Contact
+• pipetoprofit@gmail.com
+• +91 7506532473
+© 2026 MetexBook (metexbook.com). All rights reserved.
+Built for Disciplined Traders Worldwide.
+
+
+✕
+Cloud Trade Journaling & Playbooks
+Document every setup across any PC or mobile browser with zero data loss.
+Included Journaling Tools:
+• Full trade editing, Ctrl+V chart screenshots, Voice-to-Text & MAE/MFE
+• Morning bias & evening discipline grade planner
+• Multi-account portfolio switcher (Live, Funded, Challenge, Demo)
+Start Journaling Now →
+✕
+5-Axis MetexBook Score & AI Insights
+Identify your strongest session, best playbook, and exact emotional leak cost automatically.
+Included Analytics:
+• 5-Axis Radar Score + Cumulative Equity Curve & Monthly Heatmap
+• "What-If" Disciplined Equity Simulator & 250-Path Monte Carlo
+• Prop Firm Challenge Drawdown & 30% Consistency Rule Auditor
+Open Analytics Terminal →
+✕
+🕯️ TRADINGVIEW PINE SCRIPT v6 • LIFETIME ACCESS
+Unlock MetexBook Strategy v6
+Get lifetime invite-only access to our institutional TradingView script with automated Liquidity Sweep Boxes, HTF Strong Zones, Adaptive Consolidation Detection & Auto-Extending R:R Targets.
+🇮🇳 INDIA UPI (ONE-TIME)
+₹1,499 INR
+UPI: 7506532473@kotak
+
+
+🇦🇪 UAE / GLOBAL (USDT)
+$19.00 USDT
+TRC20 / BEP20 (Inside Terminal)
+
+
+
+📱 Pay ₹1,499 via UPI App Now
+✅ Send Screenshot & TradingView ID on WhatsApp
+
+function openJournalApp() { window.location.href = 'auth.html'; }
+function closeNav() {
+var nav = document.getElementById('mainNavLinks');
+if (nav) nav.classList.remove('open');
+}
+function recalcP2PSavings() {
+var chks = document.querySelectorAll('.p2p-tool-chk');
+var monthly = 0;
+chks.forEach(function(c) { if (c.checked) monthly += parseFloat(c.value) || 0; });
+var out = document.getElementById('p2pSavedYearAmt');
+if (out) out.textContent = '$' + (monthly * 12).toLocaleString('en-US') + ' / yr';
+}
+function lpPayIndicatorUpi() {
+var upiUri = 'upi://pay?pa=7506532473@kotak&pn=MohammadShafee&am=1499.00&cu=INR&tn=MetexBook%20TradingView%20Indicator';
+if (navigator.clipboard) navigator.clipboard.writeText('7506532473@kotak').catch(function() {});
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+window.location.href = upiUri;
+} else {
+alert('UPI ID copied: 7506532473@kotak\n\nPay ₹1,499 INR via GPay / PhonePe / Paytm and send your screenshot & TradingView username on WhatsApp.');
+}
+}
+(function wireContactForm() {
+var form = document.getElementById('contactForm');
+if (!form) return;
+form.onsubmit = async function(e) {
+e.preventDefault();
+var inputs = form.querySelectorAll('input, textarea');
+var senderName = inputs[0].value.trim();
+var senderEmail = inputs[1].value.trim();
+var messageBody = inputs[2].value.trim();
+var btn = form.querySelector('button[type="submit"]');
+btn.disabled = true;
+btn.textContent = '⏳ Sending Message...';
+try {
+var apiUrl = ['https://', 'api.', 'emailjs.com', '/api/v1.0/email/send'].join('');
+var res = await fetch(apiUrl, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+service_id: 'service_jhrexhn',
+template_id: 'template_nvk725d',
+user_id: 'ovm_wHPnH-QlyxZfN',
+template_params: {
+email: 'pipetoprofit@gmail.com',
+from_name: senderName,
+reply_to: senderEmail,
+otp_code: 'METEXBOOK INQUIRY',
+time: 'From: ' + senderName + ' (' + senderEmail + ') — Message: ' + messageBody
+}
+})
+});
+if (!res.ok) throw new Error('Busy');
+alert('✅ Message sent to MetexBook support! We will reply to ' + senderEmail + ' shortly.');
+form.reset();
+} catch (err) {
+var waText = encodeURIComponent('Hi MetexBook,\nName: ' + senderName + '\nEmail: ' + senderEmail + '\nMessage: ' + messageBody);
+window.open('wa.me' + waText, '_blank', 'noopener');
+} finally {
+btn.disabled = false;
+btn.textContent = 'Send Message →';
+}
+};
 })();
-</script>
-
-<script id="p2p-landing-trial-pricing">
-(function updateLandingPricingSection() {
-  var pricingSec = document.getElementById('pricing');
-  if (!pricingSec) return;
-
-  var head = pricingSec.querySelector('.sec-head');
-  if (head) {
-    head.innerHTML =
-      '<div class="pill-badge">⚡ START FOR ₹1 • CANCEL ANYTIME</div>' +
-      '<h2>Start Free or Try Pro for <span class="neon-green">₹1 for 3 Days</span></h2>' +
-      '<p>Begin with our Free Starter journal forever, or unlock Bar Replay, AI Coach, Prop Firm 30% Auditor &amp; Monte Carlo for just <strong>₹1 for 72 hours</strong> (renews at ₹350/mo, cancel in 1 click anytime).</p>';
-  }
-
-  var grid = pricingSec.querySelector('.pricing-grid');
-  if (grid) {
-    grid.innerHTML =
-      '<div class="price-card">' +
-        '<strong class="neon-green">Free Starter</strong>' +
-        '<div class="price-amount mono">₹0 <span>/ $0 forever</span></div>' +
-        '<div class="price-sub">Core journaling &amp; live demo desk at zero cost</div>' +
-        '<ul class="check-list">' +
-          '<li><span class="check-dot">✓</span><span>Cloud trade journal &amp; Ctrl+V chart paste</span></li>' +
-          '<li><span class="check-dot">✓</span><span>$1,000 – $1,000,000 Live Demo Account</span></li>' +
-          '<li><span class="check-dot">✓</span><span>Live Economic Calendar &amp; Killzone Radar</span></li>' +
-          '<li><span class="check-dot">✓</span><span>Position Size &amp; Compound Calculators</span></li>' +
-        '</ul>' +
-        '<button class="price-btn" onclick="openJournalApp()">Start Free Forever →</button>' +
-      '</div>' +
-
-      '<div class="price-card popular">' +
-        '<span class="pop-tag">🔥 MOST POPULAR • 3-DAY ₹1 TRIAL</span>' +
-        '<strong class="neon-green">MetexBook Pro Terminal</strong>' +
-        '<div class="price-amount mono">₹1 <span style="font-size:0.95rem;">for 3 days</span></div>' +
-        '<div class="price-sub" style="color:#475569;">Then <strong>₹350/mo</strong> ($9.99/mo USDT) • Cancel anytime in 1 click</div>' +
-        '<ul class="check-list">' +
-          '<li><span class="check-dot">✓</span><span><strong>TradingView-Style Bar Replay</strong> &amp; Playbook sync</span></li>' +
-          '<li><span class="check-dot">✓</span><span><strong>AI Trade Coach</strong> &amp; "What-If" Disciplined Simulator</span></li>' +
-          '<li><span class="check-dot">✓</span><span><strong>Prop Firm 30% Rule Auditor</strong> &amp; 250-Path Monte Carlo</span></li>' +
-          '<li><span class="check-dot">✓</span><span><strong>VIP Traders Lounge</strong> &amp; MT4/MT5 Auto-Sync</span></li>' +
-        '</ul>' +
-        '<button class="price-btn" onclick="openJournalApp()">🚀 Try 3 Days for ₹1 →</button>' +
-      '</div>' +
-
-      '<div class="price-card">' +
-        '<strong class="neon-red">VIP Indicator + Elite</strong>' +
-        '<div class="price-amount mono">₹1,499 <span style="font-size:0.9rem;">/ $19 lifetime</span></div>' +
-        '<div class="price-sub">Official TradingView Pine Script v6 Add-On</div>' +
-        '<ul class="check-list">' +
-          '<li><span class="check-dot red">✓</span><span>Lifetime invite-only <strong>MetexBook Strategy v6</strong> script</span></li>' +
-          '<li><span class="check-dot red">✓</span><span>Automated Liquidity Sweep &amp; HTF Strong Zones</span></li>' +
-          '<li><span class="check-dot red">✓</span><span>Auto-extending SL &amp; TP Risk-to-Reward boxes</span></li>' +
-          '<li><span class="check-dot red">✓</span><span>Direct WhatsApp setup &amp; priority support</span></li>' +
-        '</ul>' +
-        '<button class="price-btn" onclick="document.getElementById(\'lpIndicatorModal\') ? document.getElementById(\'lpIndicatorModal\').showModal() : openJournalApp()">🔓 Get Indicator Pack</button>' +
-      '</div>';
-  }
-})();
-</script>
-<script id="p2p-indicator-gateway-hook">
-(function connectIndicatorGateway() {
-  var INDICATOR_GATEWAY_URL = 'YOUR_INDICATOR_GATEWAY_LINK';
-
-  function launchIndicatorCheckout() {
-    var hasGateway = INDICATOR_GATEWAY_URL && INDICATOR_GATEWAY_URL.indexOf('http') === 0;
-    if (hasGateway) {
-      var em = '';
-      if (typeof user !== 'undefined' && user && user.email) {
-        em = encodeURIComponent(user.email);
-      } else {
-        try {
-          var s = JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
-          if (s && s.email) em = encodeURIComponent(s.email);
-        } catch (e) {}
-      }
-      var sep = INDICATOR_GATEWAY_URL.indexOf('?') !== -1 ? '&' : '?';
-      var finalUrl = em ? (INDICATOR_GATEWAY_URL + sep + 'email=' + em) : INDICATOR_GATEWAY_URL;
-      window.open(finalUrl, '_blank', 'noopener');
-      return;
-    }
-
-    var upiUri = 'upi://pay?pa=7506532473@kotak&pn=MohammadShafee&am=1499.00&cu=INR&tn=MetexBook%20TradingView%20Indicator';
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText('7506532473@kotak').catch(function() {});
-    }
-    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-      window.location.href = upiUri;
-    } else {
-      alert('UPI ID copied: 7506532473@kotak\n\nSend ₹1,499 INR via GPay / PhonePe / Paytm and send your TradingView username on WhatsApp for instant access.');
-    }
-  }
-
-  window.payIndicatorUpi = launchIndicatorCheckout;
-  window.lpPayIndicatorUpi = launchIndicatorCheckout;
-})();
-</script>
-
-<style>
-  body {
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-  }
-  input, textarea, select, code {
-    -webkit-user-select: text;
-    -moz-user-select: text;
-    -ms-user-select: text;
-    user-select: text;
-  }
-</style>
-<script id="p2p-anti-copy-guard">
-(function initAntiCopyGuard() {
-  document.addEventListener('contextmenu', function(e) {
-    var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
-    if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
-      e.preventDefault();
-    }
-  });
-
-  document.addEventListener('keydown', function(e) {
-    var key = (e.key || '').toUpperCase();
-    if (
-      key === 'F12' ||
-      (e.ctrlKey && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')) ||
-      (e.ctrlKey && (key === 'U' || key === 'S')) ||
-      (e.metaKey && e.altKey && (key === 'I' || key === 'J' || key === 'U'))
-    ) {
-      e.preventDefault();
-      return false;
-    }
-  });
-})();
-</script>
-
-<script id="p2p-contact-form-delivery">
-(function wireContactFormDelivery() {
-  var contactForm = document.querySelector('#contact form.contact-form-box');
-  if (!contactForm) return;
-
-  var EMAILJS_PUBLIC_KEY = 'ovm_wHPnH-QlyxZfN';
-  var EMAILJS_SERVICE_ID = 'service_jhrexhn';
-  var EMAILJS_TEMPLATE_ID = 'template_nvk725d';
-
-  contactForm.onsubmit = async function(e) {
-    e.preventDefault();
-    var inputs = contactForm.querySelectorAll('input, textarea');
-    var senderName = inputs[0] ? inputs[0].value.trim() : '';
-    var senderEmail = inputs[1] ? inputs[1].value.trim() : '';
-    var messageBody = inputs[2] ? inputs[2].value.trim() : '';
-
-    if (!senderName || !senderEmail || !messageBody) return;
-
-    var btn = contactForm.querySelector('button[type="submit"]');
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = '⏳ Sending Message...';
-    }
-
-    try {
-      var apiUrl = ['https://', 'api.', 'emailjs.com', '/api/v1.0/email/send'].join('');
-      var res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          service_id: EMAILJS_SERVICE_ID,
-          template_id: EMAILJS_TEMPLATE_ID,
-          user_id: EMAILJS_PUBLIC_KEY,
-          template_params: {
-            email: 'pipetoprofit@gmail.com',
-            from_name: senderName,
-            reply_to: senderEmail,
-            otp_code: 'SUPPORT INQUIRY',
-            time: 'From: ' + senderName + ' (' + senderEmail + ') — Message: ' + messageBody
-          }
-        })
-      });
-
-      if (!res.ok) throw new Error('Email service busy');
-
-      alert('✅ Message sent to pipetoprofit@gmail.com! Our MetexBook team will reply to ' + senderEmail + ' shortly.');
-      contactForm.reset();
-    } catch (err) {
-      var waText = encodeURIComponent('Hi MetexBook,\nName: ' + senderName + '\nEmail: ' + senderEmail + '\nMessage: ' + messageBody);
-      window.open('https://wa.me' + waText, '_blank', 'noopener');
-    } finally {
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = 'Send Message →';
-      }
-    }
-  };
-})();
-</script>
-
-<script id="p2p-landing-gamified-showcase">
-(function injectLandingGamifiedSection() {
-  var featHead = document.getElementById('features');
-  if (!featHead || document.getElementById('p2pLpGamifiedSec')) return;
-
-  var sec = document.createElement('section');
-  sec.id = 'p2pLpGamifiedSec';
-  sec.className = 'container showcase p2p-reveal in-view';
-  sec.innerHTML =
-    '<div>' +
-      '<div class="pill-badge" style="margin-bottom:14px;">🎮 GAMIFIED TRADER PROGRESSION</div>' +
-      '<h3>Level Up Your Trading. <span class="neon-green">Unlock XP &amp; Perk Cards.</span></h3>' +
-      '<p>Turn disciplined trading into a progression game. Hit <strong>$100 Net Profit to reach Level 1</strong>, earn bonus XP for following your rules, and collect rare Perk Cards as your equity grows.</p>' +
-      '<ul class="check-list">' +
-        '<li><span class="check-dot">✓</span><span><strong>$100 Profit = Level 1</strong> milestone with instant XP bar tracking</span></li>' +
-        '<li><span class="check-dot">✓</span><span>Earn bonus XP for disciplined trades &amp; zero-FOMO sessions</span></li>' +
-        '<li><span class="check-dot">✓</span><span>Collectible Common, Rare, Epic &amp; Legendary Trader Perk Cards</span></li>' +
-      '</ul>' +
-      '<button type="button" class="btn-primary" onclick="openJournalApp()">Start at Level 0 &amp; Climb →</button>' +
-    '</div>' +
-    '<div class="mockup-frame">' +
-      '<div class="mock-topbar"><span><strong>Trader RPG HUD</strong> • Live Progression</span><span style="color:#7c3aed; font-weight:800;">🎯 LEVEL 2 • 3,450 XP</span></div>' +
-      '<div class="mock-box" style="margin-bottom:10px;">' +
-        '<div style="display:flex; justify-content:space-between; font-size:0.76rem; margin-bottom:6px;">' +
-          '<strong class="win">Chart Sniper (Level 2)</strong>' +
-          '<span style="color:var(--muted);">$320 / $750 to Level 3</span>' +
-        '</div>' +
-        '<div style="height:10px; background:#e2e8f0; border-radius:99px; overflow:hidden;">' +
-          '<div style="height:100%; width:44%; background:linear-gradient(90deg,#7c3aed,#0284c7,#059669);"></div>' +
-        '</div>' +
-      '</div>' +
-      '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
-        '<div class="mock-box" style="border-color:rgba(124,58,237,0.4);">' +
-          '<small class="win" style="font-weight:800;">✓ UNLOCKED • LVL 1</small><br>' +
-          '<strong>⚡ First $100 Milestone</strong><br>' +
-          '<small style="color:var(--muted);">+10% Discipline XP Boost</small>' +
-        '</div>' +
-        '<div class="mock-box" style="border-color:rgba(2,132,199,0.4);">' +
-          '<small style="color:#7c3aed; font-weight:800;">✓ UNLOCKED • LVL 2</small><br>' +
-          '<strong>🎯 Chart Sniper Card</strong><br>' +
-          '<small style="color:var(--muted);">Sniper Leaderboard Aura</small>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-
-  featHead.parentNode.insertBefore(sec, featHead);
-})();
-</script>
-
-<script id="p2p-landing-bull-bear-arena">
-(function injectBullBearArena() {
-  var featHead = document.getElementById('features');
-  if (!featHead || document.getElementById('p2pBullBearArenaSec')) return;
-
-  var sec = document.createElement('section');
-  sec.id = 'p2pBullBearArenaSec';
-  sec.className = 'container showcase p2p-reveal in-view';
-  sec.innerHTML =
-    '<div>' +
-      '<div class="pill-badge" style="margin-bottom:14px;">🐂⚔️🐻 GAMIFIED TRADING ARENA</div>' +
-      '<h3>Daily Quests, <span class="neon-green">Bull vs. Bear Battles</span> &amp; Level-Up Cards</h3>' +
-      '<p>Every trade powers your RPG progression. Complete <strong>Daily Trader Missions</strong> for +150 XP, hit <strong>$100 Profit to unlock Level 1</strong>, climb the 5-Tier Trader Roadmap, and share your watermarked Weekly Battle Card.</p>' +
-      '<ul class="check-list">' +
-        '<li><span class="check-dot">✓</span><span><strong>Daily Trader Missions:</strong> Earn +50 XP per completed discipline quest</span></li>' +
-        '<li><span class="check-dot">✓</span><span><strong>Trader Roadmap:</strong> Level 0 Cadet → $100 Level 1 → $3,000 Market Whale</span></li>' +
-        '<li><span class="check-dot">✓</span><span><strong>Weekly Bull vs. Bear Battle:</strong> Downloadable Weekly P&amp;L Card with site watermark</span></li>' +
-      '</ul>' +
-      '<button type="button" class="btn-primary" onclick="openJournalApp()">Enter the Bull vs. Bear Arena →</button>' +
-    '</div>' +
-    '<div class="mockup-frame">' +
-      '<div class="mock-topbar"><span><strong>🐂 BULL vs. 🐻 BEAR</strong> • Weekly Battle Card</span><span style="color:#7c3aed; font-weight:800;">⚡ LEVEL 2</span></div>' +
-      '<div class="mock-box" style="text-align:center; padding:12px 10px 14px; margin-bottom:10px; background:#05080f; border:1px solid rgba(124,58,237,0.35); border-radius:12px;">' +
-        '<div style="display:flex; justify-content:center; align-items:center; margin-bottom:6px;">' +
-          '<img src="./gold-bull-bear.png" alt="MetexBook Market Bull and Bear" style="width:100%; max-width:340px; height:175px; object-fit:contain; pointer-events:none;">' +
-        '</div>' +
-'' +
-'🐂 BULLS +$1,420' +
-'NET: +$940.50' +
-'🐻 BEARS -$479' +
-'' +
-'' +
-'' +
-'⚡ VERIFIED BY METEXBOOK • METEXBOOK.COM' +
-'' +
-'';
-featHead.parentNode.insertBefore(sec, featHead);
-})();
-	        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 10px; background:rgba(12,19,34,0.85); border:1px solid rgba(124,58,237,0.35); border-radius:8px; font-family:monospace; font-size:0.76rem;">' +
-          '<span style="color:#00f5a0; font-weight:800;">🐂 BULLS +$1,420</span>' +
-          '<span style="color:#ffd166; font-weight:900;">NET: +$940.50</span>' +
-          '<span style="color:#ff2e63; font-weight:800;">🐻 BEARS -$479</span>' +
-        '</div>' +
-      '</div>' +
-      '<div style="background:rgba(124,58,237,0.12); border:1px solid rgba(124,58,237,0.35); border-radius:8px; padding:6px 10px; text-align:center; font-size:0.72rem; font-family:monospace; color:#5b21b6; font-weight:800;">' +
-        '⚡ VERIFIED BY METEXBOOK • METEXBOOK.COM' +
-      '</div>' +
-    '</div>';
-
-  featHead.parentNode.insertBefore(sec, featHead);
-})();
-</script>
-
-<script id="p2p-transparent-bull-bear-universal">
-(function makeGoldBullBearTrulyTransparent() {
-  var rawSrc = './gold-bull-bear.png';
-
-  function createTransparentCutout(callback) {
-    var img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = function() {
-      var cvs = document.createElement('canvas');
-      cvs.width = img.naturalWidth || 640;
-      cvs.height = img.naturalHeight || 360;
-      var ctx = cvs.getContext('2d');
-      ctx.drawImage(img, 0, 0, cvs.width, cvs.height);
-
-      try {
-        var frame = ctx.getImageData(0, 0, cvs.width, cvs.height);
-        var d = frame.data;
-        for (var i = 0; i < d.length; i += 4) {
-          var r = d[i], g = d[i + 1], b = d[i + 2];
-          var lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          if (lum < 18) {
-            d[i + 3] = 0;
-          } else if (lum < 48) {
-            d[i + 3] = Math.round(((lum - 18) / 30) * 255);
-          }
-        }
-        ctx.putImageData(frame, 0, 0);
-        callback(cvs.toDataURL('image/png'));
-      } catch (e) {
-        callback(rawSrc);
-      }
-    };
-    img.src = rawSrc;
-  }
-
-  createTransparentCutout(function(cleanPngUrl) {
-    function applyCutout() {
-      var imgs = document.querySelectorAll('img[alt*="Bull and Bear"], img[src*="gold-bull-bear.png"]');
-      for (var i = 0; i < imgs.length; i++) {
-        imgs[i].src = cleanPngUrl;
-        imgs[i].style.background = 'transparent';
-        imgs[i].style.mixBlendMode = 'normal';
-        imgs[i].style.webkitMaskImage = 'none';
-        imgs[i].style.maskImage = 'none';
-        imgs[i].style.filter = 'drop-shadow(0 10px 22px rgba(0, 0, 0, 0.78))';
-      }
-    }
-
-    applyCutout();
-    setTimeout(applyCutout, 500);
-    setTimeout(applyCutout, 1400);
-  });
-})();
-</script>
-
-<style id="p2p-hero-video-stage-css">
-  .p2p-video-stage {
-    position: relative;
-    max-width: 960px;
-    margin: 34px auto 12px;
-    border-radius: 24px;
-    overflow: hidden;
-    background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #070b19 85%);
-    border: 2px solid rgba(124, 58, 237, 0.55);
-    box-shadow: 0 28px 80px rgba(124, 58, 237, 0.28), 0 0 45px rgba(56, 189, 248, 0.22);
-  }
-  .p2p-video-stage canvas {
-    width: 100%;
-    height: 360px;
-    display: block;
-  }
-  @media (max-width: 720px) {
-    .p2p-video-stage canvas { height: 260px; }
-  }
-  .p2p-video-hud-top {
-    position: absolute;
-    top: 12px;
-    left: 14px;
-    right: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    pointer-events: none;
-    z-index: 3;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
-  }
-  .p2p-video-hud-bot {
-    position: absolute;
-    bottom: 12px;
-    left: 14px;
-    right: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    pointer-events: none;
-    z-index: 3;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    background: rgba(15, 23, 42, 0.82);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    border-radius: 10px;
-    padding: 7px 12px;
-  }
-</style>
-
-<script id="p2p-hero-video-stage-engine">
 (function initHeroVideoAnimation() {
-  var hero = document.querySelector('.hero');
-  var proofGrid = hero ? hero.querySelector('.proof-grid') : null;
-  if (!hero || !proofGrid || document.getElementById('p2pHeroVideoStage')) return;
-
-  function el(tag, css, text) {
-    var n = document.createElement(tag);
-    if (css) n.style.cssText = css;
-    if (text !== undefined) n.textContent = text;
-    return n;
-  }
-
-  var stage = el('div');
-  stage.id = 'p2pHeroVideoStage';
-  stage.className = 'p2p-video-stage';
-
-  var hudTop = el('div');
-  hudTop.className = 'p2p-video-hud-top';
-  var livePill = el('span', 'background:rgba(0,245,160,0.16);border:1px solid #00f5a0;color:#00f5a0;padding:4px 10px;border-radius:999px;font-weight:800;', '● LIVE MARKET ENGINE • XAU/USD');
-  var feedPill = el('span', 'background:rgba(167,139,250,0.2);border:1px solid #a78bfa;color:#ede9fe;padding:4px 10px;border-radius:999px;font-weight:800;', '⚡ METEXBOOK ARENA');
-  hudTop.appendChild(livePill);
-  hudTop.appendChild(feedPill);
-
-  var cvs = el('canvas');
-  cvs.width = 960;
-  cvs.height = 360;
-
-  var hudBot = el('div');
-  hudBot.className = 'p2p-video-hud-bot';
-  var bLeft = el('span', 'color:#00f5a0;font-weight:800;', '🐂 BULL MOMENTUM: +68.4%');
-  var bMid = el('span', 'color:#ffd166;font-weight:900;', 'XAU/USD 3,542.80 ▲');
-  var bRight = el('span', 'color:#ff2e63;font-weight:800;', '🐻 BEAR LIQUIDITY: 31.6%');
-  hudBot.appendChild(bLeft);
-  hudBot.appendChild(bMid);
-  hudBot.appendChild(bRight);
-
-  stage.appendChild(hudTop);
-  stage.appendChild(cvs);
-  stage.appendChild(hudBot);
-  hero.insertBefore(stage, proofGrid);
-
-  var ctx = cvs.getContext('2d');
-  var W = cvs.width, H = cvs.height;
-
-  var bullBearImg = null;
-  var rawImg = new Image();
-  rawImg.crossOrigin = 'anonymous';
-  rawImg.onload = function() {
-    var off = document.createElement('canvas');
-    off.width = rawImg.naturalWidth || 640;
-    off.height = rawImg.naturalHeight || 360;
-    var oCtx = off.getContext('2d');
-    oCtx.drawImage(rawImg, 0, 0, off.width, off.height);
-    try {
-      var imgData = oCtx.getImageData(0, 0, off.width, off.height);
-      var d = imgData.data;
-      for (var i = 0; i < d.length; i += 4) {
-        var lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-        if (lum < 18) d[i + 3] = 0;
-        else if (lum < 48) d[i + 3] = Math.round(((lum - 18) / 30) * 255);
-      }
-      oCtx.putImageData(imgData, 0, 0);
-      bullBearImg = off;
-    } catch (e) {
-      bullBearImg = rawImg;
-    }
-  };
-  rawImg.src = './gold-bull-bear.png';
-
-  var candles = [];
-  var curPrice = 185;
-  for (var i = 0; i < 42; i++) {
-    var open = curPrice;
-    var delta = (Math.random() - 0.47) * 26;
-    var close = Math.max(75, Math.min(275, open + delta));
-    var high = Math.min(295, Math.max(open, close) + 6 + Math.random() * 14);
-    var low = Math.max(55, Math.min(open, close) - 6 - Math.random() * 14);
-    candles.push({ o: open, c: close, h: high, l: low });
-    curPrice = close;
-  }
-
-  var particles = [];
-  for (var p = 0; p < 38; p++) {
-    particles.push({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: 1 + Math.random() * 2.2,
-      vx: -0.35 - Math.random() * 0.5,
-      vy: -0.25 - Math.random() * 0.45,
-      gold: Math.random() > 0.45
-    });
-  }
-
-  var scrollOffset = 0;
-  var tickCounter = 0;
-
-  function renderVideoLoop(now) {
-    var t = now * 0.001;
-    ctx.clearRect(0, 0, W, H);
-
-    ctx.strokeStyle = 'rgba(167, 139, 250, 0.08)';
-    ctx.lineWidth = 1;
-    for (var gx = 0; gx < W; gx += 48) {
-      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
-    }
-    for (var gy = 0; gy < H; gy += 48) {
-      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
-    }
-
-    var centerGlow = ctx.createRadialGradient(W * 0.5, H * 0.52, 20, W * 0.5, H * 0.52, 340);
-    centerGlow.addColorStop(0, 'rgba(167, 139, 250, 0.18)');
-    centerGlow.addColorStop(0.55, 'rgba(56, 189, 248, 0.1)');
-    centerGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = centerGlow;
-    ctx.fillRect(0, 0, W, H);
-
-    var slotW = 26;
-    scrollOffset += 0.45;
-    if (scrollOffset >= slotW) {
-      scrollOffset -= slotW;
-      candles.shift();
-      var prev = candles[candles.length - 1];
-      var o = prev.c;
-      var c = Math.max(75, Math.min(275, o + (Math.random() - 0.47) * 28));
-      var h = Math.min(295, Math.max(o, c) + 6 + Math.random() * 14);
-      var l = Math.max(55, Math.min(o, c) - 6 - Math.random() * 14);
-      candles.push({ o: o, c: c, h: h, l: l });
-
-      tickCounter++;
-      if (tickCounter % 3 === 0) {
-        var spot = (3530 + (c - 150) * 0.18).toFixed(2);
-        var isUp = c >= o;
-        bMid.textContent = 'XAU/USD ' + spot + (isUp ? ' ▲' : ' ▼');
-        bMid.style.color = isUp ? '#00f5a0' : '#ff2e63';
-      }
-    }
-
-    var activeBar = candles[candles.length - 1];
-    var pulseClose = activeBar.c + Math.sin(t * 6.5) * 6;
-
-    for (var i = 0; i < candles.length; i++) {
-      var bar = candles[i];
-      var isLast = (i === candles.length - 1);
-      var cVal = isLast ? pulseClose : bar.c;
-      var hVal = isLast ? Math.max(bar.h, cVal + 4) : bar.h;
-      var lVal = isLast ? Math.min(bar.l, cVal - 4) : bar.l;
-      var x = i * slotW - scrollOffset;
-      var isBull = cVal >= bar.o;
-
-      var yHigh = H - hVal;
-      var yLow = H - lVal;
-      var yOpen = H - bar.o;
-      var yClose = H - cVal;
-
-      ctx.strokeStyle = isBull ? 'rgba(0, 245, 160, 0.55)' : 'rgba(255, 46, 99, 0.55)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(x + 8, yHigh);
-      ctx.lineTo(x + 8, yLow);
-      ctx.stroke();
-
-      ctx.fillStyle = isBull ? 'rgba(0, 245, 160, 0.42)' : 'rgba(255, 46, 99, 0.42)';
-      var topY = Math.min(yOpen, yClose);
-      var bodyH = Math.max(4, Math.abs(yClose - yOpen));
-      ctx.fillRect(x + 2, topY, 12, bodyH);
-    }
-
-    ctx.save();
-ctx.strokeStyle = 'rgba(0, 217, 245, 0.65)';
+var cvs = document.getElementById('heroLiveCanvas');
+var bMid = document.getElementById('heroSpotTicker');
+if (!cvs) return;
+var ctx = cvs.getContext('2d');
+var W = cvs.width, H = cvs.height;
+var bullBearImg = null;
+var rawImg = new Image();
+rawImg.crossOrigin = 'anonymous';
+rawImg.onload = function() {
+var off = document.createElement('canvas');
+off.width = rawImg.naturalWidth || 640;
+off.height = rawImg.naturalHeight || 360;
+var oCtx = off.getContext('2d');
+oCtx.drawImage(rawImg, 0, 0, off.width, off.height);
+try {
+var imgData = oCtx.getImageData(0, 0, off.width, off.height);
+var d = imgData.data;
+for (var i = 0; i < d.length; i += 4) {
+var lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+if (lum < 18) d[i + 3] = 0;
+else if (lum < 48) d[i + 3] = Math.round(((lum - 18) / 30) * 255);
+}
+oCtx.putImageData(imgData, 0, 0);
+bullBearImg = off;
+} catch (e) {
+bullBearImg = rawImg;
+}
+};
+rawImg.src = './gold-bull-bear.png';
+var candles = [];
+var curPrice = 185;
+for (var i = 0; i < 42; i++) {
+var open = curPrice;
+var delta = (Math.random() - 0.47) * 26;
+var close = Math.max(75, Math.min(275, open + delta));
+var high = Math.min(295, Math.max(open, close) + 6 + Math.random() * 14);
+var low = Math.max(55, Math.min(open, close) - 6 - Math.random() * 14);
+candles.push({ o: open, c: close, h: high, l: low });
+curPrice = close;
+}
+var scrollOffset = 0, tickCounter = 0;
+function renderVideoLoop(now) {
+var t = now * 0.001;
+ctx.clearRect(0, 0, W, H);
+ctx.strokeStyle = 'rgba(167, 139, 250, 0.09)';
+ctx.lineWidth = 1;
+for (var gx = 0; gx < W; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+for (var gy = 0; gy < H; gy += 48) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+var slotW = 26;
+scrollOffset += 0.45;
+if (scrollOffset >= slotW) {
+scrollOffset -= slotW;
+candles.shift();
+var prev = candles[candles.length - 1];
+var o = prev.c;
+var c = Math.max(75, Math.min(275, o + (Math.random() - 0.47) * 28));
+var h = Math.min(295, Math.max(o, c) + 6 + Math.random() * 14);
+var l = Math.max(55, Math.min(o, c) - 6 - Math.random() * 14);
+candles.push({ o: o, c: c, h: h, l: l });
+tickCounter++;
+if (tickCounter % 3 === 0 && bMid) {
+var spot = (3530 + (c - 150) * 0.18).toFixed(2);
+var isUp = c >= o;
+bMid.textContent = 'XAU/USD ' + spot + (isUp ? ' ▲' : ' ▼');
+bMid.style.color = isUp ? '#00f5a0' : '#ff2e63';
+}
+}
+var activeBar = candles[candles.length - 1];
+var pulseClose = activeBar.c + Math.sin(t * 6.5) * 6;
+for (var i = 0; i < candles.length; i++) {
+var bar = candles[i];
+var isLast = (i === candles.length - 1);
+var cVal = isLast ? pulseClose : bar.c;
+var hVal = isLast ? Math.max(bar.h, cVal + 4) : bar.h;
+var lVal = isLast ? Math.min(bar.l, cVal - 4) : bar.l;
+var x = i * slotW - scrollOffset;
+var isBull = cVal >= bar.o;
+ctx.strokeStyle = isBull ? 'rgba(0, 245, 160, 0.55)' : 'rgba(255, 46, 99, 0.55)';
+ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(x + 8, H - hVal); ctx.lineTo(x + 8, H - lVal); ctx.stroke();
+ctx.fillStyle = isBull ? 'rgba(0, 245, 160, 0.42)' : 'rgba(255, 46, 99, 0.42)';
+var topY = Math.min(H - bar.o, H - cVal);
+ctx.fillRect(x + 2, topY, 12, Math.max(4, Math.abs(cVal - bar.o)));
+}
+ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
 ctx.lineWidth = 2.5;
-ctx.shadowColor = '#00d9f5';
-ctx.shadowBlur = 12;
 ctx.beginPath();
 for (var k = 0; k < candles.length; k++) {
 var kx = k * slotW - scrollOffset + 8;
 var ky = H - ((candles[k].o + candles[k].c) * 0.5);
-if (k === 0) ctx.moveTo(kx, ky);
-else ctx.lineTo(kx, ky);
+if (k === 0) ctx.moveTo(kx, ky); else ctx.lineTo(kx, ky);
 }
 ctx.stroke();
-ctx.restore();
-for (var j = 0; j < particles.length; j++) {
-var pt = particles[j];
-pt.x += pt.vx;
-pt.y += pt.vy;
-if (pt.x < 0) pt.x = W;
-if (pt.y < 0) pt.y = H;
-ctx.fillStyle = pt.gold ? 'rgba(56, 189, 248, 0.6)' : 'rgba(196, 181, 253, 0.6)';
-ctx.beginPath();
-ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-ctx.fill();
-}
 if (bullBearImg) {
 var hoverY = Math.sin(t * 2.4) * 5;
 var breatheScale = 1 + Math.sin(t * 1.8) * 0.015;
-var drawW = 540 * breatheScale;
-var drawH = 290 * breatheScale;
-var drawX = (W - drawW) / 2;
-var drawY = (H - drawH) / 2 + hoverY - 4;
-ctx.save();
-ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
-ctx.shadowBlur = 24;
-ctx.shadowOffsetY = 12;
-ctx.drawImage(bullBearImg, drawX, drawY, drawW, drawH);
-ctx.restore();
+var drawW = 540 * breatheScale, drawH = 290 * breatheScale;
+ctx.drawImage(bullBearImg, (W - drawW) / 2, (H - drawH) / 2 + hoverY - 4, drawW, drawH);
 }
 requestAnimationFrame(renderVideoLoop);
 }
 requestAnimationFrame(renderVideoLoop);
 })();
-	<style id="p2p-3d-video-reels-css">
-  .showcase {
-    perspective: 1400px !important;
-  }
-  .p2p-3d-stage {
-    position: relative;
-    background: radial-gradient(circle at 50% 35%, #1e1b4b 0%, #070b19 92%) !important;
-    border: 2px solid rgba(124, 58, 237, 0.5) !important;
-    border-radius: 24px !important;
-    padding: 15px !important;
-    box-shadow:
-      0 28px 65px rgba(124, 58, 237, 0.24),
-      0 0 38px rgba(56, 189, 248, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-    transform-style: preserve-3d;
-    transform: rotateY(-5deg) rotateX(3deg);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-    overflow: hidden;
-  }
-  .showcase.reverse .p2p-3d-stage {
-    transform: rotateY(5deg) rotateX(3deg);
-  }
-  .p2p-3d-stage:hover {
-    border-color: #38bdf8 !important;
-    box-shadow:
-      0 34px 75px rgba(14, 165, 233, 0.3),
-      0 0 46px rgba(124, 58, 237, 0.25),
-      inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
-  }
-  .p2p-3d-glare {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(125deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 38%, transparent 60%);
-    z-index: 4;
-  }
-  .p2p-3d-hdr {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    position: relative;
-    z-index: 2;
-  }
-  .p2p-3d-rec {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #00f5a0;
-    font-weight: 800;
-  }
-  .p2p-3d-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #00f5a0;
-    box-shadow: 0 0 12px #00f5a0;
-    animation: p2p3dBlink 1.1s infinite;
-  }
-  @keyframes p2p3dBlink {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.3; transform: scale(0.8); }
-  }
-  .p2p-3d-cvs {
-    width: 100%;
-    height: 245px;
-    border-radius: 14px;
-    background: #050814;
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    display: block;
-    position: relative;
-    z-index: 2;
-  }
-  .p2p-3d-timeline {
-    height: 5px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 99px;
-    overflow: hidden;
-    margin-top: 10px;
-    position: relative;
-    z-index: 2;
-  }
-  .p2p-3d-progress {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #a78bfa, #38bdf8, #00f5a0);
-  }
-</style>
-
-<script id="p2p-3d-video-reels-engine">
-(function init3DVideoReels() {
-  function el(tag, css, text) {
-    var n = document.createElement(tag);
-    if (css) n.style.cssText = css;
-    if (text !== undefined) n.textContent = text;
-    return n;
-  }
-
-  function draw3DFloorGrid(ctx, W, H, t) {
-    ctx.save();
-    var horizon = H * 0.36;
-    ctx.strokeStyle = 'rgba(167, 139, 250, 0.1)';
-    ctx.lineWidth = 1;
-    for (var i = -6; i <= 6; i++) {
-      ctx.beginPath();
-      ctx.moveTo(W * 0.5 + i * 28, horizon);
-      ctx.lineTo(W * 0.5 + i * 95, H);
-      ctx.stroke();
-    }
-    var shift = (t * 28) % 24;
-    for (var y = horizon; y < H; y += 22) {
-      var yy = y + shift * ((y - horizon) / (H - horizon));
-      ctx.beginPath();
-      ctx.moveTo(0, yy);
-      ctx.lineTo(W, yy);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  function draw3DCandle(ctx, x, oY, cY, hY, lY, w, up) {
-    var topY = Math.min(oY, cY);
-    var bodyH = Math.max(5, Math.abs(cY - oY));
-    var depth = 5;
-
-    var frontCol = up ? '#00f5a0' : '#ff2e63';
-    var sideCol  = up ? '#059669' : '#9f1239';
-    var topCol   = up ? '#a7f3d0' : '#fda4af';
-
-    ctx.strokeStyle = frontCol;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x + w * 0.5, hY);
-    ctx.lineTo(x + w * 0.5, lY);
-    ctx.stroke();
-
-    ctx.fillStyle = sideCol;
-    ctx.beginPath();
-    ctx.moveTo(x + w, topY);
-    ctx.lineTo(x + w + depth, topY - depth);
-    ctx.lineTo(x + w + depth, topY + bodyH - depth);
-    ctx.lineTo(x + w, topY + bodyH);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = topCol;
-    ctx.beginPath();
-    ctx.moveTo(x, topY);
-    ctx.lineTo(x + depth, topY - depth);
-    ctx.lineTo(x + w + depth, topY - depth);
-    ctx.lineTo(x + w, topY);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = frontCol;
-    ctx.fillRect(x, topY, w, bodyH);
-  }
-
-  function draw3DReplayVideo(ctx, W, H, t, prog) {
-    ctx.clearRect(0, 0, W, H);
-    draw3DFloorGrid(ctx, W, H, t);
-
-    var prices =;
-    var vis = Math.max(8, Math.floor(8 + prog * (prices.length - 8)));
-
-    ctx.fillStyle = 'rgba(0, 245, 160, 0.12)';
-    ctx.strokeStyle = '#00f5a0';
-    ctx.lineWidth = 1.5;
-    ctx.fillRect(140, 24, W - 165, 62);
-    ctx.strokeRect(140, 24, W - 165, 62);
-    ctx.fillStyle = '#00f5a0';
-    ctx.font = 'bold 11px monospace';
-    ctx.fillText('3D TARGET ZONE • +$2,410.00 PROFIT', 152, 42);
-
-    for (var i = 0; i < vis; i++) {
-      var bx = 26 + i * 20;
-      var cY = prices[i];
-      var oY = i === 0 ? cY + 10 : prices[i - 1];
-      draw3DCandle(ctx, bx, oY, cY, Math.min(oY, cY) - 10, Math.max(oY, cY) + 10, 11, cY <= oY);
-    }
-
-    var cutX = 26 + (vis - 1) * 20 + 6;
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(cutX, 12);
-    ctx.lineTo(cutX, H - 12);
-    ctx.stroke();
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillText('✂️ BAR #' + (120 + vis), Math.min(W - 105, cutX + 8), 22);
-  }
-
-  function draw3DJournalVideo(ctx, W, H, t, prog) {
-    ctx.clearRect(0, 0, W, H);
-    draw3DFloorGrid(ctx, W, H, t);
-
-    var cards = [
-      { sym: 'XAUUSD LONG', pnl: '+$790.00', tag: '1:3.5 R:R • CTRL+V', win: true },
-      { sym: 'BTCUSD LONG', pnl: '+$520.00', tag: 'ORDER BLOCK / FVG', win: true },
-      { sym: 'EURUSD SHORT', pnl: '-$210.00', tag: 'TILT GUARD LOGGED', win: false }
-    ];
-
-    cards.forEach(function(c, idx) {
-      var floatY = Math.sin(t * 2.5 + idx) * 3;
-      var ry = 20 + idx * 68 + floatY;
-      var active = Math.floor(prog * 3) === idx;
-
-      ctx.fillStyle = active ? 'rgba(167, 139, 250, 0.2)' : 'rgba(13, 21, 38, 0.96)';
-      ctx.strokeStyle = active ? '#a78bfa' : 'rgba(56, 189, 248, 0.3)';
-      ctx.lineWidth = 1.5;
-      ctx.fillRect(16, ry, 232, 56);
-      ctx.strokeRect(16, ry, 232, 56);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 12px monospace';
-      ctx.fillText(c.sym, 28, ry + 22);
-      ctx.fillStyle = c.win ? '#00f5a0' : '#ff2e63';
-      ctx.fillText(c.pnl, 170, ry + 22);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '10px monospace';
-      ctx.fillText(c.tag, 28, ry + 42);
-    });
-
-    var panelY = 20 + Math.cos(t * 2) * 3;
-    ctx.fillStyle = 'rgba(10, 17, 32, 0.96)';
-    ctx.strokeStyle = '#00f5a0';
-    ctx.lineWidth = 1.5;
-    ctx.fillRect(268, panelY, 274, 200);
-    ctx.strokeRect(268, panelY, 274, 200);
-
-    ctx.fillStyle = '#00f5a0';
-    ctx.font = 'bold 11px monospace';
-    ctx.fillText('📸 3D CHART SNAPSHOT + VOICE AI', 282, panelY + 22);
-
-    for (var k = 0; k < 10; k++) {
-      var o = 115 - k * 4 + Math.sin(k + t * 2) * 10;
-      var cl = o - 12;
-      draw3DCandle(ctx, 284 + k * 23, o, cl, cl - 6, o + 6, 10, true);
-    }
-
-    for (var b = 0; b < 22; b++) {
-      var bh = 5 + Math.abs(Math.sin(t * 7 + b * 0.65)) * 24;
-      ctx.fillStyle = b % 2 === 0 ? '#a78bfa' : '#38bdf8';
-      ctx.fillRect(282 + b * 11, panelY + 186 - bh, 6, bh);
-    }
-  }
-
-  function draw3DAnalyticsVideo(ctx, W, H, t, prog) {
-    ctx.clearRect(0, 0, W, H);
-    draw3DFloorGrid(ctx, W, H, t);
-
-    var cx = 138, cy = 122, maxR = 76;
-    var tiltY = 0.78 + Math.sin(t * 1.6) * 0.08;
-
-    for (var ring = 1; ring <= 3; ring++) {
-      ctx.beginPath();
-      for (var a = 0; a < 5; a++) {
-        var ang = -Math.PI / 2 + (a * 2 * Math.PI) / 5 + t * 0.25;
-        var rx = cx + Math.cos(ang) * (maxR * ring / 3);
-        var ry = cy + Math.sin(ang) * (maxR * ring / 3) * tiltY;
-        if (a === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-      ctx.stroke();
-    }
-
-    var vals = [0.9, 0.84, 0.92, 0.8, 0.95];
-    ctx.beginPath();
-    for (var i = 0; i < 5; i++) {
-      var pAng = -Math.PI / 2 + (i * 2 * Math.PI) / 5 + t * 0.25;
-      var rad = maxR * vals[i];
-      var vx = cx + Math.cos(pAng) * rad;
-      var vy = cy + Math.sin(pAng) * rad * tiltY;
-      if (i === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
-    }
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(0, 245, 160, 0.28)';
-    ctx.fill();
-    ctx.strokeStyle = '#00f5a0';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-
-    ctx.fillStyle = '#c4b5fd';
-    ctx.font = 'bold 12px monospace';
-    ctx.fillText('METEXBOOK SCORE: 89/100', 56, 222);
-
-    var pts = 22;
-    var count = Math.max(4, Math.floor(prog * pts));
-    ctx.strokeStyle = '#00f5a0';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    for (var m = 0; m < count; m++) {
-      var mx = 265 + m * 12.5;
-      var my = 190 - m * 6.2 - Math.sin(m * 0.8) * 9;
-      if (m === 0) ctx.moveTo(mx, my); else ctx.lineTo(mx, my);
-    }
-    ctx.stroke();
-
-    ctx.fillStyle = '#00f5a0';
-    ctx.font = 'bold 12px monospace';
-    ctx.fillText('WHAT-IF EDGE: +$8,120.00', 278, 34);
-  }
-
-  function draw3DPineVideo(ctx, W, H, t) {
-    ctx.clearRect(0, 0, W, H);
-    draw3DFloorGrid(ctx, W, H, t);
-
-    ctx.fillStyle = 'rgba(255, 46, 99, 0.18)';
-    ctx.strokeStyle = '#ff2e63';
-    ctx.lineWidth = 1.6;
-    ctx.fillRect(24, 24, 215, 30);
-    ctx.strokeRect(24, 24, 215, 30);
-    ctx.fillStyle = '#ff2e63';
-    ctx.font = 'bold 10px monospace';
-    ctx.fillText('HTF LIQUIDITY POOL SWEPT', 34, 43);
-
-    var extW = 135 + Math.sin(t * 2.2) * 35;
-    ctx.fillStyle = 'rgba(0, 245, 160, 0.18)';
-    ctx.strokeStyle = '#00f5a0';
-    ctx.fillRect(275, 52, extW, 92);
-    ctx.strokeRect(275, 52, extW, 92);
-    ctx.fillStyle = '#00f5a0';
-	  ctx.fillText('AUTO TP (1 : 4.2 R:R)', 285, 72);
-var pSeq =;
-for (var i = 0; i < pSeq.length; i++) {
-var o = i === 0 ? 182 : pSeq[i - 1];
-var c = pSeq[i];
-draw3DCandle(ctx, 26 + i * 26, o, c, Math.min(o, c) - 8, Math.max(o, c) + 8, 13, c <= o);
-}
-var pulseR = 6 + Math.sin(t * 6) * 2.5;
-ctx.fillStyle = '#38bdf8';
-ctx.beginPath();
-ctx.arc(286, 144, pulseR, 0, Math.PI * 2);
-ctx.fill();
-ctx.fillText('⚡ PINE v6 BUY SIGNAL', 248, 174);
-}
-function draw3DArenaVideo(ctx, W, H, t) {
-ctx.clearRect(0, 0, W, H);
-draw3DFloorGrid(ctx, W, H, t);
-var pillars = [
-{ rank: '#2', name: 'TRADER 1', pnl: '+$717', h: 98, x: 75, col: '#38bdf8', side: '#0284c7' },
-{ rank: '#1', name: 'VIPER (LVL 3)', pnl: '+$3,985', h: 150, x: 220, col: '#a78bfa', side: '#6d28d9' },
-{ rank: '#3', name: 'TRADER 3', pnl: '+$634', h: 80, x: 365, col: '#00f5a0', side: '#059669' }
-];
-pillars.forEach(function(p, idx) {
-var animH = p.h * (0.9 + Math.sin(t * 2.2 + idx) * 0.06);
-var yTop = H - 22 - animH;
-var w = 112, d = 14;
-ctx.fillStyle = p.side;
-ctx.beginPath();
-ctx.moveTo(p.x + w, yTop);
-ctx.lineTo(p.x + w + d, yTop - d);
-ctx.lineTo(p.x + w + d, H - 22 - d);
-ctx.lineTo(p.x + w, H - 22);
-ctx.closePath();
-ctx.fill();
-ctx.fillStyle = p.col;
-ctx.beginPath();
-ctx.moveTo(p.x, yTop);
-ctx.lineTo(p.x + d, yTop - d);
-ctx.lineTo(p.x + w + d, yTop - d);
-ctx.lineTo(p.x + w, yTop);
-ctx.closePath();
-ctx.fill();
-ctx.fillStyle = 'rgba(13, 21, 38, 0.96)';
-ctx.strokeStyle = p.col;
-ctx.lineWidth = 2;
-ctx.fillRect(p.x, yTop, w, animH);
-ctx.strokeRect(p.x, yTop, w, animH);
-ctx.fillStyle = p.col;
-ctx.font = 'bold 13px monospace';
-ctx.textAlign = 'center';
-ctx.fillText(p.rank + ' ' + p.pnl, p.x + w / 2 + 4, yTop - 20);
-ctx.fillStyle = '#ffffff';
-ctx.font = 'bold 11px sans-serif';
-ctx.fillText(p.name, p.x + w / 2, yTop + 24);
-});
-ctx.textAlign = 'left';
-}
-function mount3DStage(mockupEl, titleTxt, badgeTxt, drawFn) {
-if (!mockupEl || mockupEl.getAttribute('data-3d-vid') === '1') return;
-mockupEl.setAttribute('data-3d-vid', '1');
-mockupEl.className = 'p2p-3d-stage';
-while (mockupEl.firstChild) mockupEl.removeChild(mockupEl.firstChild);
-var glare = el('div'); glare.className = 'p2p-3d-glare';
-var hdr = el('div'); hdr.className = 'p2p-3d-hdr';
-var left = el('span'); left.className = 'p2p-3d-rec';
-var dot = el('span'); dot.className = 'p2p-3d-dot';
-left.appendChild(dot); left.appendChild(el('span', '', titleTxt));
-var right = el('span', 'color:#c4b5fd;font-weight:800;', badgeTxt);
-hdr.appendChild(left); hdr.appendChild(right);
-var cvs = el('canvas'); cvs.className = 'p2p-3d-cvs'; cvs.width = 560; cvs.height = 245;
-var tl = el('div'); tl.className = 'p2p-3d-timeline';
-var prog = el('div'); prog.className = 'p2p-3d-progress';
-tl.appendChild(prog);
-mockupEl.appendChild(glare); mockupEl.appendChild(hdr); mockupEl.appendChild(cvs); mockupEl.appendChild(tl);
-mockupEl.addEventListener('mousemove', function(e) {
-var rect = mockupEl.getBoundingClientRect();
-var nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-var ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-mockupEl.style.transform = 'rotateY(' + (nx * 9).toFixed(1) + 'deg) rotateX(' + (-ny * 7).toFixed(1) + 'deg) scale(1.015)';
-});
-mockupEl.addEventListener('mouseleave', function() {
-var isRev = mockupEl.closest('.showcase.reverse');
-mockupEl.style.transform = isRev ? 'rotateY(5deg) rotateX(3deg)' : 'rotateY(-5deg) rotateX(3deg)';
-});
-var ctx = cvs.getContext('2d');
-var visible = true;
-var io = new IntersectionObserver(function(entries) { visible = entries[0].isIntersecting; }, { threshold: 0.05 });
-io.observe(cvs);
-function loop(now) {
-if (visible) {
-var loopProg = ((now * 0.00018) % 1);
-prog.style.width = (loopProg * 100).toFixed(1) + '%';
-drawFn(ctx, cvs.width, cvs.height, now * 0.001, loopProg);
-}
-requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-}
-function applyAll3DReels() {
-var heroStage = document.getElementById('p2pHeroVideoStage');
-if (heroStage && !heroStage.getAttribute('data-3d-tilt')) {
-heroStage.setAttribute('data-3d-tilt', '1');
-heroStage.style.transition = 'transform 0.2s ease';
-heroStage.addEventListener('mousemove', function(e) {
-var r = heroStage.getBoundingClientRect();
-var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-heroStage.style.transform = 'perspective(1200px) rotateY(' + (nx * 5).toFixed(1) + 'deg) rotateX(' + (-ny * 4).toFixed(1) + 'deg)';
-});
-heroStage.addEventListener('mouseleave', function() {
-heroStage.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)';
-});
-}
-document.querySelectorAll('section.showcase').forEach(function(sec) {
-if (sec.id === 'p2pBullBearArenaSec') return;
-var frame = sec.querySelector('.mockup-frame, .p2p-vid-frame');
-if (!frame) return;
-var txt = (sec.textContent || '').toLowerCase();
-if (txt.indexOf('bar replay') !== -1) mount3DStage(frame, '3D BAR REPLAY VIDEO • XAU/USD', '2.0x 3D ENGINE', draw3DReplayVideo);
-else if (txt.indexOf('journaling') !== -1) mount3DStage(frame, '3D CLOUD JOURNAL VIDEO', 'CTRL+V + VOICE', draw3DJournalVideo);
-else if (txt.indexOf('score') !== -1) mount3DStage(frame, '3D AI RADAR & EQUITY VIDEO', '89 / 100 SCORE', draw3DAnalyticsVideo);
-else if (txt.indexOf('pine script') !== -1) mount3DStage(frame, '3D PINE SCRIPT v6 VIDEO', '1 : 4.2 R:R', draw3DPineVideo);
-else if (txt.indexOf('community') !== -1) mount3DStage(frame, '3D ARENA PODIUM VIDEO', 'LIVE RANKS', draw3DArenaVideo);
-});
-}
-applyAll3DReels();
-setTimeout(applyAll3DReels, 650);
-})();
-#p2pGlobal3dBgCanvas {
-position: fixed;
-inset: 0;
-width: 100vw;
-height: 100vh;
-z-index: -1;
-pointer-events: none;
-background: linear-gradient(135deg, #ede9fe 0%, #e0f2fe 50%, #f3e8ff 100%);
-}
-body { background: transparent !important; }
-.ff-awards-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-.ff-award-pill {
-display: inline-flex; align-items: center; gap: 10px;
-background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(224, 242, 254, 0.94));
-border: 1.5px solid rgba(124, 58, 237, 0.35); border-radius: 14px; padding: 8px 16px;
-box-shadow: 0 8px 24px rgba(124, 58, 237, 0.12); text-align: left;
-}
-.ff-award-pill strong { display: block; font-size: 0.82rem; color: #5b21b6; }
-.ff-award-pill small { font-size: 0.68rem; color: #475569; font-weight: 600; }
-(function initLightPurpleSkyBlue3DBg() {
-function el(tag, css, text) {
-var n = document.createElement(tag);
-if (css) n.style.cssText = css;
-if (text !== undefined) n.textContent = text;
-return n;
-}
-if (!document.getElementById('p2pGlobal3dBgCanvas')) {
-var bgCvs = el('canvas');
-bgCvs.id = 'p2pGlobal3dBgCanvas';
-document.body.insertBefore(bgCvs, document.body.firstChild);
-var ctx = bgCvs.getContext('2d');
-var W = 0, H = 0;
-function resizeBg() { W = bgCvs.width = window.innerWidth; H = bgCvs.height = window.innerHeight; }
-resizeBg();
-window.addEventListener('resize', resizeBg);
-var orbs = [];
-for (var i = 0; i < 65; i++) {
-orbs.push({ x: (Math.random() - 0.5) * 1800, y: (Math.random() - 0.5) * 1100, z: Math.random() * 1000 + 100, sky: Math.random() > 0.45 });
-}
-function render3dAmbientBg(now) {
-var t = now * 0.001;
-ctx.clearRect(0, 0, W, H);
-var g1 = ctx.createRadialGradient(W * (0.25 + Math.sin(t * 0.3) * 0.12), H * 0.2, 40, W * 0.3, H * 0.25, Math.max(W, H) * 0.65);
-g1.addColorStop(0, 'rgba(167, 139, 250, 0.32)');
-g1.addColorStop(1, 'rgba(167, 139, 250, 0)');
-ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
-var g2 = ctx.createRadialGradient(W * (0.78 + Math.cos(t * 0.28) * 0.12), H * 0.55, 40, W * 0.75, H * 0.5, Math.max(W, H) * 0.6);
-g2.addColorStop(0, 'rgba(56, 189, 248, 0.32)');
-g2.addColorStop(1, 'rgba(56, 189, 248, 0)');
-ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
-var horizon = H * 0.52;
-ctx.strokeStyle = 'rgba(124, 58, 237, 0.08)';
-ctx.lineWidth = 1;
-for (var r = -10; r <= 10; r++) {
-ctx.beginPath(); ctx.moveTo(W * 0.5 + r * 36, horizon); ctx.lineTo(W * 0.5 + r * 170, H); ctx.stroke();
-}
-var zScroll = (t * 42) % 36;
-for (var y = horizon; y < H; y += 34) {
-var yy = y + zScroll * ((y - horizon) / Math.max(1, H - horizon));
-ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
-}
-var fov = 420;
-for (var p = 0; p < orbs.length; p++) {
-var o = orbs[p];
-o.z -= 1.6;
-if (o.z <= 20) { o.z = 1100; o.x = (Math.random() - 0.5) * 1800; o.y = (Math.random() - 0.5) * 1100; }
-var scale = fov / o.z;
-var sx = W * 0.5 + o.x * scale, sy = H * 0.5 + o.y * scale;
-if (sx < 0 || sx > W || sy < 0 || sy > H) continue;
-ctx.fillStyle = o.sky ? 'rgba(14, 165, 233, 0.42)' : 'rgba(124, 58, 237, 0.38)';
-ctx.beginPath(); ctx.arc(sx, sy, Math.max(1, 3 * scale), 0, Math.PI * 2); ctx.fill();
-}
-requestAnimationFrame(render3dAmbientBg);
-}
-requestAnimationFrame(render3dAmbientBg);
-}
-var hero = document.querySelector('.hero');
-if (hero && !document.getElementById('p2pFfAwardsRow')) {
-var awards = el('div'); awards.id = 'p2pFfAwardsRow'; awards.className = 'ff-awards-row';
-var a1 = el('div'); a1.className = 'ff-award-pill';
-a1.appendChild(el('span', 'font-size:1.5rem;', '🏆'));
-var a1Txt = el('div');
-a1Txt.appendChild(el('strong', '', 'MetexBook Institutional Suite 2026'));
-a1Txt.appendChild(el('small', '', 'UAE • India • Global Markets'));
-a1.appendChild(a1Txt);
-var a2 = el('div'); a2.className = 'ff-award-pill';
-a2.appendChild(el('span', 'font-size:1.5rem;', '🛡️'));
-var a2Txt = el('div');
-a2Txt.appendChild(el('strong', '', 'Prop Firm 30% Rule Guardian'));
-a2Txt.appendChild(el('small', '', 'Verified Cloud Track Records'));
-a2.appendChild(a2Txt);
-awards.appendChild(a1); awards.appendChild(a2);
-hero.insertBefore(awards, hero.firstChild);
-}
-})();
-</script>
-</body>
-</html>
+	</script>
+	</head>
+	</html>
