@@ -6852,6 +6852,689 @@ if (sharedTrader) {
 setTimeout(function() { openVerifiedTraderModal(sharedTrader.toLowerCase()); }, 600);
 }
 })();
+	<!-- === METEXBOOK: 5 UNIQUE GLOBAL DIFFERENTIATORS === -->
+<script id="p2p-unique-edge-suite">
+(function initP2PUniqueEdge() {
+  var mainEl = document.querySelector('main.main');
+  var topbarEl = document.querySelector('.topbar');
+  if (mainEl && topbarEl && !document.getElementById('p2pKillzoneBar')) {
+    var kzBar = document.createElement('div');
+    kzBar.id = 'p2pKillzoneBar';
+    kzBar.className = 'card';
+    kzBar.style.cssText = 'padding:10px 16px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-color:rgba(0,230,153,0.3);';
+    kzBar.innerHTML =
+      '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
+        '<span class="tag-g">⚡ KILLZONE RADAR</span>' +
+        '<strong id="kzActiveName" style="font-size:0.88rem;">Scanning session...</strong>' +
+        '<small id="kzCountdown" style="color:var(--green); font-family:monospace; font-weight:700;"></small>' +
+      '</div>' +
+      '<div style="display:flex; gap:14px; font-size:0.78rem; color:var(--muted); font-family:monospace;">' +
+        '<span>🇦🇪 UAE (GST): <strong id="kzGstClock" style="color:var(--text);">--:--</strong></span>' +
+        '<span>🇮🇳 IST: <strong id="kzIstClock" style="color:var(--text);">--:--</strong></span>' +
+        '<span>🇺🇸 NY (EST): <strong id="kzNyClock" style="color:var(--text);">--:--</strong></span>' +
+      '</div>';
+    mainEl.insertBefore(kzBar, topbarEl.nextSibling);
+
+    function updateKillzones() {
+      var now = new Date();
+      var gstStr = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      var istStr = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      var nyStr  = now.toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      if (document.getElementById('kzGstClock')) document.getElementById('kzGstClock').textContent = gstStr;
+      if (document.getElementById('kzIstClock')) document.getElementById('kzIstClock').textContent = istStr;
+      if (document.getElementById('kzNyClock'))  document.getElementById('kzNyClock').textContent  = nyStr;
+
+      var utcH = now.getUTCHours() + now.getUTCMinutes() / 60;
+      var label = '🌙 Asian Accumulation Window (Low Volatility)';
+      var nextTargetH = 7;
+      if (utcH >= 7 && utcH < 10) {
+        label = '🇬🇧 LONDON OPEN KILLZONE (High Liquidity Sweep)';
+        nextTargetH = 10;
+      } else if (utcH >= 10 && utcH < 12) {
+        label = '⚖️ London Mid-Session Consolidation';
+        nextTargetH = 12;
+      } else if (utcH >= 12 && utcH < 16) {
+        label = '🔥 NY OPEN + LONDON OVERLAP (Peak Volume)';
+        nextTargetH = 16;
+      } else if (utcH >= 16 && utcH < 20) {
+        label = '🇺🇸 New York PM Session';
+        nextTargetH = 20;
+      } else if (utcH >= 20) {
+        nextTargetH = 31;
+      }
+
+      var remMins = Math.max(0, Math.round((nextTargetH - utcH) * 60));
+      var rh = Math.floor(remMins / 60);
+      var rm = remMins % 60;
+      if (document.getElementById('kzActiveName')) document.getElementById('kzActiveName').textContent = label;
+      if (document.getElementById('kzCountdown')) document.getElementById('kzCountdown').textContent = 'Next Phase in ' + rh + 'h ' + rm + 'm';
+    }
+    updateKillzones();
+    setInterval(updateKillzones, 1000);
+  }
+
+  window.checkTiltLockout = function() {
+    var closed = (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades.filter(function(t) { return !t.open; }) : [];
+    var todayStr = new Date().toISOString().slice(0, 10);
+    var todayClosed = closed.filter(function(t) { return t.dat === todayStr; });
+
+    var consecutiveLosses = 0;
+    for (var i = 0; i < todayClosed.length; i++) {
+      if ((parseFloat(todayClosed[i].pnl) || 0) < 0) consecutiveLosses++;
+      else break;
+    }
+
+    var banner = document.getElementById('p2pTiltBanner');
+    if (consecutiveLosses >= 2) {
+      if (!banner && mainEl) {
+        banner = document.createElement('div');
+        banner.id = 'p2pTiltBanner';
+        banner.style.cssText = 'background:rgba(255,42,95,0.16); border:1px solid var(--red); border-radius:12px; padding:12px 16px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;';
+        banner.innerHTML =
+          '<div><strong class="loss">🛑 TILT GUARDIAN ALERT (' + consecutiveLosses + ' Consecutive Losses Today)</strong><div style="font-size:0.82rem; color:var(--text); margin-top:2px;">Step away from the charts for 30 minutes to protect your capital from revenge trading.</div></div>' +
+          '<button type="button" class="btn-o" style="border-color:var(--red); color:var(--red); font-size:0.76rem;" onclick="this.parentNode.remove()">I Am Calm • Dismiss</button>';
+        mainEl.insertBefore(banner, mainEl.children[2] || null);
+      }
+    } else if (banner) {
+      banner.remove();
+    }
+  };
+
+  var perfView = document.getElementById('v-perf');
+  if (perfView && !document.getElementById('whatIfCard')) {
+    var wiCard = document.createElement('div');
+    wiCard.id = 'whatIfCard';
+    wiCard.className = 'card';
+    wiCard.style.borderColor = 'var(--cyan)';
+    wiCard.innerHTML =
+      '<div class="card-h">' +
+        '<div><span>🔮 "What-If" Disciplined Equity Simulator</span> <span class="tag-g" style="margin-left:8px;">EXCLUSIVE</span></div>' +
+        '<small style="color:var(--muted);">Compares your actual P&amp;L vs. your P&amp;L without FOMO / Revenge / Hesitant trades</small>' +
+      '</div>' +
+      '<div class="g3" style="gap:10px;">' +
+        '<div class="mini"><small>ACTUAL NET P&amp;L</small><strong id="wiActualPnl">$0.00</strong></div>' +
+        '<div class="mini"><small>DISCIPLINED "WHAT-IF" P&amp;L</small><strong id="wiCleanPnl" class="win">$0.00</strong></div>' +
+        '<div class="mini"><small>HIDDEN EDGE GAINED BY OBEYING RULES</small><strong id="wiGapPnl" class="win">+$0.00</strong></div>' +
+      '</div>';
+    perfView.appendChild(wiCard);
+  }
+
+  window.renderWhatIfSimulator = function() {
+    if (!document.getElementById('wiActualPnl')) return;
+    var closed = (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades.filter(function(t) { return !t.open; }) : [];
+    var actual = 0, clean = 0;
+    for (var i = 0; i < closed.length; i++) {
+      var p = parseFloat(closed[i].pnl) || 0;
+      var emo = String(closed[i].emo || 'Disciplined').toLowerCase();
+      actual += p;
+      if (emo !== 'fomo' && emo !== 'revenge' && emo !== 'hesitant') {
+        clean += p;
+      }
+    }
+    var gap = clean - actual;
+    var aEl = document.getElementById('wiActualPnl');
+    var cEl = document.getElementById('wiCleanPnl');
+    var gEl = document.getElementById('wiGapPnl');
+    aEl.textContent = (actual >= 0 ? '+$' : '-$') + Math.abs(actual).toFixed(2);
+    aEl.className = actual >= 0 ? 'win' : 'loss';
+    cEl.textContent = (clean >= 0 ? '+$' : '-$') + Math.abs(clean).toFixed(2);
+    cEl.className = clean >= 0 ? 'win' : 'loss';
+    gEl.textContent = (gap >= 0 ? '+$' : '-$') + Math.abs(gap).toFixed(2);
+    gEl.className = gap >= 0 ? 'win' : 'loss';
+  };
+
+  var toolsView = document.getElementById('v-tools');
+  if (toolsView && !document.getElementById('payoutAuditCard')) {
+    var paCard = document.createElement('div');
+    paCard.id = 'payoutAuditCard';
+    paCard.className = 'card';
+    paCard.innerHTML =
+      '<div class="card-h">' +
+        '<div><span>📑 Prop Firm Payout &amp; 30% Consistency Auditor</span></div>' +
+        '<span id="paStatusBadge" class="tag-r">CHECKING...</span>' +
+      '</div>' +
+      '<div class="g3" style="gap:10px;">' +
+        '<div class="mini"><small>ACTIVE TRADING DAYS (MIN 5)</small><strong id="paDaysCount">0 / 5 Days</strong></div>' +
+        '<div class="mini"><small>BEST SINGLE DAY SHARE (MAX 30%)</small><strong id="paBestDayShare">0%</strong></div>' +
+        '<div class="mini"><small>PAYOUT READINESS VERDICT</small><strong id="paVerdict" style="font-size:0.84rem;">Log profitable days</strong></div>' +
+      '</div>';
+    toolsView.appendChild(paCard);
+  }
+
+  window.renderPayoutAuditor = function() {
+    if (!document.getElementById('paDaysCount')) return;
+    var closed = (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades.filter(function(t) { return !t.open; }) : [];
+    var byDay = {};
+    var totalProfit = 0;
+    for (var i = 0; i < closed.length; i++) {
+      var d = closed[i].dat || 'unknown';
+      var p = parseFloat(closed[i].pnl) || 0;
+      byDay[d] = (byDay[d] || 0) + p;
+      totalProfit += p;
+    }
+    var days = Object.keys(byDay).length;
+    var bestDay = 0;
+    Object.keys(byDay).forEach(function(k) { if (byDay[k] > bestDay) bestDay = byDay[k]; });
+    var sharePct = totalProfit > 0 ? Math.round((bestDay / totalProfit) * 100) : 0;
+
+    document.getElementById('paDaysCount').textContent = days + ' / 5 Days';
+    document.getElementById('paBestDayShare').textContent = sharePct + '% of total profit';
+
+    var badge = document.getElementById('paStatusBadge');
+    var verdict = document.getElementById('paVerdict');
+    if (totalProfit > 0 && days >= 5 && sharePct <= 30) {
+      badge.textContent = '✅ PAYOUT ELIGIBLE';
+      badge.className = 'tag-g';
+      verdict.textContent = 'All consistency & min-day rules passed!';
+      verdict.className = 'win';
+    } else {
+      badge.textContent = '⏳ IN PROGRESS';
+      badge.className = 'tag-r';
+      verdict.textContent = totalProfit <= 0 ? 'Net profit required' : (days < 5 ? 'Need ' + (5 - days) + ' more trading day(s)' : 'Best day > 30% cap — keep trading');
+      verdict.className = 'loss';
+    }
+  };
+
+  window.quickLogMentorSetup = function(rawText) {
+var symMatch = String(rawText || '').toUpperCase().match(/\b(XAUUSD|BTCUSD|ETHUSD|EURUSD|GBPUSD|USDJPY|GBPJPY|US30|NAS100)\b/);
+var sideMatch = String(rawText || '').toUpperCase().match(/\b(BUY|LONG|SELL|SHORT)\b/);
+var sym = symMatch ? symMatch[1] : 'XAUUSD';
+var side = (sideMatch && (sideMatch[1] === 'SELL' || sideMatch[1] === 'SHORT')) ? 'Short' : 'Long';
+var dlg = document.getElementById('tradeDlg');
+if (dlg) {
+if (document.getElementById('tSym')) document.getElementById('tSym').value = sym;
+if (document.getElementById('tSide')) document.getElementById('tSide').value = side;
+if (document.getElementById('tNot')) document.getElementById('tNot').value = 'Mentor Signal Execution: ' + rawText;
+dlg.showModal();
+}
+};
+var origRenderLounge = window.renderLounge;
+window.renderLounge = async function() {
+if (typeof origRenderLounge === 'function') await origRenderLounge();
+var feed = document.getElementById('loungeFeed');
+if (!feed) return;
+var cards = feed.querySelectorAll('.mini');
+for (var i = 0; i < cards.length; i++) {
+if (cards[i].innerHTML.indexOf('ADMIN') !== -1 && !cards[i].querySelector('.mentor-copy-btn')) {
+var pEl = cards[i].querySelector('p');
+var txt = pEl ? pEl.textContent : '';
+var btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'btn-g mentor-copy-btn';
+btn.style.cssText = 'padding:3px 9px; font-size:0.74rem; margin-left:8px;';
+btn.textContent = '⚡ Log This Setup';
+btn.onclick = (function(setupTxt) {
+return function() { quickLogMentorSetup(setupTxt); };
+})(txt);
+cards[i].appendChild(btn);
+}
+}
+};
+var prevRenderAllEdge = window.renderAll;
+window.renderAll = function() {
+if (typeof prevRenderAllEdge === 'function') prevRenderAllEdge();
+checkTiltLockout();
+renderWhatIfSimulator();
+renderPayoutAuditor();
+};
+checkTiltLockout();
+renderWhatIfSimulator();
+renderPayoutAuditor();
+if (typeof renderLounge === 'function') renderLounge();
+})();
+(function initGlobalJournalParity() {
+var activeAccountFilter = 'ALL';
+var allTradesBackup = null;
+var topBarLeft = document.querySelector('.topbar > div:first-child');
+if (topBarLeft && !document.getElementById('accountPortfolioSel')) {
+var accSel = document.createElement('select');
+accSel.id = 'accountPortfolioSel';
+accSel.style.cssText = 'width:auto; margin:4px 0 0 0; padding:4px 10px; font-size:0.78rem; font-weight:700; border-color:var(--green);';
+accSel.innerHTML =
+'🌐 All Portfolios' +
+'💳 Personal Live' +
+'🏆 Funded Account' +
+'🎯 Prop Challenge' +
+'🎮 Demo Account';
+accSel.onchange = function() {
+activeAccountFilter = accSel.value;
+applyAccountFilterAndRender();
+};
+topBarLeft.appendChild(accSel);
+}
+function applyAccountFilterAndRender() {
+if (typeof trades === 'undefined' || !Array.isArray(trades)) return;
+if (!allTradesBackup) allTradesBackup = trades.slice();
+if (activeAccountFilter === 'ALL') allTradesBackup = trades.slice();
+var filtered = activeAccountFilter === 'ALL'
+? allTradesBackup.slice()
+: allTradesBackup.filter(function(t) {
+var acc = t.account || (String(t.not || '').indexOf('Demo') !== -1 ? 'Demo' : 'Personal Live');
+return acc === activeAccountFilter;
+});
+trades.length = 0;
+for (var i = 0; i < filtered.length; i++) trades.push(filtered[i]);
+if (typeof prevRenderParity === 'function') prevRenderParity();
+}
+var tFormGrid = document.querySelector('#tForm .g2');
+if (tFormGrid && !document.getElementById('tPlaybook')) {
+tFormGrid.insertAdjacentHTML('beforeend',
+'PORTFOLIO ACCOUNT💳 Personal Live🏆 Funded Account🎯 Prop Challenge' +
+'PLAYBOOK / STRATEGYLiquidity SweepOrder Block / FVGBreakout & RetestTrend ContinuationNews / Scalp'
+);
+var origFormSubmit = document.getElementById('tForm').onsubmit;
+document.getElementById('tForm').onsubmit = function(e) {
+var accVal = document.getElementById('tAccount') ? document.getElementById('tAccount').value : 'Personal Live';
+var pbVal = document.getElementById('tPlaybook') ? document.getElementById('tPlaybook').value : 'Liquidity Sweep';
+if (origFormSubmit) origFormSubmit.call(this, e);
+if (Array.isArray(trades) && trades.length) {
+trades[0].account = accVal;
+trades[0].playbook = pbVal;
+if (allTradesBackup) allTradesBackup.unshift(trades[0]);
+if (typeof window.forcePushTradesToCloud === 'function') window.forcePushTradesToCloud();
+}
+};
+}
+var perfView = document.getElementById('v-perf');
+if (perfView && !document.getElementById('playbookEdgeCard')) {
+var pbCard = document.createElement('div');
+pbCard.id = 'playbookEdgeCard';
+pbCard.className = 'card';
+pbCard.innerHTML =
+'📘 Playbook & Strategy Edge BreakdownSTRATEGY ANALYTICS' +
+'';
+perfView.appendChild(pbCard);
+}
+window.renderPlaybookEdge = function() {
+var grid = document.getElementById('playbookEdgeGrid');
+if (!grid) return;
+var closed = (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades.filter(function(t) { return !t.open; }) : [];
+var byPb = {};
+for (var i = 0; i < closed.length; i++) {
+var pb = closed[i].playbook || 'Liquidity Sweep';
+if (!byPb[pb]) byPb[pb] = { w: 0, n: 0, pnl: 0 };
+byPb[pb].n++;
+byPb[pb].pnl += (parseFloat(closed[i].pnl) || 0);
+if ((parseFloat(closed[i].pnl) || 0) > 0) byPb[pb].w++;
+}
+var keys = Object.keys(byPb);
+if (!keys.length) {
+grid.innerHTML = 'Log closed trades with Playbook tags to discover your highest-win-rate setup.';
+return;
+}
+grid.innerHTML = keys.map(function(k) {
+var v = byPb[k];
+var wr = Math.round((v.w / v.n) * 100);
+return '' +
+'' + k.toUpperCase() + ' (' + v.n + 'T • ' + wr + '% WR)' +
+'' + (v.pnl >= 0 ? '+$' : '-$') + Math.abs(v.pnl).toFixed(2) + '' +
+'';
+}).join('');
+};
+var origOpenJournal = window.openJournalDetailPane;
+window.openJournalDetailPane = function(idx) {
+if (typeof origOpenJournal === 'function') origOpenJournal(idx);
+var pane = document.getElementById('jDetailPane');
+if (!pane || typeof trades === 'undefined' || !trades[idx]) return;
+var t = trades[idx];
+var extraBox = document.createElement('div');
+extraBox.style.cssText = 'margin-top:12px; padding-top:12px; border-top:1px solid var(--border);';
+extraBox.innerHTML =
+'' +
+'PLAYBOOK SETUP' +
+['Liquidity Sweep', 'Order Block / FVG', 'Breakout & Retest', 'Trend Continuation', 'News / Scalp'].map(function(p) {
+return '<option value="' + p + '"' + ((t.playbook || 'Liquidity Sweep') === p ? ' selected' : '') + '>' + p + '';
+}).join('') +
+'' +
+'MAE (MAX HEAT AGAINST $)' +
+'MFE (MAX RUN-UP $)' +
+'' +
+'' +
+'📸 CHART SCREENSHOT ATTACHMENT' +
+'' +
+'' +
+'' +
+(t.img ? '' : 'No chart screenshot attached yet.') +
+'';
+var btnRow = pane.querySelector('div:last-child');
+if (btnRow) pane.insertBefore(extraBox, btnRow);
+else pane.appendChild(extraBox);
+};
+window.handleJournalImgUpload = function(e, idx) {
+var file = e.target.files && e.target.files[0];
+if (!file || !trades[idx]) return;
+var reader = new FileReader();
+reader.onload = function(ev) {
+var img = new Image();
+img.onload = function() {
+var cvs = document.createElement('canvas');
+var scale = Math.min(1, 820 / img.width);
+cvs.width = img.width * scale;
+cvs.height = img.height * scale;
+cvs.getContext('2d').drawImage(img, 0, 0, cvs.width, cvs.height);
+var dataUrl = cvs.toDataURL('image/jpeg', 0.72);
+trades[idx].img = dataUrl;
+var prev = document.getElementById('jeImgPreviewBox');
+if (prev) prev.innerHTML = '';
+};
+img.src = ev.target.result;
+};
+reader.readAsDataURL(file);
+};
+var origSaveEdit = window.saveFullJournalEdit;
+window.saveFullJournalEdit = async function(idx) {
+if (trades[idx]) {
+if (document.getElementById('jePlaybook')) trades[idx].playbook = document.getElementById('jePlaybook').value;
+if (document.getElementById('jeMae')) trades[idx].mae = parseFloat(document.getElementById('jeMae').value) || 0;
+if (document.getElementById('jeMfe')) trades[idx].mfe = parseFloat(document.getElementById('jeMfe').value) || 0;
+}
+if (typeof origSaveEdit === 'function') await origSaveEdit(idx);
+};
+var prevRenderParity = window.renderAll;
+window.renderAll = function() {
+if (typeof prevRenderParity === 'function') prevRenderParity();
+renderPlaybookEdge();
+};
+renderPlaybookEdge();
+})();
+(function initEnterprisePolish() {
+var SB_URL = 'https://' + 'dpmducnzghdcpmaakvqg.supabase.co';
+var SB_KEY = 'sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB';
+var ADMIN_EMAIL = 'shahnurishafee@gmail.com';
+var deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e) {
+e.preventDefault();
+deferredInstallPrompt = e;
+});
+var topBarRight = document.querySelector('.topbar > div:last-child');
+if (topBarRight && !document.getElementById('pwaInstallBtn')) {
+var instBtn = document.createElement('button');
+instBtn.id = 'pwaInstallBtn';
+instBtn.type = 'button';
+instBtn.className = 'btn-o';
+instBtn.style.cssText = 'border-color:var(--cyan); color:var(--cyan); font-size:0.78rem; padding:6px 10px;';
+instBtn.textContent = '📲 Install App';
+instBtn.onclick = async function() {
+if (deferredInstallPrompt) {
+deferredInstallPrompt.prompt();
+await deferredInstallPrompt.userChoice;
+deferredInstallPrompt = null;
+} else {
+alert('📲 Install MetexBook on Your Phone:\n\n• Android (Chrome): Tap the 3 dots (⋮) → "Install app" or "Add to Home screen".\n• iPhone (Safari): Tap the Share icon (□↑) → "Add to Home Screen".');
+}
+};
+topBarRight.insertBefore(instBtn, topBarRight.firstChild);
+}
+window.adminGrantUserPlan = async function(planName) {
+var sel = document.getElementById('adminUserFilter');
+var targetEmail = sel ? sel.value : '';
+if (!targetEmail) { alert('Select a user from the dropdown first.'); return; }
+var expiresAt = new Date(Date.now() + 30 * 86400000).toISOString();
+try {
+var res = await fetch(SB_URL + '/rest/v1/users?email=eq.' + encodeURIComponent(targetEmail), {
+method: 'PATCH',
+headers: {
+'apikey': SB_KEY,
+'Authorization': 'Bearer ' + SB_KEY,
+'Content-Type': 'application/json'
+},
+body: JSON.stringify({ plan: planName, plan_expires_at: expiresAt })
+});
+if (!res.ok) throw new Error('Update failed');
+alert('✅ Activated ' + planName.toUpperCase() + ' plan for ' + targetEmail + ' (valid for 30 days)!');
+} catch (e) {
+alert('Could not update plan: ' + e.message);
+}
+};
+})();
+(function initFinalCompletenessPatch() {
+window.exportCsv = function() {
+var list = (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades : [];
+if (!list.length) { alert('No trades to export yet.'); return; }
+var headers = ['Date', 'Symbol', 'Side', 'Lots', 'Entry', 'Exit', 'SL', 'TP', 'PnL', 'Status', 'Market', 'Emotion', 'Notes'];
+var rows = [headers.join(',')];
+for (var i = 0; i < list.length; i++) {
+var t = list[i];
+rows.push([
+t.dat || '', t.sym || '', t.side || '', t.lot || 0, t.ent || 0,
+t.open ? 'OPEN' : (t.ext || 0), t.sl || '', t.tp || '', t.pnl || 0,
+t.open ? 'Open' : 'Closed', t.mkt || '', t.emo || '',
+'"' + String(t.not || '').replace(/"/g, '""') + '"'
+].join(','));
+}
+var blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+var a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = 'MetexBook-Trades-' + new Date().toISOString().slice(0, 10) + '.csv';
+a.click();
+};
+function renderDashboardOverviewLists() {
+var list = (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades : [];
+var openBox = document.getElementById('dashOpenList');
+var recBox = document.getElementById('dashRecentList');
+var topBox = document.getElementById('dashTopSym');
+if (openBox) {
+var openList = list.filter(function(t) { return t.open; });
+openBox.innerHTML = openList.length
+? openList.slice(0, 4).map(function(t) {
+return '' + t.sym + ' (' + t.side + ' • ' + t.lot + 'L)Entry: ' + t.ent + '';
+}).join('')
+: 'No open positions';
+}
+if (recBox) {
+recBox.innerHTML = list.length
+? list.slice(0, 4).map(function(t) {
+var p = parseFloat(t.pnl) || 0;
+return '' + t.sym + ' (' + (t.dat || '') + ')' + (t.open ? 'OPEN' : ((p >= 0 ? '+$' : '-$') + Math.abs(p).toFixed(2))) + '';
+}).join('')
+: 'No recent activity';
+}
+if (topBox) {
+var closed = list.filter(function(t) { return !t.open; });
+var bySym = {};
+for (var i = 0; i < closed.length; i++) {
+bySym[closed[i].sym] = (bySym[closed[i].sym] || 0) + (parseFloat(closed[i].pnl) || 0);
+}
+var syms = Object.keys(bySym).sort(function(a, b) { return bySym[b] - bySym[a]; });
+topBox.innerHTML = syms.length
+? syms.slice(0, 4).map(function(s) {
+var v = bySym[s];
+return '' + s + '' + (v >= 0 ? '+$' : '-$') + Math.abs(v).toFixed(2) + '';
+}).join('')
+: 'No trading data yet';
+}
+}
+var prevRenderFinal = window.renderAll;
+window.renderAll = function() {
+if (typeof prevRenderFinal === 'function') prevRenderFinal();
+renderDashboardOverviewLists();
+};
+renderDashboardOverviewLists();
+})();
+🐂⚔️🐻 MetexBook Weekly Battle & Shareable P&L Card
+✕
+
+
+
+⬇️ Download PNG
+📤 Share Image / Link
+
+(function initCleanWeeklyBattleCard() {
+var IMG_SRC = './gold-bull-bear.png';
+function getWeeklyMetrics() {
+var weekAgo = Date.now() - 7 * 86400000;
+var list = (typeof trades !== 'undefined' && Array.isArray(trades))
+? trades.filter(function(t) { return !t.open; })
+: [];
+var weekTrades = list.filter(function(t) {
+if (!t.dat) return true;
+return new Date(t.dat).getTime() >= weekAgo;
+});
+if (!weekTrades.length) weekTrades = list;
+var net = 0, bullPnl = 0, bearPnl = 0, wins = 0;
+for (var i = 0; i < weekTrades.length; i++) {
+var p = parseFloat(weekTrades[i].pnl) || 0;
+net += p;
+if (p > 0) wins++;
+if (String(weekTrades[i].side || '').toLowerCase() === 'short') bearPnl += p;
+else bullPnl += p;
+}
+var allNet = list.reduce(function(s, t) { return s + (parseFloat(t.pnl) || 0); }, 0);
+var lvl = allNet >= 3000 ? 5 : (allNet >= 1500 ? 4 : (allNet >= 750 ? 3 : (allNet >= 300 ? 2 : (allNet >= 100 ? 1 : 0))));
+var wr = weekTrades.length ? ((wins / weekTrades.length) * 100).toFixed(1) : '0.0';
+return { net: net, bullPnl: bullPnl, bearPnl: bearPnl, count: weekTrades.length, wr: wr, lvl: lvl };
+}
+function renderCleanBattleCanvas(callback) {
+var cvs = document.getElementById('p2pWeeklyBattleCvs');
+if (!cvs) return;
+var ctx = cvs.getContext('2d');
+var st = getWeeklyMetrics();
+var uName = (typeof user !== 'undefined' && user && user.name) ? user.name : 'METEXBOOK TRADER';
+ctx.clearRect(0, 0, 600, 360);
+var bg = ctx.createLinearGradient(0, 0, 600, 360);
+bg.addColorStop(0, '#05080f');
+bg.addColorStop(0.5, '#0b1220');
+bg.addColorStop(1, '#05080f');
+ctx.fillStyle = bg;
+ctx.fillRect(0, 0, 600, 360);
+ctx.save();
+ctx.translate(300, 180);
+ctx.rotate(-0.22);
+ctx.fillStyle = 'rgba(255, 183, 3, 0.045)';
+ctx.font = '900 32px sans-serif';
+ctx.textAlign = 'center';
+ctx.fillText('METEXBOOK  •  VERIFIED', 0, -50);
+ctx.fillText('METEXBOOK  •  VERIFIED', 0, 65);
+ctx.restore();
+ctx.strokeStyle = '#ffb703';
+ctx.lineWidth = 3;
+ctx.strokeRect(8, 8, 584, 344);
+ctx.strokeStyle = 'rgba(0, 245, 160, 0.4)';
+ctx.lineWidth = 1;
+ctx.strokeRect(14, 14, 572, 332);
+ctx.textAlign = 'center';
+ctx.fillStyle = '#ffd166';
+ctx.font = 'bold 12px monospace';
+ctx.fillText('⚔️ 7-DAY MARKET BATTLE  •  LEVEL ' + st.lvl + ' TRADER', 300, 36);
+ctx.fillStyle = '#ffffff';
+ctx.font = '800 21px sans-serif';
+ctx.fillText(String(uName).toUpperCase(), 300, 64);
+ctx.fillStyle = st.net >= 0 ? '#00f5a0' : '#ff2e63';
+ctx.font = 'bold 44px monospace';
+ctx.fillText((st.net >= 0 ? '+$' : '-$') + Math.abs(st.net).toFixed(2), 300, 114);
+ctx.fillStyle = '#cbd5e1';
+ctx.font = 'bold 12px monospace';
+ctx.fillText('WIN RATE: ' + st.wr + '%   |   TRADES: ' + st.count + '   |   LONG: ' + (st.bullPnl >= 0 ? '+$' : '-$') + Math.abs(st.bullPnl).toFixed(0) + '   |   SHORT: ' + (st.bearPnl >= 0 ? '+$' : '-$') + Math.abs(st.bearPnl).toFixed(0), 300, 138);
+var wmGrad = ctx.createLinearGradient(10, 308, 590, 308);
+wmGrad.addColorStop(0, 'rgba(255, 183, 3, 0.22)');
+wmGrad.addColorStop(0.5, 'rgba(0, 245, 160, 0.22)');
+wmGrad.addColorStop(1, 'rgba(255, 183, 3, 0.22)');
+ctx.fillStyle = wmGrad;
+ctx.fillRect(10, 308, 580, 42);
+ctx.fillStyle = '#ffb703';
+ctx.fillRect(24, 316, 58, 26);
+ctx.fillStyle = '#05080f';
+ctx.font = '900 12px monospace';
+ctx.fillText('METX', 53, 333);
+ctx.fillStyle = '#fffbeb';
+ctx.font = '800 13px monospace';
+ctx.fillText('VERIFIED BY METEXBOOK  •  METEXBOOK.COM', 325, 333);
+ctx.textAlign = 'left';
+var img = new Image();
+img.crossOrigin = 'anonymous';
+img.onload = function() {
+ctx.save();
+ctx.globalCompositeOperation = 'lighten';
+ctx.drawImage(img, 125, 144, 350, 160);
+ctx.restore();
+if (typeof callback === 'function') callback(cvs);
+};
+img.onerror = function() {
+if (typeof callback === 'function') callback(cvs);
+};
+img.src = IMG_SRC;
+}
+window.openWeeklyBattleCardModal = function() {
+var dlg = document.getElementById('p2pWeeklyCardDlg');
+if (!dlg) return;
+renderCleanBattleCanvas(function() {
+dlg.showModal();
+});
+};
+window.downloadWeeklyBattleCard = function() {
+var cvs = document.getElementById('p2pWeeklyBattleCvs');
+if (!cvs) return;
+var a = document.createElement('a');
+a.download = 'MetexBook-Weekly-Battle-' + new Date().toISOString().slice(0, 10) + '.png';
+a.href = cvs.toDataURL('image/png');
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+};
+window.shareWeeklyBattleDirect = async function() {
+var cvs = document.getElementById('p2pWeeklyBattleCvs');
+var st = getWeeklyMetrics();
+var shareText = '🐂⚔️🐻 MetexBook — 7-Day Market Battle\n' +
+'💰 Net P&L: ' + (st.net >= 0 ? '+$' : '-$') + Math.abs(st.net).toFixed(2) + '\n' +
+'🎯 Win Rate: ' + st.wr + '% (' + st.count + ' trades)\n' +
+'🔗 Verified at: https://metexbook.com';
+try {
+if (cvs && navigator.share) {
+var blob = await new Promise(function(res) { cvs.toBlob(res, 'image/png'); });
+if (blob) {
+var file = new File([blob], 'MetexBook-Weekly-Battle.png', { type: 'image/png' });
+if (navigator.canShare && navigator.canShare({ files: [file] })) {
+await navigator.share({ title: 'MetexBook Battle Card', text: shareText, files: [file] });
+return;
+}
+}
+await navigator.share({ title: 'MetexBook Battle Card', text: shareText });
+return;
+}
+} catch (e) {
+if (e && e.name === 'AbortError') return;
+}
+window.downloadWeeklyBattleCard();
+if (navigator.clipboard) {
+await navigator.clipboard.writeText(shareText).catch(function() {});
+}
+alert('✅ MetexBook Battle Card PNG downloaded & stats copied to clipboard!');
+};
+})();
+body {
+-webkit-user-select: none;
+-moz-user-select: none;
+-ms-user-select: none;
+user-select: none;
+}
+input, textarea, select, code {
+-webkit-user-select: text;
+-moz-user-select: text;
+-ms-user-select: text;
+user-select: text;
+}
+
+
+(function initAntiCopyGuard() {
+document.addEventListener('contextmenu', function(e) {
+var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+e.preventDefault();
+}
+});
+document.addEventListener('keydown', function(e) {
+var key = (e.key || '').toUpperCase();
+if (
+key === 'F12' ||
+(e.ctrlKey && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')) ||
+(e.ctrlKey && (key === 'U' || key === 'S')) ||
+(e.metaKey && e.altKey && (key === 'I' || key === 'J' || key === 'U'))
+) {
+e.preventDefault();
+return false;
+}
+});
+})();
   </script>
   </body>
   </html>
