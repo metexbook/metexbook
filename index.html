@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function() {
+      var isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      var existing = sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session');
+      if (existing && (existing.indexOf('@') !== -1 || existing.indexOf('phone') !== -1)) {
+        window.location.replace('./dashboard.html');
+        return;
+      }
+      if (isStandaloneApp) {
+        window.location.replace('./auth.html');
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetexBook — Trade • Track • Analyze • Grow</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#00f5a0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MetexBook">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <script>
+    (function() {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://' + 'fonts.googleapis' + '.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(l);
+    })();
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #05080f;
+      --bg2: #0a0f1d;
+      --card: rgba(14, 21, 38, 0.88);
+      --border: rgba(255, 183, 3, 0.24);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #00f5a0;
+      --green-dim: rgba(0, 245, 160, 0.14);
+      --red: #ff2e63;
+      --cyan: #00d9f5;
+      --gold: #ffb703;
+      --gold-light: #ffd166;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(0, 245, 160, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 8%, rgba(255, 183, 3, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 60%, rgba(255, 46, 99, 0.1), transparent 55%),
+        linear-gradient(rgba(255, 183, 3, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 160, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea { -webkit-user-select: text; user-select: text; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 6%;
+      background: rgba(5, 8, 15, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1.5px solid rgba(255, 183, 3, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+    .logo { font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; letter-spacing: -0.02em; text-decoration: none; color: #fff; }
+    .logo-img {
+      width: 38px; height: 38px; border-radius: 10px; object-fit: cover;
+      border: 1.5px solid #ffb703;
+      box-shadow: 0 0 18px rgba(0, 245, 160, 0.38);
+    }
+    .neon-green { color: var(--green); text-shadow: 0 0 18px rgba(0, 245, 160, 0.45); }
+    .neon-red { color: var(--red); text-shadow: 0 0 18px rgba(255, 46, 99, 0.45); }
+    .neon-gold { color: var(--gold); text-shadow: 0 0 18px rgba(255, 183, 3, 0.45); }
+
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 55%, #f59e0b 100%);
+      color: #090d16; padding: 11px 22px; border-radius: 11px;
+      text-decoration: none; font-weight: 800; font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid #fffbeb;
+      box-shadow: 0 8px 28px rgba(255, 183, 3, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255, 183, 3, 0.65); }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text); padding: 11px 22px; border-radius: 11px;
+      text-decoration: none; font-weight: 700; font-size: 0.9rem;
+      border: 1.5px solid rgba(255, 183, 3, 0.35);
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover { border-color: #00f5a0; background: rgba(0, 245, 160, 0.1); transform: translateY(-2px); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 72px 6% 48px; max-width: 1120px; margin: 0 auto; position: relative; }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(255, 183, 3, 0.16), rgba(0, 245, 160, 0.14));
+      border: 1.5px solid rgba(255, 183, 3, 0.45);
+      color: var(--gold-light);
+      padding: 6px 16px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 22px;
+      box-shadow: 0 0 24px rgba(255, 183, 3, 0.18);
+    }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
+
+    .hero h1 { font-size: clamp(2.35rem, 5.2vw, 4.15rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 20px; }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 720px; margin: 0 auto 32px; }
+    .hero-cta { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+
+    /* Live Preview Mockup */
+    .preview-shell {
+      background: linear-gradient(180deg, rgba(16, 25, 44, 0.96) 0%, rgba(7, 11, 20, 0.99) 100%);
+      border: 1.5px solid rgba(255, 183, 3, 0.42);
+      border-radius: 22px;
+      box-shadow: 0 35px 95px rgba(0, 0, 0, 0.88), 0 0 45px rgba(255, 183, 3, 0.15);
+      overflow: hidden;
+      text-align: left;
+    }
+    .preview-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 18px; background: rgba(4, 7, 14, 0.95); border-bottom: 1px solid rgba(255, 183, 3, 0.25);
+    }
+    .dots { display: flex; gap: 7px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .preview-body { padding: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .mock-kpi {
+      background: linear-gradient(160deg, rgba(20, 30, 52, 0.8), rgba(9, 14, 24, 0.95));
+      border: 1px solid rgba(255, 183, 3, 0.22);
+      border-radius: 14px; padding: 15px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .mock-kpi:hover { transform: translateY(-2px); border-color: rgba(0, 245, 160, 0.45); }
+    .mock-kpi small { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 4px; }
+    .mock-kpi strong { font-size: 1.38rem; font-weight: 800; }
+    .mock-chart {
+      grid-column: 1 / -1;
+      background: linear-gradient(180deg, rgba(6, 10, 18, 0.95), rgba(10, 16, 28, 0.98));
+      border: 1px solid rgba(255, 183, 3, 0.22);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    /* Section Headings */
+    .section { padding: 72px 6%; max-width: 1180px; margin: 0 auto; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .section-head h2 { font-size: clamp(1.85rem, 3.6vw, 2.65rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .section-head p { color: var(--muted); font-size: 1.02rem; }
+
+    /* Feature Grid */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feat-card {
+      background: linear-gradient(165deg, rgba(16, 25, 44, 0.9) 0%, rgba(9, 14, 24, 0.96) 100%);
+      border: 1px solid rgba(255, 183, 3, 0.22);
+      border-radius: 18px;
+      padding: 26px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .feat-card:hover { transform: translateY(-5px); border-color: #ffb703; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 183, 3, 0.14); }
+    .feat-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.25rem;
+      background: linear-gradient(135deg, rgba(255, 183, 3, 0.18), rgba(0, 245, 160, 0.12));
+      border: 1px solid rgba(255, 183, 3, 0.4);
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(255, 183, 3, 0.16);
+    }
+    .feat-card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
+    .feat-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+
+    /* Pricing / Free Forever Section */
+    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 920px; margin: 0 auto; }
+    .price-card {
+      background: linear-gradient(165deg, rgba(16, 25, 44, 0.92) 0%, rgba(8, 13, 24, 0.98) 100%);
+      border: 1px solid rgba(255, 183, 3, 0.25);
+      border-radius: 22px; padding: 32px; position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-card.featured {
+      border: 2px solid #ffb703;
+      background: linear-gradient(165deg, rgba(28, 24, 14, 0.96) 0%, rgba(10, 15, 26, 0.99) 100%);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 38px rgba(255, 183, 3, 0.18);
+    }
+    .ribbon {
+      position: absolute; top: 18px; right: 18px;
+      background: linear-gradient(180deg, #ffd166, #ffb703); color: #090d16; font-size: 0.72rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 6px; letter-spacing: 0.05em;
+      box-shadow: 0 4px 14px rgba(255, 183, 3, 0.4);
+    }
+    .price-val { font-size: 2.5rem; font-weight: 800; margin: 12px 0; }
+    .check-list { list-style: none; margin: 20px 0 26px; display: grid; gap: 11px; font-size: 0.92rem; color: #cbd5e1; }
+    .check-list li::before { content: "✓ "; color: var(--green); font-weight: 800; margin-right: 6px; }
+
+    /* Footer */
+    .footer { border-top: 1px solid rgba(255, 183, 3, 0.25); padding: 36px 6%; text-align: center; color: var(--muted); font-size: 0.86rem; background: rgba(4, 7, 14, 0.85); }
+
+    @media (max-width: 900px) {
+      .feat-grid { grid-template-columns: 1fr 1fr; }
+      .preview-body { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .feat-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .preview-body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <a href="#" class="logo">
+      <img src="./metexbook-logo.png" alt="MetexBook" class="logo-img">
+      <span>METEX<span class="neon-gold">BOOK</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#analytics">AI Analytics</a>
+      <a href="#access">Free Access</a>
+    </nav>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button id="pwaInstallNavBtn" onclick="triggerPwaInstall()" style="display:none; background:rgba(0,245,160,0.14); border:1px solid var(--green); color:var(--green); padding:8px 13px; border-radius:9px; font-weight:800; font-size:0.8rem; cursor:pointer;">📲 Install App</button>
+      <a href="auth.html" class="btn-outline" style="padding:9px 16px;">Sign In</a>
+      <a href="auth.html" class="btn-primary">Launch Terminal →</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <!-- Ambient Neon Bull & Bear Stage -->
+    <div style="position:relative; max-width:520px; margin:0 auto -22px; pointer-events:none; z-index:0;">
+      <img id="heroBullBearImg" src="./gold-bull-bear.png" alt="MetexBook Neon Bull & Bear" style="width:100%; height:auto; display:block; filter:drop-shadow(0 0 28px rgba(0,245,160,0.35)); opacity:0.95;">
+    </div>
+    <div class="pill-badge" style="position:relative; z-index:1;">
+      <span class="pulse-dot"></span> TRADE • TRACK • ANALYZE • GROW • 100% FREE FOREVER
+    </div>
+    <h1 style="position:relative; z-index:1;">
+      Master Every Setup.<br>
+      <span class="neon-green">Trade</span>, <span class="neon-gold">Track</span> &amp; <span class="neon-red">Grow</span> Faster.
+    </h1>
+    <p>
+      <strong>MetexBook (metexbook.com)</strong> is an institutional-grade Forex, Gold &amp; Crypto trading journal, TradingView-style Bar Replay backtester, risk-free live demo desk, and AI edge analyzer built for disciplined traders.
+    </p>
+    <div class="hero-cta">
+      <a href="auth.html" class="btn-primary" style="padding:14px 28px; font-size:1rem;">Start Journaling Free →</a>
+      <button id="pwaInstallHeroBtn" onclick="triggerPwaInstall()" class="btn-outline" style="display:none; padding:14px 24px; font-size:1rem; border-color:var(--green); color:var(--green); cursor:pointer;">📲 Install Mobile &amp; Desktop App</button>
+      <a href="#features" class="btn-outline" style="padding:14px 24px; font-size:1rem;">Explore Terminal Tools</a>
+    </div>
+
+    <!-- Live Terminal Preview Mockup -->
+    <div class="preview-shell">
+      <div class="preview-topbar">
+        <div class="dots">
+          <span style="background:#ef4444;"></span>
+          <span style="background:#f59e0b;"></span>
+          <span style="background:#10b981;"></span>
+        </div>
+        <div class="mono" style="font-size:0.78rem; color:var(--muted);">METEXBOOK.COM // LIVE ANALYTICS ENGINE</div>
+        <div class="mono" style="font-size:0.75rem; color:var(--green);">● CLOUD SYNCED</div>
+      </div>
+      <div class="preview-body">
+        <div class="mock-kpi">
+          <small>Net Account P&amp;L</small>
+          <strong class="mono neon-green">+$14,820.50</strong>
+        </div>
+        <div class="mock-kpi">
+          <small>Win Rate (30D)</small>
+          <strong class="mono">68.4%</strong>
+        </div>
+        <div class="mock-kpi">
+          <small>Profit Factor</small>
+          <strong class="mono" style="color:var(--cyan);">2.64</strong>
+        </div>
+        <div class="mock-kpi">
+          <small>Expectancy / Trade</small>
+          <strong class="mono" style="color:var(--gold);">+1.42 R</strong>
+        </div>
+        <div class="mock-chart">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:0.82rem; font-weight:700; color:#cbd5e1;">Cumulative Equity Curve (XAUUSD • NAS100 • EURUSD)</span>
+            <span class="mono" style="font-size:0.78rem; color:var(--green);">+48.2% Growth</span>
+          </div>
+          <svg viewBox="0 0 800 130" width="100%" height="110" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="eqGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00f5a0" stop-opacity="0.38"/>
+                <stop offset="100%" stop-color="#00f5a0" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,115 L70,104 L130,108 L200,88 L270,92 L340,68 L410,72 L490,46 L560,50 L640,26 L720,30 L800,8 L800,130 L0,130 Z" fill="url(#eqGrad)"/>
+            <polyline fill="none" stroke="#00f5a0" stroke-width="3.2" stroke-linecap="round" points="0,115 70,104 130,108 200,88 270,92 340,68 410,72 490,46 560,50 640,26 720,30 800,8"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Features Grid -->
+  <section id="features" class="section">
+    <div class="section-head">
+      <h2>Everything You Need in One Pro Terminal</h2>
+      <p>Built specifically for price-action, ICT/SMC, and intraday traders who treat trading like an institutional business.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">↺</div>
+        <h3>Free Bar Replay Backtester</h3>
+        <p>Replay historical XAUUSD, EURUSD, NAS100 &amp; BTCUSD candles bar-by-bar with instant SL/TP execution, floating P&amp;L, and session equity tracking.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📸</div>
+        <h3>Ctrl+V Chart Screenshot Paste</h3>
+        <p>Copy any TradingView chart and press <strong>Ctrl+V</strong> directly into your trade log—auto-compressed for instant cloud syncing across devices.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>Prop Firm Drawdown Guard</h3>
+        <p>Track FTMO, FundingPips &amp; The5ers rules automatically with live 30% consistency score monitoring and daily drawdown buffers.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <h3>$1M Risk-Free Demo Desk</h3>
+        <p>Practice live market execution on real-time Gold, Forex, and Crypto price feeds before risking real capital.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🤖</div>
+        <h3>AI Edge &amp; Leak Coach</h3>
+        <p>Spot revenge trading, over-leveraging, and session-specific win-rate drops with automated AI performance audits.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📅</div>
+        <h3>Daily P&amp;L Calendar Heatmap</h3>
+        <p>Visualize green and red trading days at a glance with instant click-to-inspect trade breakdowns and R-multiple stats.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🚨</div>
+        <h3>Red-Folder News Alerts</h3>
+        <p>Live economic calendar with automated 15-minute background push alerts before high-impact CPI, NFP, and FOMC releases.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏆</div>
+        <h3>Weekly Trader Battle Arena</h3>
+        <p>Level up from Level 0 Cadet to Institutional Titan, unlock XP perks, and export verified PNG P&amp;L flex cards.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🧮</div>
+        <h3>Smart Position Size Calculator</h3>
+        <p>Calculate exact lot sizes in seconds based on your account balance, stop-loss pips, and fixed percentage risk.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Analytics Banner -->
+  <section id="analytics" class="section" style="padding-top:18px;">
+    <div style="background:linear-gradient(135deg, rgba(16,25,44,0.96), rgba(8,13,24,0.99)); border:1.5px solid rgba(0,245,160,0.38); border-radius:24px; padding:38px 32px; display:grid; grid-template-columns:1.2fr 0.8fr; gap:28px; align-items:center;">
+      <div>
+        <span class="mono" style="color:var(--green); font-size:0.78rem; font-weight:800; letter-spacing:0.12em;">● INSTITUTIONAL EDGE DIAGNOSTICS</span>
+        <h2 style="font-size:1.95rem; font-weight:800; margin:10px 0 12px;">Turn Raw Trade Logs Into Measurable Alpha</h2>
+        <p style="color:var(--muted); font-size:0.96rem; margin-bottom:20px;">
+          Stop guessing why your equity curve stalls. MetexBook breaks down your performance by <strong>London vs. New York session</strong>, <strong>setup tag</strong>, <strong>holding duration</strong>, and <strong>emotional discipline score</strong>.
+        </p>
+        <a href="auth.html" class="btn-primary">Open Your Free Journal →</a>
+      </div>
+      <div style="background:rgba(4,8,15,0.9); border:1px solid rgba(255,183,3,0.28); border-radius:18px; padding:20px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.82rem;">
+          <span style="color:var(--muted);">Best Session</span>
+          <strong class="mono neon-green">NY Open (+74.2% Win)</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.82rem;">
+          <span style="color:var(--muted);">Top Pair</span>
+          <strong class="mono neon-gold">XAUUSD (+2.85 R Avg)</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.82rem;">
+          <span style="color:var(--muted);">Prop Consistency</span>
+          <strong class="mono" style="color:var(--cyan);">18.4% (Passed &lt;30%)</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
+          <span style="color:var(--muted);">Discipline Score</span>
+          <strong class="mono neon-green">94 / 100 A+</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Access Section -->
+  <section id="access" class="section">
+    <div class="section-head">
+      <h2>100% Free Forever. Zero Paywalls.</h2>
+      <p>Every tool on MetexBook is unlocked from day one with optional community support to keep servers fast.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card featured">
+        <span class="ribbon">FULL ACCESS</span>
+        <h3 style="font-size:1.3rem; font-weight:800;">MetexBook Pro Terminal</h3>
+        <div class="price-val mono neon-green">$0 <span style="font-size:0.9rem; color:var(--muted); font-weight:600;">/ forever</span></div>
+        <p style="color:var(--muted); font-size:0.9rem;">Complete access to journaling, Bar Replay backtesting, live demo trading, and AI analytics.</p>
+        <ul class="check-list">
+          <li>Unlimited Trade Logs &amp; Chart Screenshot Uploads</li>
+          <li>Free TradingView-Style Bar Replay Simulator</li>
+          <li>$1,000,000 Live Market Demo Trading Account</li>
+          <li>Prop Firm Consistency &amp; Drawdown Guard</li>
+          <li>Cloud Sync Across Web, Android App &amp; Desktop</li>
+        </ul>
+        <a href="auth.html" class="btn-primary" style="width:100%; justify-content:center; padding:13px;">Create Free Account →</a>
+      </div>
+
+      <div class="price-card">
+        <h3 style="font-size:1.3rem; font-weight:800;">Mobile &amp; Desktop App</h3>
+        <div class="price-val mono neon-gold">PWA + APK</div>
+        <p style="color:var(--muted); font-size:0.9rem;">Install MetexBook directly to your phone or PC for instant full-screen access and background news alerts.</p>
+        <ul class="check-list">
+          <li>Full-Screen Native App Experience (No Browser Bar)</li>
+          <li>Offline Trade Log &amp; Journal Access</li>
+          <li>Background Red-Folder News Push Notifications</li>
+          <li>Instant Google, Mobile SMS &amp; Email OTP Login</li>
+          <li>Verified Shareable PNG P&amp;L &amp; Battle Cards</li>
+        </ul>
+        <a href="auth.html" class="btn-outline" style="width:100%; display:inline-flex; justify-content:center; padding:13px;">Launch Web &amp; App Terminal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div style="display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:10px;">
+      <img src="./metexbook-logo.png" alt="MetexBook" style="width:28px; height:28px; border-radius:7px; border:1px solid #ffb703;">
+      <strong style="color:#fff; font-size:1rem;">METEX<span class="neon-gold">BOOK</span></strong>
+    </div>
+    <p style="margin-bottom:10px;">Trade • Track • Analyze • Grow — <strong>metexbook.com</strong></p>
+    <p style="font-size:0.78rem; max-width:680px; margin:0 auto 14px; color:#64748b;">
+      Risk Disclaimer: MetexBook is an educational trading journal, backtesting, and market simulation platform. It does not provide financial advice or execute real-money brokerage orders.
+    </p>
+    <div style="display:flex; justify-content:center; gap:18px; font-size:0.82rem;">
+      <a href="privacy.html" style="color:var(--green); text-decoration:none;">Privacy Policy</a>
+      <a href="auth.html" style="color:var(--muted); text-decoration:none;">Sign In</a>
+      <a href="mailto:pipetoprofit@gmail.com" style="color:var(--muted); text-decoration:none;">Support</a>
+    </div>
+  </footer>
+
+  <script>
+    var deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      var navBtn = document.getElementById('pwaInstallNavBtn');
+      var heroBtn = document.getElementById('pwaInstallHeroBtn');
+      if (navBtn) navBtn.style.display = 'inline-flex';
+      if (heroBtn) heroBtn.style.display = 'inline-flex';
+    });
+
+    function triggerPwaInstall() {
+      if (!deferredPrompt) {
+        window.location.href = './auth.html';
+        return;
+      }
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function() {
+        deferredPrompt = null;
+      });
+    }
+
+    (function makeHeroBullBearTransparent() {
+      var img = document.getElementById('heroBullBearImg');
+      if (!img) return;
+      function stripBlackBg() {
+        try {
+          if (!img.naturalWidth || img.dataset.cleaned === '1') return;
+          var c = document.createElement('canvas');
+          c.width = img.naturalWidth;
+          c.height = img.naturalHeight;
+          var ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          var id = ctx.getImageData(0, 0, c.width, c.height);
+          var d = id.data;
+          for (var i = 0; i < d.length; i += 4) {
+            var maxC = Math.max(d[i], d[i + 1], d[i + 2]);
+            if (maxC < 18) {
+              d[i + 3] = 0;
+            } else if (maxC < 42) {
+              d[i + 3] = Math.round(((maxC - 18) / 24) * d[i + 3]);
+            }
+          }
+          ctx.putImageData(id, 0, 0);
+          img.dataset.cleaned = '1';
+          img.src = c.toDataURL('image/png');
+        } catch (e) {}
+      }
+      if (img.complete) stripBlackBg();
+      else img.addEventListener('load', stripBlackBg);
+    })();
+  </script>
+</body>
+</html>
