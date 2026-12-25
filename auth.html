@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function() {
+      var existing = sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session');
+      if (existing && (existing.indexOf('@') !== -1 || existing.indexOf('phone') !== -1)) {
+        window.location.replace('./dashboard.html');
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Sign In — MetexBook</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#00f5a0">
+  <script>
+    (function() {
+      var s = document.createElement('script');
+      s.src = 'https://' + 'cdn.jsdelivr' + '.net/npm/@supabase/supabase-js@2';
+      document.head.appendChild(s);
+    })();
+  </script>
+  <script>
+    (function() {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://' + 'fonts.googleapis' + '.com/css2?family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap';
+      document.head.appendChild(l);
+    })();
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+  <style>
+    :root { --bg: #05080f; --border: rgba(255, 183, 3, 0.28); --text: #f8fafc; --muted: #94a3b8; --green: #00f5a0; --cyan: #00d9f5; --red: #ff2e63; --gold: #ffb703; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 22% 18%, rgba(0, 245, 160, 0.2), transparent 48%),
+        radial-gradient(circle at 80% 82%, rgba(255, 183, 3, 0.18), transparent 52%),
+        linear-gradient(rgba(255, 183, 3, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 160, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, select { -webkit-user-select: text; user-select: text; }
+    @media (max-width: 880px) { body { grid-template-columns: 1fr; } .right-box { display: none !important; } }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .left-box { padding: 28px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .logo { font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .logo-img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1.5px solid #ffb703; box-shadow: 0 0 18px rgba(0, 245, 160, 0.35); }
+    .badge { background: linear-gradient(135deg, #00f5a0 0%, #38bdf8 100%); color: #02120c; padding: 3px 7px; border-radius: 6px; font-weight: 900; font-size: 0.72rem; box-shadow: 0 0 16px rgba(0, 245, 160, 0.45); }
+    .form-wrap {
+      max-width: 455px; width: 100%; margin: auto;
+      background: linear-gradient(165deg, rgba(16, 25, 44, 0.95) 0%, rgba(8, 13, 24, 0.99) 100%);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255, 183, 3, 0.45);
+      border-radius: 24px; padding: 28px 26px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85), 0 0 35px rgba(255, 183, 3, 0.14);
+      position: relative; overflow: hidden;
+    }
+    .form-wrap::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #ffb703, #00f5a0, #00d9f5);
+    }
+    .google-btn {
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      background: #ffffff; color: #0f172a; border: none;
+      font-weight: 800; font-size: 0.92rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .google-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255, 255, 255, 0.2); }
+    .divider {
+      display: flex; align-items: center; gap: 10px; margin: 16px 0;
+      color: var(--muted); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+    }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,0.12); }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px;
+      background: rgba(4, 8, 14, 0.9); border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px; border-radius: 12px; margin-bottom: 18px;
+    }
+    .auth-tab {
+      background: transparent; border: none; color: var(--muted);
+      padding: 8px 4px; border-radius: 9px; font-weight: 700; font-size: 0.76rem; cursor: pointer; transition: all 0.2s;
+    }
+    .auth-tab.active {
+      background: linear-gradient(135deg, rgba(0, 245, 160, 0.22), rgba(255, 183, 3, 0.18));
+      color: var(--green); border: 1px solid rgba(0, 245, 160, 0.4);
+    }
+    .form-wrap h2 { font-size: 1.38rem; font-weight: 800; margin: 0 0 6px; }
+    label { font-size: 0.8rem; font-weight: 700; color: #cbd5e1; display: block; }
+    input, select {
+      width: 100%; background: rgba(4, 8, 14, 0.95); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff; padding: 12px 14px; border-radius: 12px; margin: 6px 0 14px; font-size: 0.94rem;
+      font-family: inherit; transition: all 0.2s ease;
+    }
+    input:focus, select:focus { outline: none; border-color: #00f5a0; box-shadow: 0 0 0 3px rgba(0, 245, 160, 0.18); }
+    .phone-row { display: grid; grid-template-columns: 108px 1fr; gap: 8px; }
+    .btn {
+      width: 100%; padding: 13px; border-radius: 12px;
+      background: linear-gradient(180deg, #ffd166 0%, #ffb703 55%, #f59e0b 100%);
+      color: #090d16; border: 1px solid #fffbeb; font-weight: 800; cursor: pointer; font-size: 0.94rem;
+      box-shadow: 0 8px 28px rgba(255, 183, 3, 0.42);
+      transition: all 0.2s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255, 183, 3, 0.6); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-link {
+      background: transparent; border: none; color: var(--cyan); font-weight: 700;
+      font-size: 0.8rem; cursor: pointer; padding: 6px 0; text-decoration: underline;
+    }
+    .msg { padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 14px; display: none; line-height: 1.45; }
+    .msg.err { display: block; background: rgba(255, 46, 99, 0.15); border: 1px solid var(--red); color: #fda4af; }
+    .msg.ok { display: block; background: rgba(0, 245, 160, 0.15); border: 1px solid var(--green); color: #6ee7b7; }
+    .step { display: none; }
+    .step.active { display: block; }
+    .right-box {
+      margin: 24px; border-radius: 26px; padding: 44px;
+      background:
+        radial-gradient(circle at 82% 15%, rgba(255, 183, 3, 0.24), transparent 55%),
+        radial-gradient(circle at 18% 85%, rgba(0, 245, 160, 0.18), transparent 55%),
+        linear-gradient(160deg, #10192c 0%, #060a14 100%);
+      border: 1.5px solid rgba(255, 183, 3, 0.4);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .right-box h1 { font-size: 2.3rem; font-weight: 800; line-height: 1.15; margin: 12px 0; }
+    .perk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .perk-card { background: rgba(5, 9, 14, 0.78); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px; padding: 14px; }
+    .perk-card strong { display: block; font-size: 0.9rem; color: var(--green); margin-bottom: 3px; }
+    .perk-card span { font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <!-- MetexBook Branded Splash Screen (App Mode Only) -->
+  <div id="p2pCandleSplash" style="display:none;">
+    <img src="./metexbook-logo.png" alt="MetexBook" class="mtx-splash-logo">
+    <div class="p2p-splash-title show">METEX<span style="color:#ffb703;">BOOK</span></div>
+    <div class="p2p-splash-sub show">TRADE • TRACK • ANALYZE • GROW</div>
+  </div>
+  <style>
+    @media (display-mode: standalone) {
+      #p2pCandleSplash {
+        position: fixed; inset: 0; background: radial-gradient(circle at 50% 44%, #0d2147 0%, #05080f 85%);
+        z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        overflow: hidden; transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+      #p2pCandleSplash.hide { opacity: 0; transform: scale(1.06); pointer-events: none; }
+      .mtx-splash-logo { width: 170px; height: 170px; border-radius: 28px; box-shadow: 0 0 42px rgba(0, 245, 160, 0.45); margin-bottom: 14px; }
+      .p2p-splash-title { margin-top: 6px; font-size: 1.5rem; font-weight: 900; letter-spacing: 0.14em; color: #f2fbf7; }
+      .p2p-splash-sub { margin-top: 6px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.22em; color: #00f5a0; }
+    }
+  </style>
+  <script>
+    (function() {
+      var splash = document.getElementById('p2pCandleSplash');
+      var isApp = window.matchMedia('(display-mode: standalone)').matches;
+      if (!isApp || !splash || sessionStorage.getItem('p2p_splash_played') === '1') {
+        if (splash) splash.remove();
+        return;
+      }
+      sessionStorage.setItem('p2p_splash_played', '1');
+      splash.style.display = 'flex';
+      setTimeout(function() {
+        if (document.getElementById('p2pCandleSplash')) {
+          splash.classList.add('hide');
+          setTimeout(function() { if (splash.parentNode) splash.remove(); }, 560);
+        }
+      }, 2100);
+    })();
+  </script>
+
+  <div class="left-box">
+METEXBOOK
+METX
+🛡️ PLAYER SPAWN: LEVEL 0 CADET
+Hit $100 Profit to reach Level 1 & unlock Perk Cards
+
++100 XP
+Continue with Google
+OR SIGN IN WITH
+📱 Mobile SMS
+✉️ Email OTP
+🔑 Password
+Mobile Number Sign In
+Enter your mobile number. Your phone will automatically fetch & verify the SMS code.
+Mobile Number
+🇦🇪 +971
+🇮🇳 +91
+🇸🇦 +966
+🇶🇦 +974
+🇬🇧 +44
+🇺🇸 +1
+
+
+
+Send Auto-Verify SMS OTP →
+Email OTP Sign In
+Paste your 6-digit email code—it will verify automatically and open your dashboard.
+Email address
+Send Email OTP →
+Welcome Back, Trader
+Sign in directly with your registered email and password.
+Email address
+Password
+Sign In to MetexBook →
+Auto-Verifying Code
+Sent to .
+Verify & Continue →
+
+← Change Number / Email
+Resend Code
+
+Complete Your Profile
+Set your trader handle to launch your free cloud terminal.
+Trader Name
+Email Address (for cloud sync)
+Create Password (Optional)
+Launch MetexBook Terminal →
+🔒 Cloud Encrypted Sync
+$0.00 / Forever Free
+
+← Back to MetexBook Home
+Trade • Track • Analyze • Grow.
+Welcome to MetexBook—your institutional trading journal, TradingView-style Bar Replay backtester, $1M demo desk, and AI performance coach.
+↺ Free Bar ReplayTest historical XAUUSD & Forex candles bar-by-bar.
+📸 Ctrl+V Chart PasteInstant screenshot & voice-to-text trade journaling.
+🛡️ Prop Firm GuardLive 30% consistency rule & drawdown buffer tracking.
+🤖 AI Trade CoachDetect emotional leaks and optimize your R:R edge.
+
+var EMAILJS_PUBLIC_KEY = "ovm_wHPnH-QlyxZfN";
+var EMAILJS_SERVICE_ID = "service_jhrexhn";
+var EMAILJS_TEMPLATE_ID = "template_nvk725d";
+var SB_URL = "https://" + "dpmducnzghdcpmaakvqg.supabase.co";
+var SB_KEY = "sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB";
+var sbClient = null;
+function getSbClient() {
+if (sbClient) return sbClient;
+var lockedOut = window.location.search.indexOf('logout=1') !== -1 ||
+sessionStorage.getItem('p2p_just_logged_out') === '1' ||
+localStorage.getItem('p2p_logged_out_lock') === '1';
+if (window.supabase && typeof window.supabase.createClient === "function") {
+sbClient = window.supabase.createClient(SB_URL, SB_KEY, {
+auth: {
+persistSession: !lockedOut,
+autoRefreshToken: !lockedOut,
+detectSessionInUrl: !lockedOut
+}
+});
+}
+return sbClient;
+}
+var generatedEmailOtp = "";
+var activeChannel = "phone";
+var activeEmail = "";
+var activePhone = "";
+var isVerifyingNow = false;
+var webOtpAbortCtrl = null;
+function clearLogoutLock() {
+try {
+sessionStorage.removeItem('p2p_just_logged_out');
+localStorage.removeItem('p2p_logged_out_lock');
+} catch (e) {}
+}
+function showStatus(text, type) {
+var box = document.getElementById('statusBox');
+if (!box) return;
+box.textContent = text;
+box.className = 'msg ' + type;
+}
+function setAuthMode(mode) {
+var box = document.getElementById('statusBox');
+if (box) box.className = 'msg';
+document.getElementById('tabPhoneMode').className = mode === 'phone' ? 'auth-tab active' : 'auth-tab';
+document.getElementById('tabOtpMode').className = mode === 'otp' ? 'auth-tab active' : 'auth-tab';
+document.getElementById('tabPassMode').className = mode === 'pass' ? 'auth-tab active' : 'auth-tab';
+if (mode === 'phone') switchStep('stepPhone');
+else if (mode === 'otp') switchStep('stepEmail');
+else switchStep('stepPasswordLogin');
+}
+function switchStep(id) {
+document.querySelectorAll('.step').forEach(function(s) { s.classList.remove('active'); });
+var activeStep = document.getElementById(id);
+if (!activeStep) return;
+activeStep.classList.add('active');
+var firstInput = activeStep.querySelector('input');
+if (firstInput) setTimeout(function() { firstInput.focus(); }, 40);
+if (id !== 'stepOtp' && webOtpAbortCtrl) {
+webOtpAbortCtrl.abort();
+webOtpAbortCtrl = null;
+}
+}
+function goBackFromOtp() {
+switchStep(activeChannel === 'phone' ? 'stepPhone' : 'stepEmail');
+}
+function resendActiveOtp() {
+if (activeChannel === 'phone') sendSmsOtpNow();
+else sendEmailOtpNow();
+}
+function saveSessionAndGo(userObj) {
+clearLogoutLock();
+var payload = JSON.stringify({
+email: userObj.email || "",
+phone: userObj.phone || "",
+name: userObj.name || "Trader",
+avatar: userObj.avatar_url || userObj.avatar || "",
+createdAt: userObj.created_at || userObj.createdAt || new Date().toISOString()
+});
+sessionStorage.setItem('p2p_fx_session', payload);
+try { localStorage.setItem('p2p_fx_session', payload); } catch (e) {}
+window.location.replace("./dashboard.html");
+}
+async function signInWithGoogle() {
+clearLogoutLock();
+var btn = document.getElementById('googleSignInBtn');
+var client = getSbClient();
+if (!client) {
+showStatus("Google SDK loading... wait 1 second and tap again.", "err");
+return;
+}
+btn.disabled = true;
+showStatus("Redirecting to Google Sign-In...", "ok");
+try {
+var redirectTo = window.location.origin + window.location.pathname;
+var res = await client.auth.signInWithOAuth({
+provider: 'google',
+options: { redirectTo: redirectTo, queryParams: { prompt: 'select_account' } }
+});
+if (res.error) throw res.error;
+} catch (err) {
+btn.disabled = false;
+showStatus("Google Sign-In error: " + err.message, "err");
+}
+}
+async function syncGoogleOAuthSession(session) {
+if (!session || !session.user) return;
+if (localStorage.getItem('p2p_logged_out_lock') === '1') return;
+var gUser = session.user;
+var email = (gUser.email || "").trim().toLowerCase();
+if (!email) return;
+var meta = gUser.user_metadata || {};
+var fullName = meta.full_name || meta.name || email.split('@').at(0) || "Trader";
+var avatarUrl = meta.avatar_url || meta.picture || "";
+showStatus("Google account verified! Opening your MetexBook terminal...", "ok");
+try {
+var res = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=email,name,avatar_url,created_at", {
+headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
+});
+var rows = res.ok ? await res.json() : new Array();
+var firstRow = Array.isArray(rows) ? rows.at(0) : null;
+if (firstRow) {
+saveSessionAndGo({
+email: firstRow.email,
+name: firstRow.name || fullName,
+avatar_url: firstRow.avatar_url || avatarUrl,
+created_at: firstRow.created_at
+});
+} else {
+var newProfile = {
+email: email,
+name: fullName,
+avatar_url: avatarUrl,
+password: "google_oauth_user",
+created_at: new Date().toISOString()
+};
+await fetch(SB_URL + "/rest/v1/users?on_conflict=email", {
+method: "POST",
+headers: {
+"apikey": SB_KEY,
+"Authorization": "Bearer " + SB_KEY,
+"Content-Type": "application/json",
+"Prefer": "resolution=merge-duplicates"
+},
+body: JSON.stringify(newProfile)
+});
+saveSessionAndGo(newProfile);
+}
+} catch (e) {
+saveSessionAndGo({ email: email, name: fullName, avatar_url: avatarUrl });
+}
+}
+(function waitForSupabaseAndListen() {
+var isLogout = window.location.search.indexOf('logout=1') !== -1 ||
+sessionStorage.getItem('p2p_just_logged_out') === '1' ||
+localStorage.getItem('p2p_logged_out_lock') === '1';
+if (isLogout) {
+try {
+localStorage.setItem('p2p_logged_out_lock', '1');
+sessionStorage.removeItem('p2p_fx_session');
+localStorage.removeItem('p2p_fx_session');
+Object.keys(localStorage).forEach(function(k) {
+if (k.indexOf('sb-') === 0 || k.indexOf('supabase') !== -1) {
+localStorage.removeItem(k);
+}
+});
+} catch (e) {}
+}
+var client = getSbClient();
+if (!client) {
+setTimeout(waitForSupabaseAndListen, 200);
+return;
+}
+if (isLogout) {
+client.auth.signOut({ scope: 'local' }).catch(function() {});
+try { window.history.replaceState({}, document.title, window.location.pathname); } catch (e) {}
+return;
+}
+var hasOAuthCallback = window.location.hash.indexOf('access_token=') !== -1 ||
+window.location.search.indexOf('code=') !== -1;
+client.auth.onAuthStateChange(function(event, session) {
+if (localStorage.getItem('p2p_logged_out_lock') === '1') return;
+if (event === 'SIGNED_IN' && hasOAuthCallback && session && session.user && session.user.email) {
+syncGoogleOAuthSession(session);
+}
+});
+})();
+function startWebOtpAutoReader() {
+if (!('OTPCredential' in window) || !navigator.credentials) return;
+if (webOtpAbortCtrl) webOtpAbortCtrl.abort();
+webOtpAbortCtrl = new AbortController();
+navigator.credentials.get({
+otp: { transport: new Array('sms') },
+signal: webOtpAbortCtrl.signal
+}).then(function(otpObj) {
+if (otpObj && otpObj.code) {
+var digits = String(otpObj.code).replace(/\D/g, '').slice(0, 6);
+var inp = document.getElementById('otpInput');
+if (inp && digits.length === 6) {
+inp.value = digits;
+showStatus("SMS code fetched automatically! Verifying...", "ok");
+verifyOtpNow();
+}
+}
+}).catch(function() {});
+}
+async function sendSmsOtpNow() {
+clearLogoutLock();
+var cc = document.getElementById('countryCode').value;
+var rawNum = document.getElementById('userPhone').value.replace(/\D/g, '');
+if (rawNum.length < 7) {
+showStatus("Please enter a valid mobile number.", "err");
+return;
+}
+var client = getSbClient();
+if (!client) {
+showStatus("SMS service loading... wait 1 second and try again.", "err");
+return;
+}
+activeChannel = "phone";
+activePhone = cc + rawNum;
+var btn = document.getElementById('sendSmsBtn');
+btn.disabled = true;
+btn.textContent = "Sending SMS OTP...";
+try {
+var res = await client.auth.signInWithOtp({ phone: activePhone });
+if (res.error) throw res.error;
+document.getElementById('displayTarget').textContent = activePhone;
+document.getElementById('autoListenHint').textContent = "Auto-reading incoming SMS...";
+document.getElementById('otpInput').value = "";
+showStatus("SMS code sent to " + activePhone + ". Waiting for automatic SMS fetch...", "ok");
+switchStep('stepOtp');
+startWebOtpAutoReader();
+} catch (err) {
+showStatus("SMS Error: " + err.message, "err");
+} finally {
+btn.disabled = false;
+btn.textContent = "Send Auto-Verify SMS OTP →";
+}
+}
+async function sendEmailOtpNow() {
+clearLogoutLock();
+var inp = document.getElementById('userEmail').value.trim().toLowerCase();
+if (inp) activeEmail = inp;
+if (!activeEmail || activeEmail.indexOf('@') === -1) {
+showStatus("Please enter a valid email address.", "err");
+return;
+}
+activeChannel = "email";
+var btn = document.getElementById('sendOtpBtn');
+generatedEmailOtp = Math.floor(100000 + Math.random() * 900000).toString();
+var dt = new Date(Date.now() + 15 * 60000);
+var hh = String(dt.getHours()).padStart(2, '0');
+var mm = String(dt.getMinutes()).padStart(2, '0');
+var expiryTime = hh + ":" + mm;
+btn.disabled = true;
+btn.textContent = "Sending Email OTP...";
+try {
+var apiUrl = ["https://", "api.", "emailjs.com", "/api/v1.0/email/send"].join("");
+var res = await fetch(apiUrl, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+service_id: EMAILJS_SERVICE_ID,
+template_id: EMAILJS_TEMPLATE_ID,
+user_id: EMAILJS_PUBLIC_KEY,
+template_params: { email: activeEmail, otp_code: generatedEmailOtp, time: expiryTime }
+})
+});
+if (!res.ok) throw new Error(await res.text());
+document.getElementById('displayTarget').textContent = activeEmail;
+document.getElementById('autoListenHint').textContent = "Paste code to auto-verify...";
+document.getElementById('otpInput').value = "";
+showStatus("OTP sent to " + activeEmail + "! Paste the 6-digit code to auto-continue.", "ok");
+switchStep('stepOtp');
+} catch (err) {
+showStatus("Error: " + err.message, "err");
+} finally {
+btn.disabled = false;
+btn.textContent = "Send Email OTP →";
+}
+}
+function handleOtpAutoPaste(e, inp) {
+var pasted = (e.clipboardData || window.clipboardData).getData('text') || "";
+var digits = pasted.replace(/\D/g, '').slice(0, 6);
+if (digits.length === 6) {
+e.preventDefault();
+inp.value = digits;
+verifyOtpNow();
+}
+}
+function handleOtpAutoInput(inp) {
+var clean = inp.value.replace(/\D/g, '').slice(0, 6);
+if (inp.value !== clean) inp.value = clean;
+if (clean.length === 6 && !isVerifyingNow) {
+verifyOtpNow();
+}
+}
+async function verifyOtpNow() {
+if (isVerifyingNow) return;
+var code = document.getElementById('otpInput').value.replace(/\D/g, '').trim();
+if (code.length !== 6) {
+showStatus("Please enter the full 6-digit code.", "err");
+return;
+}
+isVerifyingNow = true;
+var btn = document.getElementById('verifyOtpBtn');
+btn.disabled = true;
+btn.textContent = "Verifying...";
+try {
+if (activeChannel === "phone") {
+var client = getSbClient();
+if (!client) throw new Error("SMS service unavailable. Refresh and try again.");
+var vRes = await client.auth.verifyOtp({
+phone: activePhone,
+token: code,
+type: 'sms'
+});
+if (vRes.error) throw vRes.error;
+var res = await fetch(SB_URL + "/rest/v1/users?phone=eq." + encodeURIComponent(activePhone) + "&select=email,name,phone,avatar_url,created_at", {
+headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
+});
+var rows = res.ok ? await res.json() : new Array();
+var phoneUser = Array.isArray(rows) ? rows.at(0) : null;
+if (phoneUser) {
+showStatus("Mobile verified! Launching MetexBook...", "ok");
+saveSessionAndGo(phoneUser);
+} else {
+showStatus("Mobile verified! Enter your trader name to finish setup.", "ok");
+document.getElementById('emailOptionalLabel').style.display = 'block';
+document.getElementById('traderEmailLink').style.display = 'block';
+switchStep('stepCreds');
+}
+} else {
+if (code !== generatedEmailOtp) {
+throw new Error("Invalid OTP code. Please check your email and try again.");
+}
+var eRes = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(activeEmail) + "&select=email,name,avatar_url,created_at", {
+headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
+});
+var eRows = eRes.ok ? await eRes.json() : new Array();
+var emailUser = Array.isArray(eRows) ? eRows.at(0) : null;
+if (emailUser) {
+showStatus("Welcome back! Loading MetexBook...", "ok");
+saveSessionAndGo(emailUser);
+} else {
+showStatus("Email verified! Create your trader profile below.", "ok");
+document.getElementById('emailOptionalLabel').style.display = 'none';
+document.getElementById('traderEmailLink').style.display = 'none';
+switchStep('stepCreds');
+}
+}
+} catch (err) {
+showStatus(err.message, "err");
+} finally {
+isVerifyingNow = false;
+btn.disabled = false;
+btn.textContent = "Verify & Continue →";
+}
+}
+async function saveCredsNow() {
+var name = document.getElementById('traderName').value.trim();
+var linkedEmail = document.getElementById('traderEmailLink').value.trim().toLowerCase();
+var password = document.getElementById('traderPass').value;
+if (!name) {
+showStatus("Please enter your Trader Name.", "err");
+return;
+}
+var finalEmail = activeChannel === "email"
+? activeEmail
+: (linkedEmail && linkedEmail.indexOf('@') !== -1 ? linkedEmail : activePhone.replace('+', '') + "@metexbook.com");
+var btn = document.getElementById('saveCredsBtn');
+btn.disabled = true;
+btn.textContent = "Launching MetexBook...";
+var newUser = {
+email: finalEmail,
+phone: activePhone || null,
+name: name,
+password: password || "otp_verified_user",
+created_at: new Date().toISOString()
+};
+try {
+var res = await fetch(SB_URL + "/rest/v1/users?on_conflict=email", {
+method: "POST",
+headers: {
+"apikey": SB_KEY,
+"Authorization": "Bearer " + SB_KEY,
+"Content-Type": "application/json",
+"Prefer": "resolution=merge-duplicates"
+},
+body: JSON.stringify(newUser)
+});
+if (!res.ok) throw new Error(await res.text());
+saveSessionAndGo(newUser);
+} catch (err) {
+showStatus("Could not save account: " + err.message, "err");
+} finally {
+btn.disabled = false;
+btn.textContent = "Launch MetexBook Terminal →";
+}
+}
+async function loginWithPassword() {
+clearLogoutLock();
+var email = document.getElementById('loginEmail').value.trim().toLowerCase();
+var pass = document.getElementById('loginPass').value;
+if (!email || email.indexOf('@') === -1 || !pass) {
+showStatus("Enter your registered email and password.", "err");
+return;
+}
+var btn = document.getElementById('passLoginBtn');
+btn.disabled = true;
+btn.textContent = "Signing in...";
+try {
+var res = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=email,name,password,avatar_url,created_at", {
+headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
+});
+if (!res.ok) throw new Error(await res.text());
+var rows = await res.json();
+var foundUser = Array.isArray(rows) ? rows.at(0) : null;
+if (!foundUser) {
+showStatus("Account not found. Sign in via Google, Mobile SMS, or Email OTP.", "err");
+return;
+}
+if (foundUser.password !== pass) {
+showStatus("Incorrect password. Try again or use OTP / Google login.", "err");
+return;
+}
+showStatus("Welcome back! Opening MetexBook...", "ok");
+saveSessionAndGo(foundUser);
+} catch (err) {
+showStatus("Login error: " + err.message, "err");
+} finally {
+btn.disabled = false;
+btn.textContent = "Sign In to MetexBook →";
+}
+}
+document.addEventListener('keydown', function(e) {
+if (e.key !== 'Enter') return;
+if (document.getElementById('stepPhone').classList.contains('active')) { e.preventDefault(); sendSmsOtpNow(); }
+else if (document.getElementById('stepEmail').classList.contains('active')) { e.preventDefault(); sendEmailOtpNow(); }
+else if (document.getElementById('stepPasswordLogin').classList.contains('active')) { e.preventDefault(); loginWithPassword(); }
+else if (document.getElementById('stepOtp').classList.contains('active')) { e.preventDefault(); verifyOtpNow(); }
+else if (document.getElementById('stepCreds').classList.contains('active')) { e.preventDefault(); saveCredsNow(); }
+});
+</script>
+</body>
+</html>
