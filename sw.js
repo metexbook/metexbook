@@ -1,0 +1,87 @@
+const CACHE_NAME = 'metexbook-v1';
+const CORE_ASSETS = [
+  '/',
+  '/index.html',
+  '/auth.html',
+  '/dashboard.html',
+  '/manifest.json',
+  '/metexbook-logo.png',
+  '/gold-bull-bear.png',
+  '/icon-192.png',
+  '/icon-512.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    fetch(event.request)
+      .then((res) => {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        return res;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});
+
+// Background Periodic Sync: Check Red-Folder News when app is in background
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === 'p2p-refresh-rates') {
+    event.waitUntil(checkBackgroundNewsAlert());
+  }
+});
+
+async function checkBackgroundNewsAlert() {
+  try {
+    const res = await fetch('https://faireconomy.media');
+    if (!res.ok) return;
+    const events = await res.json();
+    const nowMs = Date.now();
+    for (const ev of events) {
+      if ((ev.impact || '').toUpperCase() !== 'HIGH' || !ev.date) continue;
+      const diffMins = Math.round((new Date(ev.date).getTime() - nowMs) / 60000);
+      if (diffMins > 0 && diffMins <= 15) {
+        await self.registration.showNotification('🚨 MetexBook News Alert in ' + diffMins + 'm', {
+          body: ev.country + ' • ' + ev.title + ' — High volatility ahead.',
+          icon: '/icon-192.png',
+          badge: '/icon-192.png',
+          vibrate:,
+          tag: 'metexbook-bg-news-' + ev.title,
+          data: { url: '/dashboard.html' }
+        });
+        break;
+      }
+    }
+  } catch (e) {}
+}
+
+// Tap Notification -> Open or Focus MetexBook App
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || '/dashboard.html';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if (client.url.includes('dashboard.html') && 'focus' in client) {
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
+    })
+  );
+});
