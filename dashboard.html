@@ -3237,7 +3237,7 @@ if (!demoTickTimer) demoTickTimer = setInterval(tickDemoMarket, 1000);
 
     var urlParamsInit = new URLSearchParams(window.location.search);
 var isPublicView = !!urlParamsInit.get('trader');
-var rawSess = sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session');
+var rawSess = sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session');
 if (!rawSess && !isPublicView) {
   window.location.replace('auth.html');
 }
@@ -3260,10 +3260,10 @@ if (!rawSess && !isPublicView) {
 
       function logout() {
       sessionStorage.setItem('METEX_just_logged_out', '1');
-      sessionStorage.removeItem('METEX_fx_session');
+      sessionStorage.removeItem('metx_session');
       try {
         localStorage.setItem('METEX_logged_out_lock', '1');
-        localStorage.removeItem('METEX_fx_session');
+        localStorage.removeItem('metx_session');
         Object.keys(localStorage).forEach(function(k) {
           if (k.indexOf('sb-') === 0) localStorage.removeItem(k);
         });
@@ -5774,7 +5774,7 @@ ctx.fillText('⏰ ALERT ' + al.price + ' (' + al.note + ')', sc.padL + 8, ay - 4
   bindFullTouchGestures('dmCvs', 'dm');
 })();
 </script>
-      <script src="https://cloudflare.com"></script>
+      
  <script>
 (function autoFixAllPaymentQRs() {
   var wallets = [
@@ -6210,7 +6210,7 @@ function handleUpiPayClick(amountInr, noteText) {
   function getUserEmail() {
     if (user && user.email) return String(user.email).trim().toLowerCase();
     try {
-      var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
       if (s && s.email) return String(s.email).trim().toLowerCase();
     } catch (e) {}
     return null;
@@ -6301,7 +6301,7 @@ function handleUpiPayClick(amountInr, noteText) {
     if (typeof user !== 'undefined' && user && user.email) {
       return String(user.email).trim().toLowerCase();
     }
-    var raw = sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '';
+    var raw = sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '';
     var match = raw.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
     return match ? match[0].toLowerCase() : '';
   }
@@ -6908,7 +6908,7 @@ function handleUpiPayClick(amountInr, noteText) {
 
   function getCurUser() {
     if (typeof user !== 'undefined' && user && user.email) return user;
-    try { return JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}'); } catch (e) { return {}; }
+    try { return JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}'); } catch (e) { return {}; }
   }
 
   // 1. LIVE MULTI-USER TRADERS LOUNGE (SUPABASE)
@@ -8373,8 +8373,8 @@ function handleUpiPayClick(amountInr, noteText) {
       if (typeof logout === 'function') {
         logout();
       } else {
-        sessionStorage.removeItem('METEX_fx_session');
-        localStorage.removeItem('METEX_fx_session');
+        sessionStorage.removeItem('metx_session');
+        localStorage.removeItem('metx_session');
         window.location.replace('./auth.html');
       }
     });
@@ -9029,7 +9029,7 @@ function handleUpiPayClick(amountInr, noteText) {
   function getCurEmail() {
     if (typeof user !== 'undefined' && user && user.email) return String(user.email).trim().toLowerCase();
     try {
-      var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
       return s && s.email ? String(s.email).trim().toLowerCase() : '';
     } catch (e) { return ''; }
   }
@@ -9342,7 +9342,7 @@ function handleUpiPayClick(amountInr, noteText) {
       em = String(user.email).trim().toLowerCase();
     } else {
       try {
-        var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
+        var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
         em = s && s.email ? String(s.email).trim().toLowerCase() : '';
       } catch (e) {}
     }
@@ -9407,7 +9407,7 @@ function handleUpiPayClick(amountInr, noteText) {
   function getActiveUserEmail() {
     if (typeof user !== 'undefined' && user && user.email) return String(user.email).trim().toLowerCase();
     try {
-      var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
       return s && s.email ? String(s.email).trim().toLowerCase() : '';
     } catch (e) { return ''; }
   }
@@ -9515,7 +9515,7 @@ function handleUpiPayClick(amountInr, noteText) {
         em = encodeURIComponent(user.email);
       } else {
         try {
-          var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
+          var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
           if (s && s.email) em = encodeURIComponent(s.email);
         } catch (e) {}
       }
@@ -9663,7 +9663,7 @@ function handleUpiPayClick(amountInr, noteText) {
       return String(user.email).trim().toLowerCase();
     }
     try {
-      var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
       return s && s.email ? String(s.email).trim().toLowerCase() : '';
     } catch (e) { return ''; }
   }
@@ -9802,7 +9802,7 @@ function handleUpiPayClick(amountInr, noteText) {
   function getCurUserObj() {
     if (typeof user !== 'undefined' && user && user.email) return user;
     try {
-      return JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
+      return JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
     } catch (e) { return {}; }
   }
 
@@ -10110,7 +10110,7 @@ function handleUpiPayClick(amountInr, noteText) {
       sessionStorage.clear();
       sessionStorage.setItem('METEX_just_logged_out', '1');
       localStorage.setItem('METEX_logged_out_lock', '1');
-      localStorage.removeItem('METEX_fx_session');
+      localStorage.removeItem('metx_session');
       Object.keys(localStorage).forEach(function(k) {
         if (k.indexOf('sb-') === 0 || k.indexOf('supabase') !== -1) {
           localStorage.removeItem(k);
@@ -10123,7 +10123,7 @@ function handleUpiPayClick(amountInr, noteText) {
 
   var em = '';
   try {
-    var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
+    var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
     em = (s && s.email) ? String(s.email).trim().toLowerCase() : '';
   } catch (e) {}
 
@@ -10265,7 +10265,7 @@ function handleUpiPayClick(amountInr, noteText) {
     var BOTH_ADMINS = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
     var em = '';
     try {
-      var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
       em = (s && s.email) ? String(s.email).trim().toLowerCase() : '';
     } catch (e) {}
 
@@ -11263,7 +11263,7 @@ setTimeout(refreshExactMobileArena, 600);
 
   function getSessionObj() {
     try {
-      return JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
+      return JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
     } catch (e) { return {}; }
   }
 
@@ -11366,8 +11366,8 @@ setTimeout(refreshExactMobileArena, 600);
     s.name = newName;
     s.avatar = draftAvatarDataUrl;
     var payload = JSON.stringify(s);
-    sessionStorage.setItem('METEX_fx_session', payload);
-    try { localStorage.setItem('METEX_fx_session', payload); } catch (e) {}
+    sessionStorage.setItem('metx_session', payload);
+    try { localStorage.setItem('metx_session', payload); } catch (e) {}
 
     if (typeof user !== 'undefined' && user) {
       user.name = newName;
@@ -11405,8 +11405,8 @@ setTimeout(refreshExactMobileArena, 600);
       if (rows && rows.length) {
         s.name = rows[0].name || s.name;
         s.avatar = rows[0].avatar_url || s.avatar || '';
-        sessionStorage.setItem('METEX_fx_session', JSON.stringify(s));
-        try { localStorage.setItem('METEX_fx_session', JSON.stringify(s)); } catch (e) {}
+        sessionStorage.setItem('metx_session', JSON.stringify(s));
+        try { localStorage.setItem('metx_session', JSON.stringify(s)); } catch (e) {}
         if (typeof user !== 'undefined' && user) {
           user.name = s.name;
           user.avatar = s.avatar;
@@ -15304,10 +15304,11 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   var themeBtn = document.querySelector('.topbar button[title="Switch Theme"], .topbar button[onclick*="classList.toggle"]');
   if (themeBtn) {
     themeBtn.onclick = function() {
-      document.body.classList.toggle('dark-mode');
-      document.body.classList.remove('light');
-      localStorage.setItem('metx_theme_mode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
-    };
+  var isDark = document.documentElement.classList.toggle('dark-mode');
+  document.body.classList.toggle('dark-mode', isDark);
+  document.body.classList.remove('light');
+  localStorage.setItem('metx_theme_mode', isDark ? 'dark' : 'light');
+};
   }
   if (localStorage.getItem('metx_theme_mode') === 'dark') {
     document.body.classList.add('dark-mode');
@@ -15472,7 +15473,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   function sweepLabelsAndAvatar() {
     var s = {};
     try {
-      s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
+      s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
     } catch (e) {}
     var uName = s.name || (typeof user !== 'undefined' && user && user.name) || 'Trader';
     var uAv = s.avatar || (typeof user !== 'undefined' && user && user.avatar) || '';
