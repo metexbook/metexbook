@@ -16168,5 +16168,45 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   }
 </style>
   </script>
+  <script id="metexbook-dom-layout-repair">
+(function repairSideBySideLayout() {
+  function fixLayout() {
+    var app = document.querySelector('.app');
+    var sb = document.querySelector('aside.sidebar');
+    var main = document.querySelector('main.main');
+    if (!app || !sb || !main) return;
+
+    // Ensure main.main is a direct child of .app right after aside.sidebar
+    if (main.parentElement !== app) {
+      app.appendChild(main);
+    }
+
+    if (window.innerWidth > 820) {
+      app.style.setProperty('display', 'flex', 'important');
+      app.style.setProperty('flex-direction', 'row', 'important');
+      app.style.setProperty('flex-wrap', 'nowrap', 'important');
+      app.style.setProperty('align-items', 'flex-start', 'important');
+
+      sb.style.setProperty('position', 'sticky', 'important');
+      sb.style.setProperty('top', '0', 'important');
+      sb.style.setProperty('left', '0', 'important');
+      sb.style.setProperty('width', '252px', 'important');
+      sb.style.setProperty('min-width', '252px', 'important');
+      sb.style.setProperty('height', '100vh', 'important');
+      sb.style.setProperty('display', 'flex', 'important');
+      sb.style.setProperty('flex-direction', 'column', 'important');
+      sb.style.setProperty('flex-shrink', '0', 'important');
+
+      main.style.setProperty('flex', '1 1 0%', 'important');
+      main.style.setProperty('min-width', '0', 'important');
+      main.style.setProperty('width', 'auto', 'important');
+    }
+  }
+
+  fixLayout();
+  window.addEventListener('resize', fixLayout);
+  setTimeout(fixLayout, 300);
+})();
+</script>
 </body>
 </html>
