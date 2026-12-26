@@ -1677,7 +1677,7 @@
       ctx.clearRect(0, 0, W, H);
       draw3DFloorGrid(ctx, W, H, t);
 
-      var prices =;
+      var prices = new Array(178, 165, 172, 154, 162, 140, 148, 126, 134, 112, 120, 98, 108, 86, 94, 74, 82, 62, 70, 52, 60, 44, 52, 38);
       var vis = Math.max(8, Math.floor(8 + prog * (prices.length - 8)));
 
       ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
@@ -1853,7 +1853,7 @@
       ctx.fillStyle = '#7dd3fc';
       ctx.fillText('AUTO TP (1 : 4.2 R:R)', 285, 72);
 
-      var pSeq =;
+      var pSeq = new Array(170, 152, 162, 138, 148, 38, 118, 144, 112, 92, 72, 54);
       for (var i = 0; i < pSeq.length; i++) {
         var o = i === 0 ? 182 : pSeq[i - 1];
         var c = pSeq[i];
@@ -2361,7 +2361,7 @@
     function drawReplay3D(ctx, W, H, t, prog) {
       ctx.clearRect(0, 0, W, H);
       draw3DFloor(ctx, W, H, t);
-      var prices =;
+      var prices = new Array(178, 165, 172, 154, 162, 140, 148, 126, 134, 112, 120, 98, 108, 86, 94, 74, 82, 62, 70, 52, 60, 44, 52, 38);
       var vis = Math.max(8, Math.floor(8 + prog * (prices.length - 8)));
 
       ctx.fillStyle = 'rgba(56, 189, 248, 0.14)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5;
@@ -2460,7 +2460,7 @@
       ctx.fillRect(275, 52, extW, 92); ctx.strokeRect(275, 52, extW, 92);
       ctx.fillStyle = '#7dd3fc'; ctx.fillText('AUTO TP (1 : 4.2 R:R)', 285, 72);
 
-      var pSeq =;
+      var pSeq = new Array(170, 152, 162, 138, 148, 38, 118, 144, 112, 92, 72, 54);
       for (var i = 0; i < pSeq.length; i++) {
         var o = i === 0 ? 182 : pSeq[i - 1], c = pSeq[i];
         draw3DCandle(ctx, 26 + i * 26, o, c, Math.min(o, c) - 8, Math.max(o, c) + 8, 13, c <= o);
