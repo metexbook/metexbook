@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "MetexBook",
-  "short_name": "MetexBook",
+  "short_name": "METX",
   "description": "MetexBook — Trade • Track • Analyze • Grow. Institutional Forex, Gold & Crypto Trading Journal, Bar Replay Backtester, Live Demo Account & AI Performance Analytics.",
   "start_url": "/index.html",
   "scope": "/",
@@ -10,8 +10,8 @@
   "orientation": "portrait-primary",
   "dir": "ltr",
   "lang": "en",
-  "background_color": "#05080f",
-  "theme_color": "#ffb703",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
   "categories": ["finance", "business", "productivity"],
   "iarc_rating_id": "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
   "prefer_related_applications": false,
@@ -42,8 +42,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Live Terminal & Journal",
-      "short_name": "Terminal",
+      "name": "Live Dashboard & Journal",
+      "short_name": "Dashboard",
       "description": "Open your live MetexBook dashboard and journal",
       "url": "/dashboard.html",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
