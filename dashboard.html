@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
    <title>MetexBook — Institutional Trading Dashboard</title>
-  <meta name="theme-color" content="#4f46e5"><meta name="color-scheme" content="light"><style>html,body{background:#f8fafc!important;}</style>
-  <script>
+  <meta name="theme-color" content="#4f46e5"><meta name="color-scheme" content="light"><style>html,body,.app,.main{background:#f8fafc!important;background-image:none!important;}</style>
+
   if (localStorage.getItem('metx_theme_mode') === 'dark') {
     document.documentElement.classList.add('dark-mode');
   }
@@ -1037,7 +1037,7 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
     #METEXCandleSplash {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 44%, #0b241b 0%, #030605 80%);
+      display: none !important; background: #f8fafc !important;
       z-index: 99999;
       display: flex;
       flex-direction: column;
@@ -15179,6 +15179,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
 
 <script id="metexbook-3d-ambient-engine">
 (function initMetxDash3dBackground() {
+  return;
   if (document.getElementById('metxDash3dCanvas')) return;
   var cvs = document.createElement('canvas');
   cvs.id = 'metxDash3dCanvas';
