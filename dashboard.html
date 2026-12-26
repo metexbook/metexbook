@@ -14899,5 +14899,399 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   setInterval(checkIncomingAdminBroadcasts, 20000);
 })();
 </script>
+  <!-- === METEXBOOK (METX): EXECUTIVE LIGHT PURPLE & SKY BLUE THEME + DEDICATED CHALLENGES TAB === -->
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+
+<style id="metexbook-executive-override-css">
+  :root {
+    --bg: #f4f1ff !important;
+    --side: rgba(255, 255, 255, 0.9) !important;
+    --card: rgba(255, 255, 255, 0.94) !important;
+    --elev: rgba(243, 240, 255, 0.96) !important;
+    --border: rgba(124, 58, 237, 0.22) !important;
+    --text: #0f172a !important;
+    --muted: #475569 !important;
+    --green: #7c3aed !important;
+    --red: #e11d48 !important;
+    --cyan: #0ea5e9 !important;
+    --gold: #6d28d9 !important;
+  }
+
+  body:not(.dark-mode) {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 38%, #e0f2fe 74%, #bae6fd 100%) !important;
+    color: #0f172a !important;
+  }
+
+  /* Keep tabular monospace for all numbers & live clocks */
+  #kTotal, #kReal, #kWin, #perfPnl, #tzScoreBadge, #tzCumBadge, #calMonthPnl,
+  #qsW, #qsL, #qsB, #qsWo, #pTotal, #pWin, #pPf, #pExp, #clock,
+  #btBal, #btFloat, #btPnl, #dmBal, #dmEq, #dmFloat, #dmMargin,
+  #dmTicketBid, #dmTicketAsk, #admUsrTrades, #admUsrWinRate, #admUsrPnl,
+  .win, .loss, td, code {
+    font-family: 'Space Mono', monospace !important;
+  }
+
+  .win { color: #059669 !important; font-weight: 800 !important; }
+  .loss { color: #e11d48 !important; font-weight: 800 !important; }
+
+  /* Frosted Glass Sidebar & Active Gradient Tab */
+  body:not(.dark-mode) .sidebar {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.93) 0%, rgba(238, 246, 255, 0.95) 100%) !important;
+    border-right: 1px solid rgba(124, 58, 237, 0.2) !important;
+    box-shadow: 6px 0 28px rgba(124, 58, 237, 0.08) !important;
+  }
+  body:not(.dark-mode) .nav-btn { color: #475569 !important; }
+  body:not(.dark-mode) .nav-btn:hover {
+    background: rgba(124, 58, 237, 0.09) !important;
+    color: #5b21b6 !important;
+  }
+  body:not(.dark-mode) .nav-btn.active {
+    background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28) !important;
+  }
+
+  /* Frosted Topbar & Executive Bento Cards */
+  body:not(.dark-mode) .topbar {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(124, 58, 237, 0.2) !important;
+    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.08) !important;
+  }
+  body:not(.dark-mode) #viewTitle {
+    background: linear-gradient(90deg, #5b21b6 0%, #0284c7 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  body:not(.dark-mode) .card,
+  body:not(.dark-mode) .mini,
+  body:not(.dark-mode) .c-cell,
+  body:not(.dark-mode) .c-wk {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 246, 255, 0.96) 100%) !important;
+    border: 1px solid rgba(124, 58, 237, 0.2) !important;
+    color: #0f172a !important;
+    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.07) !important;
+  }
+
+  body:not(.dark-mode) input,
+  body:not(.dark-mode) select,
+  body:not(.dark-mode) textarea {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(124, 58, 237, 0.25) !important;
+  }
+
+  body:not(.dark-mode) .btn-g {
+    background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.26) !important;
+  }
+  body:not(.dark-mode) .btn-o {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(124, 58, 237, 0.24) !important;
+  }
+  body:not(.dark-mode) .tag-g {
+    background: rgba(124, 58, 237, 0.12) !important;
+    color: #6d28d9 !important;
+    border-color: rgba(124, 58, 237, 0.28) !important;
+  }
+  body:not(.dark-mode) .badge,
+  body:not(.dark-mode) .av {
+    background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+  }
+  body:not(.dark-mode) .ticker,
+  body:not(.dark-mode) dialog {
+    background: rgba(255, 255, 255, 0.96) !important;
+    color: #0f172a !important;
+    border-color: rgba(124, 58, 237, 0.3) !important;
+  }
+</style>
+<script id="metexbook-dom-rebrand-and-challenges">
+(function initMetexBookAndChallengesMove() {
+  // 1. Update page title & logo to METX / MetexBook
+  document.title = 'MetexBook — Institutional Trading Dashboard';
+  var logoEl = document.querySelector('.sidebar .logo');
+  if (logoEl) {
+    logoEl.innerHTML = '<span class="badge">METX</span> Metex<span style="color:#0284c7;">Book</span> <span class="tag-g" style="font-size:0.6rem;">PRO</span>';
+  }
+
+  // 2. Create dedicated "🏆 Challenges" Sidebar Button right below Dashboard
+  var sb = document.querySelector('aside.sidebar');
+  var dashNavBtn = sb ? sb.querySelector('.nav-btn[onclick*="dashboard"]') : null;
+  if (sb && !document.getElementById('navChallengesBtn')) {
+    var chBtn = document.createElement('button');
+    chBtn.id = 'navChallengesBtn';
+    chBtn.type = 'button';
+    chBtn.className = 'nav-btn';
+    chBtn.innerHTML = '<span>🏆 Challenges</span> <span class="tag-g">XP</span>';
+    chBtn.onclick = function() {
+      if (typeof go === 'function') go('challenges', chBtn);
+    };
+    if (dashNavBtn && dashNavBtn.nextSibling) {
+      sb.insertBefore(chBtn, dashNavBtn.nextSibling);
+    } else if (sb) {
+      sb.appendChild(chBtn);
+    }
+  }
+
+  // 3. Create #v-challenges section and relocate ALL Avatar / XP / Missions / Roadmap / Heatmap modules out of #v-dashboard
+  var dashView = document.getElementById('v-dashboard');
+  if (dashView && dashView.parentNode && !document.getElementById('v-challenges')) {
+    var chView = document.createElement('section');
+    chView.id = 'v-challenges';
+    chView.className = 'view';
+    dashView.parentNode.insertBefore(chView, dashView.nextSibling);
+  }
+
+  function relocateChallengesOutOfDashboard() {
+    var chView = document.getElementById('v-challenges');
+    if (!chView) return;
+
+    // Move all gamified/avatar/missions/roadmap/streak/heatmap containers from Dashboard into #v-challenges
+    var idsToMove = [
+      'p2pMobileRoyaleWrap',
+      'p2pRpgHudCard',
+      'p2pQuestsRoadmapRow',
+      'dashStreakStrip',
+      'p2pHabitRecoveryRow'
+    ];
+
+    idsToMove.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && el.parentNode !== chView) {
+        el.style.display = '';
+        chView.appendChild(el);
+      }
+    });
+  }
+
+  // 4. Automatically replace visible "P2PFXT" -> "METX" and "P2P FX Terminal" -> "MetexBook" text nodes
+  function rebrandVisibleLabels() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue) continue;
+      if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE')) continue;
+      if (node.nodeValue.indexOf('P2PFXT') !== -1 || node.nodeValue.indexOf('P2P FX Terminal') !== -1 || node.nodeValue.indexOf('P2P FX') !== -1) {
+        node.nodeValue = node.nodeValue
+          .replace(/P2PFXT/g, 'METX')
+          .replace(/P2P FX Terminal/g, 'MetexBook')
+          .replace(/P2P FX/g, 'MetexBook');
+      }
+    }
+  }
+
+  relocateChallengesOutOfDashboard();
+  rebrandVisibleLabels();
+  setTimeout(function() {
+    relocateChallengesOutOfDashboard();
+    rebrandVisibleLabels();
+  }, 800);
+  setTimeout(function() {
+    relocateChallengesOutOfDashboard();
+    rebrandVisibleLabels();
+  }, 2000);
+})();
+</script>
+<!-- === PART 3: SUBTLE 3D FLOATING GLASS CUBES & CHALLENGES TAB STYLING === -->
+<style id="metexbook-challenges-and-3d-css">
+  #metxDash3dCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .app, .ticker, dialog {
+    position: relative;
+    z-index: 2;
+  }
+  /* Clean styling for the relocated Avatar, XP & Challenges cards inside #v-challenges */
+  body:not(.dark-mode) #v-challenges .mra-hero-card,
+  body:not(.dark-mode) #v-challenges .mra-panel,
+  body:not(.dark-mode) #v-challenges .quest-item,
+  body:not(.dark-mode) #v-challenges .mra-shield {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(235, 245, 255, 0.97) 100%) !important;
+    border: 1.2px solid rgba(124, 58, 237, 0.28) !important;
+    color: #0f172a !important;
+    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.08) !important;
+  }
+  body:not(.dark-mode) #v-challenges strong,
+  body:not(.dark-mode) #v-challenges span {
+    color: #0f172a;
+  }
+  body:not(.dark-mode) #v-challenges .win {
+    color: #059669 !important;
+  }
+  body:not(.dark-mode) #v-challenges .loss {
+    color: #e11d48 !important;
+  }
+  body:not(.dark-mode) #v-challenges #mraXpBarFill {
+    background: linear-gradient(90deg, #7c3aed 0%, #0ea5e9 100%) !important;
+  }
+</style>
+
+<script id="metexbook-3d-ambient-engine">
+(function initMetxDash3dBackground() {
+  if (document.getElementById('metxDash3dCanvas')) return;
+  var cvs = document.createElement('canvas');
+  cvs.id = 'metxDash3dCanvas';
+  document.body.insertBefore(cvs, document.body.firstChild);
+
+  var ctx = cvs.getContext('2d');
+  var W = 0, H = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
+
+  function resize() {
+    W = cvs.width = window.innerWidth;
+    H = cvs.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', function(e) {
+    tmx = (e.clientX / Math.max(1, W) - 0.5) * 60;
+    tmy = (e.clientY / Math.max(1, H) - 0.5) * 40;
+  });
+
+  var cubes = [];
+  for (var i = 0; i < 10; i++) {
+    cubes.push({
+      x: (Math.random() - 0.5) * 1500,
+      y: (Math.random() - 0.5) * 850,
+      z: 280 + Math.random() * 760,
+      size: 22 + Math.random() * 28,
+      rx: Math.random() * Math.PI,
+      ry: Math.random() * Math.PI,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: -0.18 - Math.random() * 0.24,
+      sky: i % 2 === 0
+    });
+  }
+
+  function drawWireCube(cx, cy, size, rx, ry, isSky) {
+    var verts = [
+      [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+      [-1, -1,  1], [1, -1,  1], [1, 1,  1], [-1, 1,  1]
+    ];
+    var edges = [
+      [0,1],[1,2],[2,3],[3,0],
+      [4,5],[5,6],[6,7],[7,4],
+      [0,4],[1,5],[2,6],[3,7]
+    ];
+    var proj = [];
+    var cosX = Math.cos(rx), sinX = Math.sin(rx);
+    var cosY = Math.cos(ry), sinY = Math.sin(ry);
+
+    for (var i = 0; i < verts.length; i++) {
+      var vx = verts[i][0] * size;
+      var vy = verts[i][1] * size;
+      var vz = verts[i][2] * size;
+      var y1 = vy * cosX - vz * sinX;
+      var z1 = vy * sinX + vz * cosX;
+      var x2 = vx * cosY + z1 * sinY;
+      var z2 = -vx * sinY + z1 * cosY;
+      var pScale = 260 / (260 + z2);
+      proj.push([cx + x2 * pScale, cy + y1 * pScale]);
+    }
+
+    ctx.strokeStyle = isSky ? 'rgba(14, 165, 233, 0.2)' : 'rgba(124, 58, 237, 0.18)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (var e = 0; e < edges.length; e++) {
+      var a = proj[edges[e][0]];
+      var b = proj[edges[e][1]];
+      ctx.moveTo(a[0], a[1]);
+      ctx.lineTo(b[0], b[1]);
+    }
+    ctx.stroke();
+  }
+
+  function render(now) {
+    if (document.body.classList.contains('dark-mode')) {
+      ctx.clearRect(0, 0, W, H);
+      requestAnimationFrame(render);
+      return;
+    }
+    var t = now * 0.001;
+    mx += (tmx - mx) * 0.05;
+    my += (tmy - my) * 0.05;
+    ctx.clearRect(0, 0, W, H);
+
+    for (var w = 0; w < 2; w++) {
+      ctx.beginPath();
+      ctx.strokeStyle = w === 0 ? 'rgba(124, 58, 237, 0.14)' : 'rgba(14, 165, 233, 0.16)';
+      ctx.lineWidth = 2;
+      for (var x = 0; x <= W; x += 28) {
+        var wy = H * (0.35 + w * 0.28) + Math.sin(x * 0.004 + t * (0.9 + w * 0.2)) * 32 - my * 0.25;
+        if (x === 0) ctx.moveTo(x, wy);
+        else ctx.lineTo(x, wy);
+      }
+      ctx.stroke();
+    }
+
+    var fov = 450;
+    for (var c = 0; c < cubes.length; c++) {
+      var cb = cubes[c];
+      cb.x += cb.vx;
+      cb.y += cb.vy;
+      cb.rx += 0.006;
+      cb.ry += 0.009;
+      if (cb.y < -500) {
+        cb.y = 500;
+        cb.x = (Math.random() - 0.5) * 1500;
+      }
+      var s = fov / cb.z;
+      var cx = W * 0.5 + (cb.x - mx * 1.2) * s;
+      var cy = H * 0.5 + (cb.y - my * 1.2) * s;
+      if (cx > -80 && cx < W + 80 && cy > -80 && cy < H + 80) {
+        drawWireCube(cx, cy, cb.size * s, cb.rx, cb.ry, cb.sky);
+      }
+    }
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+})();
+</script>
+<!-- === PART 4: DARK MODE TOGGLE & MOBILE APP CHALLENGES TAB SYNC === -->
+<script id="metexbook-theme-and-mobile-sync">
+(function initMetxThemeAndMobile() {
+  // 1. Ensure the Topbar Sun/Moon button toggles between Light Purple/Sky Blue and Dark Mode cleanly
+  var themeBtn = document.querySelector('.topbar button[title="Switch Theme"], .topbar button[onclick*="classList.toggle"]');
+  if (themeBtn) {
+    themeBtn.onclick = function() {
+      document.body.classList.toggle('dark-mode');
+      document.body.classList.remove('light');
+      localStorage.setItem('metx_theme_mode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+    };
+  }
+  if (localStorage.getItem('metx_theme_mode') === 'dark') {
+    document.body.classList.add('dark-mode');
+  } else {
+    document.body.classList.remove('light');
+    document.body.classList.remove('dark-mode');
+  }
+
+  // 2. If running in Standalone Mobile App mode, add Challenges button to bottom nav if missing
+  if (window.matchMedia('(display-mode: standalone)').matches) {
+    var bottomNav = document.getElementById('appBottomNav');
+    if (bottomNav && !bottomNav.querySelector('[data-key="challenges"]')) {
+      var arenaBtn = bottomNav.querySelector('[data-key="arena"]');
+      if (arenaBtn) {
+        arenaBtn.setAttribute('data-key', 'challenges');
+        arenaBtn.setAttribute('onclick', "appNav('challenges', this)");
+        var lbl = arenaBtn.querySelector('span');
+        if (lbl) lbl.textContent = 'Challenges';
+      }
+    }
+  }
+})();
+</script>
 </body>
 </html>
