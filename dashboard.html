@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
    <title>MetexBook — Institutional Trading Dashboard</title>
-  <meta name="theme-color" content="#7c3aed">
-         :root {
+  <meta name="theme-color" content="#7c3aed"><style>
+<style id="metx-base-theme">
+  :root {
       --bg: #f4f1ff; --side: #ffffff; --card: #ffffff; --elev: #f3f0ff;
       --border: rgba(124, 58, 237, 0.22); --text: #0f172a; --muted: #475569;
       --green: #7c3aed; --red: #e11d48;
@@ -184,7 +185,7 @@
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 
-<style id="pro-terminal-theme">
+<style id="pro-terminal-theme" media="not all">
   :root {
     --bg: #04070b;
     --side: #070b11;
@@ -727,10 +728,15 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#00e699">
 <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function() {
-      navigator.serviceWorker.register('./sw.js');
+    if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      regs.forEach(function(r) { r.unregister(); });
     });
+    if (window.caches) {
+      caches.keys().then(function(names) {
+        names.forEach(function(n) { caches.delete(n); });
+      });
+    }
   }
 </script>
  <!-- === P2P FX TERMINAL: EXACT MOBILE APP GAMING ARENA UI (ZERO WEBSITE IMPACT) === -->
@@ -6129,10 +6135,19 @@ ctx.fillText('⏰ ALERT ' + al.price + ' (' + al.note + ')', sc.padL + 8, ay - 4
   setInterval(syncLiveBottomTicker, 300000);
   </script>
   <script>
-function handleUpiPayClick() {
+function handleUpiPayClick(amountInr, noteText) {
   var upiId = '7506532473@kotak';
   var payeeName = 'MohammadShafee';
-  var upiUri = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=' + encodeURIComponent(payeeName) + '&cu=INR';
+  var txnRef = 'METX' + Date.now();
+  var amt = amountInr ? Number(amountInr).toFixed(2) : '350.00';
+  var note = noteText || 'MetexBook Subscription';
+
+  var upiUri = 'upi://pay?pa=' + encodeURIComponent(upiId) +
+               '&pn=' + encodeURIComponent(payeeName) +
+               '&tr=' + encodeURIComponent(txnRef) +
+               '&tn=' + encodeURIComponent(note) +
+               '&am=' + encodeURIComponent(amt) +
+               '&cu=INR';
 
   // Copy UPI ID to clipboard automatically
   if (navigator.clipboard) {
@@ -6144,36 +6159,36 @@ function handleUpiPayClick() {
   var qrWrap = document.getElementById('upiQrCanvasWrap');
   if (qrBox && qrWrap) {
     qrBox.style.display = 'block';
-    if (!qrWrap.getAttribute('data-done')) {
-      qrWrap.innerHTML = '';
-      if (typeof QRCode !== 'undefined') {
-        new QRCode(qrWrap, {
-          text: upiUri,
-          width: 140,
-          height: 140,
-          colorDark: '#000000',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
-        qrWrap.setAttribute('data-done', '1');
-      } else {
-        var img = document.createElement('img');
-        img.style.cssText = 'width:140px;height:140px;display:block;';
-        img.src = 'https://' + 'api.' + 'qrserver' + '.com/v1/create-qr-code/?size=140x140&data=' + encodeURIComponent(upiUri);
-        qrWrap.appendChild(img);
-        qrWrap.setAttribute('data-done', '1');
-      }
+    qrWrap.innerHTML = '';
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(qrWrap, {
+        text: upiUri,
+        width: 150,
+        height: 150,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      var img = document.createElement('img');
+      img.style.cssText = 'width:150px;height:150px;display:block;';
+           img.src = 'https://qrserver.com' + encodeURIComponent(upiUri);
+      qrWrap.appendChild(img);
     }
   }
 
-  // Trigger mobile UPI deep link (GPay / PhonePe / Paytm)
-  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if (isMobile) {
-    window.location.href = upiUri;
+  // Trigger mobile UPI app via anchor click
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    var a = document.createElement('a');
+    a.href = upiUri;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }
 }
 </script>
- <script>
+<script>
 (function initDatabaseOnlyTrades() {
   var SB_URL = 'https://' + 'dpmducnzghdcpmaakvqg.supabase.co';
   var SB_KEY = 'sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB';
@@ -11573,7 +11588,7 @@ setTimeout(refreshExactMobileArena, 600);
 })();
 </script>
   <!-- === P2P FX TERMINAL: UNIFIED ROYALE ARENA THEME (DESKTOP WEB + MOBILE APP) === -->
-<style id="p2p-royale-unified-theme">
+<style id="p2p-royale-unified-theme" media="not all">
   :root {
     --bg: #05080f !important;
     --side: #080d19 !important;
@@ -14605,7 +14620,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
       body: body,
       icon: './icon-192.png',
       badge: './icon-192.png',
-      vibrate:,
+      vibrate: [200, 100, 200],
       tag: tag || ('p2p_alert_' + Date.now()),
       renotify: true,
       requireInteraction: false,
@@ -14687,7 +14702,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
       body: body,
       icon: './icon-192.png',
       badge: './icon-192.png',
-      vibrate:,
+      vibrate: [200, 100, 200],
       tag: tag || ('p2p_alert_' + Date.now()),
       renotify: true,
       data: { url: './dashboard.html' }
@@ -16157,12 +16172,12 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
       min-width: 0 !important;
       margin-left: 0 !important;
     }
-    html body #mobMenuBtn {
+        html body #mobMenuBtn {
       display: none !important;
     }
   }
 </style>
-  </script>
+
   <script id="metexbook-dom-layout-repair">
 (function repairSideBySideLayout() {
   function fixLayout() {
@@ -16220,10 +16235,9 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
     background: transparent !important;
     box-shadow: none !important;
   }
-  html body .sidebar .nav-btn:not(.active):hover {
+    html body .sidebar .nav-btn:not(.active):hover {
     background: rgba(124, 58, 237, 0.09) !important;
   }
 </style>
-</script>
 </body>
 </html>
