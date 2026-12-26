@@ -266,107 +266,36 @@
   </style>
 </head>
 <body>
-  <div id="metxAppLaunchSplash" style="position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 42%,#ffffff 0%,#eef2ff 55%,#e0e7ff 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.45s ease,transform 0.45s ease;pointer-events:auto;">
+ <div id="metxAppLaunchSplash" style="position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 42%,#ffffff 0%,#eef2ff 55%,#e0e7ff 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.45s ease,transform 0.45s ease;pointer-events:auto;">
   <style>
-    @keyframes metxStrokeDraw {
-      to { stroke-dashoffset: 0; }
-    }
-    @keyframes metxColorFill {
-      0% { opacity: 0; transform: scale(0.97); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-    @keyframes metxTextSlide {
-      0% { opacity: 0; transform: translateY(8px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes metxCandleUp {
-      0% { transform: scaleY(0.25); opacity: 0.45; }
-      50% { transform: scaleY(1); opacity: 1; }
-      100% { transform: scaleY(0.75); opacity: 0.9; }
-    }
-    @keyframes metxBarFill {
-      0% { width: 0%; }
-      100% { width: 100%; }
-    }
-    #metxAppLaunchSplash.metx-hide {
-      opacity: 0;
-      transform: scale(1.03);
-      pointer-events: none;
-    }
+    @keyframes metxStrokeDraw { to { stroke-dashoffset: 0; } }
+    @keyframes metxColorFill { 0% { opacity: 0; transform: scale(0.97); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes metxTextSlide { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes metxCandleUp { 0% { transform: scaleY(0.25); opacity: 0.45; } 50% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(0.75); opacity: 0.9; } }
+    @keyframes metxBarFill { 0% { width: 0%; } 100% { width: 100%; } }
+    #metxAppLaunchSplash.metx-hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
   </style>
-
-  <!-- Custom Self-Drawing Vector Tracing of Your Exact MetexBook Logo -->
   <div style="width:170px;height:135px;margin-bottom:10px;">
     <svg viewBox="0 0 240 190" style="width:100%;height:100%;overflow:visible;">
       <defs>
-        <!-- Crimson Red Gradient (Left M) -->
-        <linearGradient id="metxRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#f43f5e"/>
-          <stop offset="55%" stop-color="#be123c"/>
-          <stop offset="100%" stop-color="#881337"/>
-        </linearGradient>
-        <!-- Emerald Green Gradient (Right M + Upward Arrow) -->
-        <linearGradient id="metxGreenGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#059669"/>
-          <stop offset="55%" stop-color="#10b981"/>
-          <stop offset="100%" stop-color="#34d399"/>
-        </linearGradient>
-        <!-- Golden Swoosh & Open Book Gradient -->
-        <linearGradient id="metxGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#d97706"/>
-          <stop offset="50%" stop-color="#fbbf24"/>
-          <stop offset="100%" stop-color="#f59e0b"/>
-        </linearGradient>
+        <linearGradient id="metxRedGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f43f5e"/><stop offset="55%" stop-color="#be123c"/><stop offset="100%" stop-color="#881337"/></linearGradient>
+        <linearGradient id="metxGreenGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#059669"/><stop offset="55%" stop-color="#10b981"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+        <linearGradient id="metxGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#d97706"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
       </defs>
-
-      <!-- LAYER 1: COLOR FILLS (Smoothly fade in as the strokes finish drawing) -->
       <g style="opacity:0;animation:metxColorFill 0.55s ease 0.65s forwards;">
-        <!-- Left Crimson M -->
         <path d="M 68 134 L 68 58 L 92 58 L 118 96 L 118 118 L 88 78 L 88 134 Z" fill="url(#metxRedGrad)"/>
-        <!-- Right Emerald M Shooting Into Upward Arrow -->
         <path d="M 118 118 L 154 70 L 154 134 L 172 134 L 172 44 L 184 52 L 174 22 L 146 34 L 158 41 L 118 96 Z" fill="url(#metxGreenGrad)"/>
-        <!-- Golden Orbital Swoosh -->
         <path d="M 46 112 C 26 124, 52 140, 122 114 C 186 90, 212 62, 186 48 C 202 64, 174 88, 118 108 C 60 128, 38 122, 46 112 Z" fill="url(#metxGoldGrad)"/>
-        <!-- Open Golden Book Base -->
         <path d="M 44 156 Q 82 142 120 154 Q 158 142 196 156 L 188 164 Q 154 152 120 164 Q 86 152 52 164 Z" fill="url(#metxGoldGrad)"/>
       </g>
-
-      <!-- LAYER 2: SELF-DRAWING VECTOR STROKES (Draws exact silhouette first) -->
-      <!-- 1. Left Crimson M Outline -->
-      <path d="M 68 134 L 68 58 L 92 58 L 118 96 L 118 118 L 88 78 L 88 134 Z"
-            fill="none" stroke="#be123c" stroke-width="3" stroke-linejoin="round"
-            stroke-dasharray="360" stroke-dashoffset="360"
-            style="animation:metxStrokeDraw 0.85s cubic-bezier(0.22,1,0.36,1) forwards;"/>
-
-      <!-- 2. Right Emerald M + Upward Arrow Outline -->
-      <path d="M 118 118 L 154 70 L 154 134 L 172 134 L 172 44 L 184 52 L 174 22 L 146 34 L 158 41 L 118 96 Z"
-            fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round"
-            stroke-dasharray="460" stroke-dashoffset="460"
-            style="animation:metxStrokeDraw 0.95s cubic-bezier(0.22,1,0.36,1) 0.12s forwards;"/>
-
-      <!-- 3. Golden Swoosh Arc Drawing Across -->
-      <path d="M 46 112 C 26 124, 52 140, 122 114 C 186 90, 212 62, 186 48"
-            fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"
-            stroke-dasharray="320" stroke-dashoffset="320"
-            style="animation:metxStrokeDraw 0.85s ease-out 0.25s forwards;"/>
-
-      <!-- 4. Open Book Pages Drawing Underneath -->
-      <path d="M 44 156 Q 82 142 120 154 Q 158 142 196 156 L 188 164 Q 154 152 120 164 Q 86 152 52 164 Z"
-            fill="none" stroke="#d97706" stroke-width="2.8" stroke-linejoin="round"
-            stroke-dasharray="380" stroke-dashoffset="380"
-            style="animation:metxStrokeDraw 0.8s ease-out 0.35s forwards;"/>
+      <path d="M 68 134 L 68 58 L 92 58 L 118 96 L 118 118 L 88 78 L 88 134 Z" fill="none" stroke="#be123c" stroke-width="3" stroke-linejoin="round" stroke-dasharray="360" stroke-dashoffset="360" style="animation:metxStrokeDraw 0.85s cubic-bezier(0.22,1,0.36,1) forwards;"/>
+      <path d="M 118 118 L 154 70 L 154 134 L 172 134 L 172 44 L 184 52 L 174 22 L 146 34 L 158 41 L 118 96 Z" fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round" stroke-dasharray="460" stroke-dashoffset="460" style="animation:metxStrokeDraw 0.95s cubic-bezier(0.22,1,0.36,1) 0.12s forwards;"/>
+      <path d="M 46 112 C 26 124, 52 140, 122 114 C 186 90, 212 62, 186 48" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320" style="animation:metxStrokeDraw 0.85s ease-out 0.25s forwards;"/>
+      <path d="M 44 156 Q 82 142 120 154 Q 158 142 196 156 L 188 164 Q 154 152 120 164 Q 86 152 52 164 Z" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="380" stroke-dashoffset="380" style="animation:metxStrokeDraw 0.8s ease-out 0.35s forwards;"/>
     </svg>
   </div>
-
-  <!-- Brand Title (Metallic Slate + Gold BOOK matching your logo) -->
-  <div style="font-family:system-ui,-apple-system,sans-serif;font-size:28px;font-weight:900;letter-spacing:1.2px;margin-bottom:4px;opacity:0;animation:metxTextSlide 0.5s ease 0.45s forwards;">
-    <span style="color:#0f172a;">METEX</span><span style="color:#d97706;">BOOK</span>
-  </div>
-  <div style="font-family:system-ui,-apple-system,sans-serif;font-size:10.5px;font-weight:800;color:#475569;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;opacity:0;animation:metxTextSlide 0.5s ease 0.55s forwards;">
-    TRADE • TRACK • ANALYZE • GROW
-  </div>
-
-  <!-- Animated Candlestick Bars -->
+  <div style="font-family:system-ui,-apple-system,sans-serif;font-size:28px;font-weight:900;letter-spacing:1.2px;margin-bottom:4px;opacity:0;animation:metxTextSlide 0.5s ease 0.45s forwards;"><span style="color:#0f172a;">METEX</span><span style="color:#d97706;">BOOK</span></div>
+  <div style="font-family:system-ui,-apple-system,sans-serif;font-size:10.5px;font-weight:800;color:#475569;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;opacity:0;animation:metxTextSlide 0.5s ease 0.55s forwards;">TRADE • TRACK • ANALYZE • GROW</div>
   <div style="display:flex;align-items:flex-end;gap:7px;height:34px;margin-bottom:18px;">
     <div style="width:7px;height:18px;border-radius:3px;background:#10b981;transform-origin:bottom;animation:metxCandleUp 0.9s ease-in-out infinite 0.0s;"></div>
     <div style="width:7px;height:26px;border-radius:3px;background:#e11d48;transform-origin:bottom;animation:metxCandleUp 0.9s ease-in-out infinite 0.15s;"></div>
@@ -374,23 +303,18 @@
     <div style="width:7px;height:22px;border-radius:3px;background:#f59e0b;transform-origin:bottom;animation:metxCandleUp 0.9s ease-in-out infinite 0.45s;"></div>
     <div style="width:7px;height:34px;border-radius:3px;background:#059669;transform-origin:bottom;animation:metxCandleUp 0.9s ease-in-out infinite 0.6s;"></div>
   </div>
-
-  <!-- Smooth Progress Bar -->
   <div style="width:180px;height:4px;background:#cbd5e1;border-radius:99px;overflow:hidden;">
     <div style="height:100%;background:linear-gradient(90deg,#e11d48,#f59e0b,#10b981);border-radius:99px;animation:metxBarFill 1.45s cubic-bezier(0.22,1,0.36,1) forwards;"></div>
   </div>
-
   <script>
     (function() {
       var splash = document.getElementById('metxAppLaunchSplash');
       if (!splash) return;
       function dismissSplash() {
         splash.classList.add('metx-hide');
-        setTimeout(function() {
-          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-        }, 480);
+        setTimeout(function() { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); }, 480);
       }
-          setTimeout(dismissSplash, 1850);
+      setTimeout(dismissSplash, 1850);
     })();
   </script>
 </div>
