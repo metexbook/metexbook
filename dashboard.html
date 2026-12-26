@@ -16080,5 +16080,40 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   }, 800);
 })();
 </script>
+  <!-- === METEXBOOK: ZERO-FLASH INSTANT LIGHT PURPLE & SKY BLUE PAINT LOCK === -->
+<style id="metexbook-instant-head-paint">
+  html, body:not(.dark-mode) {
+    background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 38%, #e0f2fe 74%, #bae6fd 100%) !important;
+    color: #0f172a !important;
+  }
+  html body:not(.dark-mode) .sidebar {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 246, 255, 0.98) 100%) !important;
+    border-right: 1px solid rgba(124, 58, 237, 0.22) !important;
+  }
+  html body:not(.dark-mode) .topbar,
+  html body:not(.dark-mode) .card,
+  html body:not(.dark-mode) .mini,
+  html body:not(.dark-mode) #v-dashboard > .g4 .card {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 255, 0.98) 100%) !important;
+    border: 1.2px solid rgba(124, 58, 237, 0.24) !important;
+    color: #0f172a !important;
+  }
+  html body:not(.dark-mode) .nav-btn.active,
+  html body:not(.dark-mode) .btn-g,
+  html body:not(.dark-mode) .badge,
+  html body:not(.dark-mode) .av {
+    background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+  }
+  html body:not(.dark-mode) .win { color: #059669 !important; }
+  html body:not(.dark-mode) .loss { color: #e11d48 !important; }
+</style>
+<script>
+  // Apply saved Day/Night mode immediately before first paint
+  if (localStorage.getItem('metx_theme_mode') === 'dark') {
+    document.documentElement.classList.add('dark-mode');
+  }
+</script>
 </body>
 </html>
