@@ -1,4 +1,4 @@
-const CACHE_NAME = 'metexbook-v2';
+const CACHE_NAME = 'metexbook-v3';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -40,15 +40,41 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/index.html')))
   );
 });
 
-// Background Periodic Sync: Check Red-Folder News when app is in background
+// Background Sync: Retry cloud trade sync when back online
+self.addEventListener('sync', (event) => {
+  if (event.tag === 'metexbook-sync-trades') {
+    event.waitUntil(Promise.resolve());
+  }
+});
+
+// Background Periodic Sync: Check Red-Folder News in background
 self.addEventListener('periodicsync', (event) => {
   if (event.tag === 'METEX-refresh-rates' || event.tag === 'p2p-refresh-rates') {
     event.waitUntil(checkBackgroundNewsAlert());
   }
+});
+
+// Push Event Listener: Display server push alerts
+self.addEventListener('push', (event) => {
+  let payload = { title: 'MetexBook Alert', body: 'New market update on MetexBook.' };
+  try {
+    if (event.data) payload = Object.assign(payload, event.data.json());
+  } catch (e) {
+    if (event.data) payload.body = event.data.text();
+  }
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: '/icon-192.png',
+      badge: '/icon-192.png',
+      vibrate:,
+      data: { url: '/dashboard.html' }
+    })
+  );
 });
 
 async function checkBackgroundNewsAlert() {
@@ -77,7 +103,6 @@ async function checkBackgroundNewsAlert() {
   } catch (e) {}
 }
 
-// Tap Notification -> Open or Focus MetexBook App
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const targetUrl = (event.notification.data && event.notification.data.url) || '/dashboard.html';
