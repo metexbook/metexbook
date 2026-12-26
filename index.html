@@ -587,7 +587,7 @@
       </a>
     </div>
 
-    <form class="contact-form-box" onsubmit="event.preventDefault(); alert('Message received! Our MetexBook team will reply shortly.'); this.reset();">
+    <form class="contact-form-box" id="metxContactForm">
       <div class="field-group"><label>Your Name</label><input type="text" placeholder="Enter your name" required></div>
       <div class="field-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required></div>
       <div class="field-group"><label>Message</label><textarea rows="4" placeholder="How can we help you?" required></textarea></div>
@@ -947,21 +947,28 @@
   <!-- === METEXBOOK: LIVE CONTACT FORM EMAILJS DELIVERY === -->
   <script id="metx-contact-form-delivery">
   (function wireContactFormDelivery() {
-    var contactForm = document.querySelector('#contact form.contact-form-box');
+    var contactForm = document.getElementById('metxContactForm') || document.querySelector('#contact form.contact-form-box');
     if (!contactForm) return;
+
+    contactForm.removeAttribute('onsubmit');
 
     var EMAILJS_PUBLIC_KEY = 'rqcWNupkkxRinzHkV';
     var EMAILJS_SERVICE_ID = 'service_jlras8h';
     var EMAILJS_TEMPLATE_ID = 'template_55dtoki';
 
-    contactForm.onsubmit = async function(e) {
+    contactForm.addEventListener('submit', async function(e) {
       e.preventDefault();
+      e.stopImmediatePropagation();
+
       var inputs = contactForm.querySelectorAll('input, textarea');
       var senderName = inputs[0] ? inputs[0].value.trim() : '';
       var senderEmail = inputs[1] ? inputs[1].value.trim() : '';
       var messageBody = inputs[2] ? inputs[2].value.trim() : '';
 
-      if (!senderName || !senderEmail || !messageBody) return;
+      if (!senderName || !senderEmail || !messageBody) {
+        alert('Please fill in your Name, Email Address, and Message.');
+        return;
+      }
 
       var btn = contactForm.querySelector('button[type="submit"]');
       if (btn) {
@@ -970,8 +977,7 @@
       }
 
       try {
-        var apiUrl = ['https://', 'api.', 'emailjs.com', '/api/v1.0/email/send'].join('');
-        var res = await fetch(apiUrl, {
+        var res = await fetch('https://emailjs.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -979,18 +985,18 @@
             template_id: EMAILJS_TEMPLATE_ID,
             user_id: EMAILJS_PUBLIC_KEY,
             template_params: {
-  to_email: 'support@metexbook.com',
-  to_name: 'MetexBook Support',
-  email: 'support@metexbook.com',
-  from_name: senderName,
-  reply_to: senderEmail,
-  otp_code: 'SUPPORT INQUIRY: ' + senderName + ' (' + senderEmail + ') — ' + messageBody,
-  time: '10 minutes'
-}
+              to_email: 'support@metexbook.com',
+              to_name: 'MetexBook Support',
+              email: 'support@metexbook.com',
+              from_name: senderName,
+              reply_to: senderEmail,
+              otp_code: 'INQUIRY from ' + senderName + ' (' + senderEmail + '): ' + messageBody,
+              time: '24 hours'
+            }
           })
         });
 
-        if (!res.ok) throw new Error('Email service busy');
+        if (!res.ok) throw new Error(await res.text());
 
         alert('✅ Message sent to support@metexbook.com! Our MetexBook team will reply to ' + senderEmail + ' shortly.');
         contactForm.reset();
@@ -1003,9 +1009,9 @@
           btn.textContent = 'Send Message →';
         }
       }
-    };
+    }, true);
   })();
-  </script>
+</script>
   <!-- === PART 2: METEXBOOK GAMIFIED RPG SHOWCASE (INDEX.HTML) === -->
   <script id="metx-landing-gamified-showcase">
   (function injectLandingGamifiedSection() {
