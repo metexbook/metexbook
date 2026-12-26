@@ -16208,5 +16208,27 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   setTimeout(fixLayout, 300);
 })();
 </script>
+  <style id="metexbook-grid-and-sidebar-polish">
+  @media (min-width: 821px) {
+    html body #v-dashboard > .g4 {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+      margin-bottom: 18px !important;
+    }
+    html body #v-dashboard > .g4 .card {
+      margin-bottom: 0 !important;
+    }
+  }
+  html body .sidebar .nav-btn:not(.active) {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html body .sidebar .nav-btn:not(.active):hover {
+    background: rgba(124, 58, 237, 0.09) !important;
+  }
+</style>
+</script>
 </body>
 </html>
