@@ -1137,12 +1137,15 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
     (function() {
       var splash = document.getElementById('metxAppLaunchSplash');
       if (!splash) return;
-          var isApp = window.matchMedia('(display-mode: standalone)').matches || document.referrer.indexOf('android-app://') === 0;
-    if (!isApp) {
-      splash.remove();
-      return;
-    }
-    splash.style.display = 'flex';
+                var isApp = window.location.search.indexOf('app=1') !== -1 ||
+                  window.matchMedia('(display-mode: standalone)').matches ||
+                  document.referrer.indexOf('android-app://') === 0 ||
+                  navigator.standalone === true;
+      if (!isApp) {
+        splash.remove();
+        return;
+      }
+      splash.style.setProperty('display', 'flex', 'important');
 
       function dismissSplash() {
         splash.classList.add('metx-hide');
