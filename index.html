@@ -579,7 +579,7 @@
       <p style="color:var(--muted); margin-bottom:24px;">Have questions about MetexBook, community access, or VIP mentorship? Reach out directly.</p>
       <div class="contact-item">
         <div class="feat-icon-box" style="margin:0;">✉</div>
-        <div><small style="color:var(--muted);">EMAIL SUPPORT</small><br><strong style="color:#0f172a;">pipetoprofit@gmail.com</strong></div>
+        <div><small style="color:var(--muted);">EMAIL SUPPORT</small><br><strong style="color:#0f172a;">support@metexbook.com</strong></div>
       </div>
       <a href="https://wa.me" target="_blank" rel="noopener" class="contact-item">
         <div class="feat-icon-box red" style="margin:0;">💬</div>
@@ -629,7 +629,7 @@
         <div class="footer-col">
           <strong style="color:#0f172a;">Contact</strong>
           <ul style="margin-top:12px;">
-            <li>pipetoprofit@gmail.com</li>
+            <li>support@metexbook.com</li>
             <li><a href="https://wa.me" target="_blank" rel="noopener">+91 7506532473</a></li>
           </ul>
         </div>
@@ -950,9 +950,9 @@
     var contactForm = document.querySelector('#contact form.contact-form-box');
     if (!contactForm) return;
 
-    var EMAILJS_PUBLIC_KEY = 'ovm_wHPnH-QlyxZfN';
-    var EMAILJS_SERVICE_ID = 'service_jhrexhn';
-    var EMAILJS_TEMPLATE_ID = 'template_nvk725d';
+    var EMAILJS_PUBLIC_KEY = 'rqcWNupkkxRinzHkV';
+    var EMAILJS_SERVICE_ID = 'service_jlras8h';
+    var EMAILJS_TEMPLATE_ID = 'template_55dtoki';
 
     contactForm.onsubmit = async function(e) {
       e.preventDefault();
@@ -979,18 +979,20 @@
             template_id: EMAILJS_TEMPLATE_ID,
             user_id: EMAILJS_PUBLIC_KEY,
             template_params: {
-              email: 'pipetoprofit@gmail.com',
-              from_name: senderName,
-              reply_to: senderEmail,
-              otp_code: 'SUPPORT INQUIRY',
-              time: 'From: ' + senderName + ' (' + senderEmail + ') — Message: ' + messageBody
-            }
+  to_email: 'support@metexbook.com',
+  to_name: 'MetexBook Support',
+  email: 'support@metexbook.com',
+  from_name: senderName,
+  reply_to: senderEmail,
+  otp_code: 'SUPPORT INQUIRY: ' + senderName + ' (' + senderEmail + ') — ' + messageBody,
+  time: '10 minutes'
+}
           })
         });
 
         if (!res.ok) throw new Error('Email service busy');
 
-        alert('✅ Message sent to pipetoprofit@gmail.com! Our MetexBook team will reply to ' + senderEmail + ' shortly.');
+        alert('✅ Message sent to support@metexbook.com! Our MetexBook team will reply to ' + senderEmail + ' shortly.');
         contactForm.reset();
       } catch (err) {
         var waText = encodeURIComponent('Hi MetexBook,\nName: ' + senderName + '\nEmail: ' + senderEmail + '\nMessage: ' + messageBody);
