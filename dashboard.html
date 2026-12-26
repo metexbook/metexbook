@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>P2P FX Terminal — Dashboard</title>
-  <style>
-    :root {
-      --bg: #040706; --side: #08100d; --card: #0b1511; --elev: #101f19;
-      --border: #172b23; --text: #f8fafc; --muted: #94a3b8;
-      --green: #00ff88; --red: #ff2a5f;
+   <title>MetexBook — Institutional Trading Dashboard</title>
+  <meta name="theme-color" content="#7c3aed">
+      :root {
+      --bg: #f4f1ff; --side: #ffffff; --card: #ffffff; --elev: #f3f0ff;
+      --border: rgba(124, 58, 237, 0.22); --text: #0f172a; --muted: #475569;
+      --green: #7c3aed; --red: #e11d48;
     }
-    body.light {
-      --bg: #f8fafc; --side: #ffffff; --card: #ffffff; --elev: #f1f5f9;
-      --border: #e2e8f0; --text: #0f172a; --muted: #64748b;
+    html, body:not(.dark-mode) {
+      background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 38%, #e0f2fe 74%, #bae6fd 100%) !important;
+      color: #0f172a !important;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); }
@@ -165,6 +165,18 @@
     }
   }
 </style>
+        <script>
+    (function() {
+      var skip = { 'pro-terminal-theme': 1, 'p2p-royale-unified-theme': 1, 'p2p-app-arena-css': 1 };
+      new MutationObserver(function(muts) {
+        muts.forEach(function(m) {
+          m.addedNodes.forEach(function(n) {
+            if (n && n.tagName === 'STYLE' && skip[n.id]) { n.disabled = true; n.remove(); }
+          });
+        });
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
