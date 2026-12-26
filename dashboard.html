@@ -8701,5 +8701,86 @@ setInterval(renderDemoChartAlertPills, 2500);
     setTimeout(bootSync, 1200);
   })();
   </script>
+              <script id="metx-click-and-nav-repair">
+  (function fixAllDashboardClicks() {
+    // 1. Ensure no invisible overlay or canvas blocks pointer clicks
+    var bgCvs = document.getElementById('metxDash3dBg');
+    if (bgCvs) bgCvs.style.pointerEvents = 'none';
+
+    var toastStack = document.getElementById('metxToastStack');
+    if (toastStack) toastStack.style.pointerEvents = 'none';
+
+    var mobOv = document.getElementById('mobOverlay');
+    if (mobOv && !mobOv.classList.contains('open')) {
+      mobOv.style.display = 'none';
+    }
+
+    // 2. Clean, non-recursive master tab switcher
+    window.go = function(id, btn) {
+      var views = document.querySelectorAll('section.view');
+      for (var i = 0; i < views.length; i++) {
+        views[i].classList.remove('active');
+        views[i].style.display = '';
+      }
+
+      var target = document.getElementById('v-' + id);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      var navBtns = document.querySelectorAll('.nav-btn');
+      for (var j = 0; j < navBtns.length; j++) {
+        navBtns[j].classList.remove('active');
+      }
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        var matchingBtn = document.querySelector('.nav-btn[onclick*="\'' + id + '\'"]');
+        if (matchingBtn) matchingBtn.classList.add('active');
+      }
+
+      var titleEl = document.getElementById('viewTitle');
+      if (titleEl) {
+        titleEl.textContent = id === 'p2pchart' ? 'METEXBOOK LIVE CHART' : id.toUpperCase();
+      }
+
+      // Close mobile drawer if open
+      var sb = document.querySelector('aside.sidebar');
+      if (sb) sb.classList.remove('mob-open');
+      if (mobOv) {
+        mobOv.classList.remove('open');
+        mobOv.style.display = 'none';
+      }
+
+      // Trigger section-specific renderers safely
+      try {
+        if (id === 'backtest' && typeof loadFreeReplayChart === 'function') setTimeout(loadFreeReplayChart, 60);
+        if (id === 'demo' && typeof mountDemoTradingView === 'function') setTimeout(mountDemoTradingView, 60);
+        if (id === 'p2pchart' && typeof loadP2PChart === 'function') setTimeout(loadP2PChart, 60);
+        if (id === 'challenges' && typeof renderChallengesView === 'function') renderChallengesView();
+        if (id === 'journal' && typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
+        if ((id === 'perf' || id === 'tanalysis') && typeof renderAnalysisViews === 'function') renderAnalysisViews();
+        if (typeof renderAll === 'function') renderAll();
+      } catch (err) {
+        console.warn('Section render notice:', err);
+      }
+
+      window.dispatchEvent(new Event('resize'));
+    };
+
+    // 3. Re-bind all sidebar buttons so every click works immediately
+    document.querySelectorAll('.sidebar .nav-btn').forEach(function(b) {
+      var oc = b.getAttribute('onclick') || '';
+      var match = oc.match(/go\(\s*['"]([^'"]+)['"]/);
+      if (match && match[1]) {
+        var targetView = match[1];
+        b.onclick = function(e) {
+          e.preventDefault();
+          window.go(targetView, b);
+        };
+      }
+    });
+  })();
+  </script>
 </body>
 </html>
