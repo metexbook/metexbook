@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
 <script>
-  if (window.matchMedia('(display-mode: standalone)').matches) {
+  var isTwaOrApp = window.matchMedia('(display-mode: standalone)').matches ||
+                   document.referrer.indexOf('android-app://') === 0 ||
+                   navigator.standalone === true;
+  if (isTwaOrApp) {
     var hasSession = Object.keys(localStorage).some(function(k) {
       return k.indexOf('supabase') !== -1 || k.indexOf('metx') !== -1 || k.indexOf('p2p') !== -1 || k.indexOf('user') !== -1;
     });
-    window.location.replace(hasSession ? './dashboard.html' : './auth.html');
+    window.location.replace(hasSession ? './dashboard.html?app=1' : './auth.html?app=1');
   }
 </script>
   <meta charset="UTF-8">
