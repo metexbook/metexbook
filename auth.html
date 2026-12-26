@@ -305,13 +305,13 @@
       <div class="divider">OR SIGN IN WITH</div>
 
       <div class="auth-tabs">
-        <button type="button" id="tabPhoneMode" class="auth-tab active" onclick="setAuthMode('phone')">📱 Mobile SMS</button>
-        <button type="button" id="tabOtpMode" class="auth-tab" onclick="setAuthMode('otp')">✉️ Email OTP</button>
+        <button type="button" id="tabOtpMode" class="auth-tab active" onclick="setAuthMode('otp')">✉️ Email OTP</button>
+<button type="button" id="tabPhoneMode" class="auth-tab" onclick="setAuthMode('phone')">📱 Mobile SMS</button>
         <button type="button" id="tabPassMode" class="auth-tab" onclick="setAuthMode('pass')">🔑 Password</button>
       </div>
 
       <div id="statusBox" class="msg"></div>
-      <div id="stepPhone" class="step active">
+      <div id="stepPhone" class="step">
         <h2>Mobile Number Sign In</h2>
         <p style="color:var(--muted); font-size:0.84rem; margin-bottom:12px;">Enter your mobile number. Your phone will <strong>automatically fetch &amp; verify</strong> the SMS code.</p>
         <label>Mobile Number</label>
@@ -550,7 +550,7 @@
         <button type="button" id="sendSmsBtn" class="btn" onclick="sendSmsOtpNow()">Send Auto-Verify SMS OTP →</button>
       </div>
 
-      <div id="stepEmail" class="step">
+      <div id="stepEmail" class="step active">
         <h2>Email OTP Sign In</h2>
         <p style="color:var(--muted); font-size:0.84rem; margin-bottom:12px;">Paste your 6-digit email code—it will <strong>verify automatically</strong> and open your dashboard.</p>
         <label>Email address</label>
@@ -635,8 +635,8 @@
   </div>
   <script>
     var EMAILJS_PUBLIC_KEY = "ovm_wHPnH-QlyxZfN";
-    var EMAILJS_SERVICE_ID = "service_jhrexhn";
-    var EMAILJS_TEMPLATE_ID = "template_nvk725d";
+    var EMAILJS_SERVICE_ID = "service_jlras8h";
+    var EMAILJS_TEMPLATE_ID = "template_55dtoki";
 
     var SB_URL = "https://" + "bukouzlpxmkboyjqlsol.supabase.co";
     var SB_KEY = "sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G";
@@ -943,7 +943,7 @@
             service_id: EMAILJS_SERVICE_ID,
             template_id: EMAILJS_TEMPLATE_ID,
             user_id: EMAILJS_PUBLIC_KEY,
-            template_params: { email: activeEmail, otp_code: generatedEmailOtp, time: expiryTime }
+            template_params: { to_email: activeEmail, to_name: activeEmail.split('@')[0], email: activeEmail, otp_code: generatedEmailOtp, time: expiryTime }
           })
         });
         if (!res.ok) throw new Error(await res.text());
