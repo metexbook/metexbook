@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
    <title>MetexBook — Institutional Trading Dashboard</title>
   <meta name="theme-color" content="#7c3aed">
-      :root {
+         :root {
       --bg: #f4f1ff; --side: #ffffff; --card: #ffffff; --elev: #f3f0ff;
       --border: rgba(124, 58, 237, 0.22); --text: #0f172a; --muted: #475569;
       --green: #7c3aed; --red: #e11d48;
@@ -15,11 +15,18 @@
       color: #0f172a !important;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); }
-    .app { display: flex; min-height: 100vh; padding-bottom: 34px; }
+    body { margin: 0; font-family: 'Outfit', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    .app { display: flex !important; flex-direction: row !important; align-items: flex-start; min-height: 100vh; padding-bottom: 34px; }
     .sidebar {
-        /* Resizable & Collapsible Sidebar */
-  aside, .sidebar { position: relative; transition: width 0.08s ease; }
+      position: sticky !important; top: 0; width: 252px !important; min-width: 252px; height: 100vh;
+      background: var(--side); border-right: 1px solid var(--border);
+      padding: 16px 12px; display: flex !important; flex-direction: column !important;
+      overflow-y: auto; flex-shrink: 0 !important; transition: width 0.08s ease;
+    }
+    .main { flex: 1 !important; min-width: 0; padding: 20px 26px; overflow-x: hidden; }
+    .g4 { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)) !important; gap: 14px; margin-bottom: 18px; }
+    .g3 { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important; gap: 14px; }
+    .g2 { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)) !important; gap: 16px; }
   #sbResizer {
     position: absolute; top: 0; right: -3px; width: 6px; height: 100%;
     cursor: ew-resize; z-index: 50; background: transparent;
