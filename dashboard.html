@@ -16003,12 +16003,16 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
         jDateInp.dispatchEvent(new Event('change'));
       }
 
-      if (typeof trades !== 'undefined' && Array.isArray(trades)) {
-        if (!masterTradesCache || globalSelectedDate === '') {
-          if (globalSelectedDate === '' && masterTradesCache && masterTradesCache.length > trades.length) {
+           if (typeof trades !== 'undefined' && Array.isArray(trades)) {
+        if (!globalSelectedDate) {
+          if (masterTradesCache && masterTradesCache.length > trades.length) {
             trades.length = 0;
             masterTradesCache.forEach(function(item) { trades.push(item); });
           }
+          if (typeof prevRenderAllDate === 'function') prevRenderAllDate();
+          return;
+        }
+        if (!masterTradesCache) {
           masterTradesCache = trades.slice();
         }
 
