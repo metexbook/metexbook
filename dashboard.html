@@ -1228,8 +1228,8 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
       if (splash) splash.remove();
       return;
     }
-    sessionStorage.setItem('METEX_splash_played', '1');
-    splash.style.display = 'flex';
+       if (splash) splash.remove();
+    return;
 
     // Failsafe auto-close
     setTimeout(function() {
