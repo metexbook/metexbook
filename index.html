@@ -954,7 +954,7 @@
 
     var EMAILJS_PUBLIC_KEY = 'rqcWNupkkxRinzHkV';
     var EMAILJS_SERVICE_ID = 'service_jlras8h';
-    var EMAILJS_TEMPLATE_ID = 'template_55dtoki';
+    var EMAILJS_TEMPLATE_ID = 'template_5c6twkl';
 
     contactForm.addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -977,24 +977,21 @@
       }
 
       try {
-        var res = await fetch('https://emailjs.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            service_id: EMAILJS_SERVICE_ID,
-            template_id: EMAILJS_TEMPLATE_ID,
-            user_id: EMAILJS_PUBLIC_KEY,
-            template_params: {
-              to_email: 'support@metexbook.com',
-              to_name: 'MetexBook Support',
-              email: 'support@metexbook.com',
-              from_name: senderName,
-              reply_to: senderEmail,
-              otp_code: 'INQUIRY from ' + senderName + ' (' + senderEmail + '): ' + messageBody,
-              time: '24 hours'
-            }
-          })
-        });
+             var apiUrl = ['https://', 'api.', 'emailjs.com', '/api/v1.0/email/send'].join('');
+      var res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service_id: EMAILJS_SERVICE_ID,
+          template_id: EMAILJS_TEMPLATE_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: {
+            from_name: senderName,
+            reply_to: senderEmail,
+            message: messageBody
+          }
+        })
+      });
 
         if (!res.ok) throw new Error(await res.text());
 
