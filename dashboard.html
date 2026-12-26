@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
    <title>MetexBook — Institutional Trading Dashboard</title>
   <meta name="theme-color" content="#4f46e5"><meta name="color-scheme" content="light"><style>html,body,.app,.main{background:#f8fafc!important;background-image:none!important;}</style>
-
+<script>
   if (localStorage.getItem('metx_theme_mode') === 'dark') {
     document.documentElement.classList.add('dark-mode');
   }
@@ -6210,7 +6210,7 @@ function handleUpiPayClick(amountInr, noteText) {
   function getUserEmail() {
     if (user && user.email) return String(user.email).trim().toLowerCase();
     try {
-      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
       if (s && s.email) return String(s.email).trim().toLowerCase();
     } catch (e) {}
     return null;
