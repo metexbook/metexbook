@@ -15335,6 +15335,28 @@ setInterval(syncEconomicNewsForAlerts, 300000);
 </script>
   <!-- === METEXBOOK (METX): DIRECT APPEND POLISH (DAY/NIGHT CONTRAST + MERGED BRAND) === -->
 <style id="metexbook-direct-append-css">
+    /* 0. INSTANTLY HIDE CHALLENGES/ARENA MODULES ON DASHBOARD (NO FLASH) */
+  #v-dashboard #METEXMobileRoyaleWrap,
+  #v-dashboard #METEXQuestsRoadmapRow,
+  #v-dashboard #dashStreakStrip,
+  #v-dashboard #METEXHabitRecoveryRow,
+  #v-dashboard #METEXRpgHudCard {
+    display: none !important;
+  }
+  /* Force ALL topbar buttons to match the clean Indigo & White theme */
+  html body:not(.dark-mode) .topbar .btn-g,
+  html body:not(.dark-mode) #visibleWeeklyShareBtn {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    border: none !important;
+  }
+  html body:not(.dark-mode) .topbar .btn-o,
+  html body:not(.dark-mode) #visiblePnlShareBtn,
+  html body:not(.dark-mode) #desktopAlertBellBtn {
+    background: #ffffff !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1 !important;
+  }
   /* 1. INSTITUTIONAL DAY MODE (Crisp Alabaster & Deep Indigo) */
   html, html body:not(.dark-mode) {
     background: #f8fafc !important;
