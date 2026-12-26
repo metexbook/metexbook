@@ -1,4 +1,4 @@
-const CACHE_NAME = 'metexbook-v1';
+const CACHE_NAME = 'metexbook-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -20,19 +20,24 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        }
         return res;
       })
       .catch(() => caches.match(event.request))
@@ -41,7 +46,7 @@ self.addEventListener('fetch', (event) => {
 
 // Background Periodic Sync: Check Red-Folder News when app is in background
 self.addEventListener('periodicsync', (event) => {
-  if (event.tag === 'p2p-refresh-rates') {
+  if (event.tag === 'METEX-refresh-rates' || event.tag === 'p2p-refresh-rates') {
     event.waitUntil(checkBackgroundNewsAlert());
   }
 });
@@ -51,6 +56,8 @@ async function checkBackgroundNewsAlert() {
     const res = await fetch('https://faireconomy.media');
     if (!res.ok) return;
     const events = await res.json();
+    if (!Array.isArray(events)) return;
+
     const nowMs = Date.now();
     for (const ev of events) {
       if ((ev.impact || '').toUpperCase() !== 'HIGH' || !ev.date) continue;
