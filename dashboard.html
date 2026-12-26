@@ -7503,8 +7503,9 @@ function handleUpiPayClick(amountInr, noteText) {
       if (document.getElementById('kzActiveName')) document.getElementById('kzActiveName').textContent = label;
       if (document.getElementById('kzCountdown')) document.getElementById('kzCountdown').textContent = 'Next Phase in ' + rh + 'h ' + rm + 'm';
     }
-    updateKillzones();
-    setInterval(updateKillzones, 1000);
+    window.updateKillzones = updateKillzones;
+updateKillzones();
+setInterval(updateKillzones, 1000);
   }
 
   // 2. ANTI-TILT / REVENGE-TRADE COOLDOWN LOCKOUT GUARDIAN
@@ -10147,6 +10148,7 @@ function handleUpiPayClick(amountInr, noteText) {
 
   // Re-attach ONLY the safe live clocks & market price feeds
   if (typeof startClock === 'function') setInterval(startClock, 1000);
+if (typeof window.updateKillzones === 'function') { window.updateKillzones(); setInterval(window.updateKillzones, 1000); }
   if (typeof syncRealDemoPrices === 'function') setInterval(syncRealDemoPrices, 2000);
   if (typeof tickDemoMarket === 'function') setInterval(tickDemoMarket, 1000);
 
