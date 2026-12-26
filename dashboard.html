@@ -6215,30 +6215,43 @@ function handleUpiPayClick(amountInr, noteText) {
     return null;
   }
 
-  async function loadTradesFromDatabase() {
+    async function loadTradesFromDatabase() {
     var email = getUserEmail();
-    if (!email) return;
+    var candidates = [];
+    if (email) candidates.push(email);
+    try {
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
+      if (s && s.phone) candidates.push(String(s.phone).trim());
+    } catch (e) {}
+    if (!candidates.length) return;
 
     try {
-      var res = await fetch(SB_URL + '/rest/v1/user_trades?user_email=eq.' + encodeURIComponent(email) + '&select=trades_json', {
-        headers: {
-          'apikey': SB_KEY,
-          'Authorization': 'Bearer ' + SB_KEY
+      var loadedList = null;
+      for (var c = 0; c < candidates.length; c++) {
+        var res = await fetch(SB_URL + '/rest/v1/user_trades?user_email=eq.' + encodeURIComponent(candidates[c]) + '&select=trades_json', {
+          headers: {
+            'apikey': SB_KEY,
+            'Authorization': 'Bearer ' + SB_KEY
+          }
+        });
+        if (!res.ok) continue;
+        var rows = await res.json();
+        if (Array.isArray(rows) && rows.length && Array.isArray(rows[0].trades_json) && rows[0].trades_json.length > 0) {
+          loadedList = rows[0].trades_json;
+          break;
         }
-      });
-
-      if (!res.ok) throw new Error('Database load failed (' + res.status + ')');
-      var rows = await res.json();
+      }
 
       trades.length = 0;
-      if (Array.isArray(rows) && rows.length && Array.isArray(rows[0].trades_json)) {
-        for (var i = 0; i < rows[0].trades_json.length; i++) {
-          trades.push(rows[0].trades_json[i]);
+      if (loadedList) {
+        for (var i = 0; i < loadedList.length; i++) {
+          trades.push(loadedList[i]);
         }
       }
 
       isDbLoaded = true;
-      if (typeof origRenderAll === 'function') origRenderAll();
+      if (typeof window.renderAll === 'function') window.renderAll();
+      else if (typeof origRenderAll === 'function') origRenderAll();
       if (typeof renderDashboardCurveAndStats === 'function') renderDashboardCurveAndStats();
       if (typeof renderTradeZellaGraphs === 'function') renderTradeZellaGraphs();
       if (typeof renderAnalysisViews === 'function') renderAnalysisViews();
