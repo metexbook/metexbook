@@ -4,17 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
    <title>MetexBook — Institutional Trading Dashboard</title>
-  <meta name="theme-color" content="#7c3aed">
+  <meta name="theme-color" content="#4f46e5">
+<style id="metx-base-theme">
+  <script>
+  if (localStorage.getItem('metx_theme_mode') === 'dark') {
+    document.documentElement.classList.add('dark-mode');
+  }
+</script>
 <style id="metx-base-theme">
   :root {
-      --bg: #f4f1ff; --side: #ffffff; --card: #ffffff; --elev: #f3f0ff;
-      --border: rgba(124, 58, 237, 0.22); --text: #0f172a; --muted: #475569;
-      --green: #7c3aed; --red: #e11d48;
-    }
-    html, body:not(.dark-mode) {
-      background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 38%, #e0f2fe 74%, #bae6fd 100%) !important;
-      color: #0f172a !important;
-    }
+    --bg: #f8fafc; --side: #ffffff; --card: #ffffff; --elev: #f1f5f9;
+    --border: #e2e8f0; --text: #0f172a; --muted: #64748b;
+    --green: #4f46e5; --red: #e11d48;
+  }
+  html, body:not(.dark-mode) {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+  }
+  html.dark-mode, html body.dark-mode {
+    background: #090d16 !important;
+    color: #f8fafc !important;
+  }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Outfit', system-ui, sans-serif; background: var(--bg); color: var(--text); }
     .app { display: flex !important; flex-direction: row !important; align-items: flex-start; min-height: 100vh; padding-bottom: 34px; }
@@ -14950,7 +14960,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
 
   body:not(.dark-mode) {
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 38%, #e0f2fe 74%, #bae6fd 100%) !important;
+    background: #f8fafc !important;
     color: #0f172a !important;
   }
 
@@ -16043,7 +16053,7 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   <!-- === METEXBOOK: ZERO-FLASH INSTANT LIGHT PURPLE & SKY BLUE PAINT LOCK === -->
 <style id="metexbook-instant-head-paint">
   html, body:not(.dark-mode) {
-    background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 38%, #e0f2fe 74%, #bae6fd 100%) !important;
+    background: #f8fafc !important;
     color: #0f172a !important;
   }
   html body:not(.dark-mode) .sidebar {
