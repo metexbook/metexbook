@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
    <title>MetexBook — Institutional Trading Dashboard</title>
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#4f46e5"><meta name="color-scheme" content="light"><style>html,body{background:#f8fafc!important;}</style>
 <style id="metx-base-theme">
   <script>
   if (localStorage.getItem('metx_theme_mode') === 'dark') {
@@ -700,7 +700,7 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 
-<style id="p2p-ui-polish-fixes">
+<style id="METEX-ui-polish-fixes">
   /* Fix Light Mode contrast on ticker, cards, and inputs */
   body.light .ticker {
     background: rgba(255, 255, 255, 0.95) !important;
@@ -748,8 +748,8 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
     }
   }
 </script>
- <!-- === P2P FX TERMINAL: EXACT MOBILE APP GAMING ARENA UI (ZERO WEBSITE IMPACT) === -->
-<style id="p2p-app-arena-css">
+ <!-- === METEXBOOK: EXACT MOBILE APP GAMING ARENA UI (ZERO WEBSITE IMPACT) === -->
+<style id="METEX-app-arena-css">
 @media (display-mode: standalone) {
   body {
     background:
@@ -760,7 +760,7 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
   }
 
   /* Hide web-only top clutter in standalone mobile app */
-  .topbar, #p2pKillzoneBar, #p2pRpgHudCard, #p2pQuestsRoadmapRow, #dashStreakStrip, #p2pHabitRecoveryRow {
+  .topbar, #METEXKillzoneBar, #METEXRpgHudCard, #METEXQuestsRoadmapRow, #dashStreakStrip, #METEXHabitRecoveryRow {
     display: none !important;
   }
 
@@ -772,7 +772,7 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
   }
 
   /* 1. Top App Header + Player Hero Banner */
-  #p2pMobileRoyaleWrap {
+  #METEXMobileRoyaleWrap {
     display: block !important;
     padding-top: env(safe-area-inset-top, 6px);
   }
@@ -1027,15 +1027,15 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
 </head>
 <body>
   <!-- Energetic Borderless Vector Splash Screen (P -> 2 -> P -> Emerald Arrow | App Mode Only) -->
-<div id="p2pCandleSplash" style="display:none;">
-  <canvas id="p2pSparksCanvas"></canvas>
-  <div class="p2p-splash-title" id="p2pSplashTitle">P2P <span>FX</span> TERMINAL</div>
-  <div class="p2p-splash-sub" id="p2pSplashSub">INSTITUTIONAL TRADING SUITE</div>
+<div id="METEXCandleSplash" style="display:none;">
+  <canvas id="METEXSparksCanvas"></canvas>
+  <div class="METEX-splash-title" id="METEXSplashTitle">METEX <span>FX</span> TERMINAL</div>
+  <div class="METEX-splash-sub" id="METEXSplashSub">INSTITUTIONAL TRADING SUITE</div>
 </div>
 
 <style>
   @media (display-mode: standalone) {
-    #p2pCandleSplash {
+    #METEXCandleSplash {
       position: fixed;
       inset: 0;
       background: radial-gradient(circle at 50% 44%, #0b241b 0%, #030605 80%);
@@ -1047,17 +1047,17 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
       overflow: hidden;
       transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #p2pCandleSplash.hide {
+    #METEXCandleSplash.hide {
       opacity: 0;
       transform: scale(1.06);
       pointer-events: none;
     }
-    #p2pSparksCanvas {
+    #METEXSparksCanvas {
       width: 280px;
       height: 220px;
       display: block;
     }
-    .p2p-splash-title {
+    .METEX-splash-title {
       margin-top: 6px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 1.38rem;
@@ -1068,15 +1068,15 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
       transform: translateY(12px);
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
-    .p2p-splash-title.show {
+    .METEX-splash-title.show {
       opacity: 1;
       transform: translateY(0);
     }
-    .p2p-splash-title span {
+    .METEX-splash-title span {
       color: #00ff9d;
       text-shadow: 0 0 18px rgba(0, 255, 157, 0.75);
     }
-    .p2p-splash-sub {
+    .METEX-splash-sub {
       margin-top: 6px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.66rem;
@@ -1087,7 +1087,7 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
       transform: translateY(8px);
       transition: opacity 0.45s ease 0.12s, transform 0.45s ease 0.12s;
     }
-    .p2p-splash-sub.show {
+    .METEX-splash-sub.show {
       opacity: 1;
       transform: translateY(0);
     }
@@ -1096,22 +1096,22 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
 
 <script>
   (function() {
-    var splash = document.getElementById('p2pCandleSplash');
-    var canvas = document.getElementById('p2pSparksCanvas');
-    var titleEl = document.getElementById('p2pSplashTitle');
-    var subEl = document.getElementById('p2pSplashSub');
+    var splash = document.getElementById('METEXCandleSplash');
+    var canvas = document.getElementById('METEXSparksCanvas');
+    var titleEl = document.getElementById('METEXSplashTitle');
+    var subEl = document.getElementById('METEXSplashSub');
     var isApp = window.matchMedia('(display-mode: standalone)').matches;
 
-    if (!isApp || !splash || !canvas || sessionStorage.getItem('p2p_splash_played') === '1') {
+    if (!isApp || !splash || !canvas || sessionStorage.getItem('METEX_splash_played') === '1') {
       if (splash) splash.remove();
       return;
     }
-    sessionStorage.setItem('p2p_splash_played', '1');
+    sessionStorage.setItem('METEX_splash_played', '1');
     splash.style.display = 'flex';
 
     // Failsafe auto-close
     setTimeout(function() {
-      if (document.getElementById('p2pCandleSplash')) {
+      if (document.getElementById('METEXCandleSplash')) {
         splash.classList.add('hide');
         setTimeout(function() { if (splash.parentNode) splash.remove(); }, 560);
       }
@@ -1155,7 +1155,7 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
     // Exact Vector Points: First P -> Center 2 -> Second P -> Emerald Breakout Arrow
     var p1Pts = [[62,164], [62,62], [102,62], [118,68], [124,84], [118,104], [102,114], [62,114]];
     var twoPts = [[104,76], [118,62], [142,62], [156,76], [154,96], [134,118], [106,154], [160,154]];
-    var p2Pts = [[164,164], [164,62], [204,62], [220,68], [226,84], [220,104], [204,114], [164,114]];
+    var METEXts = [[164,164], [164,62], [204,62], [220,68], [226,84], [220,104], [204,114], [164,114]];
     var arrowPts = [[46,174], [114,112], [142,138], [222,52]];
 
     var sparks = [];
@@ -1208,7 +1208,7 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
 
       drawPolyProgress(p1Pts, (el - 40) / 420);
       drawPolyProgress(twoPts, (el - 360) / 460);
-      drawPolyProgress(p2Pts, (el - 700) / 420);
+      drawPolyProgress(METEXts, (el - 700) / 420);
       ctx.restore();
 
       // Glowing Emerald Breakout Arrow (1020ms+)
@@ -1281,7 +1281,7 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
 </script>
 <div class="app">
   <aside class="sidebar">
-    <div class="logo"><span class="badge">P2PFXT</span> P2P <span style="color:var(--green);">FX</span> <span style="color:var(--red);">Terminal</span> <span class="beta">BETA</span></div>
+    <div class="logo"><span class="badge">METEX</span> METEX <span style="color:var(--green);">FX</span> <span style="color:var(--red);">Terminal</span> <span class="beta">BETA</span></div>
 
     <div class="prof-card" onclick="go('settings')">
       <div class="av" id="sideAv">M</div>
@@ -1303,7 +1303,7 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
           <button type="button" class="nav-btn nav-sub" onclick="go('tanalysis', this)"><span>Trade Analysis</span></button>
         </div>
     <button class="nav-btn" onclick="go('market', this)"><span>🌐 Market</span></button>
-    <button class="nav-btn" onclick="go('p2pchart', this); setTimeout(loadP2PChart, 80);"><span>🕯️ P2P Fx Trading Chart</span> <span class="tag-g">LIVE</span></button>
+    <button class="nav-btn" onclick="go('METEXchart', this); setTimeout(loadMETEXChart, 80);"><span>🕯️ METEX Trading Chart</span> <span class="tag-g">LIVE</span></button>
     <button class="nav-btn" onclick="go('ai', this)"><span>🤖 AI Report</span> <span class="tag-g">PRO</span></button>
     <button class="nav-btn" onclick="go('backtest', this)"><span>↺ Backtesting</span> <span class="tag-r">ELITE</span></button>
     <button class="nav-btn" onclick="go('demo', this)"><span>🎮 Demo Account</span> <span class="tag-g">FREE</span></button>
@@ -1371,7 +1371,7 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
         <!-- 1. Zella Score 5-Axis Radar -->
         <div class="card" style="margin-bottom:0;">
           <div class="card-h">
-            <span>🎯 P2P Score</span>
+            <span>🎯 METEX Score</span>
             <strong id="tzScoreBadge" class="tag-g" style="font-size:0.86rem;">0 / 100</strong>
           </div>
           <canvas id="tzRadarCanvas" width="320" height="210" style="width:100%; height:210px; background:var(--bg); border:1px solid var(--border); border-radius:8px; display:block;"></canvas>
@@ -1531,13 +1531,13 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
           <a href="https://forexfactory.com" target="_blank" rel="noopener" class="btn-o" style="padding:5px 10px; font-size:0.76rem;">Open Forex Factory ↗</a>
         </div>
 
-        <div id="p2pEconCalendarBox" style="width:100%; height:620px; border-radius:10px; overflow:hidden; border:1px solid var(--border);"></div>
+        <div id="METEXEconCalendarBox" style="width:100%; height:620px; border-radius:10px; overflow:hidden; border:1px solid var(--border);"></div>
       </div>
     </section>
 
     <script>
       function mountLiveEconomicCalendar() {
-        var box = document.getElementById('p2pEconCalendarBox');
+        var box = document.getElementById('METEXEconCalendarBox');
         if (!box) return;
         box.innerHTML = '';
 
@@ -2133,7 +2133,7 @@ else lwcChart.applyOptions({ width: document.getElementById('btLwcContainer').cl
     <!-- 8. TRADERS LOUNGE -->
     <section id="v-lounge" class="view">
       <div class="card">
-        <div class="card-h"><span>P2P FX Terminal Traders Lounge</span><span class="tag-g">● Subscribed Traders Feed</span></div>
+        <div class="card-h"><span>METEXBOOK Traders Lounge</span><span class="tag-g">● Subscribed Traders Feed</span></div>
         <div style="display:flex; gap:8px; margin-bottom:14px;">
           <input type="text" id="loungeInput" placeholder="Share a trade setup or market idea with subscribed members..." style="margin:0;">
           <button class="btn-g" onclick="postIdea()">Post Idea</button>
@@ -2407,7 +2407,7 @@ else lwcChart.applyOptions({ width: document.getElementById('btLwcContainer').cl
   };
 
   var demoSelectedPair = 'XAUUSD';
-  var demoState = JSON.parse(localStorage.getItem('p2p_fx_demo_acc') || 'null');
+  var demoState = JSON.parse(localStorage.getItem('METEX_fx_demo_acc') || 'null');
   var demoTickTimer = null;
 
   function isMarketOpen(cat) {
@@ -2425,7 +2425,7 @@ else lwcChart.applyOptions({ width: document.getElementById('btLwcContainer').cl
     var size = parseFloat(document.getElementById('demoSizeSel').value) || 10000;
     var lev = parseInt(document.getElementById('demoLevSel').value, 10) || 500;
     var nick = (document.getElementById('demoNameInp').value || 'Community Demo').trim();
-    var accNum = 'P2P-' + Math.floor(100000 + Math.random() * 900000);
+    var accNum = 'METEX-' + Math.floor(100000 + Math.random() * 900000);
 
     demoState = {
       id: accNum,
@@ -2440,7 +2440,7 @@ else lwcChart.applyOptions({ width: document.getElementById('btLwcContainer').cl
   }
 
   function saveDemoState() {
-    if (demoState) localStorage.setItem('p2p_fx_demo_acc', JSON.stringify(demoState));
+    if (demoState) localStorage.setItem('METEX_fx_demo_acc', JSON.stringify(demoState));
   }
 
   function selectDemoPair(sym) {
@@ -2616,7 +2616,7 @@ else lwcChart.applyOptions({ width: document.getElementById('btLwcContainer').cl
         emo: 'Disciplined',
         not: 'Demo (' + demoState.id + ') • ' + (reason || 'Closed @ Market')
       });
-      localStorage.setItem('p2p_fx_terminal_trades', JSON.stringify(trades));
+      localStorage.setItem('METEX_fx_terminal_trades', JSON.stringify(trades));
       if (typeof renderAll === 'function') renderAll();
     }
 
@@ -2810,7 +2810,7 @@ if (!demoTickTimer) demoTickTimer = setInterval(tickDemoMarket, 1000);
           <div class="av" id="setAv" style="width:48px; height:48px; font-size:1.2rem;">M</div>
           <div>
             <strong id="setFullName" style="font-size:1.1rem;">Trader</strong> <span id="setPlanTag" class="tag-g">7D TRIAL</span>
-            <div style="color:var(--muted); font-size:0.8rem;" id="setEmail">trader@p2pfx.com</div>
+            <div style="color:var(--muted); font-size:0.8rem;" id="setEmail">trader@METEXfx.com</div>
           </div>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -2884,7 +2884,7 @@ if (!demoTickTimer) demoTickTimer = setInterval(tickDemoMarket, 1000);
     <!-- 12. HELP & SUPPORT -->
     <section id="v-help" class="view">
       <div class="card">
-        <div class="card-h"><span>Contact P2P FX Terminal Support</span><span class="tag-g">● All Systems Operational</span></div>
+        <div class="card-h"><span>Contact METEXBOOK Support</span><span class="tag-g">● All Systems Operational</span></div>
         <p style="color:var(--muted); font-size:0.86rem;">Email: <strong>pipetoprofit@gmail.com</strong> • WhatsApp: <strong>+91 7506532473</strong></p>
       </div>
       <div class="card">
@@ -2995,18 +2995,18 @@ if (!demoTickTimer) demoTickTimer = setInterval(tickDemoMarket, 1000);
         </div>
       </div>
     </section>
-<!-- 5B. P2P FX TRADING CHART (OFFICIAL LIVE TRADINGVIEW EMBED) -->
-<section id="v-p2pchart" class="view">
-  <div id="p2pChartCard" class="card" style="padding: 12px; margin-bottom: 0;">
+<!-- 5B. METEX TRADING CHART (OFFICIAL LIVE TRADINGVIEW EMBED) -->
+<section id="v-METEXchart" class="view">
+  <div id="METEXChartCard" class="card" style="padding: 12px; margin-bottom: 0;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <span class="badge">P2PFXT</span>
-        <strong style="font-size:1.05rem;">P2P <span style="color:var(--green);">Fx</span> <span style="color:var(--red);">Trading Chart</span></strong>
+        <span class="badge">METEX</span>
+        <strong style="font-size:1.05rem;">METEX <span style="color:var(--green);">Fx</span> <span style="color:var(--red);">Trading Chart</span></strong>
         <span class="tag-g">● LIVE TRADINGVIEW FEED</span>
       </div>
 
       <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-        <select id="p2pTvSymbolSelect" onchange="mountExactTradingView()" style="width:auto; margin:0; padding:5px 9px; font-weight:700;">
+        <select id="METEXTvSymbolSelect" onchange="mountExactTradingView()" style="width:auto; margin:0; padding:5px 9px; font-weight:700;">
           <optgroup label="Metals & Commodities">
             <option value="OANDA:XAUUSD" selected>XAU/USD (Gold Spot)</option>
             <option value="OANDA:XAGUSD">XAG/USD (Silver Spot)</option>
@@ -3039,7 +3039,7 @@ if (!demoTickTimer) demoTickTimer = setInterval(tickDemoMarket, 1000);
           </optgroup>
         </select>
 
-        <select id="p2pTvTfSelect" onchange="mountExactTradingView()" style="width:auto; margin:0; padding:5px 9px; font-weight:700;">
+        <select id="METEXTvTfSelect" onchange="mountExactTradingView()" style="width:auto; margin:0; padding:5px 9px; font-weight:700;">
           <option value="1">1m</option>
           <option value="5">5m</option>
           <option value="15" selected>15m</option>
@@ -3049,12 +3049,12 @@ if (!demoTickTimer) demoTickTimer = setInterval(tickDemoMarket, 1000);
           <option value="D">1D</option>
         </select>
 
-        <button type="button" class="btn-o" style="padding:5px 9px; font-size:0.76rem;" onclick="toggleP2PFullscreen()" title="Fullscreen Chart">⛶ Fullscreen</button>
+        <button type="button" class="btn-o" style="padding:5px 9px; font-size:0.76rem;" onclick="toggleMETEXFullscreen()" title="Fullscreen Chart">⛶ Fullscreen</button>
       </div>
     </div>
 
     <!-- Exact TradingView Live Chart Container -->
-    <div id="p2pTvContainer" style="width:100%; height:620px; border-radius:10px; overflow:hidden; border:1px solid var(--border); position:relative;"></div>
+    <div id="METEXTvContainer" style="width:100%; height:620px; border-radius:10px; overflow:hidden; border:1px solid var(--border); position:relative;"></div>
   </div>
 </section>
 <script>
@@ -3086,10 +3086,10 @@ if (!demoTickTimer) demoTickTimer = setInterval(tickDemoMarket, 1000);
   }
 
              function mountExactTradingView(symbol) {
-    var container = document.getElementById('p2pTvContainer');
+    var container = document.getElementById('METEXTvContainer');
     if (!container) return;
-    var sym = symbol || (document.getElementById('p2pTvSymbolSelect') ? document.getElementById('p2pTvSymbolSelect').value : 'OANDA:XAUUSD');
-    var tf = document.getElementById('p2pTvTfSelect') ? document.getElementById('p2pTvTfSelect').value : '15';
+    var sym = symbol || (document.getElementById('METEXTvSymbolSelect') ? document.getElementById('METEXTvSymbolSelect').value : 'OANDA:XAUUSD');
+    var tf = document.getElementById('METEXTvTfSelect') ? document.getElementById('METEXTvTfSelect').value : '15';
 
     container.style.position = 'relative';
     container.style.height = '620px';
@@ -3165,12 +3165,12 @@ if (!demoTickTimer) demoTickTimer = setInterval(tickDemoMarket, 1000);
     }
   }
 
-  function loadP2PChart() {
+  function loadMETEXChart() {
     mountExactTradingView();
   }
 
-  function toggleP2PFullscreen() {
-    var card = document.getElementById('p2pChartCard');
+  function toggleMETEXFullscreen() {
+    var card = document.getElementById('METEXChartCard');
     if (!card) return;
     if (!document.fullscreenElement) {
       card.requestFullscreen().catch(function() {});
@@ -3238,7 +3238,7 @@ if (!demoTickTimer) demoTickTimer = setInterval(tickDemoMarket, 1000);
 
     var urlParamsInit = new URLSearchParams(window.location.search);
 var isPublicView = !!urlParamsInit.get('trader');
-var rawSess = sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session');
+var rawSess = sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session');
 if (!rawSess && !isPublicView) {
   window.location.replace('auth.html');
 }
@@ -3260,11 +3260,11 @@ if (!rawSess && !isPublicView) {
   }
 
       function logout() {
-      sessionStorage.setItem('p2p_just_logged_out', '1');
-      sessionStorage.removeItem('p2p_fx_session');
+      sessionStorage.setItem('METEX_just_logged_out', '1');
+      sessionStorage.removeItem('METEX_fx_session');
       try {
-        localStorage.setItem('p2p_logged_out_lock', '1');
-        localStorage.removeItem('p2p_fx_session');
+        localStorage.setItem('METEX_logged_out_lock', '1');
+        localStorage.removeItem('METEX_fx_session');
         Object.keys(localStorage).forEach(function(k) {
           if (k.indexOf('sb-') === 0) localStorage.removeItem(k);
         });
@@ -3273,8 +3273,8 @@ if (!rawSess && !isPublicView) {
     }
 
 
-  var trades = JSON.parse(localStorage.getItem('p2p_fx_terminal_trades') || '[]');
-  var ideas = JSON.parse(localStorage.getItem('p2p_fx_ideas') || '[{"user":"Shafee (Admin)","text":"XAUUSD LONG — Holding London VWAP support."}]');
+  var trades = JSON.parse(localStorage.getItem('METEX_fx_terminal_trades') || '[]');
+  var ideas = JSON.parse(localStorage.getItem('METEX_fx_ideas') || '[{"user":"Shafee (Admin)","text":"XAUUSD LONG — Holding London VWAP support."}]');
   var ADMIN_EMAILS = ['shahnurishafee@gmail.com']; // Replace/add your exact admin login email(s)
   var isAdmin = ADMIN_EMAILS.indexOf(String(user.email || '').trim().toLowerCase()) !== -1;
   var daysLeft = isAdmin ? 9999 : Math.max(0, Math.ceil(7 - ((Date.now() - new Date(user.createdAt || Date.now()).getTime()) / 86400000)));
@@ -3347,7 +3347,7 @@ if (!rawSess && !isPublicView) {
           not: not
         });
 
-        localStorage.setItem('p2p_fx_terminal_trades', JSON.stringify(trades));
+        localStorage.setItem('METEX_fx_terminal_trades', JSON.stringify(trades));
         form.reset();
         document.getElementById('tradeDlg').close();
         renderAll();
@@ -3490,8 +3490,8 @@ if (!rawSess && !isPublicView) {
       if (!trades[idx]) return;
       if (!confirm('Delete this trade permanently?')) return;
       trades.splice(idx, 1);
-      localStorage.setItem('p2p_fx_terminal_trades', JSON.stringify(trades));
-      localStorage.setItem('p2p_fx_last_delete', String(Date.now()));
+      localStorage.setItem('METEX_fx_terminal_trades', JSON.stringify(trades));
+      localStorage.setItem('METEX_fx_last_delete', String(Date.now()));
       renderAll();
       renderEnhancedJournal(0);
       if (typeof window.forcePushTradesToCloud === 'function') {
@@ -3817,7 +3817,7 @@ if (!rawSess && !isPublicView) {
     var txt = document.getElementById('loungeInput').value.trim();
     if (!txt) return;
     ideas.unshift({ user: user.name || 'Trader', text: txt });
-    localStorage.setItem('p2p_fx_ideas', JSON.stringify(ideas));
+    localStorage.setItem('METEX_fx_ideas', JSON.stringify(ideas));
     document.getElementById('loungeInput').value = '';
     renderLounge();
   }
@@ -3985,7 +3985,7 @@ renderAll();
         }
       }
 
-      localStorage.setItem('p2p_fx_terminal_trades', JSON.stringify(trades));
+      localStorage.setItem('METEX_fx_terminal_trades', JSON.stringify(trades));
       document.getElementById('mtSyncBadge').className = 'tag-g';
       document.getElementById('mtSyncBadge').textContent = '● Connected (#' + login + ')';
       msg.innerHTML = '<span class="win">Synced successfully! Imported ' + addedCount + ' closed trades from ' + platform.toUpperCase() + '.</span>';
@@ -4492,7 +4492,7 @@ ctx.font = 'bold 10px monospace';
 ctx.fillText(cdTxt, c.width - sc.padR + 6, ly + 11);
 ctx.fillStyle = 'rgba(248, 250, 252, 0.55)';
 ctx.font = 'bold 12px sans-serif';
-ctx.fillText('⚡ P2P FX Terminal • DEMO', 16, sc.padT + sc.plotH - 8);
+ctx.fillText('⚡ METEXBOOK • DEMO', 16, sc.padT + sc.plotH - 8);
 if (dmMouse) {
 ctx.strokeStyle = 'rgba(248, 250, 252, 0.35)';
 ctx.setLineDash([3, 3]);
@@ -4705,7 +4705,7 @@ buildDemoCandles();
           trades.at(0).openTime = oTime;
           trades.at(0).closeTime = cTime;
           trades.at(0).source = 'Manual';
-          localStorage.setItem('p2p_fx_terminal_trades', JSON.stringify(trades));
+          localStorage.setItem('METEX_fx_terminal_trades', JSON.stringify(trades));
           renderAnalysisViews();
         }
       };
@@ -4757,7 +4757,7 @@ buildDemoCandles();
       added++;
     }
     if (added > 0) {
-      localStorage.setItem('p2p_fx_terminal_trades', JSON.stringify(trades));
+      localStorage.setItem('METEX_fx_terminal_trades', JSON.stringify(trades));
       if (typeof renderAll === 'function') renderAll();
       renderAnalysisViews();
     }
@@ -4767,9 +4767,9 @@ buildDemoCandles();
   function renderAnalysisViews(selectedIdx) {
        var liveTrades = (typeof trades !== 'undefined' && Array.isArray(trades) && trades.length)
       ? trades
-      : (JSON.parse(localStorage.getItem('p2p_fx_terminal_trades') || 'null')
+      : (JSON.parse(localStorage.getItem('METEX_fx_terminal_trades') || 'null')
         || JSON.parse(localStorage.getItem('trades') || 'null')
-        || JSON.parse(localStorage.getItem('p2p_trades') || 'null')
+        || JSON.parse(localStorage.getItem('METEX_trades') || 'null')
         || []);
     if (!liveTrades.length) {
       for (var lsIdx = 0; lsIdx < localStorage.length; lsIdx++) {
@@ -4929,7 +4929,7 @@ setTimeout(function() { renderAnalysisViews(); }, 400);
 
       var liveTrades = (typeof trades !== 'undefined' && Array.isArray(trades))
     ? trades
-    : (JSON.parse(localStorage.getItem('p2p_fx_terminal_trades') || 'null') || new Array());
+    : (JSON.parse(localStorage.getItem('METEX_fx_terminal_trades') || 'null') || new Array());
 
     // 1. Inject Curve / Bar toggle buttons into the Dashboard Performance card header
     var dashCards = dashSec.querySelectorAll('.card');
@@ -5118,8 +5118,8 @@ setTimeout(function() { renderAnalysisViews(); }, 400);
     sb.insertBefore(toggleBtn, sb.firstChild);
 
     // 2. Restore Saved Width or Collapsed State
-    var savedW = localStorage.getItem('p2p_fx_sb_width');
-    var isCollapsed = localStorage.getItem('p2p_fx_sb_collapsed') === 'true';
+    var savedW = localStorage.getItem('METEX_fx_sb_width');
+    var isCollapsed = localStorage.getItem('METEX_fx_sb_collapsed') === 'true';
     if (isCollapsed) {
       sb.classList.add('sb-collapsed');
       toggleBtn.innerHTML = '<span>☰</span>';
@@ -5130,11 +5130,11 @@ setTimeout(function() { renderAnalysisViews(); }, 400);
 
     toggleBtn.onclick = function() {
       var nowCollapsed = sb.classList.toggle('sb-collapsed');
-      localStorage.setItem('p2p_fx_sb_collapsed', nowCollapsed ? 'true' : 'false');
+      localStorage.setItem('METEX_fx_sb_collapsed', nowCollapsed ? 'true' : 'false');
       if (nowCollapsed) {
         toggleBtn.innerHTML = '<span>☰</span>';
       } else {
-        var w = localStorage.getItem('p2p_fx_sb_width') || '230';
+        var w = localStorage.getItem('METEX_fx_sb_width') || '230';
         sb.style.width = w + 'px';
         sb.style.minWidth = w + 'px';
         toggleBtn.innerHTML = '<span>◧</span><span class="sb-lbl" style="font-size:0.74rem; color:var(--muted);">Drag Edge / Hide</span>';
@@ -5156,7 +5156,7 @@ setTimeout(function() { renderAnalysisViews(); }, 400);
       document.body.style.cursor = 'ew-resize';
       if (sb.classList.contains('sb-collapsed')) {
         sb.classList.remove('sb-collapsed');
-        localStorage.setItem('p2p_fx_sb_collapsed', 'false');
+        localStorage.setItem('METEX_fx_sb_collapsed', 'false');
         toggleBtn.innerHTML = '<span>◧</span><span class="sb-lbl" style="font-size:0.74rem; color:var(--muted);">Drag Edge / Hide</span>';
       }
     });
@@ -5166,7 +5166,7 @@ setTimeout(function() { renderAnalysisViews(); }, 400);
       var newW = Math.max(170, Math.min(360, e.clientX - sb.getBoundingClientRect().left));
       sb.style.width = newW + 'px';
       sb.style.minWidth = newW + 'px';
-      localStorage.setItem('p2p_fx_sb_width', String(Math.round(newW)));
+      localStorage.setItem('METEX_fx_sb_width', String(Math.round(newW)));
     });
 
     window.addEventListener('mouseup', function() {
@@ -5318,7 +5318,7 @@ setTimeout(function() { renderAnalysisViews(); }, 400);
 <script>
 (function initTradingViewProSuite() {
   var tvActiveCtx = null; // { mode: 'bt' | 'dm', idx: number }
-  var tvAlerts = JSON.parse(localStorage.getItem('p2p_fx_tv_alerts') || '[]');
+  var tvAlerts = JSON.parse(localStorage.getItem('METEX_fx_tv_alerts') || '[]');
   var tvMagnet = false;
   var btScissorMode = false;
   var dmScissorMode = false;
@@ -5513,7 +5513,7 @@ var note = (document.getElementById('tvAlertNote').value || 'Price Alert').trim(
 if (isNaN(price)) return;
 var sym = alertTargetMode === 'bt' ? document.getElementById('btSym').value : demoSelectedPair;
 tvAlerts.push({ id: Date.now(), sym: sym, price: price, note: note, triggered: false });
-localStorage.setItem('p2p_fx_tv_alerts', JSON.stringify(tvAlerts));
+localStorage.setItem('METEX_fx_tv_alerts', JSON.stringify(tvAlerts));
 document.getElementById('tvAlertDlg').close();
 if (typeof drawBt === 'function') drawBt();
 if (typeof drawDemoChart === 'function') drawDemoChart();
@@ -5861,7 +5861,7 @@ ctx.fillText('⏰ ALERT ' + al.price + ' (' + al.note + ')', sc.padL + 8, ay - 4
       if (typeof trades !== 'undefined' && Array.isArray(trades)) {
         liveTrades = trades;
       } else {
-        liveTrades = JSON.parse(localStorage.getItem('p2p_fx_terminal_trades') || '[]');
+        liveTrades = JSON.parse(localStorage.getItem('METEX_fx_terminal_trades') || '[]');
       }
     } catch (e) { liveTrades = new Array(); }
 
@@ -5907,17 +5907,17 @@ ctx.fillText('⏰ ALERT ' + al.price + ' (' + al.note + ')', sc.padL + 8, ay - 4
       consistScore,
       discScore
     );
-    var p2pScore = closed.length
+    var METEXScore = closed.length
       ? Math.round((axVals[0] + axVals[1] + axVals[2] + axVals[3] + axVals[4]) / 5)
       : 0;
 
     var scoreBadge = document.getElementById('tzScoreBadge');
     if (scoreBadge) {
-      scoreBadge.textContent = p2pScore + ' / 100';
-      scoreBadge.className = p2pScore >= 50 ? 'tag-g' : 'tag-r';
+      scoreBadge.textContent = METEXScore + ' / 100';
+      scoreBadge.className = METEXScore >= 50 ? 'tag-g' : 'tag-r';
     }
 
-    // 1. P2P Score 5-Axis Radar Polygon
+    // 1. METEX Score 5-Axis Radar Polygon
     var rCtx = rCvs.getContext('2d');
     rCtx.clearRect(0, 0, rCvs.width, rCvs.height);
     var cx = rCvs.width / 2, cy = rCvs.height / 2 + 6, maxR = 66;
@@ -6205,13 +6205,13 @@ function handleUpiPayClick(amountInr, noteText) {
 
   // Clear any old localStorage trade caches so database is the single source of truth
   Object.keys(localStorage).forEach(function(k) {
-    if (k.indexOf('p2p_fx_terminal_trades') === 0) localStorage.removeItem(k);
+    if (k.indexOf('METEX_fx_terminal_trades') === 0) localStorage.removeItem(k);
   });
 
   function getUserEmail() {
     if (user && user.email) return String(user.email).trim().toLowerCase();
     try {
-      var s = JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
+      var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
       if (s && s.email) return String(s.email).trim().toLowerCase();
     } catch (e) {}
     return null;
@@ -6302,7 +6302,7 @@ function handleUpiPayClick(amountInr, noteText) {
     if (typeof user !== 'undefined' && user && user.email) {
       return String(user.email).trim().toLowerCase();
     }
-    var raw = sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '';
+    var raw = sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '';
     var match = raw.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
     return match ? match[0].toLowerCase() : '';
   }
@@ -6566,14 +6566,14 @@ function handleUpiPayClick(amountInr, noteText) {
   setInterval(applyProIcons, 800);
 })();
 </script>
-  <!-- === P2P FX TERMINAL: ALL-IN-ONE PRO FEATURE SUITE (4 PARTS) === -->
-<script id="p2p-pro-addons-suite">
-(function initP2PProAddons() {
+  <!-- === METEXBOOK: ALL-IN-ONE PRO FEATURE SUITE (4 PARTS) === -->
+<script id="METEX-pro-addons-suite">
+(function initMETEXProAddons() {
   // 1. PROP FIRM CHALLENGE & DRAWDOWN TRACKER (#v-tools)
   var toolsView = document.getElementById('v-tools');
   if (toolsView && !document.getElementById('propFirmCard')) {
     var savedCfg = {};
-    try { savedCfg = JSON.parse(localStorage.getItem('p2p_fx_prop_cfg') || '{}'); } catch (e) {}
+    try { savedCfg = JSON.parse(localStorage.getItem('METEX_fx_prop_cfg') || '{}'); } catch (e) {}
 
     var pfCard = document.createElement('div');
     pfCard.id = 'propFirmCard';
@@ -6614,7 +6614,7 @@ function handleUpiPayClick(amountInr, noteText) {
       daily: parseFloat(document.getElementById('pfDailyPct').value) || 5,
       maxDd: parseFloat(document.getElementById('pfMaxDdPct').value) || 10
     };
-    localStorage.setItem('p2p_fx_prop_cfg', JSON.stringify(cfg));
+    localStorage.setItem('METEX_fx_prop_cfg', JSON.stringify(cfg));
     updatePropFirmStats();
     alert('Prop Firm rules saved!');
   };
@@ -6662,7 +6662,7 @@ function handleUpiPayClick(amountInr, noteText) {
       'Minimum 1:2 Risk-to-Reward ratio with hard Stop Loss set',
       'Position size strictly within max daily risk limit'
     ];
-    var rules = JSON.parse(localStorage.getItem('p2p_fx_checklist_rules') || 'null') || defaultRules;
+    var rules = JSON.parse(localStorage.getItem('METEX_fx_checklist_rules') || 'null') || defaultRules;
 
     var chkCard = document.createElement('div');
     chkCard.id = 'preTradeChecklistCard';
@@ -6683,7 +6683,7 @@ function handleUpiPayClick(amountInr, noteText) {
       if (!box) return;
       box.innerHTML = rules.map(function(r, idx) {
         return '<label class="mini" style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer;">' +
-          '<span style="display:flex; align-items:center; gap:10px;"><input type="checkbox" class="p2p-chk-item" style="width:16px; height:16px; margin:0;" onchange="updateChecklistScore()"> <span>' + r + '</span></span>' +
+          '<span style="display:flex; align-items:center; gap:10px;"><input type="checkbox" class="METEX-chk-item" style="width:16px; height:16px; margin:0;" onchange="updateChecklistScore()"> <span>' + r + '</span></span>' +
           '<button type="button" class="btn-o" style="padding:2px 7px; font-size:0.7rem; color:var(--red);" onclick="event.preventDefault(); removeChecklistRule(' + idx + ')">✕</button>' +
         '</label>';
       }).join('');
@@ -6691,7 +6691,7 @@ function handleUpiPayClick(amountInr, noteText) {
     };
 
     window.updateChecklistScore = function() {
-      var items = document.querySelectorAll('.p2p-chk-item');
+      var items = document.querySelectorAll('.METEX-chk-item');
       var checked = 0;
       for (var i = 0; i < items.length; i++) if (items[i].checked) checked++;
       var pct = items.length ? Math.round((checked / items.length) * 100) : 0;
@@ -6706,18 +6706,18 @@ function handleUpiPayClick(amountInr, noteText) {
       var txt = prompt('Enter new pre-trade checklist rule:');
       if (!txt || !txt.trim()) return;
       rules.push(txt.trim());
-      localStorage.setItem('p2p_fx_checklist_rules', JSON.stringify(rules));
+      localStorage.setItem('METEX_fx_checklist_rules', JSON.stringify(rules));
       renderChecklist();
     };
 
     window.removeChecklistRule = function(idx) {
       rules.splice(idx, 1);
-      localStorage.setItem('p2p_fx_checklist_rules', JSON.stringify(rules));
+      localStorage.setItem('METEX_fx_checklist_rules', JSON.stringify(rules));
       renderChecklist();
     };
 
     window.resetChecklistTicks = function() {
-      var items = document.querySelectorAll('.p2p-chk-item');
+      var items = document.querySelectorAll('.METEX-chk-item');
       for (var i = 0; i < items.length; i++) items[i].checked = false;
       updateChecklistScore();
     };
@@ -6895,9 +6895,9 @@ function handleUpiPayClick(amountInr, noteText) {
   renderSessionAndDayMatrix();
 })();
 </script>
-  <!-- === P2P FX TERMINAL: RETENTION & COMMUNITY SUITE (3 PARTS) === -->
-<script id="p2p-retention-suite">
-(function initP2PRetentionSuite() {
+  <!-- === METEXBOOK: RETENTION & COMMUNITY SUITE (3 PARTS) === -->
+<script id="METEX-retention-suite">
+(function initMETEXRetentionSuite() {
   var SB_URL = 'https://' + 'dpmducnzghdcpmaakvqg.supabase.co';
   var SB_KEY = 'sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB';
   var ADMIN_EMAIL = 'shahnurishafee@gmail.com';
@@ -6909,7 +6909,7 @@ function handleUpiPayClick(amountInr, noteText) {
 
   function getCurUser() {
     if (typeof user !== 'undefined' && user && user.email) return user;
-    try { return JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}'); } catch (e) { return {}; }
+    try { return JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}'); } catch (e) { return {}; }
   }
 
   // 1. LIVE MULTI-USER TRADERS LOUNGE (SUPABASE)
@@ -7140,16 +7140,16 @@ function handleUpiPayClick(amountInr, noteText) {
   }
 
   window.openPnlFlexCard = function() {
-    var dlg = document.getElementById('p2pFlexDlg');
+    var dlg = document.getElementById('METEXFlexDlg');
     if (!dlg) {
       dlg = document.createElement('dialog');
-      dlg.id = 'p2pFlexDlg';
+      dlg.id = 'METEXFlexDlg';
       dlg.innerHTML =
         '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
-          '<strong>📸 Share Your Verified P2P FX Performance Card</strong>' +
-          '<button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById(\'p2pFlexDlg\').close()">✕</button>' +
+          '<strong>📸 Share Your Verified METEX Performance Card</strong>' +
+          '<button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById(\'METEXFlexDlg\').close()">✕</button>' +
         '</div>' +
-        '<canvas id="p2pFlexCvs" width="540" height="300" style="width:100%; border-radius:12px; border:1px solid var(--green); display:block; margin-bottom:12px;"></canvas>' +
+        '<canvas id="METEXFlexCvs" width="540" height="300" style="width:100%; border-radius:12px; border:1px solid var(--green); display:block; margin-bottom:12px;"></canvas>' +
         '<div style="display:flex; gap:8px;">' +
           '<button type="button" class="btn-g" style="flex:1;" onclick="downloadPnlFlexCard()">⬇️ Download PNG to Share</button>' +
           '<button type="button" class="btn-o" onclick="copyReferralUrl()">🔗 Copy Invite Link</button>' +
@@ -7157,7 +7157,7 @@ function handleUpiPayClick(amountInr, noteText) {
       document.body.appendChild(dlg);
     }
 
-    var cvs = document.getElementById('p2pFlexCvs');
+    var cvs = document.getElementById('METEXFlexCvs');
     var ctx = cvs.getContext('2d');
     var u = getCurUser();
     var closed = (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades.filter(function(t) { return !t.open; }) : [];
@@ -7177,11 +7177,11 @@ function handleUpiPayClick(amountInr, noteText) {
 
     ctx.fillStyle = '#00ff88';
     ctx.font = 'bold 18px sans-serif';
-    ctx.fillText('P2P FX TERMINAL • VERIFIED STATS', 28, 44);
+    ctx.fillText('METEXBOOK • VERIFIED STATS', 28, 44);
 
     ctx.fillStyle = '#94a3b8';
     ctx.font = '14px sans-serif';
-    ctx.fillText('TRADER: ' + String(u.name || 'P2P Trader').toUpperCase(), 28, 74);
+    ctx.fillText('TRADER: ' + String(u.name || 'METEX Trader').toUpperCase(), 28, 74);
 
     ctx.fillStyle = net >= 0 ? '#00ff88' : '#ff2a5f';
     ctx.font = 'bold 48px monospace';
@@ -7193,16 +7193,16 @@ function handleUpiPayClick(amountInr, noteText) {
 
     ctx.fillStyle = '#38bdf8';
     ctx.font = '13px sans-serif';
-    ctx.fillText('Track trades & backtest free at P2P FX Terminal', 28, 265);
+    ctx.fillText('Track trades & backtest free at METEXBOOK', 28, 265);
 
     dlg.showModal();
   };
 
   window.downloadPnlFlexCard = function() {
-    var cvs = document.getElementById('p2pFlexCvs');
+    var cvs = document.getElementById('METEXFlexCvs');
     if (!cvs) return;
     var a = document.createElement('a');
-    a.download = 'P2P-FX-Terminal-PnL.png';
+    a.download = 'METEX-FX-Terminal-PnL.png';
     a.href = cvs.toDataURL('image/png');
     a.click();
   };
@@ -7261,9 +7261,9 @@ function handleUpiPayClick(amountInr, noteText) {
   renderMistakeCost();
 })();
 </script>
-  <!-- === P2P FX TERMINAL: FINAL GROWTH & UTILITY SUITE (2 PARTS) === -->
-<script id="p2p-growth-suite">
-(function initP2PGrowthSuite() {
+  <!-- === METEXBOOK: FINAL GROWTH & UTILITY SUITE (2 PARTS) === -->
+<script id="METEX-growth-suite">
+(function initMETEXGrowthSuite() {
   var SB_URL = 'https://' + 'dpmducnzghdcpmaakvqg.supabase.co';
   var SB_KEY = 'sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB';
 
@@ -7433,15 +7433,15 @@ function handleUpiPayClick(amountInr, noteText) {
   }
 })();
 </script>
-  <!-- === P2P FX TERMINAL: 5 UNIQUE GLOBAL DIFFERENTIATORS (3 PARTS) === -->
-<script id="p2p-unique-edge-suite">
-(function initP2PUniqueEdge() {
+  <!-- === METEXBOOK: 5 UNIQUE GLOBAL DIFFERENTIATORS (3 PARTS) === -->
+<script id="METEX-unique-edge-suite">
+(function initMETEXUniqueEdge() {
   // 1. LIVE MULTI-TIMEZONE KILLZONE BAR (UAE GST / INDIA IST / LDN / NY)
   var mainEl = document.querySelector('main.main');
   var topbarEl = document.querySelector('.topbar');
-  if (mainEl && topbarEl && !document.getElementById('p2pKillzoneBar')) {
+  if (mainEl && topbarEl && !document.getElementById('METEXKillzoneBar')) {
     var kzBar = document.createElement('div');
-    kzBar.id = 'p2pKillzoneBar';
+    kzBar.id = 'METEXKillzoneBar';
     kzBar.className = 'card';
     kzBar.style.cssText = 'padding:10px 16px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-color:rgba(0,230,153,0.3);';
     kzBar.innerHTML =
@@ -7508,11 +7508,11 @@ function handleUpiPayClick(amountInr, noteText) {
       else break;
     }
 
-    var banner = document.getElementById('p2pTiltBanner');
+    var banner = document.getElementById('METEXTiltBanner');
     if (consecutiveLosses >= 2) {
       if (!banner && mainEl) {
         banner = document.createElement('div');
-        banner.id = 'p2pTiltBanner';
+        banner.id = 'METEXTiltBanner';
         banner.style.cssText = 'background:rgba(255,42,95,0.16); border:1px solid var(--red); border-radius:12px; padding:12px 16px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;';
         banner.innerHTML =
           '<div><strong class="loss">🛑 TILT GUARDIAN ALERT (' + consecutiveLosses + ' Consecutive Losses Today)</strong><div style="font-size:0.82rem; color:var(--text); margin-top:2px;">Step away from the charts for 30 minutes to protect your capital from revenge trading.</div></div>' +
@@ -7673,8 +7673,8 @@ function handleUpiPayClick(amountInr, noteText) {
   if (typeof renderLounge === 'function') renderLounge();
 })();
 </script>
-  <!-- === P2P FX TERMINAL: GLOBAL JOURNAL PARITY SUITE (3 PARTS) === -->
-<script id="p2p-global-parity-suite">
+  <!-- === METEXBOOK: GLOBAL JOURNAL PARITY SUITE (3 PARTS) === -->
+<script id="METEX-global-parity-suite">
 (function initGlobalJournalParity() {
   var activeAccountFilter = 'ALL';
   var allTradesBackup = null;
@@ -7868,7 +7868,7 @@ function handleUpiPayClick(amountInr, noteText) {
     var key = document.getElementById('cxApiKey') ? document.getElementById('cxApiKey').value.trim() : '';
     var ex = document.getElementById('cxExchange') ? document.getElementById('cxExchange').value : 'Binance';
     if (!key) { alert('Enter your Read-Only API Key first.'); return; }
-    localStorage.setItem('p2p_fx_crypto_key', JSON.stringify({ exchange: ex, connectedAt: new Date().toISOString() }));
+    localStorage.setItem('METEX_fx_crypto_key', JSON.stringify({ exchange: ex, connectedAt: new Date().toISOString() }));
     alert('✅ ' + ex + ' Read-Only connection saved! Use "Import MT4/MT5 File" in Trades for instant CSV history upload.');
   };
 
@@ -7881,8 +7881,8 @@ function handleUpiPayClick(amountInr, noteText) {
   renderPlaybookEdge();
 })();
 </script>
-  <!-- === P2P FX TERMINAL: PWA MOBILE APP + ADMIN PLAN MANAGER === -->
-<script id="p2p-enterprise-polish-suite">
+  <!-- === METEXBOOK: PWA MOBILE APP + ADMIN PLAN MANAGER === -->
+<script id="METEX-enterprise-polish-suite">
 (function initEnterprisePolish() {
   var SB_URL = 'https://' + 'dpmducnzghdcpmaakvqg.supabase.co';
   var SB_KEY = 'sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB';
@@ -7891,12 +7891,12 @@ function handleUpiPayClick(amountInr, noteText) {
 
   // 1. PWA NATIVE MOBILE APP MANIFEST & "INSTALL APP" BUTTON
   (function setupPwaInstall() {
-    var iconSvg = '<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#040706"/><rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#00e699" stroke-width="20"/><text x="256" y="295" font-family="sans-serif" font-weight="900" font-size="145" fill="#00e699" text-anchor="middle">P2P</text></svg>';
+    var iconSvg = '<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#040706"/><rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#00e699" stroke-width="20"/><text x="256" y="295" font-family="sans-serif" font-weight="900" font-size="145" fill="#00e699" text-anchor="middle">METEX</text></svg>';
     var iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
 
     var manifestObj = {
-      name: 'P2P FX Terminal',
-      short_name: 'P2P FX',
+      name: 'METEXBOOK',
+      short_name: 'METEX',
       start_url: './dashboard.html',
       display: 'standalone',
       background_color: '#040706',
@@ -7934,7 +7934,7 @@ function handleUpiPayClick(amountInr, noteText) {
           await deferredInstallPrompt.userChoice;
           deferredInstallPrompt = null;
         } else {
-          alert('📲 Install P2P FX Terminal on Your Phone:\n\n• Android (Chrome): Tap the 3 dots (⋮) → "Install app" or "Add to Home screen".\n• iPhone (Safari): Tap the Share icon (□↑) → "Add to Home Screen".');
+          alert('📲 Install METEXBOOK on Your Phone:\n\n• Android (Chrome): Tap the 3 dots (⋮) → "Install app" or "Add to Home screen".\n• iPhone (Safari): Tap the Share icon (□↑) → "Add to Home Screen".');
         }
       };
       topBarRight.insertBefore(instBtn, topBarRight.firstChild);
@@ -8020,7 +8020,7 @@ function handleUpiPayClick(amountInr, noteText) {
 })();
 </script>
   <!-- === FINAL POLISH: REAL CSV DOWNLOAD + DASHBOARD OVERVIEW LISTS === -->
-<script id="p2p-final-completeness-patch">
+<script id="METEX-final-completeness-patch">
 (function initFinalCompletenessPatch() {
   // 1. Real CSV Export Download
   window.exportCsv = function() {
@@ -8040,7 +8040,7 @@ function handleUpiPayClick(amountInr, noteText) {
     var blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'P2P-FX-Trades-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.download = 'METEX-FX-Trades-' + new Date().toISOString().slice(0, 10) + '.csv';
     a.click();
   };
 
@@ -8095,7 +8095,7 @@ function handleUpiPayClick(amountInr, noteText) {
 })();
 </script>
   <!-- === FREE MT4/MT5 REPORT UPLOADER INSIDE SETTINGS === -->
-<script id="p2p-free-mt5-upload-addon">
+<script id="METEX-free-mt5-upload-addon">
 (function initFreeMt5SettingsUpload() {
   var mtPane = document.getElementById('st-mt5');
   if (!mtPane || document.getElementById('freeMt5UploadBox')) return;
@@ -8370,12 +8370,12 @@ function handleUpiPayClick(amountInr, noteText) {
       '</span><span>Sign Out</span>';
     signOutBtn.addEventListener('click', function() {
       toggleAppMore(false);
-      sessionStorage.removeItem('p2p_splash_played');
+      sessionStorage.removeItem('METEX_splash_played');
       if (typeof logout === 'function') {
         logout();
       } else {
-        sessionStorage.removeItem('p2p_fx_session');
-        localStorage.removeItem('p2p_fx_session');
+        sessionStorage.removeItem('METEX_fx_session');
+        localStorage.removeItem('METEX_fx_session');
         window.location.replace('./auth.html');
       }
     });
@@ -8395,12 +8395,12 @@ function handleUpiPayClick(amountInr, noteText) {
   });
      // 1. Android App Back-Button Guard (returns to Overview instead of closing app)
   if (window.matchMedia('(display-mode: standalone)').matches) {
-    history.replaceState({ p2pRoot: true }, '', location.href);
-    history.pushState({ p2pGuard1: true }, '', location.href);
-    history.pushState({ p2pGuard2: true }, '', location.href);
+    history.replaceState({ METEXRoot: true }, '', location.href);
+    history.pushState({ METEXGuard1: true }, '', location.href);
+    history.pushState({ METEXGuard2: true }, '', location.href);
 
     window.addEventListener('popstate', function() {
-      history.pushState({ p2pGuard2: true }, '', location.href);
+      history.pushState({ METEXGuard2: true }, '', location.href);
 
       // 1. Close "More" drawer or open dialog first if open
       var moreSheet = document.getElementById('appMoreSheet');
@@ -8460,9 +8460,9 @@ function handleUpiPayClick(amountInr, noteText) {
     ensureLightweightCharts(function() {});
   })();
 </script>
- <!-- === P2P FX TERMINAL: 2027 COMPETITIVE EDGE SUITE (ALL 4 FEATURES) === -->
+ <!-- === METEXBOOK: 2027 COMPETITIVE EDGE SUITE (ALL 4 FEATURES) === -->
 <!-- === PART 1: VOICE-TO-TEXT TRADE JOURNAL MIC === -->
-<script id="p2p-part1-voice">
+<script id="METEX-part1-voice">
 (function() {
   function attachVoiceMic(textareaId, btnId) {
     var ta = document.getElementById(textareaId);
@@ -8522,16 +8522,16 @@ function handleUpiPayClick(amountInr, noteText) {
     ta.parentNode.insertBefore(btn, ta.nextSibling);
   }
 
-  attachVoiceMic('tNot', 'p2pVoiceAddTradeBtn');
+  attachVoiceMic('tNot', 'METEXVoiceAddTradeBtn');
   var origOpen = window.openJournalDetailPane;
   window.openJournalDetailPane = function(idx) {
     if (typeof origOpen === 'function') origOpen(idx);
-    attachVoiceMic('jNoteEditor', 'p2pVoiceJournalBtn');
+    attachVoiceMic('jNoteEditor', 'METEXVoiceJournalBtn');
   };
 })();
 </script>
 <!-- === PART 2: MONTE CARLO & RISK OF RUIN SIMULATOR === -->
-<script id="p2p-part2-montecarlo">
+<script id="METEX-part2-montecarlo">
 (function() {
   var toolsView = document.getElementById('v-tools');
   if (toolsView && !document.getElementById('monteCarloCard')) {
@@ -8647,7 +8647,7 @@ function handleUpiPayClick(amountInr, noteText) {
 })();
 </script>
 <!-- === PART 3: RED-FOLDER NEWS LOCK & USD CORRELATION GUARD === -->
-<script id="p2p-part3-shield">
+<script id="METEX-part3-shield">
 (function() {
   var usdShortPairs = { EURUSD: 1, GBPUSD: 1, AUDUSD: 1, NZDUSD: 1, XAUUSD: 1, XAGUSD: 1, BTCUSD: 1, ETHUSD: 1 };
   var usdLongPairs  = { USDJPY: 1, USDCAD: 1, USDCHF: 1, USDINR: 1 };
@@ -8690,10 +8690,10 @@ function handleUpiPayClick(amountInr, noteText) {
 
     var demoWrap = document.getElementById('demoTerminalWrap');
     if (demoWrap) {
-      var guardEl = document.getElementById('p2pNewsCorrGuard');
+      var guardEl = document.getElementById('METEXNewsCorrGuard');
       if (!guardEl) {
         guardEl = document.createElement('div');
-        guardEl.id = 'p2pNewsCorrGuard';
+        guardEl.id = 'METEXNewsCorrGuard';
         demoWrap.insertBefore(guardEl, demoWrap.firstChild);
       }
       if (warns.length) {
@@ -8710,12 +8710,12 @@ function handleUpiPayClick(amountInr, noteText) {
 })();
 </script>
 <!-- === PART 4: 30-DAY DISCIPLINE HEATMAP & DRAWDOWN RECOVERY PLAN === -->
-<script id="p2p-part4-heatmap">
+<script id="METEX-part4-heatmap">
 (function() {
   var dashView = document.getElementById('v-dashboard');
-  if (dashView && !document.getElementById('p2pHabitRecoveryRow')) {
+  if (dashView && !document.getElementById('METEXHabitRecoveryRow')) {
     var hrRow = document.createElement('div');
-    hrRow.id = 'p2pHabitRecoveryRow';
+    hrRow.id = 'METEXHabitRecoveryRow';
     hrRow.className = 'g2';
     hrRow.style.marginBottom = '16px';
 
@@ -8724,7 +8724,7 @@ function handleUpiPayClick(amountInr, noteText) {
     hmCard.style.marginBottom = '0';
     hmCard.innerHTML =
       '<div class="card-h"><span>🟩 30-Day Discipline & Consistency Heatmap</span><span id="hmStreakBadge" class="tag-g">0 / 30 Days</span></div>' +
-      '<div id="p2pHeatmapGrid" style="display:grid; grid-template-columns:repeat(10, 1fr); gap:6px; margin-bottom:10px;"></div>' +
+      '<div id="METEXHeatmapGrid" style="display:grid; grid-template-columns:repeat(10, 1fr); gap:6px; margin-bottom:10px;"></div>' +
       '<div style="font-size:0.72rem; color:var(--muted);">■ Green: Disciplined Win &nbsp;•&nbsp; ■ Blue: Controlled Loss &nbsp;•&nbsp; ■ Red: FOMO / Tilt</div>';
 
     var recCard = document.createElement('div');
@@ -8732,7 +8732,7 @@ function handleUpiPayClick(amountInr, noteText) {
     recCard.style.marginBottom = '0';
     recCard.innerHTML =
       '<div class="card-h"><span>🩹 Drawdown Recovery Action Plan</span><span id="recStatusTag" class="tag-g">AT PEAK EQUITY</span></div>' +
-      '<div id="p2pRecoveryBody" style="font-size:0.84rem; line-height:1.55;"></div>';
+      '<div id="METEXRecoveryBody" style="font-size:0.84rem; line-height:1.55;"></div>';
 
     hrRow.appendChild(hmCard);
     hrRow.appendChild(recCard);
@@ -8746,8 +8746,8 @@ function handleUpiPayClick(amountInr, noteText) {
   }
 
   window.renderHeatmapAndRecovery = function() {
-    var grid = document.getElementById('p2pHeatmapGrid');
-    var recBody = document.getElementById('p2pRecoveryBody');
+    var grid = document.getElementById('METEXHeatmapGrid');
+    var recBody = document.getElementById('METEXRecoveryBody');
     var recTag = document.getElementById('recStatusTag');
     if (!grid || !recBody) return;
 
@@ -8838,7 +8838,7 @@ function handleUpiPayClick(amountInr, noteText) {
 })();
 </script>
   <!-- === SAFE NON-DESTRUCTIVE UPGRADE: PUBLIC PROFILE + CTRL+V CHARTS + REPLAY LOG + RECAP === -->
-<script id="p2p-safe-non-destructive-upgrades">
+<script id="METEX-safe-non-destructive-upgrades">
 (function initSafeUpgrades() {
   // 1. Unlock all features 100% free without touching existing variables
   window.isPro = true;
@@ -8949,11 +8949,11 @@ function handleUpiPayClick(amountInr, noteText) {
         var net = list.reduce(function(s, t) { return s + (parseFloat(t.pnl) || 0); }, 0);
         var wins = list.filter(function(t) { return (parseFloat(t.pnl) || 0) > 0; }).length;
         var wr = list.length ? ((wins / list.length) * 100).toFixed(1) : '0.0';
-        var msg = '📊 *P2P FX Terminal — Performance Recap*\n' +
+        var msg = '📊 *METEXBOOK — Performance Recap*\n' +
                   '✅ Closed Trades: ' + list.length + '\n' +
                   '🎯 Win Rate: ' + wr + '%\n' +
                   '💰 Net P&L: ' + (net >= 0 ? '+$' : '-$') + Math.abs(net).toFixed(2) + '\n' +
-                  '🔗 Verified via P2P FX Terminal';
+                  '🔗 Verified via METEXBOOK';
         navigator.clipboard.writeText(msg);
         alert('📋 Recap copied! Paste directly into WhatsApp or Telegram.');
       };
@@ -8963,9 +8963,9 @@ function handleUpiPayClick(amountInr, noteText) {
   }
 })();
 </script>
-  <!-- === P2P FX TERMINAL: ₹1 3-DAY PRO TRIAL + PAYWALL & 1-CLICK CANCEL MANAGER === -->
+  <!-- === METEXBOOK: ₹1 3-DAY PRO TRIAL + PAYWALL & 1-CLICK CANCEL MANAGER === -->
 <style>
-  .p2p-paywall-box {
+  .METEX-paywall-box {
     background: linear-gradient(165deg, #101c28 0%, #070d14 100%);
     border: 1px solid #00e699;
     border-radius: 18px;
@@ -8973,7 +8973,7 @@ function handleUpiPayClick(amountInr, noteText) {
     text-align: center;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
   }
-  .p2p-price-pill {
+  .METEX-price-pill {
     display: inline-block;
     background: rgba(0, 230, 153, 0.14);
     border: 1px solid rgba(0, 230, 153, 0.4);
@@ -8986,13 +8986,13 @@ function handleUpiPayClick(amountInr, noteText) {
   }
 </style>
 
-<dialog id="p2pTrialPaywallDlg">
+<dialog id="METEXTrialPaywallDlg">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-    <span class="tag-g">⚡ P2P PRO INSTITUTIONAL ACCESS</span>
-    <button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById('p2pTrialPaywallDlg').close()">✕</button>
+    <span class="tag-g">⚡ METEX PRO INSTITUTIONAL ACCESS</span>
+    <button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById('METEXTrialPaywallDlg').close()">✕</button>
   </div>
-  <div class="p2p-paywall-box">
-    <div class="p2p-price-pill">3-DAY ALL-ACCESS TRIAL • CANCEL ANYTIME</div>
+  <div class="METEX-paywall-box">
+    <div class="METEX-price-pill">3-DAY ALL-ACCESS TRIAL • CANCEL ANYTIME</div>
     <h2 style="margin:4px 0 8px; font-size:1.55rem;">Try Pro & Elite for <span class="win">₹1 Only</span></h2>
     <p style="color:var(--muted); font-size:0.86rem; margin:0 0 16px; line-height:1.55;">
       Pay <strong>₹1</strong> today to verify your account and unlock <strong>TradingView Bar Replay, AI Trade Coach, Prop Firm 30% Auditor, 250-Path Monte Carlo & VIP Lounge</strong> for 72 hours.<br>
@@ -9022,7 +9022,7 @@ function handleUpiPayClick(amountInr, noteText) {
   </div>
 </dialog>
 
-<script id="p2p-monetization-engine">
+<script id="METEX-monetization-engine">
 (function initMonetizationEngine() {
   var ADMIN_EMAIL = 'shahnurishafee@gmail.com';
   var PRO_VIEWS = { backtest: 1, ai: 1, lounge: 1 };
@@ -9030,7 +9030,7 @@ function handleUpiPayClick(amountInr, noteText) {
   function getCurEmail() {
     if (typeof user !== 'undefined' && user && user.email) return String(user.email).trim().toLowerCase();
     try {
-      var s = JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
+      var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
       return s && s.email ? String(s.email).trim().toLowerCase() : '';
     } catch (e) { return ''; }
   }
@@ -9039,14 +9039,14 @@ function handleUpiPayClick(amountInr, noteText) {
     var em = getCurEmail();
     if (!em) return null;
     try {
-      return JSON.parse(localStorage.getItem('p2p_trial_state_' + em) || 'null');
+      return JSON.parse(localStorage.getItem('METEX_trial_state_' + em) || 'null');
     } catch (e) { return null; }
   }
 
   function saveTrialRecord(rec) {
     var em = getCurEmail();
     if (!em) return;
-    localStorage.setItem('p2p_trial_state_' + em, JSON.stringify(rec));
+    localStorage.setItem('METEX_trial_state_' + em, JSON.stringify(rec));
   }
 
   window.hasActiveProAccess = function() {
@@ -9084,7 +9084,7 @@ function handleUpiPayClick(amountInr, noteText) {
   var origGoMonetize = window.go;
   window.go = function(id, btn) {
     if (PRO_VIEWS[id] && !window.hasActiveProAccess()) {
-      var dlg = document.getElementById('p2pTrialPaywallDlg');
+      var dlg = document.getElementById('METEXTrialPaywallDlg');
       if (dlg) dlg.showModal();
       return;
     }
@@ -9093,7 +9093,7 @@ function handleUpiPayClick(amountInr, noteText) {
 
   // Start ₹1 Trial Flow (Opens UPI ₹1 Intent on Mobile + Activates 72-Hour Trial)
   window.startOneRupeeTrialFlow = function() {
-    var upiUri = 'upi://pay?pa=7506532473@kotak&pn=MohammadShafee&am=1.00&cu=INR&tn=P2P%20FX%203-Day%20Trial';
+    var upiUri = 'upi://pay?pa=7506532473@kotak&pn=MohammadShafee&am=1.00&cu=INR&tn=METEX%20FX%203-Day%20Trial';
     if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
       window.location.href = upiUri;
     }
@@ -9107,7 +9107,7 @@ function handleUpiPayClick(amountInr, noteText) {
       cancelled: false
     });
 
-    var dlg = document.getElementById('p2pTrialPaywallDlg');
+    var dlg = document.getElementById('METEXTrialPaywallDlg');
     if (dlg) dlg.close();
     syncProFlagAndBadges();
     alert('✅ 3-Day Pro Trial Activated (₹1)! You now have full access to Bar Replay, AI Coach, Prop Guard & VIP Lounge. You can cancel anytime in Settings → Billing before 3 days to avoid the ₹350 renewal.');
@@ -9127,10 +9127,10 @@ function handleUpiPayClick(amountInr, noteText) {
   function renderBillingTrialBox() {
     var billPane = document.getElementById('st-bill');
     if (!billPane) return;
-    var box = document.getElementById('p2pTrialManagerBox');
+    var box = document.getElementById('METEXTrialManagerBox');
     if (!box) {
       box = document.createElement('div');
-      box.id = 'p2pTrialManagerBox';
+      box.id = 'METEXTrialManagerBox';
       box.className = 'mini';
       box.style.cssText = 'margin-top:12px; border-color:var(--green); text-align:left;';
       billPane.appendChild(box);
@@ -9153,22 +9153,22 @@ function handleUpiPayClick(amountInr, noteText) {
           '<span class="tag-g">₹1 TRIAL AVAILABLE</span>' +
         '</div>' +
         '<p style="color:var(--muted); font-size:0.82rem; margin:0 0 10px 0;">Unlock Bar Replay, AI Trade Coach, Monte Carlo & Prop Firm Guard for <strong>₹1 for 3 days</strong> (then ₹350/mo, cancel anytime).</p>' +
-        '<button type="button" class="btn-g" style="padding:8px 14px; font-size:0.82rem;" onclick="document.getElementById(\'p2pTrialPaywallDlg\').showModal()">🚀 Start 3-Day Trial for ₹1</button>';
+        '<button type="button" class="btn-g" style="padding:8px 14px; font-size:0.82rem;" onclick="document.getElementById(\'METEXTrialPaywallDlg\').showModal()">🚀 Start 3-Day Trial for ₹1</button>';
     }
   }
 
   // Also update Subscription view (#v-sub) pricing cards to show ₹1 Trial -> ₹350/mo
   var subView = document.getElementById('v-sub');
-  if (subView && !document.getElementById('p2pOneRsBanner')) {
+  if (subView && !document.getElementById('METEXOneRsBanner')) {
     var banner = document.createElement('div');
-    banner.id = 'p2pOneRsBanner';
+    banner.id = 'METEXOneRsBanner';
     banner.className = 'card';
     banner.style.cssText = 'border-color:var(--green); background:linear-gradient(135deg, rgba(0,230,153,0.12), rgba(56,189,248,0.08)); text-align:center;';
           banner.innerHTML =
         '<span class="tag-g">🔥 LIMITED LAUNCH OFFER</span>' +
-        '<h2 style="margin:8px 0 6px;">Try P2P FX Pro for <span class="win">₹1 for 3 Days</span></h2>' +
+        '<h2 style="margin:8px 0 6px;">Try METEX Pro for <span class="win">₹1 for 3 Days</span></h2>' +
         '<p style="color:var(--muted); font-size:0.86rem; max-width:560px; margin:0 auto 14px;">Full access to Bar Replay, AI Coach, Prop Firm 30% Auditor &amp; VIP Lounge. Automatically renews at <strong>₹350/month</strong> after 3 days—cancel in 1 click anytime.</p>' +
-        '<button type="button" class="btn-g" style="padding:10px 22px;" onclick="document.getElementById(\'p2pTrialPaywallDlg\').showModal()">🚀 Activate ₹1 3-Day Trial Now</button>';
+        '<button type="button" class="btn-g" style="padding:10px 22px;" onclick="document.getElementById(\'METEXTrialPaywallDlg\').showModal()">🚀 Activate ₹1 3-Day Trial Now</button>';
       subView.insertBefore(banner, subView.firstChild);
     }
 
@@ -9176,8 +9176,8 @@ function handleUpiPayClick(amountInr, noteText) {
     setInterval(syncProFlagAndBadges, 5000);
   })();
   </script>
-  <!-- === P2P FX TERMINAL: PARTNER BROKERS & PROP FIRM AFFILIATE HUB (POINT 2) === -->
-<script id="p2p-affiliate-partners-suite">
+  <!-- === METEXBOOK: PARTNER BROKERS & PROP FIRM AFFILIATE HUB (POINT 2) === -->
+<script id="METEX-affiliate-partners-suite">
 (function initAffiliatePartnersSuite() {
   // Replace these URLs with your actual Broker IB & Prop Firm affiliate links
   var PARTNER_LINKS = {
@@ -9189,9 +9189,9 @@ function handleUpiPayClick(amountInr, noteText) {
 
   // 1. Inject "Go Live With Partner Low-Spread Brokers" Card into Demo Account (#v-demo)
   var demoView = document.getElementById('v-demo');
-  if (demoView && !document.getElementById('p2pPartnerBrokersCard')) {
+  if (demoView && !document.getElementById('METEXPartnerBrokersCard')) {
     var bCard = document.createElement('div');
-    bCard.id = 'p2pPartnerBrokersCard';
+    bCard.id = 'METEXPartnerBrokersCard';
     bCard.className = 'card';
     bCard.style.cssText = 'margin-top:16px; border-color:rgba(0, 230, 153, 0.35);';
     bCard.innerHTML =
@@ -9220,9 +9220,9 @@ function handleUpiPayClick(amountInr, noteText) {
 
   // 2. Inject "Prop Firm Challenge Discounts" Card into Tools / Prop Tracker (#v-tools)
   var toolsView = document.getElementById('v-tools');
-  if (toolsView && !document.getElementById('p2pPropPartnerCard')) {
+  if (toolsView && !document.getElementById('METEXPropPartnerCard')) {
     var pCard = document.createElement('div');
-    pCard.id = 'p2pPropPartnerCard';
+    pCard.id = 'METEXPropPartnerCard';
     pCard.className = 'card';
     pCard.style.cssText = 'margin-top:16px; border-color:rgba(56, 189, 248, 0.4);';
     pCard.innerHTML =
@@ -9234,14 +9234,14 @@ function handleUpiPayClick(amountInr, noteText) {
         '<div class="mini" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">' +
           '<div>' +
             '<strong style="color:var(--green); display:block;">🏆 Fast-Track 1-Step &amp; 2-Step Evaluations</strong>' +
-            '<small>Up to 90% profit split • Bi-weekly payouts • Code: <code>P2PFXT</code></small>' +
+            '<small>Up to 90% profit split • Bi-weekly payouts • Code: <code>METEX</code></small>' +
           '</div>' +
           '<a href="' + PARTNER_LINKS.propFirm1 + '" target="_blank" rel="noopener" class="btn-g" style="padding:8px 14px; font-size:0.78rem; white-space:nowrap;">Get Challenge Discount →</a>' +
         '</div>' +
         '<div class="mini" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">' +
           '<div>' +
             '<strong style="color:var(--cyan); display:block;">💎 Instant Funding &amp; Challenge Boost</strong>' +
-            '<small>15% profit share from challenge phase • No time limits • Code: <code>P2PFXT</code></small>' +
+            '<small>15% profit share from challenge phase • No time limits • Code: <code>METEX</code></small>' +
           '</div>' +
           '<a href="' + PARTNER_LINKS.propFirm2 + '" target="_blank" rel="noopener" class="btn-o" style="border-color:var(--cyan); color:var(--cyan); padding:8px 14px; font-size:0.78rem; white-space:nowrap;">Claim Prop Offer →</a>' +
         '</div>' +
@@ -9256,14 +9256,14 @@ function handleUpiPayClick(amountInr, noteText) {
   }
 })();
 </script>
-  <!-- === P2P FX TERMINAL: VIP PINE SCRIPT INDICATOR ADD-ON (POINT 3) === -->
-<dialog id="p2pIndicatorBuyDlg">
+  <!-- === METEXBOOK: VIP PINE SCRIPT INDICATOR ADD-ON (POINT 3) === -->
+<dialog id="METEXIndicatorBuyDlg">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-    <span class="tag-g">🕯️ OFFICIAL P2P FX STRATEGY INDICATOR</span>
-    <button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById('p2pIndicatorBuyDlg').close()">✕</button>
+    <span class="tag-g">🕯️ OFFICIAL METEX STRATEGY INDICATOR</span>
+    <button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById('METEXIndicatorBuyDlg').close()">✕</button>
   </div>
-  <div class="p2p-paywall-box" style="text-align:left;">
-    <h3 style="margin:0 0 6px; font-size:1.3rem;">Unlock <span class="win">P2P FX Strategy v6</span> (TradingView Invite-Only)</h3>
+  <div class="METEX-paywall-box" style="text-align:left;">
+    <h3 style="margin:0 0 6px; font-size:1.3rem;">Unlock <span class="win">METEX Strategy v6</span> (TradingView Invite-Only)</h3>
     <p style="color:var(--muted); font-size:0.84rem; margin:0 0 12px; line-height:1.5;">
       Get lifetime invite-only access to our institutional TradingView Pine Script v6 indicator featuring automated <strong>Liquidity Sweep Boxes, HTF Strong Zones, Adaptive Consolidation Detection &amp; Auto-Extending R:R Targets</strong>.
     </p>
@@ -9292,12 +9292,12 @@ function handleUpiPayClick(amountInr, noteText) {
   </div>
 </dialog>
 
-<script id="p2p-indicator-addon-suite">
+<script id="METEX-indicator-addon-suite">
 (function initIndicatorAddon() {
-  var chartView = document.getElementById('v-p2pchart');
-  if (chartView && !document.getElementById('p2pIndicatorPromoCard')) {
+  var chartView = document.getElementById('v-METEXchart');
+  if (chartView && !document.getElementById('METEXIndicatorPromoCard')) {
     var card = document.createElement('div');
-    card.id = 'p2pIndicatorPromoCard';
+    card.id = 'METEXIndicatorPromoCard';
     card.className = 'card';
     card.style.cssText = 'margin-top:14px; border-color:rgba(0, 230, 153, 0.45); background:linear-gradient(135deg, rgba(0,230,153,0.09), rgba(10,16,24,0.96));';
     card.innerHTML =
@@ -9308,18 +9308,18 @@ function handleUpiPayClick(amountInr, noteText) {
             '<strong style="font-size:1.02rem;">Want Our Exact Liquidity Sweep &amp; Auto-RR Boxes on Your Chart?</strong>' +
           '</div>' +
           '<small style="color:var(--muted); font-size:0.82rem; line-height:1.45; display:block;">' +
-            'Add the official <strong>P2P FX Strategy</strong> indicator to your TradingView account—highlights HTF liquidity pools, adaptive consolidation zones, and live TP/SL boxes on XAUUSD, Forex &amp; BTC.' +
+            'Add the official <strong>METEX Strategy</strong> indicator to your TradingView account—highlights HTF liquidity pools, adaptive consolidation zones, and live TP/SL boxes on XAUUSD, Forex &amp; BTC.' +
           '</small>' +
         '</div>' +
         '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
-          '<button type="button" class="btn-g" style="padding:10px 18px; font-size:0.84rem;" onclick="document.getElementById(\'p2pIndicatorBuyDlg\').showModal()">🔓 Get Indicator (₹1,499 / $19)</button>' +
+          '<button type="button" class="btn-g" style="padding:10px 18px; font-size:0.84rem;" onclick="document.getElementById(\'METEXIndicatorBuyDlg\').showModal()">🔓 Get Indicator (₹1,499 / $19)</button>' +
         '</div>' +
       '</div>';
     chartView.appendChild(card);
   }
 
   window.payIndicatorUpi = function() {
-    var upiUri = 'upi://pay?pa=7506532473@kotak&pn=MohammadShafee&am=1499.00&cu=INR&tn=P2P%20FX%20TradingView%20Indicator';
+    var upiUri = 'upi://pay?pa=7506532473@kotak&pn=MohammadShafee&am=1499.00&cu=INR&tn=METEX%20FX%20TradingView%20Indicator';
     if (navigator.clipboard) {
       navigator.clipboard.writeText('7506532473@kotak').catch(function() {});
     }
@@ -9331,8 +9331,8 @@ function handleUpiPayClick(amountInr, noteText) {
   };
 })();
 </script>
-  <!-- === P2P FX TERMINAL: RAZORPAY / CASHFREE ₹1 UPI AUTOPAY CONNECTOR === -->
-<script id="p2p-gateway-subscription-hook">
+  <!-- === METEXBOOK: RAZORPAY / CASHFREE ₹1 UPI AUTOPAY CONNECTOR === -->
+<script id="METEX-gateway-subscription-hook">
 (function connectGatewaySubscription() {
   // Paste your Razorpay (rzp.io/...) or Cashfree (https://cashfree.com...) Subscription Link below:
   var GATEWAY_SUBSCRIPTION_URL = 'YOUR_RAZORPAY_OR_CASHFREE_SUBSCRIPTION_LINK';
@@ -9343,14 +9343,14 @@ function handleUpiPayClick(amountInr, noteText) {
       em = String(user.email).trim().toLowerCase();
     } else {
       try {
-        var s = JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
+        var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
         em = s && s.email ? String(s.email).trim().toLowerCase() : '';
       } catch (e) {}
     }
     if (!em) return;
 
     var expiresAt = new Date(Date.now() + 3 * 86400000).toISOString();
-    localStorage.setItem('p2p_trial_state_' + em, JSON.stringify({
+    localStorage.setItem('METEX_trial_state_' + em, JSON.stringify({
       plan: 'trial_1rs_autopay',
       startedAt: new Date().toISOString(),
       expiresAt: expiresAt,
@@ -9382,19 +9382,19 @@ function handleUpiPayClick(amountInr, noteText) {
     }
 
     // Fallback to direct UPI intent if gateway link is not pasted yet
-    var upiUri = 'upi://pay?pa=7506532473@kotak&pn=MohammadShafee&am=1.00&cu=INR&tn=P2P%20FX%203-Day%20Trial';
+    var upiUri = 'upi://pay?pa=7506532473@kotak&pn=MohammadShafee&am=1.00&cu=INR&tn=METEX%20FX%203-Day%20Trial';
     if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
       window.location.href = upiUri;
     }
     activateLocalThreeDayTrial();
-    var dlg = document.getElementById('p2pTrialPaywallDlg');
+    var dlg = document.getElementById('METEXTrialPaywallDlg');
     if (dlg) dlg.close();
     alert('✅ 3-Day Pro Trial Activated (₹1)! Paste your Razorpay/Cashfree link in GATEWAY_SUBSCRIPTION_URL to automate UPI AutoPay mandates.');
   };
 })();
 </script>
-  <!-- === P2P FX TERMINAL: SUPABASE CLOUD SUBSCRIPTION & TRIAL SYNC (WEB + MOBILE APP) === -->
-<script id="p2p-supabase-subscription-sync">
+  <!-- === METEXBOOK: SUPABASE CLOUD SUBSCRIPTION & TRIAL SYNC (WEB + MOBILE APP) === -->
+<script id="METEX-supabase-subscription-sync">
 (function initSupabaseSubscriptionSync() {
   var SB_URL = 'https://' + 'dpmducnzghdcpmaakvqg.supabase.co';
   var SB_KEY = 'sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB';
@@ -9408,7 +9408,7 @@ function handleUpiPayClick(amountInr, noteText) {
   function getActiveUserEmail() {
     if (typeof user !== 'undefined' && user && user.email) return String(user.email).trim().toLowerCase();
     try {
-      var s = JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
+      var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
       return s && s.email ? String(s.email).trim().toLowerCase() : '';
     } catch (e) { return ''; }
   }
@@ -9433,7 +9433,7 @@ function handleUpiPayClick(amountInr, noteText) {
       var isPaidOrTrial = (row.plan === 'trial_1rs' || row.plan === 'pro' || row.plan === 'elite') && expMs > Date.now() && !isCancelled;
 
       if (isPaidOrTrial) {
-        localStorage.setItem('p2p_trial_state_' + em, JSON.stringify({
+        localStorage.setItem('METEX_trial_state_' + em, JSON.stringify({
           plan: row.plan,
           expiresAt: row.plan_expires_at,
           renewsAtInr: 350,
@@ -9441,7 +9441,7 @@ function handleUpiPayClick(amountInr, noteText) {
         }));
         window.isPro = true;
       } else {
-        localStorage.setItem('p2p_trial_state_' + em, JSON.stringify({
+        localStorage.setItem('METEX_trial_state_' + em, JSON.stringify({
           plan: row.plan || 'free',
           expiresAt: row.plan_expires_at || new Date(0).toISOString(),
           renewsAtInr: 350,
@@ -9487,7 +9487,7 @@ function handleUpiPayClick(amountInr, noteText) {
     if (typeof origCancelTrial === 'function') origCancelTrial();
     var em = getActiveUserEmail();
     var rec = null;
-    try { rec = JSON.parse(localStorage.getItem('p2p_trial_state_' + em) || 'null'); } catch (e) {}
+    try { rec = JSON.parse(localStorage.getItem('METEX_trial_state_' + em) || 'null'); } catch (e) {}
     if (rec && rec.cancelled) {
       window.pushSubscriptionToSupabase('free', new Date().toISOString(), true);
     }
@@ -9502,8 +9502,8 @@ function handleUpiPayClick(amountInr, noteText) {
   pullSubscriptionFromSupabase();
 })();
 </script>
-  <!-- === P2P FX TERMINAL: GATEWAY CHECKOUT LINK FOR ₹1,499 / $19 INDICATOR === -->
-<script id="p2p-indicator-gateway-hook">
+  <!-- === METEXBOOK: GATEWAY CHECKOUT LINK FOR ₹1,499 / $19 INDICATOR === -->
+<script id="METEX-indicator-gateway-hook">
 (function connectIndicatorGateway() {
   // Paste your Razorpay / Cashfree / Stripe one-time payment link below:
   var INDICATOR_GATEWAY_URL = 'YOUR_INDICATOR_GATEWAY_LINK';
@@ -9516,7 +9516,7 @@ function handleUpiPayClick(amountInr, noteText) {
         em = encodeURIComponent(user.email);
       } else {
         try {
-          var s = JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
+          var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
           if (s && s.email) em = encodeURIComponent(s.email);
         } catch (e) {}
       }
@@ -9527,7 +9527,7 @@ function handleUpiPayClick(amountInr, noteText) {
     }
 
     // Fallback to direct UPI intent if gateway link is not pasted yet
-    var upiUri = 'upi://pay?pa=7506532473@kotak&pn=MohammadShafee&am=1499.00&cu=INR&tn=P2P%20FX%20TradingView%20Indicator';
+    var upiUri = 'upi://pay?pa=7506532473@kotak&pn=MohammadShafee&am=1499.00&cu=INR&tn=METEX%20FX%20TradingView%20Indicator';
     if (navigator.clipboard) {
       navigator.clipboard.writeText('7506532473@kotak').catch(function() {});
     }
@@ -9543,8 +9543,8 @@ function handleUpiPayClick(amountInr, noteText) {
   window.lpPayIndicatorUpi = launchIndicatorCheckout;
 })();
 </script>
-  <!-- === P2P FX TERMINAL: ADMIN PANEL LIVE SUBSCRIPTION & EXPIRY INSPECTOR === -->
-<script id="p2p-admin-sub-inspector">
+  <!-- === METEXBOOK: ADMIN PANEL LIVE SUBSCRIPTION & EXPIRY INSPECTOR === -->
+<script id="METEX-admin-sub-inspector">
 (function initAdminSubscriptionInspector() {
   var SB_URL = 'https://' + 'dpmducnzghdcpmaakvqg.supabase.co';
   var SB_KEY = 'sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB';
@@ -9651,8 +9651,8 @@ function handleUpiPayClick(amountInr, noteText) {
   };
 })();
 </script>
-  <!-- === P2P FX TERMINAL: MULTI-ADMIN ACCESS CONTROLLER === -->
-<script id="p2p-multi-admin-controller">
+  <!-- === METEXBOOK: MULTI-ADMIN ACCESS CONTROLLER === -->
+<script id="METEX-multi-admin-controller">
 (function initMultiAdminAccess() {
   var ADMIN_LIST = [
     'shahnurishafee@gmail.com',
@@ -9664,7 +9664,7 @@ function handleUpiPayClick(amountInr, noteText) {
       return String(user.email).trim().toLowerCase();
     }
     try {
-      var s = JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
+      var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
       return s && s.email ? String(s.email).trim().toLowerCase() : '';
     } catch (e) { return ''; }
   }
@@ -9754,11 +9754,11 @@ function handleUpiPayClick(amountInr, noteText) {
   setInterval(applyCoAdminUi, 650);
 })();
 </script>
-  <!-- === P2P FX TERMINAL: CLOUD CAPITAL, WITHDRAWALS & WITHDRAWAL HISTORY LOG === -->
-<dialog id="p2pCapitalDlg">
+  <!-- === METEXBOOK: CLOUD CAPITAL, WITHDRAWALS & WITHDRAWAL HISTORY LOG === -->
+<dialog id="METEXCapitalDlg">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
     <strong>💼 Account Capital &amp; New Withdrawal</strong>
-    <button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById('p2pCapitalDlg').close()">✕</button>
+    <button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById('METEXCapitalDlg').close()">✕</button>
   </div>
   <div style="margin-bottom:10px;">
     <small>INITIAL ACCOUNT DEPOSIT ($)</small>
@@ -9790,7 +9790,7 @@ function handleUpiPayClick(amountInr, noteText) {
   </div>
 </dialog>
 
-<script id="p2p-account-capital-tracker">
+<script id="METEX-account-capital-tracker">
 (function initCloudAccountCapitalTracker() {
   var SB_URL = 'https://' + 'dpmducnzghdcpmaakvqg.supabase.co';
   var SB_KEY = 'sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB';
@@ -9803,14 +9803,14 @@ function handleUpiPayClick(amountInr, noteText) {
   function getCurUserObj() {
     if (typeof user !== 'undefined' && user && user.email) return user;
     try {
-      return JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
+      return JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
     } catch (e) { return {}; }
   }
 
   function getCapKey() {
     var u = getCurUserObj();
     var em = (u.email || 'default').trim().toLowerCase();
-    return 'p2p_fx_capital_' + em;
+    return 'METEX_fx_capital_' + em;
   }
 
   function getCapData() {
@@ -9882,9 +9882,9 @@ function handleUpiPayClick(amountInr, noteText) {
   }
 
   var dashView = document.getElementById('v-dashboard');
-  if (dashView && !document.getElementById('p2pAccountCapitalStrip')) {
+  if (dashView && !document.getElementById('METEXAccountCapitalStrip')) {
     var strip = document.createElement('div');
-    strip.id = 'p2pAccountCapitalStrip';
+    strip.id = 'METEXAccountCapitalStrip';
     strip.className = 'card';
     strip.style.cssText = 'padding:14px 16px; margin-bottom:16px; border-color:rgba(56, 189, 248, 0.35);';
     strip.innerHTML =
@@ -9905,9 +9905,9 @@ function handleUpiPayClick(amountInr, noteText) {
   }
 
   var billPane = document.getElementById('st-bill');
-  if (billPane && !document.getElementById('p2pWithdrawalLogCard')) {
+  if (billPane && !document.getElementById('METEXWithdrawalLogCard')) {
     var logBox = document.createElement('div');
-    logBox.id = 'p2pWithdrawalLogCard';
+    logBox.id = 'METEXWithdrawalLogCard';
     logBox.style.cssText = 'margin-top:16px; padding-top:14px; border-top:1px solid var(--border);';
     logBox.innerHTML =
       '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
@@ -9930,7 +9930,7 @@ function handleUpiPayClick(amountInr, noteText) {
     document.getElementById('wdNewAmt').value = '';
     document.getElementById('wdNewDate').value = new Date().toISOString().slice(0, 10);
     document.getElementById('wdNewNote').value = '';
-    document.getElementById('p2pCapitalDlg').showModal();
+    document.getElementById('METEXCapitalDlg').showModal();
   };
 
   window.saveAccountCapitalSettings = async function() {
@@ -9939,7 +9939,7 @@ function handleUpiPayClick(amountInr, noteText) {
     data.createdDate = document.getElementById('capCreatedInp').value || data.createdDate;
 
     setCapLocal(data);
-    document.getElementById('p2pCapitalDlg').close();
+    document.getElementById('METEXCapitalDlg').close();
     renderAccountCapitalStrip();
     await pushCapitalToSupabase(data);
   };
@@ -9958,7 +9958,7 @@ function handleUpiPayClick(amountInr, noteText) {
       note: note
     });
     setCapLocal(data);
-    document.getElementById('p2pCapitalDlg').close();
+    document.getElementById('METEXCapitalDlg').close();
     renderAccountCapitalStrip();
     renderWithdrawalHistoryTable();
     await pushCapitalToSupabase(data);
@@ -10061,7 +10061,7 @@ function handleUpiPayClick(amountInr, noteText) {
   pullCapitalFromSupabase();
 })();
 </script>
-  <!-- === P2P FX TERMINAL: SOURCE & DEVTOOLS COPY DETERRENT === -->
+  <!-- === METEXBOOK: SOURCE & DEVTOOLS COPY DETERRENT === -->
 <style>
   body {
     -webkit-user-select: none;
@@ -10076,7 +10076,7 @@ function handleUpiPayClick(amountInr, noteText) {
     user-select: text;
   }
 </style>
-<script id="p2p-anti-copy-guard">
+<script id="METEX-anti-copy-guard">
 (function initAntiCopyGuard() {
   // 1. Block Right-Click Context Menu (except inside inputs/textareas)
   document.addEventListener('contextmenu', function(e) {
@@ -10101,7 +10101,7 @@ function handleUpiPayClick(amountInr, noteText) {
   });
 })();
 </script>
- <script id="p2p-fix-admin-and-signout">
+ <script id="METEX-fix-admin-and-signout">
 (function fixAdminAndSignOut() {
   var BOTH_ADMINS = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
 
@@ -10109,9 +10109,9 @@ function handleUpiPayClick(amountInr, noteText) {
   window.logout = function() {
     try {
       sessionStorage.clear();
-      sessionStorage.setItem('p2p_just_logged_out', '1');
-      localStorage.setItem('p2p_logged_out_lock', '1');
-      localStorage.removeItem('p2p_fx_session');
+      sessionStorage.setItem('METEX_just_logged_out', '1');
+      localStorage.setItem('METEX_logged_out_lock', '1');
+      localStorage.removeItem('METEX_fx_session');
       Object.keys(localStorage).forEach(function(k) {
         if (k.indexOf('sb-') === 0 || k.indexOf('supabase') !== -1) {
           localStorage.removeItem(k);
@@ -10124,7 +10124,7 @@ function handleUpiPayClick(amountInr, noteText) {
 
   var em = '';
   try {
-    var s = JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
+    var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
     em = (s && s.email) ? String(s.email).trim().toLowerCase() : '';
   } catch (e) {}
 
@@ -10147,11 +10147,11 @@ function handleUpiPayClick(amountInr, noteText) {
 
     var prevGoAdmin = window.go;
     window.go = function(id, btn) {
-      var dlg = document.getElementById('p2pTrialPaywallDlg');
+      var dlg = document.getElementById('METEXTrialPaywallDlg');
       if (dlg && dlg.open) dlg.close();
       if (typeof prevGoAdmin === 'function') prevGoAdmin(id, btn);
     };
-    var trialBanner = document.getElementById('p2pOneRsBanner');
+    var trialBanner = document.getElementById('METEXOneRsBanner');
     if (trialBanner) trialBanner.style.display = 'none';
     // 4. Override runAi() so both admins generate AI Reports directly without SUB redirect
     window.runAi = function() {
@@ -10159,10 +10159,10 @@ function handleUpiPayClick(amountInr, noteText) {
       var box = document.getElementById('aiOut') || document.getElementById('aiReportOut') || document.querySelector('#v-ai .card');
       if (!box) return;
 
-      var outDiv = document.getElementById('p2pAdminAiReportBox');
+      var outDiv = document.getElementById('METEXAdminAiReportBox');
       if (!outDiv) {
         outDiv = document.createElement('div');
-        outDiv.id = 'p2pAdminAiReportBox';
+        outDiv.id = 'METEXAdminAiReportBox';
         outDiv.className = 'mini';
         outDiv.style.cssText = 'margin-top:14px; border-color:var(--green); line-height:1.6;';
         box.appendChild(outDiv);
@@ -10259,20 +10259,20 @@ function handleUpiPayClick(amountInr, noteText) {
   }
 })();
 </script>
-  <!-- === P2P FX TERMINAL: QUANTITATIVE TRADING-ONLY AI REPORT ENGINE === -->
-<script id="p2p-trading-ai-engine">
+  <!-- === METEXBOOK: QUANTITATIVE TRADING-ONLY AI REPORT ENGINE === -->
+<script id="METEX-trading-ai-engine">
 (function initQuantitativeTradingAi() {
   window.runAi = function() {
     var BOTH_ADMINS = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
     var em = '';
     try {
-      var s = JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
+      var s = JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
       em = (s && s.email) ? String(s.email).trim().toLowerCase() : '';
     } catch (e) {}
 
     var isAdminUser = BOTH_ADMINS.indexOf(em) !== -1;
     if (!isAdminUser && typeof window.hasActiveProAccess === 'function' && !window.hasActiveProAccess()) {
-      var dlg = document.getElementById('p2pTrialPaywallDlg');
+      var dlg = document.getElementById('METEXTrialPaywallDlg');
       if (dlg) dlg.showModal();
       return;
     }
@@ -10281,10 +10281,10 @@ function handleUpiPayClick(amountInr, noteText) {
     var box = document.getElementById('aiOut') || document.getElementById('aiReportOut') || document.querySelector('#v-ai .card');
     if (!box) return;
 
-    var outDiv = document.getElementById('p2pAdminAiReportBox');
+    var outDiv = document.getElementById('METEXAdminAiReportBox');
     if (!outDiv) {
       outDiv = document.createElement('div');
-      outDiv.id = 'p2pAdminAiReportBox';
+      outDiv.id = 'METEXAdminAiReportBox';
       outDiv.style.cssText = 'margin-top:16px;';
       box.appendChild(outDiv);
     }
@@ -10486,7 +10486,7 @@ function handleUpiPayClick(amountInr, noteText) {
 })();
 </script>
   <!-- === PART 1: DAILY TRADER MISSIONS & PROGRESSION ROADMAP (DASHBOARD.HTML) === -->
-<style id="p2p-quests-roadmap-css">
+<style id="METEX-quests-roadmap-css">
   .rpg-arena-grid {
     display: grid;
     grid-template-columns: 1fr 1.25fr;
@@ -10555,13 +10555,13 @@ function handleUpiPayClick(amountInr, noteText) {
   }
 </style>
 
-<script id="p2p-quests-roadmap-engine">
+<script id="METEX-quests-roadmap-engine">
 (function initDailyQuestsAndRoadmap() {
   var dashView = document.getElementById('v-dashboard');
-  if (!dashView || document.getElementById('p2pQuestsRoadmapRow')) return;
+  if (!dashView || document.getElementById('METEXQuestsRoadmapRow')) return;
 
   var row = document.createElement('div');
-  row.id = 'p2pQuestsRoadmapRow';
+  row.id = 'METEXQuestsRoadmapRow';
   row.className = 'rpg-arena-grid';
   row.innerHTML =
     '<div class="card" style="margin-bottom:0; border-color:rgba(245,158,11,0.4);">' +
@@ -10580,7 +10580,7 @@ function handleUpiPayClick(amountInr, noteText) {
       '<div id="rmNextHint" style="margin-top:12px; font-size:0.78rem; color:var(--muted); text-align:center;"></div>' +
     '</div>';
 
-  var rpgHud = document.getElementById('p2pRpgHudCard');
+  var rpgHud = document.getElementById('METEXRpgHudCard');
   if (rpgHud && rpgHud.nextSibling) {
     dashView.insertBefore(row, rpgHud.nextSibling);
   } else {
@@ -10668,19 +10668,19 @@ function handleUpiPayClick(amountInr, noteText) {
 })();
 </script>
 <!-- === PART 2: WEEKLY TRADER BATTLE & BULL/BEAR SHAREABLE WEEKLY CARD (DASHBOARD.HTML) === -->
-<dialog id="p2pWeeklyCardDlg">
+<dialog id="METEXWeeklyCardDlg">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
     <strong>🐂⚔️🐻 Weekly Battle &amp; Shareable P&amp;L Card</strong>
-    <button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById('p2pWeeklyCardDlg').close()">✕</button>
+    <button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById('METEXWeeklyCardDlg').close()">✕</button>
   </div>
-  <canvas id="p2pWeeklyBattleCvs" width="600" height="360" style="width:100%; border-radius:14px; border:1px solid var(--green); display:block; margin-bottom:12px;"></canvas>
+  <canvas id="METEXWeeklyBattleCvs" width="600" height="360" style="width:100%; border-radius:14px; border:1px solid var(--green); display:block; margin-bottom:12px;"></canvas>
   <div style="display:flex; gap:8px; flex-wrap:wrap;">
     <button type="button" class="btn-g" style="flex:1;" onclick="downloadWeeklyBattleCard()">⬇️ Download Weekly Battle Card (PNG)</button>
     <button type="button" class="btn-o" onclick="shareWeeklyBattleText()">📋 Copy Weekly Flex Text</button>
   </div>
 </dialog>
 
-<script id="p2p-weekly-battle-engine">
+<script id="METEX-weekly-battle-engine">
 (function initWeeklyTraderBattle() {
   // 1. Add "Weekly Battle Card" Button to Topbar & Leaderboard
   var topRight = document.querySelector('.topbar > div:last-child');
@@ -10697,9 +10697,9 @@ function handleUpiPayClick(amountInr, noteText) {
 
   // 2. Inject Live Weekly Trader Battle Arena into Leaderboard (#v-leaderboard)
   var lbView = document.getElementById('v-leaderboard');
-  if (lbView && !document.getElementById('p2pWeeklyBattleCard')) {
+  if (lbView && !document.getElementById('METEXWeeklyBattleCard')) {
     var battleCard = document.createElement('div');
-    battleCard.id = 'p2pWeeklyBattleCard';
+    battleCard.id = 'METEXWeeklyBattleCard';
     battleCard.className = 'card';
     battleCard.style.cssText = 'border-color:rgba(245,158,11,0.5); background:linear-gradient(145deg, rgba(16,28,42,0.95), rgba(8,13,20,0.98));';
     battleCard.innerHTML =
@@ -10827,12 +10827,12 @@ function handleUpiPayClick(amountInr, noteText) {
   }
 
   window.openWeeklyBattleCardModal = function() {
-    var dlg = document.getElementById('p2pWeeklyCardDlg');
-    var cvs = document.getElementById('p2pWeeklyBattleCvs');
+    var dlg = document.getElementById('METEXWeeklyCardDlg');
+    var cvs = document.getElementById('METEXWeeklyBattleCvs');
     if (!dlg || !cvs) return;
 
     var st = getWeeklyStats();
-    var uName = (typeof user !== 'undefined' && user && user.name) ? user.name : 'P2P Trader';
+    var uName = (typeof user !== 'undefined' && user && user.name) ? user.name : 'METEX Trader';
     var ctx = cvs.getContext('2d');
 
     // Background Gradient
@@ -10875,28 +10875,28 @@ function handleUpiPayClick(amountInr, noteText) {
     ctx.fillRect(10, 308, 580, 42);
     ctx.fillStyle = '#00e699';
     ctx.font = 'bold 14px monospace';
-    ctx.fillText('⚡ VERIFIED BY P2P FX TERMINAL  •  P2PFXTERMINAL.COM', 300, 334);
+    ctx.fillText('⚡ VERIFIED BY METEXBOOK  •  METEXERMINAL.COM', 300, 334);
 
     ctx.textAlign = 'left';
     dlg.showModal();
   };
 
   window.downloadWeeklyBattleCard = function() {
-    var cvs = document.getElementById('p2pWeeklyBattleCvs');
+    var cvs = document.getElementById('METEXWeeklyBattleCvs');
     if (!cvs) return;
     var a = document.createElement('a');
-    a.download = 'P2P-FX-Weekly-Battle-Card.png';
+    a.download = 'METEX-FX-Weekly-Battle-Card.png';
     a.href = cvs.toDataURL('image/png');
     a.click();
   };
 
   window.shareWeeklyBattleText = function() {
     var st = getWeeklyStats();
-    var msg = '🐂⚔️🐻 *P2P FX Terminal — Weekly Trader Battle*\n' +
+    var msg = '🐂⚔️🐻 *METEXBOOK — Weekly Trader Battle*\n' +
               '🏆 Trader Level: Level ' + st.lvl + '\n' +
               '💰 Weekly Net P&L: ' + (st.net >= 0 ? '+$' : '-$') + Math.abs(st.net).toFixed(2) + '\n' +
               '🎯 Win Rate: ' + st.wr + '% (' + st.count + ' trades)\n' +
-              '⚡ Tracked & Verified on P2P FX Terminal';
+              '⚡ Tracked & Verified on METEXBOOK';
     navigator.clipboard.writeText(msg);
     alert('Weekly Battle stats copied! Share on WhatsApp, Telegram, or X.');
   };
@@ -10910,11 +10910,11 @@ getWeeklyStats();
 })();
 </script>
   <!-- === FIX: 30-DAY DISCIPLINE HEATMAP & DRAWDOWN RECOVERY AUTO-RENDER === -->
-<script id="p2p-fix-heatmap-and-recovery">
+<script id="METEX-fix-heatmap-and-recovery">
 (function fixHeatmapAndRecoveryRender() {
   function forcePaintHeatmapAndRecovery() {
-    var grid = document.getElementById('p2pHeatmapGrid');
-    var recBody = document.getElementById('p2pRecoveryBody');
+    var grid = document.getElementById('METEXHeatmapGrid');
+    var recBody = document.getElementById('METEXRecoveryBody');
     var recTag = document.getElementById('recStatusTag');
     if (!grid || !recBody) return;
 
@@ -11015,9 +11015,9 @@ getWeeklyStats();
   };
 })();
 </script>
-  <!-- === P2P FX TERMINAL: STANDALONE MOBILE APP ENGINE (ZERO WEBSITE IMPACT) === -->
-<!-- === P2P FX TERMINAL: EXACT MOBILE APP GAMING ARENA ENGINE (ZERO WEBSITE IMPACT) === -->
-<script id="p2p-app-arena-engine">
+  <!-- === METEXBOOK: STANDALONE MOBILE APP ENGINE (ZERO WEBSITE IMPACT) === -->
+<!-- === METEXBOOK: EXACT MOBILE APP GAMING ARENA ENGINE (ZERO WEBSITE IMPACT) === -->
+<script id="METEX-app-arena-engine">
 (function initExactMobileArenaLayout() {
   var isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches;
   if (!isStandaloneApp) return; // Zero impact on website
@@ -11045,14 +11045,14 @@ getWeeklyStats();
 
   // 2. Build the Exact Asymmetric Gaming Dashboard Layout inside #v-dashboard
   var dashView = document.getElementById('v-dashboard');
-  if (dashView && !document.getElementById('p2pMobileRoyaleWrap')) {
+  if (dashView && !document.getElementById('METEXMobileRoyaleWrap')) {
     var uName = (typeof user !== 'undefined' && user && user.name) ? user.name : 'Trader';
     var wrap = document.createElement('div');
-    wrap.id = 'p2pMobileRoyaleWrap';
+    wrap.id = 'METEXMobileRoyaleWrap';
     wrap.innerHTML =
       // Top Logo + XP Coin Counter + Quick "+" Add Trade Button
       '<div class="mra-topbar">' +
-        '<div class="mra-logo">👑 P2P FX TERMINAL</div>' +
+        '<div class="mra-logo">👑 METEXBOOK</div>' +
         '<div style="display:flex; align-items:center; gap:6px;">' +
           '<div class="mra-coins"><span id="mraXpVal">🪙 0</span><button type="button" class="mra-plus-btn" onclick="document.getElementById(\'tradeDlg\').showModal()" title="Add Trade">+</button></div>' +
           '<button type="button" class="btn-o" style="padding:5px 8px; border-color:#fbbf24; color:#fde047;" onclick="appNav(\'settings\')">⚙️</button>' +
@@ -11225,11 +11225,11 @@ refreshExactMobileArena();
 setTimeout(refreshExactMobileArena, 600);
 })();
 </script>
-  <!-- === P2P FX TERMINAL: UNIVERSAL PROFILE NAME & PHOTO EDITOR (SITE + APP) === -->
-<dialog id="p2pProfileEditDlg">
+  <!-- === METEXBOOK: UNIVERSAL PROFILE NAME & PHOTO EDITOR (SITE + APP) === -->
+<dialog id="METEXProfileEditDlg">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
     <strong>👤 Edit Trader Profile &amp; Photo</strong>
-    <button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById('p2pProfileEditDlg').close()">✕</button>
+    <button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById('METEXProfileEditDlg').close()">✕</button>
   </div>
 
   <div style="text-align:center; margin-bottom:14px;">
@@ -11251,7 +11251,7 @@ setTimeout(refreshExactMobileArena, 600);
   <button type="button" id="profSaveCloudBtn" class="btn-g" style="width:100%; padding:11px;" onclick="saveUserProfileToCloud()">💾 Save Name &amp; Photo</button>
 </dialog>
 
-<script id="p2p-universal-profile-engine">
+<script id="METEX-universal-profile-engine">
 (function initUniversalProfileEditor() {
   var SB_URL = 'https://' + 'dpmducnzghdcpmaakvqg.supabase.co';
   var SB_KEY = 'sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB';
@@ -11264,7 +11264,7 @@ setTimeout(refreshExactMobileArena, 600);
 
   function getSessionObj() {
     try {
-      return JSON.parse(sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
+      return JSON.parse(sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
     } catch (e) { return {}; }
   }
 
@@ -11277,7 +11277,7 @@ setTimeout(refreshExactMobileArena, 600);
       var el = document.getElementById(id);
       if (el) el.textContent = cleanName;
     });
-    var mraNameEl = document.querySelector('#p2pMobileRoyaleWrap .mra-hero-flex strong');
+    var mraNameEl = document.querySelector('#METEXMobileRoyaleWrap .mra-hero-flex strong');
     if (mraNameEl) mraNameEl.textContent = cleanName;
 
     // 2. Update Website Avatars (Sidebar, Topbar, Settings)
@@ -11295,7 +11295,7 @@ setTimeout(refreshExactMobileArena, 600);
     });
 
     // 3. Update Standalone Mobile App Hero Avatar
-    var mraAv = document.querySelector('#p2pMobileRoyaleWrap .mra-av-inner');
+    var mraAv = document.querySelector('#METEXMobileRoyaleWrap .mra-av-inner');
     if (mraAv) {
       if (avatarUrl) {
         mraAv.innerHTML = '<img src="' + avatarUrl + '" style="width:100%; height:100%; object-fit:cover; border-radius:50%; display:block;">';
@@ -11319,7 +11319,7 @@ setTimeout(refreshExactMobileArena, 600);
         ? '<img src="' + draftAvatarDataUrl + '" style="width:100%; height:100%; object-fit:cover; display:block;">'
         : curName.charAt(0).toUpperCase();
     }
-    document.getElementById('p2pProfileEditDlg').showModal();
+    document.getElementById('METEXProfileEditDlg').showModal();
   };
 
   window.handleProfilePhotoSelect = function(e) {
@@ -11367,8 +11367,8 @@ setTimeout(refreshExactMobileArena, 600);
     s.name = newName;
     s.avatar = draftAvatarDataUrl;
     var payload = JSON.stringify(s);
-    sessionStorage.setItem('p2p_fx_session', payload);
-    try { localStorage.setItem('p2p_fx_session', payload); } catch (e) {}
+    sessionStorage.setItem('METEX_fx_session', payload);
+    try { localStorage.setItem('METEX_fx_session', payload); } catch (e) {}
 
     if (typeof user !== 'undefined' && user) {
       user.name = newName;
@@ -11389,7 +11389,7 @@ setTimeout(refreshExactMobileArena, 600);
     }
 
     if (btn) { btn.disabled = false; btn.textContent = '💾 Save Name & Photo'; }
-    document.getElementById('p2pProfileEditDlg').close();
+    document.getElementById('METEXProfileEditDlg').close();
     if (typeof renderLb === 'function') renderLb();
   };
 
@@ -11406,8 +11406,8 @@ setTimeout(refreshExactMobileArena, 600);
       if (rows && rows.length) {
         s.name = rows[0].name || s.name;
         s.avatar = rows[0].avatar_url || s.avatar || '';
-        sessionStorage.setItem('p2p_fx_session', JSON.stringify(s));
-        try { localStorage.setItem('p2p_fx_session', JSON.stringify(s)); } catch (e) {}
+        sessionStorage.setItem('METEX_fx_session', JSON.stringify(s));
+        try { localStorage.setItem('METEX_fx_session', JSON.stringify(s)); } catch (e) {}
         if (typeof user !== 'undefined' && user) {
           user.name = s.name;
           user.avatar = s.avatar;
@@ -11440,7 +11440,7 @@ setTimeout(refreshExactMobileArena, 600);
     }
 
     // 3. Mobile App Hero Avatar & Name Tap
-    var mraHeroFlex = document.querySelector('#p2pMobileRoyaleWrap .mra-hero-flex');
+    var mraHeroFlex = document.querySelector('#METEXMobileRoyaleWrap .mra-hero-flex');
     if (mraHeroFlex) {
       mraHeroFlex.style.cursor = 'pointer';
       mraHeroFlex.onclick = openProfileEditModal;
@@ -11450,8 +11450,8 @@ setTimeout(refreshExactMobileArena, 600);
   }, 450);
 })();
 </script>
-  <!-- === P2P FX TERMINAL: COMMUNITY AVATARS FOR LEADERBOARD & TRADERS LOUNGE === -->
-<script id="p2p-community-avatars-engine">
+  <!-- === METEXBOOK: COMMUNITY AVATARS FOR LEADERBOARD & TRADERS LOUNGE === -->
+<script id="METEX-community-avatars-engine">
 (function initCommunityAvatars() {
   var SB_URL = 'https://' + 'dpmducnzghdcpmaakvqg.supabase.co';
   var SB_KEY = 'sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB';
@@ -11596,8 +11596,8 @@ setTimeout(refreshExactMobileArena, 600);
   if (typeof renderLounge === 'function') renderLounge();
 })();
 </script>
-  <!-- === P2P FX TERMINAL: UNIFIED ROYALE ARENA THEME (DESKTOP WEB + MOBILE APP) === -->
-<style id="p2p-royale-unified-theme" media="not all">
+  <!-- === METEXBOOK: UNIFIED ROYALE ARENA THEME (DESKTOP WEB + MOBILE APP) === -->
+<style id="METEX-royale-unified-theme" media="not all">
   :root {
     --bg: #05080f !important;
     --side: #080d19 !important;
@@ -11651,11 +11651,11 @@ setTimeout(refreshExactMobileArena, 600);
   }
 
   /* Show Royale Hero Banner, Daily Missions, Roadmap & Achievements on BOTH Web & App */
-  #p2pMobileRoyaleWrap {
+  #METEXMobileRoyaleWrap {
     display: block !important;
     margin-bottom: 16px;
   }
-  #p2pRpgHudCard {
+  #METEXRpgHudCard {
     display: none !important;
   }
   .mra-hero-card {
@@ -11686,19 +11686,19 @@ setTimeout(refreshExactMobileArena, 600);
   }
 </style>
 
-<script id="p2p-royale-web-and-app-sync">
+<script id="METEX-royale-web-and-app-sync">
 (function mountRoyaleArenaEverywhere() {
   var dashView = document.getElementById('v-dashboard');
   if (!dashView) return;
 
   // Ensure the Royale Hero Banner, Asymmetric P&L Grid, Daily Missions & 5-Shield Achievements render on Desktop Web too
-  if (!document.getElementById('p2pMobileRoyaleWrap')) {
+  if (!document.getElementById('METEXMobileRoyaleWrap')) {
     var uName = (typeof user !== 'undefined' && user && user.name) ? user.name : 'Trader';
     var wrap = document.createElement('div');
-    wrap.id = 'p2pMobileRoyaleWrap';
+    wrap.id = 'METEXMobileRoyaleWrap';
     wrap.innerHTML =
       '<div class="mra-topbar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
-        '<div style="font-weight:900; font-size:1.08rem; letter-spacing:0.04em; background:linear-gradient(180deg,#fffbeb,#ffb703); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">👑 P2P FX ROYALE ARENA</div>' +
+        '<div style="font-weight:900; font-size:1.08rem; letter-spacing:0.04em; background:linear-gradient(180deg,#fffbeb,#ffb703); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">👑 METEX ROYALE ARENA</div>' +
         '<div style="display:flex; align-items:center; gap:8px;">' +
           '<div style="display:flex; align-items:center; gap:6px; background:#090f1f; border:1.5px solid #ffb703; border-radius:10px; padding:4px 10px; color:#ffd166; font-family:monospace; font-weight:800; font-size:0.84rem;">' +
             '<span id="mraXpVal">🪙 0 XP</span>' +
@@ -11803,29 +11803,29 @@ syncUnifiedRoyaleCards();
 setTimeout(syncUnifiedRoyaleCards, 500);
 })();
 </script>
-  <!-- === P2P FX TERMINAL: EXACT CHARGING GOLDEN BULL & CRIMSON BEAR ARTWORK (P2P FX BRANDED) === -->
-<script id="p2p-exact-bull-bear-art">
+  <!-- === METEXBOOK: EXACT CHARGING GOLDEN BULL & CRIMSON BEAR ARTWORK (METEX BRANDED) === -->
+<script id="METEX-exact-bull-bear-art">
 (function injectDetailedBullAndBearArt() {
-  // 1. Exact Muscular Golden Bull + Glowing Candlestick Backdrop SVG (P2P FX Terminal Branded)
+  // 1. Exact Muscular Golden Bull + Glowing Candlestick Backdrop SVG (METEXBOOK Branded)
   var exactHeroBullSvg =
     '<svg viewBox="0 0 210 120" style="width:152px; height:88px; flex-shrink:0; overflow:visible;">' +
       '<defs>' +
-        '<linearGradient id="p2pGoldBullBody" x1="0%" y1="0%" x2="100%" y2="100%">' +
+        '<linearGradient id="METEXGoldBullBody" x1="0%" y1="0%" x2="100%" y2="100%">' +
           '<stop offset="0%" stop-color="#fffbeb"/>' +
           '<stop offset="30%" stop-color="#ffd166"/>' +
           '<stop offset="70%" stop-color="#ffb703"/>' +
           '<stop offset="100%" stop-color="#b45309"/>' +
         '</linearGradient>' +
-        '<linearGradient id="p2pGoldHorn" x1="0%" y1="100%" x2="100%" y2="0%">' +
+        '<linearGradient id="METEXGoldHorn" x1="0%" y1="100%" x2="100%" y2="0%">' +
           '<stop offset="0%" stop-color="#f59e0b"/>' +
           '<stop offset="100%" stop-color="#ffffff"/>' +
         '</linearGradient>' +
-        '<linearGradient id="p2pEmeraldArrow" x1="0%" y1="100%" x2="100%" y2="0%">' +
+        '<linearGradient id="METEXEmeraldArrow" x1="0%" y1="100%" x2="100%" y2="0%">' +
           '<stop offset="0%" stop-color="#059669"/>' +
           '<stop offset="60%" stop-color="#00f5a0"/>' +
           '<stop offset="100%" stop-color="#a7f3d0"/>' +
         '</linearGradient>' +
-        '<filter id="p2pNeonGlow" x="-20%" y="-20%" width="140%" height="140%">' +
+        '<filter id="METEXNeonGlow" x="-20%" y="-20%" width="140%" height="140%">' +
           '<feGaussianBlur stdDeviation="3" result="blur"/>' +
           '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
         '</filter>' +
@@ -11846,25 +11846,25 @@ setTimeout(syncUnifiedRoyaleCards, 500);
       '</g>' +
 
       '<!-- Rising Emerald Breakout Arrow -->' +
-      '<g filter="url(#p2pNeonGlow)">' +
-        '<path d="M12,92 L48,68 L74,76 L118,38 L158,14" fill="none" stroke="url(#p2pEmeraldArrow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<polygon points="168,8 148,11 160,25" fill="url(#p2pEmeraldArrow)"/>' +
+      '<g filter="url(#METEXNeonGlow)">' +
+        '<path d="M12,92 L48,68 L74,76 L118,38 L158,14" fill="none" stroke="url(#METEXEmeraldArrow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<polygon points="168,8 148,11 160,25" fill="url(#METEXEmeraldArrow)"/>' +
       '</g>' +
 
       '<!-- Muscular 3D Charging Golden Bull -->' +
       '<g transform="translate(38, 12)">' +
         '<path d="M16,42 Q2,28 8,16 Q12,24 18,36" fill="none" stroke="#ffb703" stroke-width="2.5" stroke-linecap="round"/>' +
         '<path d="M18,44 L10,74 L4,94 L14,94 L24,72 L34,64 Z" fill="#b45309"/>' +
-        '<path d="M22,42 L18,76 L14,98 L24,98 L34,74 L44,62 Z" fill="url(#p2pGoldBullBody)" stroke="#78350f" stroke-width="1"/>' +
-        '<path d="M20,42 C34,26 64,18 88,26 C104,31 114,44 108,60 C98,72 72,72 44,64 C30,60 20,52 20,42 Z" fill="url(#p2pGoldBullBody)" stroke="#78350f" stroke-width="1.2"/>' +
+        '<path d="M22,42 L18,76 L14,98 L24,98 L34,74 L44,62 Z" fill="url(#METEXGoldBullBody)" stroke="#78350f" stroke-width="1"/>' +
+        '<path d="M20,42 C34,26 64,18 88,26 C104,31 114,44 108,60 C98,72 72,72 44,64 C30,60 20,52 20,42 Z" fill="url(#METEXGoldBullBody)" stroke="#78350f" stroke-width="1.2"/>' +
         '<path d="M68,28 C82,26 96,34 98,48 C88,54 74,52 66,42 Z" fill="#fffbeb" opacity="0.35"/>' +
         '<path d="M84,56 L96,78 L112,92 L120,86 L104,68 L96,52 Z" fill="#d97706" stroke="#78350f" stroke-width="1"/>' +
-        '<path d="M74,58 L70,82 L58,98 L68,98 L82,80 L88,58 Z" fill="url(#p2pGoldBullBody)" stroke="#78350f" stroke-width="1"/>' +
-        '<path d="M98,32 L122,36 L132,52 L122,64 L102,58 L94,44 Z" fill="url(#p2pGoldBullBody)" stroke="#78350f" stroke-width="1.2"/>' +
-        '<circle cx="116" cy="43" r="2.2" fill="#00f5a0" filter="url(#p2pNeonGlow)"/>' +
+        '<path d="M74,58 L70,82 L58,98 L68,98 L82,80 L88,58 Z" fill="url(#METEXGoldBullBody)" stroke="#78350f" stroke-width="1"/>' +
+        '<path d="M98,32 L122,36 L132,52 L122,64 L102,58 L94,44 Z" fill="url(#METEXGoldBullBody)" stroke="#78350f" stroke-width="1.2"/>' +
+        '<circle cx="116" cy="43" r="2.2" fill="#00f5a0" filter="url(#METEXNeonGlow)"/>' +
         '<circle cx="129" cy="57" r="4" fill="none" stroke="#fffbeb" stroke-width="1.8"/>' +
-        '<path d="M106,34 Q112,12 134,8 Q120,18 114,36 Z" fill="url(#p2pGoldHorn)" stroke="#b45309" stroke-width="0.8"/>' +
-        '<path d="M114,36 Q126,18 146,16 Q132,25 120,40 Z" fill="url(#p2pGoldHorn)" stroke="#b45309" stroke-width="0.8"/>' +
+        '<path d="M106,34 Q112,12 134,8 Q120,18 114,36 Z" fill="url(#METEXGoldHorn)" stroke="#b45309" stroke-width="0.8"/>' +
+        '<path d="M114,36 Q126,18 146,16 Q132,25 120,40 Z" fill="url(#METEXGoldHorn)" stroke="#b45309" stroke-width="0.8"/>' +
       '</g>' +
     '</svg>';
 
@@ -11872,16 +11872,16 @@ setTimeout(syncUnifiedRoyaleCards, 500);
   var exactBearSvg =
     '<svg viewBox="0 0 180 120" style="width:124px; height:82px; flex-shrink:0;">' +
       '<defs>' +
-        '<linearGradient id="p2pCrimsonBear" x1="0%" y1="0%" x2="100%" y2="100%">' +
+        '<linearGradient id="METEXCrimsonBear" x1="0%" y1="0%" x2="100%" y2="100%">' +
           '<stop offset="0%" stop-color="#fda4af"/>' +
           '<stop offset="35%" stop-color="#ff2e63"/>' +
           '<stop offset="80%" stop-color="#9f1239"/>' +
           '<stop offset="100%" stop-color="#4c0519"/>' +
         '</linearGradient>' +
       '</defs>' +
-      '<circle cx="56" cy="28" r="14" fill="url(#p2pCrimsonBear)" stroke="#ffe4e6" stroke-width="1.5"/>' +
-      '<circle cx="124" cy="28" r="14" fill="url(#p2pCrimsonBear)" stroke="#ffe4e6" stroke-width="1.5"/>' +
-      '<path d="M48,36 C64,20 116,20 132,36 L142,68 L122,94 L90,106 L58,94 L38,68 Z" fill="url(#p2pCrimsonBear)" stroke="#ffe4e6" stroke-width="1.5"/>' +
+      '<circle cx="56" cy="28" r="14" fill="url(#METEXCrimsonBear)" stroke="#ffe4e6" stroke-width="1.5"/>' +
+      '<circle cx="124" cy="28" r="14" fill="url(#METEXCrimsonBear)" stroke="#ffe4e6" stroke-width="1.5"/>' +
+      '<path d="M48,36 C64,20 116,20 132,36 L142,68 L122,94 L90,106 L58,94 L38,68 Z" fill="url(#METEXCrimsonBear)" stroke="#ffe4e6" stroke-width="1.5"/>' +
       '<polygon points="62,52 78,56 66,62" fill="#ffd166"/>' +
       '<polygon points="118,52 102,56 114,62" fill="#ffd166"/>' +
       '<path d="M72,64 L108,64 L114,84 L90,96 L66,84 Z" fill="#1e0911" stroke="#fda4af" stroke-width="1.2"/>' +
@@ -11891,14 +11891,14 @@ setTimeout(syncUnifiedRoyaleCards, 500);
     '</svg>';
 
   function applyExactBullAndBear() {
-    // Keep strictly P2P FX Terminal branding
-    var topBrand = document.querySelector('#p2pMobileRoyaleWrap .mra-topbar > div:first-child');
+    // Keep strictly METEXBOOK branding
+    var topBrand = document.querySelector('#METEXMobileRoyaleWrap .mra-topbar > div:first-child');
     if (topBrand) {
-      topBrand.innerHTML = '👑 P2P <span style="color:#00f5a0;-webkit-text-fill-color:#00f5a0;">FX</span> TERMINAL';
+      topBrand.innerHTML = '👑 METEX <span style="color:#00f5a0;-webkit-text-fill-color:#00f5a0;">FX</span> TERMINAL';
     }
 
     // Upgrade Hero Banner Bull
-    var heroCard = document.querySelector('#p2pMobileRoyaleWrap .mra-hero-card');
+    var heroCard = document.querySelector('#METEXMobileRoyaleWrap .mra-hero-card');
     if (heroCard) {
       var oldSvg = heroCard.querySelector('svg');
       if (oldSvg && !oldSvg.getAttribute('data-exact-bull')) {
@@ -11932,8 +11932,8 @@ setTimeout(syncUnifiedRoyaleCards, 500);
   setTimeout(applyExactBullAndBear, 500);
 })();
 </script>
-  <!-- === P2P FX TERMINAL: WEEKLY BATTLE SHARE CARD PNG WITH BULL/BEAR & WATERMARK === -->
-<script id="p2p-weekly-battle-png-watermark">
+  <!-- === METEXBOOK: WEEKLY BATTLE SHARE CARD PNG WITH BULL/BEAR & WATERMARK === -->
+<script id="METEX-weekly-battle-png-watermark">
 (function initWeeklyBattlePngWithWatermark() {
   function get7DayBattleMetrics() {
     var weekAgo = Date.now() - 7 * 86400000;
@@ -12142,12 +12142,12 @@ setTimeout(syncUnifiedRoyaleCards, 500);
   }
 
   window.openWeeklyBattleCardModal = function() {
-    var dlg = document.getElementById('p2pWeeklyCardDlg');
-    var cvs = document.getElementById('p2pWeeklyBattleCvs');
+    var dlg = document.getElementById('METEXWeeklyCardDlg');
+    var cvs = document.getElementById('METEXWeeklyBattleCvs');
     if (!dlg || !cvs) return;
 
     var st = get7DayBattleMetrics();
-    var uName = (typeof user !== 'undefined' && user && user.name) ? user.name : 'P2P Trader';
+    var uName = (typeof user !== 'undefined' && user && user.name) ? user.name : 'METEX Trader';
     var ctx = cvs.getContext('2d');
 
     // 1. Deep Obsidian & Royal Navy Gradient Background
@@ -12165,8 +12165,8 @@ setTimeout(syncUnifiedRoyaleCards, 500);
     ctx.fillStyle = 'rgba(255, 183, 3, 0.045)';
     ctx.font = '900 34px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('P2P FX TERMINAL  •  VERIFIED', 0, -45);
-    ctx.fillText('P2P FX TERMINAL  •  VERIFIED', 0, 55);
+    ctx.fillText('METEXBOOK  •  VERIFIED', 0, -45);
+    ctx.fillText('METEXBOOK  •  VERIFIED', 0, 55);
     ctx.restore();
 
     // 3. Outer Solar Gold & Emerald Frame
@@ -12207,7 +12207,7 @@ setTimeout(syncUnifiedRoyaleCards, 500);
     ctx.fillStyle = '#ff2e63';
     ctx.fillText('SHORT: ' + (st.bearPnl >= 0 ? '+$' : '-$') + Math.abs(st.bearPnl).toFixed(0), 355, 210);
 
-    // 7. Official Bottom P2P FX Terminal Watermark Bar
+    // 7. Official Bottom METEXBOOK Watermark Bar
     var wmGrad = ctx.createLinearGradient(10, 306, 590, 306);
     wmGrad.addColorStop(0, 'rgba(255, 183, 3, 0.22)');
     wmGrad.addColorStop(0.5, 'rgba(0, 245, 160, 0.22)');
@@ -12215,49 +12215,49 @@ setTimeout(syncUnifiedRoyaleCards, 500);
     ctx.fillStyle = wmGrad;
     ctx.fillRect(10, 306, 580, 44);
 
-    // P2PFXT Badge Box on Bottom Left
+    // METEX Badge Box on Bottom Left
     ctx.fillStyle = '#ffb703';
     ctx.fillRect(24, 315, 58, 26);
     ctx.fillStyle = '#05080f';
     ctx.font = '900 12px monospace';
-    ctx.fillText('P2PFXT', 53, 332);
+    ctx.fillText('METEX', 53, 332);
 
     // Official Site Watermark Text
     ctx.fillStyle = '#fffbeb';
     ctx.font = '800 13px monospace';
-    ctx.fillText('VERIFIED BY P2P FX TERMINAL  •  P2PFXTERMINAL.COM', 325, 332);
+    ctx.fillText('VERIFIED BY METEXBOOK  •  METEXERMINAL.COM', 325, 332);
 
     ctx.textAlign = 'left';
     dlg.showModal();
   };
 
   window.downloadWeeklyBattleCard = function() {
-    var cvs = document.getElementById('p2pWeeklyBattleCvs');
+    var cvs = document.getElementById('METEXWeeklyBattleCvs');
 if (!cvs) return;
 var a = document.createElement('a');
 var dateStamp = new Date().toISOString().slice(0, 10);
-a.download = 'P2P-FX-Terminal-Weekly-Battle-' + dateStamp + '.png';
+a.download = 'METEX-FX-Terminal-Weekly-Battle-' + dateStamp + '.png';
 a.href = cvs.toDataURL('image/png');
 a.click();
 };
 })();
 </script>
-  <!-- === P2P FX TERMINAL: EXACT GREEN BULL VS RED BEAR FACE-OFF ARTWORK (HERO + BATTLE + PNG) === -->
-<script id="p2p-exact-green-bull-red-bear">
+  <!-- === METEXBOOK: EXACT GREEN BULL VS RED BEAR FACE-OFF ARTWORK (HERO + BATTLE + PNG) === -->
+<script id="METEX-exact-green-bull-red-bear">
 (function injectGreenBullRedBearFaceoff() {
   // Exact SVG Matching Your Reference Image (Dark Teal Grid + Candlesticks + Green Bull & Arrow + Red Bear & Arrow)
   var exactFaceoffSvg =
     '<svg viewBox="0 0 320 175" style="width:210px; height:115px; flex-shrink:0; border-radius:12px; border:1px solid rgba(0,245,160,0.35); background:#062326; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.55);">' +
       '<defs>' +
-        '<pattern id="p2pTealGrid" width="24" height="24" patternUnits="userSpaceOnUse">' +
+        '<pattern id="METEXTealGrid" width="24" height="24" patternUnits="userSpaceOnUse">' +
           '<path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(16, 185, 129, 0.16)" stroke-width="1"/>' +
         '</pattern>' +
-        '<linearGradient id="p2pLimeBull" x1="0%" y1="0%" x2="100%" y2="100%">' +
+        '<linearGradient id="METEXLimeBull" x1="0%" y1="0%" x2="100%" y2="100%">' +
           '<stop offset="0%" stop-color="#a3e635"/>' +
           '<stop offset="55%" stop-color="#4d7c0f"/>' +
           '<stop offset="100%" stop-color="#1a2e05"/>' +
         '</linearGradient>' +
-        '<linearGradient id="p2pScarletBear" x1="0%" y1="0%" x2="100%" y2="100%">' +
+        '<linearGradient id="METEXScarletBear" x1="0%" y1="0%" x2="100%" y2="100%">' +
           '<stop offset="0%" stop-color="#ff4d4d"/>' +
           '<stop offset="55%" stop-color="#dc2626"/>' +
           '<stop offset="100%" stop-color="#7f1d1d"/>' +
@@ -12266,7 +12266,7 @@ a.click();
 
       '<!-- Dark Teal Grid Backdrop -->' +
       '<rect width="320" height="175" fill="#062326"/>' +
-      '<rect width="320" height="175" fill="url(#p2pTealGrid)"/>' +
+      '<rect width="320" height="175" fill="url(#METEXTealGrid)"/>' +
 
       '<!-- Background Candlesticks Wave -->' +
       '<g opacity="0.88">' +
@@ -12305,16 +12305,16 @@ a.click();
         '<path d="M16,26 Q2,18 8,8 Q14,12 12,22" fill="none" stroke="#84cc16" stroke-width="2.5" stroke-linecap="round"/>' +
         '<!-- Hind Legs -->' +
         '<path d="M18,28 L10,52 L4,68 L13,68 L22,50 L28,44 Z" fill="#365314"/>' +
-        '<path d="M24,28 L20,54 L16,70 L25,70 L32,52 L38,42 Z" fill="url(#p2pLimeBull)"/>' +
+        '<path d="M24,28 L20,54 L16,70 L25,70 L32,52 L38,42 Z" fill="url(#METEXLimeBull)"/>' +
         '<!-- Muscular Bull Body & Shoulder Hump -->' +
-        '<path d="M18,26 C32,12 58,8 78,16 C92,22 98,32 92,44 C82,52 60,52 38,46 C26,42 18,36 18,26 Z" fill="url(#p2pLimeBull)" stroke="#1a2e05" stroke-width="1"/>' +
+        '<path d="M18,26 C32,12 58,8 78,16 C92,22 98,32 92,44 C82,52 60,52 38,46 C26,42 18,36 18,26 Z" fill="url(#METEXLimeBull)" stroke="#1a2e05" stroke-width="1"/>' +
         '<!-- Muscle Highlights -->' +
         '<path d="M56,16 C68,15 78,22 80,32 C72,36 60,34 54,26 Z" fill="#bef264" opacity="0.45"/>' +
         '<!-- Front Charging Legs -->' +
         '<path d="M74,40 L86,56 L100,66 L106,61 L92,48 L84,36 Z" fill="#4d7c0f"/>' +
-        '<path d="M66,42 L62,58 L54,70 L62,70 L72,56 L78,42 Z" fill="url(#p2pLimeBull)"/>' +
+        '<path d="M66,42 L62,58 L54,70 L62,70 L72,56 L78,42 Z" fill="url(#METEXLimeBull)"/>' +
         '<!-- Lowered Charging Head & Horns -->' +
-        '<path d="M84,22 L104,28 L110,40 L100,48 L86,42 Z" fill="url(#p2pLimeBull)" stroke="#1a2e05" stroke-width="1"/>' +
+        '<path d="M84,22 L104,28 L110,40 L100,48 L86,42 Z" fill="url(#METEXLimeBull)" stroke="#1a2e05" stroke-width="1"/>' +
         '<path d="M92,24 Q100,8 118,8 Q106,15 98,26 Z" fill="#d9f99d"/>' +
         '<path d="M98,26 Q108,14 124,16 Q112,21 102,30 Z" fill="#bef264"/>' +
       '</g>' +
@@ -12325,19 +12325,19 @@ a.click();
         '<circle cx="24" cy="18" r="5" fill="#ef4444"/>' +
         '<circle cx="36" cy="16" r="5" fill="#b91c1c"/>' +
         '<!-- Roaring Bear Head & Open Jaw -->' +
-        '<path d="M12,24 L26,16 L42,20 L44,38 L24,42 L10,36 L18,31 L8,29 Z" fill="url(#p2pScarletBear)" stroke="#450a0a" stroke-width="1"/>' +
+        '<path d="M12,24 L26,16 L42,20 L44,38 L24,42 L10,36 L18,31 L8,29 Z" fill="url(#METEXScarletBear)" stroke="#450a0a" stroke-width="1"/>' +
         '<!-- White Fangs -->' +
         '<polygon points="12,26 15,30 17,26" fill="#ffffff"/>' +
         '<polygon points="12,35 15,31 17,35" fill="#ffffff"/>' +
         '<!-- Massive Bear Torso & Hump -->' +
-        '<path d="M36,18 C54,8 84,10 102,24 C112,32 114,44 104,50 C84,54 56,52 38,44 Z" fill="url(#p2pScarletBear)" stroke="#450a0a" stroke-width="1"/>' +
+        '<path d="M36,18 C54,8 84,10 102,24 C112,32 114,44 104,50 C84,54 56,52 38,44 Z" fill="url(#METEXScarletBear)" stroke="#450a0a" stroke-width="1"/>' +
         '<!-- Fur Highlight -->' +
         '<path d="M52,16 C68,14 84,18 92,28 C80,32 62,30 50,24 Z" fill="#f87171" opacity="0.4"/>' +
         '<!-- Front Slashing Paws -->' +
-        '<path d="M34,38 L20,54 L12,66 L22,68 L34,54 L42,44 Z" fill="url(#p2pScarletBear)"/>' +
+        '<path d="M34,38 L20,54 L12,66 L22,68 L34,54 L42,44 Z" fill="url(#METEXScarletBear)"/>' +
         '<path d="M46,42 L40,58 L34,68 L44,68 L52,56 L56,42 Z" fill="#991b1b"/>' +
         '<!-- Hind Legs -->' +
-        '<path d="M88,42 L92,58 L88,68 L98,68 L104,54 L102,40 Z" fill="url(#p2pScarletBear)"/>' +
+        '<path d="M88,42 L92,58 L88,68 L98,68 L104,54 L102,40 Z" fill="url(#METEXScarletBear)"/>' +
         '<path d="M98,40 L106,56 L112,68 L120,66 L112,50 L106,38 Z" fill="#7f1d1d"/>' +
       '</g>' +
     '</svg>';
@@ -12402,7 +12402,7 @@ ctx.restore();
 };
 function applyFaceoffGraphicEverywhere() {
 // 1. Update Hero Banner Artwork on Dashboard (Web + Mobile App)
-var heroCard = document.querySelector('#p2pMobileRoyaleWrap .mra-hero-card');
+var heroCard = document.querySelector('#METEXMobileRoyaleWrap .mra-hero-card');
 if (heroCard) {
 var oldSvg = heroCard.querySelector('svg');
 if (oldSvg && !oldSvg.getAttribute('data-faceoff-art')) {
@@ -12414,7 +12414,7 @@ oldSvg.parentNode.replaceChild(newSvg, oldSvg);
 }
 }
 // 2. Also mount above the Weekly Battle Arena in Leaderboard
-var battleCard = document.getElementById('p2pWeeklyBattleCard');
+var battleCard = document.getElementById('METEXWeeklyBattleCard');
 if (battleCard && !battleCard.querySelector('[data-battle-banner]')) {
 var bannerWrap = document.createElement('div');
 bannerWrap.setAttribute('data-battle-banner', '1');
@@ -12428,7 +12428,7 @@ if (hdr && hdr.nextSibling) battleCard.insertBefore(bannerWrap, hdr.nextSibling)
 var origOpenWeekly = window.openWeeklyBattleCardModal;
 window.openWeeklyBattleCardModal = function() {
 if (typeof origOpenWeekly === 'function') origOpenWeekly();
-var cvs = document.getElementById('p2pWeeklyBattleCvs');
+var cvs = document.getElementById('METEXWeeklyBattleCvs');
 if (!cvs) return;
 var ctx = cvs.getContext('2d');
 // Draw the exact Green Bull vs Red Bear banner cleanly in the lower-middle background of the PNG card
@@ -12441,13 +12441,13 @@ applyFaceoffGraphicEverywhere();
 setTimeout(applyFaceoffGraphicEverywhere, 600);
 })();
 </script>
-  <!-- === P2P FX TERMINAL: ZERO-EDGE BLENDED 24K GOLD BULL & BEAR === -->
-<script id="p2p-invisible-blend-bull-bear">
+  <!-- === METEXBOOK: ZERO-EDGE BLENDED 24K GOLD BULL & BEAR === -->
+<script id="METEX-invisible-blend-bull-bear">
 (function mountInvisibleGoldBullBear() {
   var imgPath = './gold-bull-bear.png';
 
   var blendedImgHtml =
-    '<img src="' + imgPath + '" alt="P2P FX Market Bull and Bear" ' +
+    '<img src="' + imgPath + '" alt="METEX Market Bull and Bear" ' +
     'style="width:240px; height:132px; object-fit:contain; flex-shrink:0; pointer-events:none; ' +
     'mix-blend-mode:lighten; ' +
     '-webkit-mask-image:radial-gradient(ellipse 86% 84% at 50% 50%, #000 58%, transparent 98%); ' +
@@ -12455,9 +12455,9 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
 
   function applyBlendedSculpture() {
     // 1. Dashboard Hero Banner (Web + Mobile App)
-    var heroCard = document.querySelector('#p2pMobileRoyaleWrap .mra-hero-card');
+    var heroCard = document.querySelector('#METEXMobileRoyaleWrap .mra-hero-card');
     if (heroCard) {
-      var oldGraphic = heroCard.querySelector('svg, img[alt="P2P FX Market Bull and Bear"]');
+      var oldGraphic = heroCard.querySelector('svg, img[alt="METEX Market Bull and Bear"]');
       if (oldGraphic && !heroCard.querySelector('[data-invisible-gold-bb]')) {
         var holder = document.createElement('div');
         holder.setAttribute('data-invisible-gold-bb', '1');
@@ -12467,7 +12467,7 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
     }
 
     // 2. Weekly Battle Arena Card on Leaderboard
-    var battleCard = document.getElementById('p2pWeeklyBattleCard');
+    var battleCard = document.getElementById('METEXWeeklyBattleCard');
     if (battleCard) {
       var oldBanner = battleCard.querySelector('[data-battle-banner]');
       if (oldBanner && !oldBanner.getAttribute('data-invisible-gold-bb')) {
@@ -12481,7 +12481,7 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   var origOpenWeekly = window.openWeeklyBattleCardModal;
   window.openWeeklyBattleCardModal = function() {
     if (typeof origOpenWeekly === 'function') origOpenWeekly();
-    var cvs = document.getElementById('p2pWeeklyBattleCvs');
+    var cvs = document.getElementById('METEXWeeklyBattleCvs');
     if (!cvs) return;
     var ctx = cvs.getContext('2d');
 
@@ -12501,8 +12501,8 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   setTimeout(applyBlendedSculpture, 500);
 })();
 </script>
-  <!-- === P2P FX TERMINAL: SYNC SUPABASE DATA INTO ROYALE HUD, SHIELDS, ROADMAP & LEDGER === -->
-<script id="p2p-sync-all-royale-stats">
+  <!-- === METEXBOOK: SYNC SUPABASE DATA INTO ROYALE HUD, SHIELDS, ROADMAP & LEDGER === -->
+<script id="METEX-sync-all-royale-stats">
 (function syncSupabaseDataToRoyaleHud() {
   function refreshAllGamifiedCards() {
     var all = (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades : [];
@@ -12579,8 +12579,8 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   };
 })();
 </script>
-  <!-- === P2P FX TERMINAL: ALWAYS-VISIBLE SHARE BUTTONS (DESKTOP TOPBAR + MOBILE APP) === -->
-<script id="p2p-always-visible-share-btns">
+  <!-- === METEXBOOK: ALWAYS-VISIBLE SHARE BUTTONS (DESKTOP TOPBAR + MOBILE APP) === -->
+<script id="METEX-always-visible-share-btns">
 (function ensureShareButtonsVisible() {
   // 1. Ensure Desktop Topbar has both Share buttons right next to "+ Add Trade"
   var addTradeBtn = document.querySelector('.topbar button[onclick*="tradeDlg"]');
@@ -12615,7 +12615,7 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   }
 
   // 2. Also add a Share button inside the Royale Arena Hero Header (Works on BOTH Web & Standalone Mobile App)
-  var royaleRight = document.querySelector('#p2pMobileRoyaleWrap .mra-topbar > div:last-child');
+  var royaleRight = document.querySelector('#METEXMobileRoyaleWrap .mra-topbar > div:last-child');
   if (royaleRight && !document.getElementById('royaleHeroShareBtn')) {
     var rShare = document.createElement('button');
     rShare.id = 'royaleHeroShareBtn';
@@ -12630,8 +12630,8 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   }
 })();
 </script>
-  <!-- === P2P FX TERMINAL: CLEAN WEEKLY BATTLE CARD (24K GOLD BULL/BEAR ONLY + WORKING SHARE) === -->
-<script id="p2p-clean-weekly-battle-final">
+  <!-- === METEXBOOK: CLEAN WEEKLY BATTLE CARD (24K GOLD BULL/BEAR ONLY + WORKING SHARE) === -->
+<script id="METEX-clean-weekly-battle-final">
 (function initCleanWeeklyBattleCard() {
   var IMG_SRC = './gold-bull-bear.png';
 
@@ -12663,7 +12663,7 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   }
 
   function renderCleanBattleCanvas(callback) {
-    var cvs = document.getElementById('p2pWeeklyBattleCvs');
+    var cvs = document.getElementById('METEXWeeklyBattleCvs');
     if (!cvs) return;
     var ctx = cvs.getContext('2d');
     var st = getWeeklyMetrics();
@@ -12685,8 +12685,8 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
     ctx.fillStyle = 'rgba(255, 183, 3, 0.045)';
     ctx.font = '900 32px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('P2P FX TERMINAL  •  VERIFIED', 0, -50);
-    ctx.fillText('P2P FX TERMINAL  •  VERIFIED', 0, 65);
+    ctx.fillText('METEXBOOK  •  VERIFIED', 0, -50);
+    ctx.fillText('METEXBOOK  •  VERIFIED', 0, 65);
     ctx.restore();
 
     // 3. Outer Gold & Emerald Frame
@@ -12728,11 +12728,11 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
     ctx.fillRect(24, 316, 58, 26);
     ctx.fillStyle = '#05080f';
     ctx.font = '900 12px monospace';
-    ctx.fillText('P2PFXT', 53, 333);
+    ctx.fillText('METEX', 53, 333);
 
     ctx.fillStyle = '#fffbeb';
     ctx.font = '800 13px monospace';
-    ctx.fillText('VERIFIED BY P2P FX TERMINAL  •  P2PFXTERMINAL.COM', 325, 333);
+    ctx.fillText('VERIFIED BY METEXBOOK  •  METEXERMINAL.COM', 325, 333);
     ctx.textAlign = 'left';
 
     // 7. Draw ONLY the Photorealistic 24k Gold Bull & Bear Image Cleanly in Center
@@ -12753,7 +12753,7 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
 
   // Override Modal Open so zero cartoon graphics ever draw
   window.openWeeklyBattleCardModal = function() {
-    var dlg = document.getElementById('p2pWeeklyCardDlg');
+    var dlg = document.getElementById('METEXWeeklyCardDlg');
     if (!dlg) return;
 
     // Ensure clean 2-button action row: Download PNG + Share PNG
@@ -12761,7 +12761,7 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
     if (btnRow) {
       btnRow.innerHTML =
         '<button type="button" class="btn-g" style="flex:1;" onclick="downloadWeeklyBattleCard()">⬇️ Download PNG</button>' +
-        '<button type="button" id="p2pDirectShareBtn" class="btn-o" style="flex:1; border-color:#00f5a0; color:#00f5a0; font-weight:800;" onclick="shareWeeklyBattleDirect()">📤 Share Image / Link</button>';
+        '<button type="button" id="METEXDirectShareBtn" class="btn-o" style="flex:1; border-color:#00f5a0; color:#00f5a0; font-weight:800;" onclick="shareWeeklyBattleDirect()">📤 Share Image / Link</button>';
     }
 
     renderCleanBattleCanvas(function() {
@@ -12770,10 +12770,10 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   };
 
   window.downloadWeeklyBattleCard = function() {
-    var cvs = document.getElementById('p2pWeeklyBattleCvs');
+    var cvs = document.getElementById('METEXWeeklyBattleCvs');
     if (!cvs) return;
     var a = document.createElement('a');
-    a.download = 'P2P-FX-Terminal-Weekly-Battle-' + new Date().toISOString().slice(0, 10) + '.png';
+    a.download = 'METEX-FX-Terminal-Weekly-Battle-' + new Date().toISOString().slice(0, 10) + '.png';
     a.href = cvs.toDataURL('image/png');
     document.body.appendChild(a);
     a.click();
@@ -12781,9 +12781,9 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   };
 
   window.shareWeeklyBattleDirect = async function() {
-    var cvs = document.getElementById('p2pWeeklyBattleCvs');
+    var cvs = document.getElementById('METEXWeeklyBattleCvs');
     var st = getWeeklyMetrics();
-    var shareText = '🐂⚔️🐻 P2P FX Terminal — 7-Day Battle\n' +
+    var shareText = '🐂⚔️🐻 METEXBOOK — 7-Day Battle\n' +
                     '💰 Net P&L: ' + (st.net >= 0 ? '+$' : '-$') + Math.abs(st.net).toFixed(2) + '\n' +
                     '🎯 Win Rate: ' + st.wr + '% (' + st.count + ' trades)\n' +
                     '🔗 Verified at: ' + window.location.origin + window.location.pathname.replace('dashboard.html', 'index.html');
@@ -12792,13 +12792,13 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
       if (cvs && navigator.share) {
         var blob = await new Promise(function(res) { cvs.toBlob(res, 'image/png'); });
         if (blob) {
-          var file = new File([blob], 'P2P-FX-Weekly-Battle.png', { type: 'image/png' });
+          var file = new File([blob], 'METEX-FX-Weekly-Battle.png', { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ title: 'P2P FX Terminal Battle Card', text: shareText, files: [file] });
+            await navigator.share({ title: 'METEXBOOK Battle Card', text: shareText, files: [file] });
             return;
           }
         }
-        await navigator.share({ title: 'P2P FX Terminal Battle Card', text: shareText });
+        await navigator.share({ title: 'METEXBOOK Battle Card', text: shareText });
         return;
       }
     } catch (e) {
@@ -12816,8 +12816,8 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   };
 })();
 </script>
-  <!-- === P2P FX TERMINAL: WORKING ALL-TIME SHARE P&L CARD (24K GOLD BULL/BEAR + SHARE) === -->
-<script id="p2p-clean-alltime-pnl-share">
+  <!-- === METEXBOOK: WORKING ALL-TIME SHARE P&L CARD (24K GOLD BULL/BEAR + SHARE) === -->
+<script id="METEX-clean-alltime-pnl-share">
 (function initCleanAllTimePnlShare() {
   var IMG_SRC = './gold-bull-bear.png';
 
@@ -12833,25 +12833,25 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   }
 
   window.openPnlFlexCard = function() {
-    var dlg = document.getElementById('p2pFlexDlg');
+    var dlg = document.getElementById('METEXFlexDlg');
     if (!dlg) {
       dlg = document.createElement('dialog');
-      dlg.id = 'p2pFlexDlg';
+      dlg.id = 'METEXFlexDlg';
       document.body.appendChild(dlg);
     }
 
     dlg.innerHTML =
       '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
         '<strong>📸 Verified All-Time Performance Card</strong>' +
-        '<button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById(\'p2pFlexDlg\').close()">✕</button>' +
+        '<button type="button" class="btn-o" style="padding:3px 8px;" onclick="document.getElementById(\'METEXFlexDlg\').close()">✕</button>' +
       '</div>' +
-      '<canvas id="p2pFlexCvs" width="600" height="360" style="width:100%; border-radius:14px; border:1.5px solid #ffb703; display:block; margin-bottom:12px;"></canvas>' +
+      '<canvas id="METEXFlexCvs" width="600" height="360" style="width:100%; border-radius:14px; border:1.5px solid #ffb703; display:block; margin-bottom:12px;"></canvas>' +
       '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
         '<button type="button" class="btn-g" style="flex:1;" onclick="downloadPnlFlexCard()">⬇️ Download PNG</button>' +
         '<button type="button" class="btn-o" style="flex:1; border-color:#00f5a0; color:#00f5a0; font-weight:800;" onclick="shareAllTimePnlDirect()">📤 Share Image / Link</button>' +
       '</div>';
 
-    var cvs = document.getElementById('p2pFlexCvs');
+    var cvs = document.getElementById('METEXFlexCvs');
     var ctx = cvs.getContext('2d');
     var st = getAllTimeStats();
     var uName = (typeof user !== 'undefined' && user && user.name) ? user.name : 'VIPER';
@@ -12872,8 +12872,8 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
     ctx.fillStyle = 'rgba(255, 183, 3, 0.045)';
     ctx.font = '900 32px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('P2P FX TERMINAL  •  VERIFIED', 0, -50);
-    ctx.fillText('P2P FX TERMINAL  •  VERIFIED', 0, 65);
+    ctx.fillText('METEXBOOK  •  VERIFIED', 0, -50);
+    ctx.fillText('METEXBOOK  •  VERIFIED', 0, 65);
     ctx.restore();
 
     // 3. Gold & Emerald Outer Frame
@@ -12915,11 +12915,11 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
     ctx.fillRect(24, 316, 58, 26);
     ctx.fillStyle = '#05080f';
     ctx.font = '900 12px monospace';
-    ctx.fillText('P2PFXT', 53, 333);
+    ctx.fillText('METEX', 53, 333);
 
     ctx.fillStyle = '#fffbeb';
     ctx.font = '800 13px monospace';
-    ctx.fillText('VERIFIED BY P2P FX TERMINAL  •  P2PFXTERMINAL.COM', 325, 333);
+    ctx.fillText('VERIFIED BY METEXBOOK  •  METEXERMINAL.COM', 325, 333);
     ctx.textAlign = 'left';
 
     // 7. Blend 24k Gold Bull & Bear Sculpture
@@ -12939,10 +12939,10 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   };
 
   window.downloadPnlFlexCard = function() {
-    var cvs = document.getElementById('p2pFlexCvs');
+    var cvs = document.getElementById('METEXFlexCvs');
     if (!cvs) return;
     var a = document.createElement('a');
-    a.download = 'P2P-FX-Terminal-PnL-' + new Date().toISOString().slice(0, 10) + '.png';
+    a.download = 'METEX-FX-Terminal-PnL-' + new Date().toISOString().slice(0, 10) + '.png';
     a.href = cvs.toDataURL('image/png');
     document.body.appendChild(a);
     a.click();
@@ -12950,9 +12950,9 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   };
 
   window.shareAllTimePnlDirect = async function() {
-    var cvs = document.getElementById('p2pFlexCvs');
+    var cvs = document.getElementById('METEXFlexCvs');
     var st = getAllTimeStats();
-    var shareText = '📊 P2P FX Terminal — Verified Track Record\n' +
+    var shareText = '📊 METEXBOOK — Verified Track Record\n' +
                     '💰 Net P&L: ' + (st.net >= 0 ? '+$' : '-$') + Math.abs(st.net).toFixed(2) + '\n' +
                     '🎯 Win Rate: ' + st.wr + '% (' + st.count + ' closed trades)\n' +
                     '🔗 Verified at: ' + window.location.origin + window.location.pathname.replace('dashboard.html', 'index.html');
@@ -12961,13 +12961,13 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
       if (cvs && navigator.share) {
         var blob = await new Promise(function(res) { cvs.toBlob(res, 'image/png'); });
         if (blob) {
-          var file = new File([blob], 'P2P-FX-Verified-PnL.png', { type: 'image/png' });
+          var file = new File([blob], 'METEX-FX-Verified-PnL.png', { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ title: 'P2P FX Terminal Track Record', text: shareText, files: [file] });
+            await navigator.share({ title: 'METEXBOOK Track Record', text: shareText, files: [file] });
             return;
           }
         }
-        await navigator.share({ title: 'P2P FX Terminal Track Record', text: shareText });
+        await navigator.share({ title: 'METEXBOOK Track Record', text: shareText });
         return;
       }
     } catch (e) {
@@ -12984,11 +12984,11 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   };
 })();
 </script>
-<!-- === P2P FX TERMINAL: MOBILE APP 1-TAP SHARE P&L BUTTON === -->
-<script id="p2p-mobile-app-pnl-share-btn">
+<!-- === METEXBOOK: MOBILE APP 1-TAP SHARE P&L BUTTON === -->
+<script id="METEX-mobile-app-pnl-share-btn">
 (function addMobileAppPnlShareBtn() {
   function mountMobilePnlBtn() {
-    var royaleRight = document.querySelector('#p2pMobileRoyaleWrap .mra-topbar > div:last-child');
+    var royaleRight = document.querySelector('#METEXMobileRoyaleWrap .mra-topbar > div:last-child');
     if (!royaleRight || document.getElementById('royaleMobilePnlShareBtn')) return;
 
     var pnlBtn = document.createElement('button');
@@ -13008,8 +13008,8 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   setTimeout(mountMobilePnlBtn, 500);
 })();
 </script>
-  <!-- === P2P FX TERMINAL: JOURNAL ROYALE UPGRADE + TRADING INSIGHTS + CHART LIGHTBOX === -->
-<style id="p2p-journal-royale-css">
+  <!-- === METEXBOOK: JOURNAL ROYALE UPGRADE + TRADING INSIGHTS + CHART LIGHTBOX === -->
+<style id="METEX-journal-royale-css" media="not all">
   #v-journal .card {
     background: linear-gradient(165deg, rgba(16, 25, 44, 0.95) 0%, rgba(9, 14, 26, 0.98) 100%) !important;
     border: 1.2px solid rgba(255, 183, 3, 0.32) !important;
@@ -13032,23 +13032,23 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   }
 </style>
 
-<dialog id="p2pChartLightboxDlg" style="max-width:94vw; width:960px; padding:12px; background:#05080f; border:1.5px solid #ffb703;">
+<dialog id="METEXChartLightboxDlg" style="max-width:94vw; width:960px; padding:12px; background:#05080f; border:1.5px solid #ffb703;">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
     <strong style="color:#ffd166;">🔍 Fullscreen Chart Confluence Inspection</strong>
-    <button type="button" class="btn-o" style="padding:3px 9px;" onclick="document.getElementById('p2pChartLightboxDlg').close()">✕ Close</button>
+    <button type="button" class="btn-o" style="padding:3px 9px;" onclick="document.getElementById('METEXChartLightboxDlg').close()">✕ Close</button>
   </div>
-  <img id="p2pChartLightboxImg" src="" alt="Full Chart" style="width:100%; max-height:80vh; object-fit:contain; border-radius:10px; display:block; background:#000;">
+  <img id="METEXChartLightboxImg" src="" alt="Full Chart" style="width:100%; max-height:80vh; object-fit:contain; border-radius:10px; display:block; background:#000;">
 </dialog>
 
-<script id="p2p-journal-royale-upgrade">
+<script id="METEX-journal-royale-upgrade">
 (function initJournalRoyaleUpgrade() {
   var jView = document.getElementById('v-journal');
   if (!jView) return;
 
   // 1. Mount "Trading Insights & Discipline Champion" Card inside Journal View
-  if (!document.getElementById('p2pJournalInsightsCard')) {
+  if (!document.getElementById('METEXJournalInsightsCard')) {
     var insCard = document.createElement('div');
-    insCard.id = 'p2pJournalInsightsCard';
+    insCard.id = 'METEXJournalInsightsCard';
     insCard.className = 'card';
     insCard.style.cssText = 'margin-bottom:16px; border-color:rgba(0, 245, 160, 0.4) !important;';
     insCard.innerHTML =
@@ -13129,8 +13129,8 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   // 2. Make all Journal Chart Screenshots Click-to-Expand in Fullscreen Lightbox
   document.addEventListener('click', function(e) {
     if (e.target && e.target.tagName === 'IMG' && e.target.closest('#jeImgPreviewBox')) {
-      var lbImg = document.getElementById('p2pChartLightboxImg');
-      var lbDlg = document.getElementById('p2pChartLightboxDlg');
+      var lbImg = document.getElementById('METEXChartLightboxImg');
+      var lbDlg = document.getElementById('METEXChartLightboxDlg');
       if (lbImg && lbDlg) {
         lbImg.src = e.target.src;
         lbDlg.showModal();
@@ -13158,8 +13158,8 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   setTimeout(refreshJournalInsights, 800);
 })();
 </script>
- <!-- === P2P FX TERMINAL: VERIFIED CLEAN JOURNAL BENTO HUB + SHARE FIX === -->
-<style id="p2p-jb-clean-css">
+ <!-- === METEXBOOK: VERIFIED CLEAN JOURNAL BENTO HUB + SHARE FIX === -->
+<style id="METEX-jb-clean-css" media="not all">
   #v-journal .card {
     background: linear-gradient(165deg, rgba(16, 25, 44, 0.96) 0%, rgba(9, 14, 26, 0.99) 100%) !important;
     border: 1.2px solid rgba(255, 183, 3, 0.35) !important;
@@ -13187,7 +13187,7 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
   }
 </style>
 
-<script id="p2p-jb-clean-engine">
+<script id="METEX-jb-clean-engine">
 (function() {
   var jbSide = 'Long';
 
@@ -13200,13 +13200,13 @@ setTimeout(applyFaceoffGraphicEverywhere, 600);
 
   function buildPureDomJournal() {
     var jView = document.getElementById('v-journal');
-    if (!jView || document.getElementById('p2pJbPureRoot')) return;
+    if (!jView || document.getElementById('METEXJbPureRoot')) return;
 
-    var oldStrip = document.getElementById('p2pJournalInsightsCard');
+    var oldStrip = document.getElementById('METEXJournalInsightsCard');
     if (oldStrip) oldStrip.style.display = 'none';
 
     var root = el('div', 'margin-bottom:20px;');
-    root.id = 'p2pJbPureRoot';
+    root.id = 'METEXJbPureRoot';
 
     // 1. Top Gold Header Bar
     var hdr = el('div', 'background:linear-gradient(135deg,rgba(18,29,54,0.96),rgba(9,14,26,0.98));border:1.5px solid rgba(255,183,3,0.5);border-radius:16px;padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;');
@@ -13569,21 +13569,21 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
 };
 })();
 </script>
-  <!-- === P2P FX TERMINAL: MOBILE APP DASHBOARD LAYOUT & DATA SYNC FIX === -->
-<style id="p2p-mobile-app-fix-css">
+  <!-- === METEXBOOK: MOBILE APP DASHBOARD LAYOUT & DATA SYNC FIX === -->
+<style id="METEX-mobile-app-fix-css">
 @media (display-mode: standalone) {
-  #p2pMobileRoyaleWrap .mra-topbar {
+  #METEXMobileRoyaleWrap .mra-topbar {
     display: flex !important;
     flex-wrap: wrap !important;
     gap: 8px !important;
     justify-content: space-between !important;
     align-items: center !important;
   }
-  #p2pMobileRoyaleWrap .mra-topbar > div:first-child {
+  #METEXMobileRoyaleWrap .mra-topbar > div:first-child {
     font-size: 0.96rem !important;
     white-space: nowrap !important;
   }
-  #p2pMobileRoyaleWrap .mra-topbar > div:last-child {
+  #METEXMobileRoyaleWrap .mra-topbar > div:last-child {
     display: flex !important;
     flex-wrap: wrap !important;
     gap: 6px !important;
@@ -13594,15 +13594,15 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
     padding: 5px 8px !important;
     font-size: 0.72rem !important;
   }
-  #p2pMobileRoyaleWrap .mra-hero-flex {
+  #METEXMobileRoyaleWrap .mra-hero-flex {
     flex-wrap: wrap !important;
     align-items: center !important;
   }
-  #p2pMobileRoyaleWrap .mra-hero-flex > div:nth-child(2) {
+  #METEXMobileRoyaleWrap .mra-hero-flex > div:nth-child(2) {
     min-width: 180px !important;
     flex: 1 !important;
   }
-  #p2pMobileRoyaleWrap .mra-hero-flex img[alt="P2P FX Market Bull and Bear"] {
+  #METEXMobileRoyaleWrap .mra-hero-flex img[alt="METEX Market Bull and Bear"] {
     width: 100% !important;
     max-width: 290px !important;
     height: 118px !important;
@@ -13612,7 +13612,7 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
 }
 </style>
 
-<script id="p2p-mobile-app-dashboard-repair">
+<script id="METEX-mobile-app-dashboard-repair">
 (function repairMobileAppDashboard() {
   function buildCleanMissionRow(done, title, xpTxt, actionFn) {
     var row = document.createElement('div');
@@ -13709,8 +13709,8 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
   };
 })();
 </script>
-  <!-- === P2P FX TERMINAL: TRUE TRANSPARENT ALPHA CUTOUT FOR 24K GOLD BULL & BEAR === -->
-<script id="p2p-transparent-bull-bear-cutout">
+  <!-- === METEXBOOK: TRUE TRANSPARENT ALPHA CUTOUT FOR 24K GOLD BULL & BEAR === -->
+<script id="METEX-transparent-bull-bear-cutout">
 (function makeGoldBullBearTrulyTransparent() {
   var rawSrc = './gold-bull-bear.png';
 
@@ -13747,10 +13747,10 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
   }
 
   createTransparentCutout(function(cleanPngUrl) {
-    window.P2P_TRANSPARENT_BB_URL = cleanPngUrl;
+    window.METEX_TRANSPARENT_BB_URL = cleanPngUrl;
 
     function applyCutoutEverywhere() {
-      var imgs = document.querySelectorAll('img[alt="P2P FX Market Bull and Bear"], img[src*="gold-bull-bear.png"]');
+      var imgs = document.querySelectorAll('img[alt="METEX Market Bull and Bear"], img[src*="gold-bull-bear.png"]');
       for (var i = 0; i < imgs.length; i++) {
         imgs[i].src = cleanPngUrl;
         imgs[i].style.background = 'transparent';
@@ -13767,9 +13767,9 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
   });
 })();
 </script>
-  <!-- === P2P FX TERMINAL: REAL-TIME TRADING GUARD & ECONOMIC NEWS ALERT SYSTEM === -->
-<style id="p2p-alert-center-css">
-  .p2p-bell-btn {
+  <!-- === METEXBOOK: REAL-TIME TRADING GUARD & ECONOMIC NEWS ALERT SYSTEM === -->
+<style id="METEX-alert-center-css">
+  .METEX-bell-btn {
     position: relative;
     background: rgba(12, 19, 34, 0.95);
     border: 1.5px solid rgba(255, 183, 3, 0.45);
@@ -13783,7 +13783,7 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
     align-items: center;
     gap: 5px;
   }
-  .p2p-bell-badge {
+  .METEX-bell-badge {
     background: #ff2e63;
     color: #fff;
     font-size: 0.65rem;
@@ -13792,7 +13792,7 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
     border-radius: 999px;
     font-family: 'JetBrains Mono', monospace;
   }
-  .p2p-toast-stack {
+  .METEX-toast-stack {
     position: fixed;
     top: 16px;
     right: 16px;
@@ -13804,7 +13804,7 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
     width: calc(100vw - 32px);
     pointer-events: none;
   }
-  .p2p-toast-card {
+  .METEX-toast-card {
     pointer-events: auto;
     background: linear-gradient(165deg, rgba(16, 25, 44, 0.98), rgba(6, 10, 18, 0.99));
     border: 1.5px solid #ffb703;
@@ -13813,27 +13813,27 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
     color: #f8fafc;
     font-size: 0.82rem;
-    animation: p2pToastIn 0.25s ease;
+    animation: METEXToastIn 0.25s ease;
   }
-  .p2p-toast-card.danger {
+  .METEX-toast-card.danger {
     border-color: #ff2e63;
     box-shadow: 0 16px 40px rgba(255, 46, 99, 0.28);
   }
-  .p2p-toast-card.success {
+  .METEX-toast-card.success {
     border-color: #00f5a0;
   }
-  @keyframes p2pToastIn {
+  @keyframes METEXToastIn {
     from { opacity: 0; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
   }
 </style>
 
-<div id="p2pToastStack" class="p2p-toast-stack"></div>
+<div id="METEXToastStack" class="METEX-toast-stack"></div>
 
-<dialog id="p2pAlertCenterDlg" style="max-width:540px; width:94vw; background:#090f1d; border:1.5px solid #ffb703;">
+<dialog id="METEXAlertCenterDlg" style="max-width:540px; width:94vw; background:#090f1d; border:1.5px solid #ffb703;">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
     <strong style="font-size:1.05rem; color:#ffd166;">🔔 Trading Guard &amp; Economic News Alerts</strong>
-    <button type="button" class="btn-o" style="padding:3px 9px;" onclick="document.getElementById('p2pAlertCenterDlg').close()">✕</button>
+    <button type="button" class="btn-o" style="padding:3px 9px;" onclick="document.getElementById('METEXAlertCenterDlg').close()">✕</button>
   </div>
 
   <!-- Alert Toggles & Sound / Push Permission -->
@@ -13884,9 +13884,9 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
   </div>
 </dialog>
 
-<script id="p2p-alert-center-engine">
+<script id="METEX-alert-center-engine">
 (function initTradingGuardAlertSystem() {
-  var PREF_KEY = 'p2p_fx_alert_prefs_v1';
+  var PREF_KEY = 'METEX_fx_alert_prefs_v1';
   var firedAlerts = {};
   var alertLog = [];
   var newsEventsCache = [];
@@ -13963,10 +13963,10 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
     playChime(level);
 
     // 1. Floating Toast Banner
-    var stack = document.getElementById('p2pToastStack');
+    var stack = document.getElementById('METEXToastStack');
     if (stack) {
       var card = document.createElement('div');
-      card.className = 'p2p-toast-card ' + (level || '');
+      card.className = 'METEX-toast-card ' + (level || '');
       card.innerHTML =
         '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">' +
           '<strong style="color:' + (level === 'danger' ? '#ff2e63' : '#ffd166') + ';">' + title + '</strong>' +
@@ -13995,7 +13995,7 @@ if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
   };
 
   function renderAlertHistory() {
-    var badge = document.getElementById('p2pBellCount');
+    var badge = document.getElementById('METEXBellCount');
     if (badge) badge.textContent = String(alertLog.length);
     var feed = document.getElementById('alHistoryFeed');
     if (!feed) return;
@@ -14018,28 +14018,28 @@ if (topRight && !document.getElementById('desktopAlertBellBtn')) {
 var b1 = document.createElement('button');
 b1.id = 'desktopAlertBellBtn';
 b1.type = 'button';
-b1.className = 'p2p-bell-btn';
+b1.className = 'METEX-bell-btn';
 b1.innerHTML = '🔔 0';
 b1.title = 'Trading Guard & Economic News Alerts';
 b1.onclick = function() {
 loadPrefsToUi();
 renderAlertHistory();
-document.getElementById('p2pAlertCenterDlg').showModal();
+document.getElementById('METEXAlertCenterDlg').showModal();
 };
 topRight.insertBefore(b1, topRight.firstChild);
 }
-var royaleRight = document.querySelector('#p2pMobileRoyaleWrap .mra-topbar > div:last-child');
+var royaleRight = document.querySelector('#METEXMobileRoyaleWrap .mra-topbar > div:last-child');
 if (royaleRight && !document.getElementById('mobileAlertBellBtn')) {
 var b2 = document.createElement('button');
 b2.id = 'mobileAlertBellBtn';
 b2.type = 'button';
-b2.className = 'p2p-bell-btn';
+b2.className = 'METEX-bell-btn';
 b2.style.padding = '5px 8px';
 b2.innerHTML = '🔔';
 b2.onclick = function() {
 loadPrefsToUi();
 renderAlertHistory();
-document.getElementById('p2pAlertCenterDlg').showModal();
+document.getElementById('METEXAlertCenterDlg').showModal();
 };
 royaleRight.insertBefore(b2, royaleRight.firstChild);
 }
@@ -14134,10 +14134,10 @@ setInterval(evaluateAllGuards, 30000);
 setInterval(syncEconomicNewsForAlerts, 300000);
 })();
 </script>
-  <!-- === P2P FX TERMINAL: LIVE CUSTOM PRICE ALERT WATCHER === -->
-<script id="p2p-custom-price-alert-watcher">
+  <!-- === METEXBOOK: LIVE CUSTOM PRICE ALERT WATCHER === -->
+<script id="METEX-custom-price-alert-watcher">
 (function initCustomPriceAlertWatcher() {
-  var STORAGE_KEY = 'p2p_fx_custom_price_alerts_v1';
+  var STORAGE_KEY = 'METEX_fx_custom_price_alerts_v1';
 
   function loadPriceAlerts() {
     try {
@@ -14159,11 +14159,11 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   }
 
   function mountPriceAlertPanel() {
-    var dlg = document.getElementById('p2pAlertCenterDlg');
-    if (!dlg || document.getElementById('p2pCustomPriceAlertBox')) return;
+    var dlg = document.getElementById('METEXAlertCenterDlg');
+    if (!dlg || document.getElementById('METEXCustomPriceAlertBox')) return;
 
     var box = el('div', 'margin-bottom:12px;border-color:rgba(255,183,3,0.45);');
-    box.id = 'p2pCustomPriceAlertBox';
+    box.id = 'METEXCustomPriceAlertBox';
     box.className = 'mini';
 
     var hdr = el('div', 'display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;');
@@ -14319,10 +14319,10 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   setInterval(checkLivePriceAlerts, 2500);
 })();
 </script>
-<!-- === P2P FX TERMINAL: LIVE PRICE ALERT CHART STRIP & LINE OVERLAY ON DEMO DESK === -->
-<script id="p2p-demo-chart-price-alerts">
+<!-- === METEXBOOK: LIVE PRICE ALERT CHART STRIP & LINE OVERLAY ON DEMO DESK === -->
+<script id="METEX-demo-chart-price-alerts">
 (function connectCustomAlertsToDemoChart() {
-  var STORAGE_KEY = 'p2p_fx_custom_price_alerts_v1';
+  var STORAGE_KEY = 'METEX_fx_custom_price_alerts_v1';
 
   function getSavedCustomAlerts() {
     try {
@@ -14460,10 +14460,10 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   setInterval(renderDemoChartAlertPills, 2500);
 })();
 </script>
-<!-- === P2P FX TERMINAL: 1-CLICK NEWS ALERT TOGGLE IN MARKET TAB === -->
-<script id="p2p-market-tab-news-alert-toggle">
+<!-- === METEXBOOK: 1-CLICK NEWS ALERT TOGGLE IN MARKET TAB === -->
+<script id="METEX-market-tab-news-alert-toggle">
 (function mountMarketTabNewsToggle() {
-  var PREF_KEY = 'p2p_fx_alert_prefs_v1';
+  var PREF_KEY = 'METEX_fx_alert_prefs_v1';
 
   function getPrefs() {
     try {
@@ -14483,10 +14483,10 @@ setInterval(syncEconomicNewsForAlerts, 300000);
 
   function injectMarketNewsToggleBtn() {
     var marketCardHdr = document.querySelector('#v-market .card-h');
-    if (!marketCardHdr || document.getElementById('p2pMarketNewsAlertBtn')) return;
+    if (!marketCardHdr || document.getElementById('METEXMarketNewsAlertBtn')) return;
 
     var btn = document.createElement('button');
-    btn.id = 'p2pMarketNewsAlertBtn';
+    btn.id = 'METEXMarketNewsAlertBtn';
     btn.type = 'button';
 
     function syncButtonLook() {
@@ -14538,17 +14538,17 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   setTimeout(injectMarketNewsToggleBtn, 600);
 })();
 </script>
-<!-- === P2P FX TERMINAL: LIVE RED-FOLDER COUNTDOWN BADGE IN MARKET TAB === -->
-<script id="p2p-market-red-folder-countdown">
+<!-- === METEXBOOK: LIVE RED-FOLDER COUNTDOWN BADGE IN MARKET TAB === -->
+<script id="METEX-market-red-folder-countdown">
 (function initMarketRedFolderCountdown() {
   var highEventsList = [];
 
   function mountCountdownPill() {
-    var newsBtn = document.getElementById('p2pMarketNewsAlertBtn');
-    if (!newsBtn || !newsBtn.parentNode || document.getElementById('p2pNextRedCountdownPill')) return;
+    var newsBtn = document.getElementById('METEXMarketNewsAlertBtn');
+    if (!newsBtn || !newsBtn.parentNode || document.getElementById('METEXNextRedCountdownPill')) return;
 
     var pill = document.createElement('span');
-    pill.id = 'p2pNextRedCountdownPill';
+    pill.id = 'METEXNextRedCountdownPill';
     pill.className = 'tag-g';
     pill.style.cssText = 'font-family:monospace;font-size:0.75rem;padding:5px 10px;white-space:nowrap;';
     pill.textContent = '⏳ Scanning Red-Folder...';
@@ -14571,7 +14571,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
 
   function tickRedFolderCountdown() {
     mountCountdownPill();
-    var pill = document.getElementById('p2pNextRedCountdownPill');
+    var pill = document.getElementById('METEXNextRedCountdownPill');
     if (!pill) return;
 
     var nowMs = Date.now();
@@ -14619,8 +14619,8 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   setInterval(loadUpcomingHighEvents, 300000);
 })();
 </script>
-  <!-- === P2P FX TERMINAL: NATIVE SERVICE-WORKER PUSH NOTIFICATIONS (MOBILE APP + WEBSITE) === -->
-<script id="p2p-sw-native-push-bridge">
+  <!-- === METEXBOOK: NATIVE SERVICE-WORKER PUSH NOTIFICATIONS (MOBILE APP + WEBSITE) === -->
+<script id="METEX-sw-native-push-bridge">
 (function upgradeToServiceWorkerPush() {
   async function fireSystemPushNotification(title, body, tag) {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
@@ -14630,7 +14630,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
       icon: './icon-192.png',
       badge: './icon-192.png',
       vibrate: [200, 100, 200],
-      tag: tag || ('p2p_alert_' + Date.now()),
+      tag: tag || ('METEX_alert_' + Date.now()),
       renotify: true,
       requireInteraction: false,
       data: { url: './dashboard.html' }
@@ -14669,15 +14669,15 @@ setInterval(syncEconomicNewsForAlerts, 300000);
         await navigator.serviceWorker.register('./sw.js').catch(function() {});
       }
       await fireSystemPushNotification(
-        '🔔 P2P FX Push Alerts Active',
+        '🔔 METEX Push Alerts Active',
         'Mobile & Website push notifications are enabled for Red-Folder News, Price Targets & Tilt Guard.',
-        'p2p_push_enabled'
+        'METEX_push_enabled'
       );
       if (typeof window.pushTradingAlert === 'function') {
         window.pushTradingAlert('success', '📲 Push Notifications Active', 'System banner & lock-screen alerts enabled for Mobile App & Website.');
       }
     } else {
-      alert('Notification permission is blocked. Open your Phone Settings → Apps → P2P FX Terminal → Notifications (or Browser Site Settings) and allow Notifications.');
+      alert('Notification permission is blocked. Open your Phone Settings → Apps → METEXBOOK → Notifications (or Browser Site Settings) and allow Notifications.');
     }
   };
 
@@ -14701,8 +14701,8 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   }, { once: true });
 })();
 </script>
-  <!-- === P2P FX TERMINAL: SELF-HOSTED SERVICE WORKER PUSH & BACKGROUND SYNC === -->
-<script id="p2p-selfhosted-sw-push">
+  <!-- === METEXBOOK: SELF-HOSTED SERVICE WORKER PUSH & BACKGROUND SYNC === -->
+<script id="METEX-selfhosted-sw-push">
 (function initSelfHostedPush() {
   async function sendNativeSwNotification(title, body, tag) {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
@@ -14712,7 +14712,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
       icon: './icon-192.png',
       badge: './icon-192.png',
       vibrate: [200, 100, 200],
-      tag: tag || ('p2p_alert_' + Date.now()),
+      tag: tag || ('METEX_alert_' + Date.now()),
       renotify: true,
       data: { url: './dashboard.html' }
     };
@@ -14740,7 +14740,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
         if ('periodicSync' in reg) {
           var status = await navigator.permissions.query({ name: 'periodic-background-sync' });
           if (status.state === 'granted') {
-            await reg.periodicSync.register('p2p-refresh-rates', { minInterval: 15 * 60 * 1000 });
+            await reg.periodicSync.register('METEX-refresh-rates', { minInterval: 15 * 60 * 1000 });
           }
         }
       }
@@ -14761,15 +14761,15 @@ setInterval(syncEconomicNewsForAlerts, 300000);
     if (perm === 'granted') {
       await registerPeriodicNewsSync();
       await sendNativeSwNotification(
-        '🔔 P2P FX Push Alerts Active',
+        '🔔 METEX Push Alerts Active',
         'Mobile App & Website notifications are enabled for Red-Folder News, Price Targets & Tilt Guard.',
-        'p2p_push_active'
+        'METEX_push_active'
       );
       if (typeof window.pushTradingAlert === 'function') {
         window.pushTradingAlert('success', '📲 Push Notifications Active', 'System notifications & vibration enabled on this device.');
       }
     } else {
-      alert('Notifications are blocked. Open Phone Settings → Apps → P2P FX Terminal → Notifications (or Browser Site Settings) and tap Allow.');
+      alert('Notifications are blocked. Open Phone Settings → Apps → METEXBOOK → Notifications (or Browser Site Settings) and tap Allow.');
     }
   };
 
@@ -14786,8 +14786,8 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   }
 })();
 </script>
-<!-- === P2P FX TERMINAL: ADMIN LIVE BROADCAST PUSH ALERT SYSTEM (SUPABASE) === -->
-<script id="p2p-admin-broadcast-push">
+<!-- === METEXBOOK: ADMIN LIVE BROADCAST PUSH ALERT SYSTEM (SUPABASE) === -->
+<script id="METEX-admin-broadcast-push">
 (function initAdminBroadcastPush() {
   var SB_URL = 'https://' + 'dpmducnzghdcpmaakvqg.supabase.co';
   var SB_KEY = 'sb_publishable_d-asdP5WwvFFoAPnT3jI3w_SaXwGkWB';
@@ -14796,7 +14796,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
     'Authorization': 'Bearer ' + SB_KEY,
     'Content-Type': 'application/json'
   };
-  var SEEN_KEY = 'p2p_seen_admin_broadcasts_v1';
+  var SEEN_KEY = 'METEX_seen_admin_broadcasts_v1';
 
   function getSeenIds() {
     try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}'); } catch (e) { return {}; }
@@ -14817,10 +14817,10 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   // 1. Mount "Broadcast Push Alert to All Traders" Card inside Admin Panel (#v-admin)
   function mountAdminBroadcastBox() {
     var adminSec = document.getElementById('v-admin');
-    if (!adminSec || document.getElementById('p2pAdminBroadcastCard')) return;
+    if (!adminSec || document.getElementById('METEXAdminBroadcastCard')) return;
 
     var card = el('div', 'margin-top:16px;border-color:#ffb703 !important;');
-    card.id = 'p2pAdminBroadcastCard';
+    card.id = 'METEXAdminBroadcastCard';
     card.className = 'card';
 
     var hdr = el('div');
@@ -14866,7 +14866,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
           method: 'POST',
           headers: sbHeaders,
           body: JSON.stringify({
-            author_name: 'P2P FX Admin',
+            author_name: 'METEX Admin',
             author_email: 'shahnurishafee@gmail.com',
             is_admin: true,
             content: prefix + txt,
@@ -14923,7 +14923,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
         if (typeof window.pushTradingAlert === 'function') {
           window.pushTradingAlert(
             isRed ? 'danger' : 'success',
-            isRed ? '🚨 P2P FX Urgent Market Alert' : '👑 P2P FX Admin Signal',
+            isRed ? '🚨 METEX Urgent Market Alert' : '👑 METEX Admin Signal',
             cleanMsg,
             'adm_bc_' + r.id
           );
@@ -15095,11 +15095,11 @@ setInterval(syncEconomicNewsForAlerts, 300000);
 
     // Move all gamified/avatar/missions/roadmap/streak/heatmap containers from Dashboard into #v-challenges
     var idsToMove = [
-      'p2pMobileRoyaleWrap',
-      'p2pRpgHudCard',
-      'p2pQuestsRoadmapRow',
+      'METEXMobileRoyaleWrap',
+      'METEXRpgHudCard',
+      'METEXQuestsRoadmapRow',
       'dashStreakStrip',
-      'p2pHabitRecoveryRow'
+      'METEXHabitRecoveryRow'
     ];
 
     idsToMove.forEach(function(id) {
@@ -15111,18 +15111,18 @@ setInterval(syncEconomicNewsForAlerts, 300000);
     });
   }
 
-  // 4. Automatically replace visible "P2PFXT" -> "METX" and "P2P FX Terminal" -> "MetexBook" text nodes
+  // 4. Automatically replace visible "METEX" -> "METX" and "METEXBOOK" -> "MetexBook" text nodes
   function rebrandVisibleLabels() {
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     var node;
     while ((node = walker.nextNode())) {
       if (!node.nodeValue) continue;
       if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE')) continue;
-      if (node.nodeValue.indexOf('P2PFXT') !== -1 || node.nodeValue.indexOf('P2P FX Terminal') !== -1 || node.nodeValue.indexOf('P2P FX') !== -1) {
+      if (node.nodeValue.indexOf('METEX') !== -1 || node.nodeValue.indexOf('METEXBOOK') !== -1 || node.nodeValue.indexOf('METEX') !== -1) {
         node.nodeValue = node.nodeValue
-          .replace(/P2PFXT/g, 'METX')
-          .replace(/P2P FX Terminal/g, 'MetexBook')
-          .replace(/P2P FX/g, 'MetexBook');
+          .replace(/METEX/g, 'METX')
+          .replace(/METEXBOOK/g, 'MetexBook')
+          .replace(/METEX/g, 'MetexBook');
       }
     }
   }
@@ -15465,7 +15465,7 @@ setInterval(syncEconomicNewsForAlerts, 300000);
     logoEl.innerHTML = '<span class="badge">METX</span><span style="font-weight:900;letter-spacing:-0.02em;">Metex<span style="color:#0284c7;">Book</span></span><span class="tag-g" style="font-size:0.6rem;">PRO</span>';
   }
 
-  var topBrand = document.querySelector('#p2pMobileRoyaleWrap .mra-topbar > div:first-child');
+  var topBrand = document.querySelector('#METEXMobileRoyaleWrap .mra-topbar > div:first-child');
   if (topBrand) {
     topBrand.innerHTML = '👑 METEX<span style="color:#0284c7;-webkit-text-fill-color:#0284c7;">BOOK</span> ARENA';
   }
@@ -15473,12 +15473,12 @@ setInterval(syncEconomicNewsForAlerts, 300000);
   function sweepLabelsAndAvatar() {
     var s = {};
     try {
-      s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session') || '{}');
+      s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || sessionStorage.getItem('METEX_fx_session') || localStorage.getItem('METEX_fx_session') || '{}');
     } catch (e) {}
     var uName = s.name || (typeof user !== 'undefined' && user && user.name) || 'Trader';
     var uAv = s.avatar || (typeof user !== 'undefined' && user && user.avatar) || '';
 
-    var mraAv = document.querySelector('#p2pMobileRoyaleWrap .mra-av-inner');
+    var mraAv = document.querySelector('#METEXMobileRoyaleWrap .mra-av-inner');
     if (mraAv) {
       if (uAv) {
         mraAv.innerHTML = '<img src="' + uAv + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;">';
@@ -15492,22 +15492,22 @@ setInterval(syncEconomicNewsForAlerts, 300000);
     while ((node = walker.nextNode())) {
       if (!node.nodeValue) continue;
       if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE')) continue;
-      if (/P2P\s*FX|P2PFXT|P2P\s*Score|Metex\s+Book/i.test(node.nodeValue)) {
+      if (/METEX\s*FX|METEX|METEX\s*Score|Metex\s+Book/i.test(node.nodeValue)) {
         node.nodeValue = node.nodeValue
           .replace(/Metex\s+Book/gi, 'MetexBook')
-          .replace(/P2PFXT/gi, 'METX')
-          .replace(/P2P\s*FX\s*Terminal/gi, 'MetexBook')
-          .replace(/P2P\s*Fx\s*Trading\s*Chart/gi, 'MetexBook Trading Chart')
-          .replace(/P2P\s*FX/gi, 'MetexBook')
-          .replace(/P2P\s*Score/gi, 'METX Score');
+          .replace(/METEX/gi, 'METX')
+          .replace(/METEX\s*FX\s*Terminal/gi, 'MetexBook')
+          .replace(/METEX\s*Fx\s*Trading\s*Chart/gi, 'MetexBook Trading Chart')
+          .replace(/METEX\s*FX/gi, 'MetexBook')
+          .replace(/METEX\s*Score/gi, 'METX Score');
       }
     }
 
     document.querySelectorAll('input[placeholder]').forEach(function(inp) {
-      if (/P2P\s*FX/i.test(inp.placeholder)) {
+      if (/METEX\s*FX/i.test(inp.placeholder)) {
         inp.placeholder = inp.placeholder
-          .replace(/P2P\s*FX\s*Terminal/gi, 'MetexBook')
-          .replace(/P2P\s*FX/gi, 'MetexBook');
+          .replace(/METEX\s*FX\s*Terminal/gi, 'MetexBook')
+          .replace(/METEX\s*FX/gi, 'MetexBook');
       }
     });
 }
@@ -15520,9 +15520,9 @@ setTimeout(sweepLabelsAndAvatar, 1800);
 <style id="metexbook-journal-inline-fix">
   /* 1. DAY MODE: Override all inline dark backgrounds inside Journal, Sidebar Profile & Modals */
   html body:not(.dark-mode) #v-journal [style*="background:"],
-  html body:not(.dark-mode) #p2pJbPureRoot [style*="background:linear-gradient"],
-  html body:not(.dark-mode) #p2pJbPureRoot [style*="background:#05080f"],
-  html body:not(.dark-mode) #p2pJbPureRoot [style*="background:#060a14"],
+  html body:not(.dark-mode) #METEXJbPureRoot [style*="background:linear-gradient"],
+  html body:not(.dark-mode) #METEXJbPureRoot [style*="background:#05080f"],
+  html body:not(.dark-mode) #METEXJbPureRoot [style*="background:#060a14"],
   html body:not(.dark-mode) .prof-card {
     background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 255, 0.98) 100%) !important;
     border: 1.2px solid rgba(124, 58, 237, 0.25) !important;
@@ -15547,7 +15547,7 @@ setTimeout(sweepLabelsAndAvatar, 1800);
   }
   html body:not(.dark-mode) .jb-clean-tab.active,
   html body:not(.dark-mode) .jb-clean-tab:hover,
-  html body:not(.dark-mode) #p2pJbPureRoot > div:first-child > div:first-child > div:first-child {
+  html body:not(.dark-mode) #METEXJbPureRoot > div:first-child > div:first-child > div:first-child {
     background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%) !important;
     color: #ffffff !important;
     border: none !important;
@@ -15573,7 +15573,7 @@ setTimeout(sweepLabelsAndAvatar, 1800);
 
   /* 2. NIGHT MODE: Ensure all Journal cards & inline boxes stay dark with bright readable text */
   html body.dark-mode #v-journal [style*="background:linear-gradient"],
-  html body.dark-mode #p2pJbPureRoot [style*="background:linear-gradient"],
+  html body.dark-mode #METEXJbPureRoot [style*="background:linear-gradient"],
   html body.dark-mode .prof-card {
     background: linear-gradient(165deg, rgba(17, 25, 46, 0.96) 0%, rgba(11, 17, 32, 0.99) 100%) !important;
     border: 1px solid rgba(167, 139, 250, 0.28) !important;
@@ -15608,11 +15608,11 @@ setTimeout(sweepLabelsAndAvatar, 1800);
   html body:not(.dark-mode) #v-journal,
   html body:not(.dark-mode) #v-journal .card,
   html body:not(.dark-mode) #v-journal .mini,
-  html body:not(.dark-mode) #p2pJbPureRoot,
-  html body:not(.dark-mode) #p2pJbPureRoot > div,
-  html body:not(.dark-mode) #p2pJbPureRoot .card,
-  html body:not(.dark-mode) #p2pJbPureRoot .mini,
-  html body:not(.dark-mode) #p2pJbPureRoot div[style*="background"],
+  html body:not(.dark-mode) #METEXJbPureRoot,
+  html body:not(.dark-mode) #METEXJbPureRoot > div,
+  html body:not(.dark-mode) #METEXJbPureRoot .card,
+  html body:not(.dark-mode) #METEXJbPureRoot .mini,
+  html body:not(.dark-mode) #METEXJbPureRoot div[style*="background"],
   html body:not(.dark-mode) #jbPureEqCanvas {
     background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 255, 0.98) 100%) !important;
     border-color: rgba(124, 58, 237, 0.25) !important;
@@ -15936,7 +15936,7 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   var globalSelectedDate = '';
   var masterTradesCache = null;
 
-  // 1. Add Date Picker input inside Journal's New Trade Entry card (#p2pJbPureRoot)
+  // 1. Add Date Picker input inside Journal's New Trade Entry card (#METEXJbPureRoot)
   function addDateToJournalEntryCard() {
     var noteInp = document.getElementById('jbPureNote');
     if (!noteInp || document.getElementById('jbPureDate')) return;
