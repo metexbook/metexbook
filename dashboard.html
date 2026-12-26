@@ -15960,5 +15960,125 @@ setTimeout(bootJournalUpgrades, 1500);
 setInterval(cleanJournalInlineDarkStyles, 1200);
 })();
 </script>
+  <!-- === METEXBOOK: GLOBAL DAY-WISE DATE SELECTION EVERYWHERE === -->
+<script id="metx-global-date-filter-everywhere">
+(function initGlobalDateSelectionEverywhere() {
+  var globalSelectedDate = '';
+  var masterTradesCache = null;
+
+  // 1. Add Date Picker input inside Journal's New Trade Entry card (#p2pJbPureRoot)
+  function addDateToJournalEntryCard() {
+    var noteInp = document.getElementById('jbPureNote');
+    if (!noteInp || document.getElementById('jbPureDate')) return;
+
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'margin-bottom:10px;';
+    wrap.innerHTML =
+      '<small>TRADE DATE</small>' +
+      '<input type="date" id="jbPureDate" value="' + new Date().toISOString().slice(0, 10) + '">';
+    noteInp.parentNode.insertBefore(wrap, noteInp);
+
+    // Ensure saving from Journal uses the selected #jbPureDate
+    var saveBtn = noteInp.parentNode.querySelector('button.btn-g');
+    if (saveBtn) {
+      var origClick = saveBtn.onclick;
+      saveBtn.onclick = async function(e) {
+        var chosenDate = document.getElementById('jbPureDate').value || new Date().toISOString().slice(0, 10);
+        if (typeof origClick === 'function') await origClick.call(this, e);
+        if (typeof trades !== 'undefined' && Array.isArray(trades) && trades.length) {
+          trades[0].dat = chosenDate;
+          if (masterTradesCache) {
+            masterTradesCache[0].dat = chosenDate;
+          }
+          if (typeof renderAll === 'function') renderAll();
+          if (typeof window.forcePushTradesToCloud === 'function') await window.forcePushTradesToCloud();
+        }
+      };
+    }
+  }
+
+  // 2. Mount Global Day-Wise Date Bar directly inside the Topbar (visible on every page)
+  function mountGlobalTopbarDatePicker() {
+    var topbar = document.querySelector('.topbar');
+    if (!topbar || document.getElementById('metxGlobalDateBar')) return;
+
+    var bar = document.createElement('div');
+    bar.id = 'metxGlobalDateBar';
+    bar.style.cssText = 'display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:var(--elev); border:1px solid var(--border); padding:5px 10px; border-radius:11px;';
+    bar.innerHTML =
+      '<span style="font-size:0.74rem; font-weight:800; color:#6d28d9;">📅 DATE:</span>' +
+      '<input type="date" id="metxGlobalDateInp" style="width:auto; margin:0; padding:4px 8px; font-size:0.78rem;">' +
+      '<button type="button" id="metxGdAll" class="btn-g" style="padding:4px 9px; font-size:0.72rem;">All</button>' +
+      '<button type="button" id="metxGdToday" class="btn-o" style="padding:4px 9px; font-size:0.72rem;">Today</button>' +
+      '<button type="button" id="metxGdYest" class="btn-o" style="padding:4px 9px; font-size:0.72rem;">Yesterday</button>';
+
+    topbar.insertBefore(bar, topbar.children[1] || null);
+
+    var inp = document.getElementById('metxGlobalDateInp');
+    var bAll = document.getElementById('metxGdAll');
+    var bToday = document.getElementById('metxGdToday');
+    var bYest = document.getElementById('metxGdYest');
+
+    function applyGlobalDate(isoStr, activeBtn) {
+      globalSelectedDate = isoStr || '';
+      inp.value = globalSelectedDate;
+      [bAll, bToday, bYest].forEach(function(b) { b.className = 'btn-o'; });
+      if (activeBtn) activeBtn.className = 'btn-g';
+
+      // Sync Journal's local day filter if present
+      var jDateInp = document.getElementById('jDayDatePicker');
+      if (jDateInp && jDateInp.value !== globalSelectedDate) {
+        jDateInp.value = globalSelectedDate;
+        jDateInp.dispatchEvent(new Event('change'));
+      }
+
+      if (typeof trades !== 'undefined' && Array.isArray(trades)) {
+        if (!masterTradesCache || globalSelectedDate === '') {
+          if (globalSelectedDate === '' && masterTradesCache && masterTradesCache.length > trades.length) {
+            trades.length = 0;
+            masterTradesCache.forEach(function(item) { trades.push(item); });
+          }
+          masterTradesCache = trades.slice();
+        }
+
+        var subset = globalSelectedDate
+          ? masterTradesCache.filter(function(t) { return t.dat === globalSelectedDate; })
+          : masterTradesCache.slice();
+
+        trades.length = 0;
+        subset.forEach(function(item) { trades.push(item); });
+
+        if (typeof prevRenderAllDate === 'function') prevRenderAllDate();
+        if (typeof renderEnhancedJournal === 'function') renderEnhancedJournal(0);
+        if (typeof renderAnalysisViews === 'function') renderAnalysisViews(0);
+      }
+    }
+
+    inp.onchange = function() { applyGlobalDate(inp.value, null); };
+    bAll.onclick = function() { applyGlobalDate('', bAll); };
+    bToday.onclick = function() { applyGlobalDate(new Date().toISOString().slice(0, 10), bToday); };
+    bYest.onclick = function() {
+      var y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      applyGlobalDate(y, bYest);
+    };
+  }
+
+  // Keep masterTradesCache updated whenever new trades are loaded from Supabase or added
+  var prevRenderAllDate = window.renderAll;
+  window.renderAll = function() {
+    if (!globalSelectedDate && typeof trades !== 'undefined' && Array.isArray(trades)) {
+      masterTradesCache = trades.slice();
+    }
+    if (typeof prevRenderAllDate === 'function') prevRenderAllDate();
+  };
+
+  mountGlobalTopbarDatePicker();
+  addDateToJournalEntryCard();
+  setTimeout(function() {
+    mountGlobalTopbarDatePicker();
+    addDateToJournalEntryCard();
+  }, 800);
+})();
+</script>
 </body>
 </html>
