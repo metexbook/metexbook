@@ -15632,5 +15632,333 @@ setTimeout(sweepLabelsAndAvatar, 1800);
   }
 </style>
 </script>
+  <!-- === METEXBOOK: ZERO-BLACK JOURNAL FIX + DAY-WISE FILTER + SEARCHABLE SYMBOL & LOT PICKERS === -->
+<style id="metexbook-journal-zero-black-css">
+  /* Force remove ALL inline black/dark backgrounds in Day Mode */
+  html body:not(.dark-mode) #v-journal,
+  html body:not(.dark-mode) #v-journal .card,
+  html body:not(.dark-mode) #v-journal .mini,
+  html body:not(.dark-mode) #p2pJbPureRoot,
+  html body:not(.dark-mode) #p2pJbPureRoot > div,
+  html body:not(.dark-mode) #p2pJbPureRoot .card,
+  html body:not(.dark-mode) #p2pJbPureRoot .mini,
+  html body:not(.dark-mode) #p2pJbPureRoot div[style*="background"],
+  html body:not(.dark-mode) #jbPureEqCanvas {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 255, 0.98) 100%) !important;
+    border-color: rgba(124, 58, 237, 0.25) !important;
+    color: #0f172a !important;
+  }
+
+  /* Keep Buy/Sell, Active Tabs & Icon Badge vibrant */
+  html body:not(.dark-mode) #jbPureBuy {
+    background: linear-gradient(135deg, #059669, #10b981) !important;
+    color: #ffffff !important;
+    border: none !important;
+  }
+  html body:not(.dark-mode) #jbPureSell {
+    background: #ffffff !important;
+    color: #e11d48 !important;
+    border: 1.5px solid rgba(225, 29, 72, 0.4) !important;
+  }
+  html body:not(.dark-mode) .jb-clean-tab {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(124, 58, 237, 0.25) !important;
+  }
+  html body:not(.dark-mode) .jb-clean-tab.active,
+  html body:not(.dark-mode) .jb-clean-tab:hover {
+    background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+  }
+  html body:not(.dark-mode) #jbPureXpBadge {
+    background: rgba(124, 58, 237, 0.12) !important;
+    color: #5b21b6 !important;
+    border: 1px solid rgba(124, 58, 237, 0.3) !important;
+  }
+
+  /* Custom Searchable Dropdown Menu */
+  .metx-combo-wrap { position: relative; width: 100%; }
+  .metx-combo-list {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 9999;
+    max-height: 210px; overflow-y: auto; margin-top: 4px; border-radius: 10px;
+    background: #ffffff; border: 1.5px solid #7c3aed;
+    box-shadow: 0 14px 32px rgba(124, 58, 237, 0.22);
+  }
+  html body.dark-mode .metx-combo-list {
+    background: #0f172a; border-color: #a78bfa;
+  }
+  .metx-combo-list.open { display: block; }
+  .metx-combo-item {
+    padding: 8px 12px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+  }
+  .metx-combo-item:hover {
+    background: linear-gradient(90deg, rgba(124, 58, 237, 0.14), rgba(14, 165, 233, 0.14));
+  }
+</style>
+
+<script id="metexbook-journal-day-and-pickers">
+(function initJournalDayFilterAndPickers() {
+  var SYMBOLS_CATALOG = [
+    { sym: 'XAUUSD', desc: 'Gold Spot vs USD' },
+    { sym: 'XAGUSD', desc: 'Silver Spot vs USD' },
+    { sym: 'BTCUSD', desc: 'Bitcoin vs USD' },
+    { sym: 'ETHUSD', desc: 'Ethereum vs USD' },
+    { sym: 'SOLUSD', desc: 'Solana vs USD' },
+    { sym: 'XRPUSD', desc: 'Ripple vs USD' },
+    { sym: 'EURUSD', desc: 'Euro vs US Dollar' },
+    { sym: 'GBPUSD', desc: 'British Pound vs USD' },
+    { sym: 'USDJPY', desc: 'US Dollar vs Japanese Yen' },
+    { sym: 'GBPJPY', desc: 'British Pound vs Yen' },
+    { sym: 'EURJPY', desc: 'Euro vs Japanese Yen' },
+    { sym: 'AUDUSD', desc: 'Australian Dollar vs USD' },
+    { sym: 'USDCAD', desc: 'US Dollar vs Canadian Dollar' },
+    { sym: 'USDCHF', desc: 'US Dollar vs Swiss Franc' },
+    { sym: 'NZDUSD', desc: 'New Zealand Dollar vs USD' },
+    { sym: 'EURGBP', desc: 'Euro vs British Pound' },
+    { sym: 'USDINR', desc: 'US Dollar vs Indian Rupee' },
+    { sym: 'US30',   desc: 'Dow Jones Industrial 30' },
+    { sym: 'NAS100', desc: 'NASDAQ 100 Index' },
+    { sym: 'SPX500', desc: 'S&P 500 Index' },
+    { sym: 'USOIL',  desc: 'WTI Crude Oil' }
+  ];
+
+  var LOT_PRESETS = [
+    '0.01', '0.02', '0.03', '0.04', '0.05', '0.08',
+    '0.10', '0.15', '0.20', '0.25', '0.30', '0.40', '0.50',
+    '0.75', '1.00', '1.50', '2.00', '3.00', '5.00', '10.00', '20.00', '50.00'
+  ];
+
+  // 1. Strip inline dark backgrounds in Day Mode across #v-journal
+  function cleanJournalInlineDarkStyles() {
+    if (document.body.classList.contains('dark-mode')) return;
+    var jView = document.getElementById('v-journal');
+    if (!jView) return;
+    jView.querySelectorAll('[style]').forEach(function(el) {
+      if (el.id === 'jbPureBuy' || el.classList.contains('active')) return;
+      var st = el.getAttribute('style') || '';
+      if (/#05080f|#060a14|#090e1a|#10192c|#121d36|#0e1628|#070b14|#080d18/i.test(st)) {
+        el.style.background = 'linear-gradient(165deg, rgba(255,255,255,0.96), rgba(235,245,255,0.98))';
+        el.style.color = '#0f172a';
+        el.style.borderColor = 'rgba(124,58,237,0.24)';
+      }
+    });
+  }
+
+  // 2. Attach Searchable & Scrollable Symbol Picker to an <input>
+  function attachSearchableSymbolPicker(inputId) {
+    var inp = document.getElementById(inputId);
+    if (!inp || inp.dataset.comboAttached === '1') return;
+    inp.dataset.comboAttached = '1';
+    inp.setAttribute('autocomplete', 'off');
+    inp.placeholder = 'Search or scroll symbol (e.g. XAUUSD)...';
+
+    var wrap = document.createElement('div');
+    wrap.className = 'metx-combo-wrap';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+
+    var listBox = document.createElement('div');
+    listBox.className = 'metx-combo-list';
+    wrap.appendChild(listBox);
+
+    function renderList(filterText) {
+      var q = String(filterText || '').trim().toUpperCase();
+      var matches = SYMBOLS_CATALOG.filter(function(item) {
+        return !q || item.sym.indexOf(q) !== -1 || item.desc.toUpperCase().indexOf(q) !== -1;
+      });
+      if (!matches.length) {
+        listBox.innerHTML = '<div class="metx-combo-item" style="color:var(--muted);">Use custom symbol: <strong>' + q + '</strong></div>';
+        return;
+      }
+      listBox.innerHTML = matches.map(function(m) {
+        return '<div class="metx-combo-item" data-val="' + m.sym + '">' +
+          '<span>' + m.sym + '</span>' +
+          '<small style="font-size:0.72rem; color:var(--muted); font-weight:500;">' + m.desc + '</small>' +
+        '</div>';
+      }).join('');
+
+      listBox.querySelectorAll('.metx-combo-item[data-val]').forEach(function(row) {
+        row.onmousedown = function(e) {
+          e.preventDefault();
+          inp.value = row.getAttribute('data-val');
+          listBox.classList.remove('open');
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+      });
+    }
+
+    inp.addEventListener('focus', function() {
+      renderList('');
+      listBox.classList.add('open');
+    });
+    inp.addEventListener('input', function() {
+      renderList(inp.value);
+      listBox.classList.add('open');
+    });
+    inp.addEventListener('blur', function() {
+      setTimeout(function() { listBox.classList.remove('open'); }, 160);
+    });
+  }
+
+  // 3. Attach Scrollable Lot Size Picker to an <input>
+  function attachScrollableLotPicker(inputId) {
+    var inp = document.getElementById(inputId);
+    if (!inp || inp.dataset.lotComboAttached === '1') return;
+    inp.dataset.lotComboAttached = '1';
+    inp.setAttribute('autocomplete', 'off');
+
+    var wrap = document.createElement('div');
+    wrap.className = 'metx-combo-wrap';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+
+    var listBox = document.createElement('div');
+    listBox.className = 'metx-combo-list';
+    listBox.innerHTML = LOT_PRESETS.map(function(lotVal) {
+      return '<div class="metx-combo-item" data-lot="' + lotVal + '">' +
+        '<span class="mono">' + lotVal + ' Lots</span>' +
+        '<small style="font-size:0.7rem; color:var(--muted);">' + (parseFloat(lotVal) <= 0.05 ? 'Micro' : (parseFloat(lotVal) < 1 ? 'Mini' : 'Standard')) + '</small>' +
+      '</div>';
+    }).join('');
+    wrap.appendChild(listBox);
+
+    listBox.querySelectorAll('.metx-combo-item[data-lot]').forEach(function(row) {
+      row.onmousedown = function(e) {
+        e.preventDefault();
+        inp.value = row.getAttribute('data-lot');
+        listBox.classList.remove('open');
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+    });
+
+    inp.addEventListener('focus', function() { listBox.classList.add('open'); });
+    inp.addEventListener('blur', function() {
+      setTimeout(function() { listBox.classList.remove('open'); }, 160);
+    });
+  }
+
+  // 4. Add Day-Wise Filter Bar to Trade Journal (#v-journal)
+  var activeJournalDateFilter = '';
+
+  function mountJournalDayFilter() {
+    var jSideList = document.getElementById('jSideList');
+    var jSearch = document.getElementById('jSearch');
+    if (!jSideList || !jSearch || document.getElementById('metxJournalDayFilterBar')) return;
+
+    var bar = document.createElement('div');
+    bar.id = 'metxJournalDayFilterBar';
+    bar.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px; padding:8px; border-radius:10px; background:var(--elev); border:1px solid var(--border);';
+    bar.innerHTML =
+      '<input type="date" id="jDayDatePicker" style="width:auto; flex:1; min-width:130px; margin:0; padding:5px 8px; font-size:0.78rem;">' +
+      '<button type="button" id="jDayAllBtn" class="btn-g" style="padding:5px 9px; font-size:0.72rem;">All Days</button>' +
+      '<button type="button" id="jDayTodayBtn" class="btn-o" style="padding:5px 9px; font-size:0.72rem;">Today</button>' +
+      '<button type="button" id="jDayYestBtn" class="btn-o" style="padding:5px 9px; font-size:0.72rem;">Yesterday</button>' +
+'Showing all journaled days';
+jSearch.parentNode.insertBefore(bar, jSearch);
+var dateInp = document.getElementById('jDayDatePicker');
+var allBtn = document.getElementById('jDayAllBtn');
+var todayBtn = document.getElementById('jDayTodayBtn');
+var yestBtn = document.getElementById('jDayYestBtn');
+function setActiveDayFilter(isoDate, activeBtn) {
+activeJournalDateFilter = isoDate || '';
+dateInp.value = activeJournalDateFilter;
+[allBtn, todayBtn, yestBtn].forEach(function(b) { b.className = 'btn-o'; });
+if (activeBtn) activeBtn.className = 'btn-g';
+if (typeof window.renderEnhancedJournal === 'function') window.renderEnhancedJournal();
+}
+dateInp.onchange = function() {
+setActiveDayFilter(dateInp.value, null);
+};
+allBtn.onclick = function() {
+setActiveDayFilter('', allBtn);
+};
+todayBtn.onclick = function() {
+setActiveDayFilter(new Date().toISOString().slice(0, 10), todayBtn);
+};
+yestBtn.onclick = function() {
+var y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+setActiveDayFilter(y, yestBtn);
+};
+}
+// Wrap renderEnhancedJournal so it respects both Symbol Search AND Day-Wise Filter
+var origRenderJournal = window.renderEnhancedJournal;
+window.renderEnhancedJournal = function(selectedIdx) {
+mountJournalDayFilter();
+var sideList = document.getElementById('jSideList');
+var countTag = document.getElementById('jCountTag');
+var searchInp = document.getElementById('jSearch');
+var summaryPill = document.getElementById('jDaySummaryPill');
+if (!sideList || typeof trades === 'undefined' || !Array.isArray(trades)) {
+if (typeof origRenderJournal === 'function') origRenderJournal(selectedIdx);
+return;
+}
+var q = searchInp ? searchInp.value.trim().toUpperCase() : '';
+var filtered = [];
+var dayNet = 0;
+for (var i = 0; i < trades.length; i++) {
+var t = trades[i];
+var matchSym = !q || (t.sym && t.sym.toUpperCase().indexOf(q) !== -1);
+var matchDay = !activeJournalDateFilter || (t.dat === activeJournalDateFilter);
+if (matchSym && matchDay) {
+filtered.push({ idx: i, t: t });
+if (!t.open) dayNet += (parseFloat(t.pnl) || 0);
+}
+}
+if (countTag) countTag.textContent = filtered.length + ' shown';
+if (summaryPill) {
+if (activeJournalDateFilter) {
+var cls = dayNet >= 0 ? 'win' : 'loss';
+summaryPill.innerHTML = '📅 ' + activeJournalDateFilter + ': ' + filtered.length + ' trade(s) • Day P&L: ' + (dayNet >= 0 ? '+$' : '-$') + Math.abs(dayNet).toFixed(2) + '';
+} else {
+summaryPill.textContent = 'Showing all ' + filtered.length + ' journaled trade(s)';
+}
+}
+if (!filtered.length) {
+sideList.innerHTML = 'No trades found for ' + (activeJournalDateFilter || 'this filter') + '.';
+return;
+}
+var activeIdx = (selectedIdx !== undefined && filtered.some(function(x) { return x.idx === selectedIdx; }))
+? selectedIdx
+: filtered[0].idx;
+var html = '';
+for (var k = 0; k < filtered.length; k++) {
+var item = filtered[k];
+var tr = item.t;
+var st = tr.status || (tr.open ? 'Open' : (tr.pnl > 0 ? 'Won' : (tr.pnl < 0 ? 'Loss' : 'Breakeven')));
+var badge = st === 'Won' ? 'tag-g' : (st === 'Loss' ? 'tag-r' : 'btn-o');
+var isSel = item.idx === activeIdx;
+html += '' +
+'' +
+'' + tr.sym + ' (' + tr.side + ')' +
+'' + st.toUpperCase() + '' +
+'' +
+'' +
+'' + (tr.dat || '') + ' • ' + tr.lot + 'L' +
+'' + (tr.pnl >= 0 ? '+$' : '-$') + Math.abs(tr.pnl || 0).toFixed(2) + '' +
+'' +
+'';
+}
+sideList.innerHTML = html;
+if (typeof openJournalDetailPane === 'function') openJournalDetailPane(activeIdx);
+};
+function bootJournalUpgrades() {
+cleanJournalInlineDarkStyles();
+mountJournalDayFilter();
+attachSearchableSymbolPicker('jbPureSym');
+attachSearchableSymbolPicker('tSym');
+attachScrollableLotPicker('jbPureLot');
+attachScrollableLotPicker('tLot');
+}
+bootJournalUpgrades();
+setTimeout(bootJournalUpgrades, 600);
+setTimeout(bootJournalUpgrades, 1500);
+setInterval(cleanJournalInlineDarkStyles, 1200);
+})();
+</script>
 </body>
 </html>
