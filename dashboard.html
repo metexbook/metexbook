@@ -15546,5 +15546,91 @@ setTimeout(sweepLabelsAndAvatar, 600);
 setTimeout(sweepLabelsAndAvatar, 1800);
 })();
 </script>
+  <!-- === METEXBOOK: JOURNAL & INLINE DARK-CARD DAY/NIGHT FIX === -->
+<style id="metexbook-journal-inline-fix">
+  /* 1. DAY MODE: Override all inline dark backgrounds inside Journal, Sidebar Profile & Modals */
+  html body:not(.dark-mode) #v-journal [style*="background:"],
+  html body:not(.dark-mode) #p2pJbPureRoot [style*="background:linear-gradient"],
+  html body:not(.dark-mode) #p2pJbPureRoot [style*="background:#05080f"],
+  html body:not(.dark-mode) #p2pJbPureRoot [style*="background:#060a14"],
+  html body:not(.dark-mode) .prof-card {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 255, 0.98) 100%) !important;
+    border: 1.2px solid rgba(124, 58, 237, 0.25) !important;
+    color: #0f172a !important;
+    box-shadow: 0 8px 22px rgba(124, 58, 237, 0.08) !important;
+  }
+
+  /* Preserve specific colored buttons & icons inside Journal */
+  html body:not(.dark-mode) #jbPureBuy {
+    background: linear-gradient(135deg, #059669, #10b981) !important;
+    color: #ffffff !important;
+  }
+  html body:not(.dark-mode) #jbPureSell {
+    background: #ffffff !important;
+    color: #e11d48 !important;
+    border: 1.5px solid rgba(225, 29, 72, 0.35) !important;
+  }
+  html body:not(.dark-mode) .jb-clean-tab {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(124, 58, 237, 0.25) !important;
+  }
+  html body:not(.dark-mode) .jb-clean-tab.active,
+  html body:not(.dark-mode) .jb-clean-tab:hover,
+  html body:not(.dark-mode) #p2pJbPureRoot > div:first-child > div:first-child > div:first-child {
+    background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+  }
+  html body:not(.dark-mode) #jbPureXpBadge {
+    background: rgba(124, 58, 237, 0.12) !important;
+    border: 1px solid rgba(124, 58, 237, 0.32) !important;
+    color: #5b21b6 !important;
+  }
+
+  /* Ensure Journal KPI figures & Estimated P&L are bold & high-contrast in Day Mode */
+  html body:not(.dark-mode) #jbPurePnl,
+  html body:not(.dark-mode) #jbPureEstBox {
+    color: #059669 !important;
+  }
+  html body:not(.dark-mode) #jbPureWr {
+    color: #0284c7 !important;
+  }
+  html body:not(.dark-mode) #jbPureCnt,
+  html body:not(.dark-mode) #jbPureStrk {
+    color: #6d28d9 !important;
+  }
+
+  /* 2. NIGHT MODE: Ensure all Journal cards & inline boxes stay dark with bright readable text */
+  html body.dark-mode #v-journal [style*="background:linear-gradient"],
+  html body.dark-mode #p2pJbPureRoot [style*="background:linear-gradient"],
+  html body.dark-mode .prof-card {
+    background: linear-gradient(165deg, rgba(17, 25, 46, 0.96) 0%, rgba(11, 17, 32, 0.99) 100%) !important;
+    border: 1px solid rgba(167, 139, 250, 0.28) !important;
+    color: #f8fafc !important;
+  }
+  html body.dark-mode .jb-clean-tab {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(167, 139, 250, 0.3) !important;
+  }
+  html body.dark-mode .jb-clean-tab.active,
+  html body.dark-mode .jb-clean-tab:hover {
+    background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+  }
+  html body.dark-mode #jbPurePnl,
+  html body.dark-mode #jbPureEstBox {
+    color: #34d399 !important;
+  }
+  html body.dark-mode #jbPureWr {
+    color: #38bdf8 !important;
+  }
+  html body.dark-mode #jbPureCnt,
+  html body.dark-mode #jbPureStrk {
+    color: #c4b5fd !important;
+  }
+</style>
+</script>
 </body>
 </html>
