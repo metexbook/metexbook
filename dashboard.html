@@ -16135,5 +16135,38 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
     document.documentElement.classList.add('dark-mode');
   }
 </script>
+  <style id="metexbook-layout-side-by-side-lock">
+  @media (min-width: 821px) {
+    html body .app {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: flex-start !important;
+      width: 100% !important;
+    }
+    html body .app > aside.sidebar {
+      position: sticky !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 252px !important;
+      min-width: 252px !important;
+      max-width: 252px !important;
+      height: 100vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      flex-shrink: 0 !important;
+    }
+    html body .app > main.main {
+      flex: 1 1 auto !important;
+      width: calc(100% - 252px) !important;
+      min-width: 0 !important;
+      margin-left: 0 !important;
+    }
+    html body #mobMenuBtn {
+      display: none !important;
+    }
+  }
+</style>
+  </script>
 </body>
 </html>
