@@ -177,6 +177,129 @@
   </style>
 </head>
 <body>
+    <div id="metxAppLaunchSplash" style="position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 42%,#0b2545 0%,#051226 52%,#020813 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity 0.5s ease,transform 0.5s ease;pointer-events:auto;">
+  <style>
+    @keyframes metxExactStroke { to { stroke-dashoffset: 0; } }
+    @keyframes metxExactFill { 0% { opacity: 0; transform: scale(0.96); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes metxBgFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes metxExactSlide { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes metxBarFill { 0% { width: 0%; } 100% { width: 100%; } }
+    #metxAppLaunchSplash.metx-hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
+  </style>
+
+  <!-- Full-Screen Midnight Blue Grid + Candlestick Wings + Center Flare -->
+  <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;animation:metxBgFadeIn 0.8s ease forwards;">
+    <defs>
+      <pattern id="mxBgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+        <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(56, 189, 248, 0.14)" stroke-width="1"/>
+      </pattern>
+      <radialGradient id="mxCenterStar" cx="50%" cy="44%" r="36%">
+        <stop offset="0%" stop-color="rgba(56, 189, 248, 0.42)"/>
+        <stop offset="45%" stop-color="rgba(14, 165, 233, 0.14)"/>
+        <stop offset="100%" stop-color="rgba(2, 8, 19, 0)"/>
+      </radialGradient>
+    </defs>
+    <rect width="800" height="500" fill="url(#mxBgGrid)"/>
+    <rect width="800" height="500" fill="url(#mxCenterStar)"/>
+    <g opacity="0.88">
+      <line x1="70" y1="150" x2="70" y2="235" stroke="#10b981" stroke-width="2"/><rect x="64" y="168" width="12" height="46" rx="1.5" fill="#10b981"/>
+      <line x1="94" y1="138" x2="94" y2="215" stroke="#fbbf24" stroke-width="2"/><rect x="88" y="152" width="12" height="42" rx="1.5" fill="#fbbf24"/>
+      <line x1="118" y1="162" x2="118" y2="250" stroke="#ef4444" stroke-width="2"/><rect x="112" y="180" width="12" height="50" rx="1.5" fill="#ef4444"/>
+      <line x1="142" y1="185" x2="142" y2="268" stroke="#10b981" stroke-width="2"/><rect x="136" y="200" width="12" height="48" rx="1.5" fill="#10b981"/>
+      <line x1="166" y1="172" x2="166" y2="245" stroke="#34d399" stroke-width="2"/><rect x="160" y="185" width="12" height="42" rx="1.5" fill="#34d399"/>
+      <line x1="190" y1="192" x2="190" y2="275" stroke="#ef4444" stroke-width="2"/><rect x="184" y="208" width="12" height="46" rx="1.5" fill="#ef4444"/>
+      <line x1="214" y1="175" x2="214" y2="255" stroke="#fbbf24" stroke-width="2"/><rect x="208" y="190" width="12" height="44" rx="1.5" fill="#fbbf24"/>
+      <line x1="238" y1="160" x2="238" y2="240" stroke="#10b981" stroke-width="2"/><rect x="232" y="176" width="12" height="42" rx="1.5" fill="#10b981"/>
+    </g>
+    <g opacity="0.88">
+      <line x1="562" y1="210" x2="562" y2="290" stroke="#10b981" stroke-width="2"/><rect x="556" y="224" width="12" height="44" rx="1.5" fill="#10b981"/>
+      <line x1="586" y1="198" x2="586" y2="278" stroke="#fbbf24" stroke-width="2"/><rect x="580" y="214" width="12" height="42" rx="1.5" fill="#fbbf24"/>
+      <line x1="610" y1="212" x2="610" y2="295" stroke="#ef4444" stroke-width="2"/><rect x="604" y="226" width="12" height="48" rx="1.5" fill="#ef4444"/>
+      <line x1="634" y1="195" x2="634" y2="275" stroke="#10b981" stroke-width="2"/><rect x="628" y="210" width="12" height="45" rx="1.5" fill="#10b981"/>
+      <line x1="658" y1="175" x2="658" y2="255" stroke="#fbbf24" stroke-width="2"/><rect x="652" y="188" width="12" height="44" rx="1.5" fill="#fbbf24"/>
+      <line x1="682" y1="158" x2="682" y2="240" stroke="#10b981" stroke-width="2"/><rect x="676" y="172" width="12" height="46" rx="1.5" fill="#10b981"/>
+      <line x1="706" y1="142" x2="706" y2="225" stroke="#34d399" stroke-width="2"/><rect x="700" y="156" width="12" height="44" rx="1.5" fill="#34d399"/>
+      <line x1="730" y1="155" x2="730" y2="235" stroke="#ef4444" stroke-width="2"/><rect x="724" y="170" width="12" height="42" rx="1.5" fill="#ef4444"/>
+    </g>
+  </svg>
+
+  <!-- Foreground Self-Drawing 3D Emblem -->
+  <div style="position:relative;z-index:2;width:240px;height:180px;margin-bottom:4px;">
+    <svg viewBox="0 0 280 205" style="width:100%;height:100%;overflow:visible;">
+      <defs>
+        <linearGradient id="mxRedMain" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fb7185"/><stop offset="40%" stop-color="#e11d48"/><stop offset="85%" stop-color="#9f1239"/><stop offset="100%" stop-color="#4c0519"/></linearGradient>
+        <linearGradient id="mxRedBevel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffe4e6"/><stop offset="100%" stop-color="#be123c"/></linearGradient>
+        <linearGradient id="mxGreenMain" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#047857"/><stop offset="45%" stop-color="#10b981"/><stop offset="85%" stop-color="#34d399"/><stop offset="100%" stop-color="#d1fae5"/></linearGradient>
+        <linearGradient id="mxGreenBevel" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+        <linearGradient id="mxGoldMain" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b45309"/><stop offset="30%" stop-color="#fbbf24"/><stop offset="65%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+        <linearGradient id="mxBookPages" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+        <filter id="mxTipGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g style="opacity:0;animation:metxExactFill 0.55s ease 0.72s forwards;">
+        <path d="M 192 52 C 232 54, 248 76, 224 98 C 194 124, 118 148, 72 142 C 46 138, 42 122, 62 110 C 48 122, 54 132, 78 134 C 122 138, 190 116, 216 92 C 234 76, 222 60, 192 52 Z" fill="url(#mxGoldMain)"/>
+        <path d="M 84 126 L 84 48 L 106 48 L 140 100 L 140 130 L 104 78 L 104 120 Z" fill="url(#mxRedMain)"/>
+        <path d="M 84 48 L 106 48 L 140 100 L 134 106 L 102 56 L 90 56 L 90 124 L 84 126 Z" fill="url(#mxRedBevel)" opacity="0.8"/>
+        <polygon points="84,158 104,158 104,140" fill="url(#mxRedMain)"/>
+        <path d="M 134 122 L 182 44 L 168 36 L 204 20 L 200 58 L 188 50 L 196 64 L 196 158 L 176 158 L 176 86 L 140 132 Z" fill="url(#mxGreenMain)"/>
+        <path d="M 168 36 L 204 20 L 198 30 L 178 39 Z M 190 64 L 196 64 L 196 158 L 190 158 Z" fill="url(#mxGreenBevel)" opacity="0.85"/>
+        <circle cx="203" cy="21" r="4" fill="#ffffff" filter="url(#mxTipGlow)"/>
+        <path d="M 56 116 C 42 130, 66 146, 134 126 C 188 110, 232 86, 234 68 C 238 86, 196 116, 136 135 C 64 156, 36 138, 56 116 Z" fill="url(#mxGoldMain)"/>
+        <path d="M 54 162 Q 96 150 140 162 Q 184 150 226 162 L 222 174 Q 182 162 140 174 Q 98 162 58 174 Z" fill="url(#mxBookPages)"/>
+        <path d="M 48 168 Q 94 156 140 168 Q 186 156 232 168 L 228 178 Q 184 166 140 178 Q 96 166 52 178 Z" fill="url(#mxGoldMain)"/>
+        <line x1="140" y1="160" x2="140" y2="178" stroke="#78350f" stroke-width="2.2"/>
+      </g>
+
+      <path d="M 84 126 L 84 48 L 106 48 L 140 100 L 140 130 L 104 78 L 104 120 Z M 84 158 L 104 158 L 104 140 Z" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="460" stroke-dashoffset="460" style="animation:metxExactStroke 0.85s cubic-bezier(0.22,1,0.36,1) forwards;"/>
+      <path d="M 134 122 L 182 44 L 168 36 L 204 20 L 200 58 L 188 50 L 196 64 L 196 158 L 176 158 L 176 86 L 140 132 Z" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="540" stroke-dashoffset="540" style="animation:metxExactStroke 0.95s cubic-bezier(0.22,1,0.36,1) 0.12s forwards;"/>
+      <path d="M 56 116 C 42 130, 66 146, 134 126 C 188 110, 232 86, 234 68" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340" style="animation:metxExactStroke 0.85s ease-out 0.25s forwards;"/>
+      <path d="M 48 168 Q 94 156 140 168 Q 186 156 232 168 L 228 178 Q 184 166 140 178 Q 96 166 52 178 Z" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="420" stroke-dashoffset="420" style="animation:metxExactStroke 0.8s ease-out 0.35s forwards;"/>
+    </svg>
+  </div>
+
+  <!-- Brand Wordmark -->
+  <div style="position:relative;z-index:2;font-family:system-ui,-apple-system,sans-serif;font-size:32px;font-weight:900;letter-spacing:1.8px;line-height:1.05;margin-bottom:6px;opacity:0;animation:metxExactSlide 0.5s ease 0.5s forwards;">
+    <span style="color:#f8fafc;">METEX</span><span style="color:#fbbf24;">BOOK</span>
+  </div>
+
+  <!-- Tagline -->
+  <div style="position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin-bottom:10px;opacity:0;animation:metxExactSlide 0.5s ease 0.6s forwards;">
+    <span style="width:24px;height:1.5px;background:rgba(148,163,184,0.45);"></span>
+    <span style="font-family:system-ui,-apple-system,sans-serif;font-size:10px;font-weight:800;color:#e2e8f0;letter-spacing:2px;text-transform:uppercase;">TRADE • TRACK • ANALYZE • GROW</span>
+    <span style="width:24px;height:1.5px;background:rgba(148,163,184,0.45);"></span>
+  </div>
+
+  <!-- Hexagonal Gold Crest -->
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-bottom:16px;opacity:0;animation:metxExactSlide 0.5s ease 0.7s forwards;">
+    <div style="padding:4px 18px;border:1.5px solid #fbbf24;border-radius:6px;background:rgba(15,23,42,0.75);font-family:system-ui,-apple-system,sans-serif;font-size:10px;font-weight:800;color:#fde68a;letter-spacing:1.8px;">
+      ◆ TRADING JOURNAL ◆
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:3px;height:14px;margin-top:4px;">
+      <span style="width:4px;height:6px;background:#fbbf24;border-radius:1px;"></span>
+      <span style="width:4px;height:10px;background:#f59e0b;border-radius:1px;"></span>
+      <span style="width:4px;height:14px;background:#fef08a;border-radius:1px;"></span>
+    </div>
+  </div>
+
+  <!-- Smooth Progress Bar -->
+  <div style="position:relative;z-index:2;width:190px;height:4px;background:rgba(255,255,255,0.16);border-radius:99px;overflow:hidden;">
+    <div style="height:100%;background:linear-gradient(90deg,#fb7185,#fbbf24,#34d399);border-radius:99px;animation:metxBarFill 1.65s cubic-bezier(0.22,1,0.36,1) forwards;"></div>
+  </div>
+
+  <script>
+    (function() {
+      var splash = document.getElementById('metxAppLaunchSplash');
+      if (!splash) return;
+      function dismissSplash() {
+        splash.classList.add('metx-hide');
+        setTimeout(function() {
+          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 500);
+      }
+      setTimeout(dismissSplash, 1900);
+    })();
+  </script>
+</div>
+
   <canvas id="metxAuth3dBg"></canvas>
 
   <div id="metxCandleSplash" style="display:none;">
