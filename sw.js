@@ -1,4 +1,4 @@
-const CACHE_NAME = 'metexbook-v6';
+const CACHE_NAME = 'metexbook-v7';
 const CORE_ASSETS = [
   '/',
   '/index.html',
