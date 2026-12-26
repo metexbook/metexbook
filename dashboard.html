@@ -15660,10 +15660,11 @@ setInterval(syncEconomicNewsForAlerts, 300000);
     while ((node = walker.nextNode())) {
       if (!node.nodeValue) continue;
       if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE')) continue;
-      if (/METEX\s*FX|METEX|METEX\s*Score|Metex\s+Book/i.test(node.nodeValue)) {
+            if (/METEX\s*FX|METEX|METXBook|METEX\s*Score|Metex\s+Book/i.test(node.nodeValue)) {
         node.nodeValue = node.nodeValue
+          .replace(/METXBook/gi, 'MetexBook')
           .replace(/Metex\s+Book/gi, 'MetexBook')
-          .replace(/METEX/gi, 'METX')
+          .replace(/\bMETEX\b/g, 'METX')
           .replace(/METEX\s*FX\s*Terminal/gi, 'MetexBook')
           .replace(/METEX\s*Fx\s*Trading\s*Chart/gi, 'MetexBook Trading Chart')
           .replace(/METEX\s*FX/gi, 'MetexBook')
