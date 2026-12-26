@@ -1,17 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-  var isTwaOrApp = window.matchMedia('(display-mode: standalone)').matches ||
-                   document.referrer.indexOf('android-app://') === 0 ||
-                   navigator.standalone === true;
-  if (isTwaOrApp) {
-    var hasSession = Object.keys(localStorage).some(function(k) {
-      return k.indexOf('supabase') !== -1 || k.indexOf('metx') !== -1 || k.indexOf('p2p') !== -1 || k.indexOf('user') !== -1;
-    });
-    window.location.replace(hasSession ? './dashboard.html?app=1' : './auth.html?app=1');
-  }
-</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>MetexBook — Track Trades. Analyze PnL. Master Markets.</title>
@@ -377,17 +366,30 @@
     <div style="height:100%;background:linear-gradient(90deg,#fb7185,#fbbf24,#34d399);border-radius:99px;animation:metxBarFill 1.65s cubic-bezier(0.22,1,0.36,1) forwards;"></div>
   </div>
 
-  <script>
+    <script>
     (function() {
       var splash = document.getElementById('metxAppLaunchSplash');
-      if (!splash) return;
-      function dismissSplash() {
-        splash.classList.add('metx-hide');
-        setTimeout(function() {
-          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-        }, 500);
+      var isApp = window.matchMedia('(display-mode: standalone)').matches ||
+                  document.referrer.indexOf('android-app://') === 0 ||
+                  navigator.standalone === true;
+
+      function finishLandingSplash() {
+        if (isApp) {
+          var hasSession = Object.keys(localStorage).some(function(k) {
+            return k.indexOf('supabase') !== -1 || k.indexOf('metx') !== -1 || k.indexOf('p2p') !== -1 || k.indexOf('user') !== -1;
+          });
+          window.location.replace(hasSession ? './dashboard.html' : './auth.html');
+          return;
+        }
+        if (splash) {
+          splash.classList.add('metx-hide');
+          setTimeout(function() {
+            if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+          }, 500);
+        }
       }
-      setTimeout(dismissSplash, 1900);
+
+      setTimeout(finishLandingSplash, 1750);
     })();
   </script>
 </div>
