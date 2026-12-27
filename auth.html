@@ -1139,5 +1139,45 @@
       requestAnimationFrame(render);
     })();
   </script>
+    <!-- === METEXBOOK: AUTH PAGE TRIAL & COPY ALIGNMENT PATCH === -->
+<script id="metx-auth-copy-patch">
+(function alignAuthTrialCopy() {
+  // 1. Update bottom trust footer badge from "$0.00 / Forever Free"
+  var footerBadges = document.querySelectorAll('.form-wrap span.mono');
+  footerBadges.forEach(function(el) {
+    if (el.textContent.indexOf('Forever Free') !== -1) {
+      el.textContent = 'Free Starter • ₹1 Pro Trial';
+    }
+  });
+
+  // 2. Update Profile Completion heading & CTA button
+  var credsH2 = document.querySelector('#stepCreds h2');
+  if (credsH2) credsH2.textContent = 'Complete Your Trader Profile';
+
+  var credsP = document.querySelector('#stepCreds p');
+  if (credsP) {
+    credsP.innerHTML = 'Set your trader handle to enter MetexBook (Free Starter included, or activate your <strong>₹1 3-Day Pro Trial</strong> inside).';
+  }
+
+  var saveBtn = document.getElementById('saveCredsBtn');
+  if (saveBtn) {
+    saveBtn.textContent = 'Launch MetexBook Dashboard →';
+  }
+
+  // 3. Align Right-Side Feature Perks with ₹1 Pro Trial
+  var perkCards = document.querySelectorAll('.right-box .perk-card');
+  if (perkCards.length >= 1) {
+    var firstStrong = perkCards[0].querySelector('strong');
+    var firstSpan = perkCards[0].querySelector('span');
+    if (firstStrong) firstStrong.textContent = '↺ Bar Replay (₹1 Pro Trial)';
+    if (firstSpan) firstSpan.textContent = 'Candle-by-candle backtesting on XAUUSD, BTC & FX pairs';
+  }
+
+  var rightDesc = document.querySelector('.right-box > p');
+  if (rightDesc) {
+    rightDesc.innerHTML = 'Start with your <strong>Free Starter Journal</strong>, or unlock Bar Replay, Prop Firm 30% Rule Auditor, $1M Demo Desk, and AI Coach for <strong>₹1 for 3 days</strong>.';
+  }
+})();
+</script>
 </body>
 </html>
