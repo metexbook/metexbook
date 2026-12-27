@@ -17468,5 +17468,50 @@ window.loadMetxArenaLedger();
   if (shield) shield.remove();
 })();
 </script>
+  <!-- === METEXBOOK: FORCE DASHBOARD VISIBLE IN ANDROID APP === -->
+<style id="metx-dash-mobile-paint-fix">
+  html, body {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: 100vh !important;
+    background: #f8fafc !important;
+  }
+  .app, .main, main, #dash, .view.active {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+</style>
+
+<script id="metx-dash-android-unblank">
+(function forceDashboardPaintInApp() {
+  var shield = document.getElementById('metx-domain-shield');
+  if (shield) shield.remove();
+
+  function revealDashboard() {
+    document.documentElement.style.display = 'block';
+    document.documentElement.style.visibility = 'visible';
+    document.documentElement.style.opacity = '1';
+    if (document.body) {
+      document.body.style.display = 'block';
+      document.body.style.visibility = 'visible';
+      document.body.style.opacity = '1';
+    }
+    // Ensure at least the default overview view (#dash) is visible if no view has .active
+    var anyActive = document.querySelector('.view.active');
+    if (!anyActive) {
+      var dashView = document.getElementById('dash');
+      if (dashView) {
+        dashView.style.display = 'block';
+        dashView.classList.add('active');
+      }
+    }
+  }
+
+  revealDashboard();
+  setTimeout(revealDashboard, 300);
+  setTimeout(revealDashboard, 1200);
+})();
+</script>
 </body>
 </html>
