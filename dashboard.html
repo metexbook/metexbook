@@ -17461,5 +17461,12 @@ window.loadMetxArenaLedger();
   }
 })();
 </script>
+  <!-- === METEXBOOK: ALLOW ANDROID TWA APP & CLOUDFLARE PAGES === -->
+<script id="metx-twa-app-fix">
+(function allowAndroidTwaApp() {
+  var shield = document.getElementById('metx-domain-shield');
+  if (shield) shield.remove();
+})();
+</script>
 </body>
 </html>
