@@ -16354,5 +16354,85 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
     background: rgba(124, 58, 237, 0.09) !important;
   }
 </style>
+  <!-- === METEXBOOK: DASHBOARD TRIAL ENFORCEMENT, LIGHT PAYWALL & WHATSAPP FIX === -->
+<style id="metx-dash-trial-polish">
+  /* Match ₹1 Paywall Modal to Light Mode cleanly */
+  html body:not(.dark-mode) #METEXTrialPaywallDlg .METEX-paywall-box,
+  html body:not(.dark-mode) #METEXIndicatorBuyDlg .METEX-paywall-box {
+    background: linear-gradient(165deg, #ffffff 0%, #f1f5f9 100%) !important;
+    border: 1.5px solid #4f46e5 !important;
+    color: #0f172a !important;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16) !important;
+  }
+  html body:not(.dark-mode) #METEXTrialPaywallDlg .METEX-price-pill {
+    background: #eef2ff !important;
+    border-color: #c7d2fe !important;
+    color: #4338ca !important;
+  }
+</style>
+
+<script id="metx-dash-trial-fix">
+(function fixDashboardTrialAndLinks() {
+  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
+  var GATED_VIEWS = { backtest: 1, ai: 1, lounge: 1, demo: 1 };
+
+  function getLoggedEmail() {
+    if (typeof user !== 'undefined' && user && user.email) {
+      return String(user.email).trim().toLowerCase();
+    }
+    try {
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
+      return s && s.email ? String(s.email).trim().toLowerCase() : '';
+    } catch (e) { return ''; }
+  }
+
+  var em = getLoggedEmail();
+  var isUserAdmin = ADMIN_LIST.indexOf(em) !== -1;
+
+  // 1. Update Sidebar "Demo Account" badge from FREE -> ₹1 TRIAL
+  var demoNavBtn = document.querySelector('.sidebar .nav-btn[onclick*="\'demo\'"]');
+  if (demoNavBtn) {
+    var tag = demoNavBtn.querySelector('.tag-g, .tag-r');
+    if (tag) {
+      tag.textContent = '₹1 TRIAL';
+      tag.className = 'tag-r';
+    }
+  }
+
+  // 2. Enforce ₹1 3-Day Pro Trial on Backtesting, AI Report, Traders Lounge & Demo Account
+  if (!isUserAdmin) {
+    window.isAdmin = false;
+    var activeTrial = typeof window.hasActiveProAccess === 'function' ? window.hasActiveProAccess() : false;
+    window.isPro = activeTrial;
+
+    var prevGo = window.go;
+    window.go = function(id, btn) {
+      if (GATED_VIEWS[id] && !(typeof window.hasActiveProAccess === 'function' && window.hasActiveProAccess())) {
+        var dlg = document.getElementById('METEXTrialPaywallDlg');
+        if (dlg) dlg.showModal();
+        return;
+      }
+      if (typeof prevGo === 'function') prevGo(id, btn);
+    };
+
+    // Re-sync trial badge & billing status cleanly
+    setInterval(function() {
+      var ok = typeof window.hasActiveProAccess === 'function' ? window.hasActiveProAccess() : false;
+      window.isPro = ok;
+      var tTag = document.getElementById('trialTag');
+      if (tTag && !ok) {
+        tTag.textContent = 'FREE • ₹1 PRO TRIAL';
+        tTag.className = 'tag-r';
+      }
+    }, 4000);
+  }
+
+  // 3. Fix all broken WhatsApp links (https://wa.me or https://wa.me.) to route to +91 7506532473
+  var waSupportUrl = 'https://wa.me' + encodeURIComponent('Hi MetexBook! Here is my payment screenshot / query.');
+  document.querySelectorAll('a[href="https://wa.me"], a[href="https://wa.me."]').forEach(function(a) {
+    a.href = waSupportUrl;
+  });
+})();
+</script>
 </body>
 </html>
