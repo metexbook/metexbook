@@ -2708,6 +2708,29 @@ else if (txt.indexOf('pine script') !== -1) mountStage(frame, 'METEXBOOK STRATEG
   });
 })();
 </script>
+  <!-- === METEXBOOK: PAYMENT GATEWAY COMPLIANCE FOOTER LINKS === -->
+<script id="metx-legal-footer-patch">
+(function injectLegalFooterLinks() {
+  var footerBottom = document.querySelector('footer .footer-bottom');
+  if (!footerBottom || document.getElementById('metxLegalLinksRow')) return;
+
+  var legalWrap = document.createElement('div');
+  legalWrap.id = 'metxLegalLinksRow';
+  legalWrap.style.cssText = 'width:100%; display:flex; flex-direction:column; gap:8px; padding-top:12px; border-top:1px solid rgba(124,58,237,0.12); font-size:0.78rem; color:var(--muted);';
+  legalWrap.innerHTML =
+    '<div style="display:flex; gap:16px; flex-wrap:wrap; font-weight:700; color:#4f46e5;">' +
+      '<a href="./terms.html">Terms &amp; Conditions</a>' +
+      '<a href="./privacy.html">Privacy Policy</a>' +
+      '<a href="./refund.html">Refund &amp; Cancellation Policy</a>' +
+      '<a href="./disclaimer.html">Risk &amp; Affiliate Disclaimer</a>' +
+    '</div>' +
+    '<div style="font-size:0.74rem; line-height:1.5;">' +
+      '<strong>Risk Disclaimer:</strong> MetexBook (METX) is a trading journal and analytics software platform, not a registered broker or financial advisor. Trading Forex, Gold, and Crypto carries high risk.' +
+    '</div>';
+
+  footerBottom.appendChild(legalWrap);
+})();
+</script>
 </body>
 </html>
 
