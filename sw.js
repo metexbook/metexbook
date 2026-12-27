@@ -1,4 +1,4 @@
-const CACHE_NAME = 'metexbook-v7';
+const CACHE_NAME = 'metexbook-v8';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -30,6 +30,9 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
+
+  // Never intercept .well-known/assetlinks.json so Android TWA verification always succeeds
+  if (reqUrl.pathname.startsWith('/.well-known/')) return;
 
   event.respondWith(
     fetch(event.request)
