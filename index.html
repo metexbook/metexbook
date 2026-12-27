@@ -2899,6 +2899,86 @@ else if (txt.indexOf('pine script') !== -1) mountStage(frame, 'METEXBOOK STRATEG
   } catch (e) {}
 })();
 </script>
+  <!-- === METEXBOOK: PROP & ARCADE ARENA SHOWCASE SECTION (INDEX.HTML) === -->
+<style id="metx-arena-showcase-css">
+  .metx-arena-promo {
+    max-width: 1120px;
+    margin: 36px auto;
+    padding: 28px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 100%);
+    border: 1.5px solid rgba(124, 58, 237, 0.25);
+    box-shadow: 0 18px 42px rgba(79, 70, 229, 0.09);
+  }
+  .metx-arena-promo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .metx-arena-promo-card {
+    background: #ffffff;
+    border: 1px solid rgba(124, 58, 237, 0.16);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .metx-arena-promo-card strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #0f172a;
+    margin: 6px 0 4px;
+  }
+  .metx-arena-promo-card span {
+    font-size: 0.82rem;
+    color: #475569;
+    line-height: 1.5;
+    display: block;
+  }
+</style>
+
+<script id="metx-arena-showcase-patch">
+(function injectArenaShowcaseSection() {
+  var communitySec = document.getElementById('community');
+  if (!communitySec || document.getElementById('metxArenaPromoSec')) return;
+
+  var sec = document.createElement('section');
+  sec.id = 'metxArenaPromoSec';
+  sec.className = 'metx-arena-promo';
+  sec.innerHTML =
+    '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">' +
+      '<div>' +
+        '<span class="pill-badge" style="display:inline-block; margin-bottom:8px;">NEW IN ₹1 PRO TRIAL • ANTI-CHEAT VERIFIED</span>' +
+        '<h2 style="margin:0; font-size:1.65rem; color:#0f172a;">🏆 Prop Firm Simulator &amp; Trader Arcade Arena</h2>' +
+        '<p style="margin:6px 0 0; color:#475569; font-size:0.94rem; max-width:680px;">Practice funded prop challenges on live charts, compete in weekly paper battles, and earn verified badges—backed by tamper-proof server trade tracking.</p>' +
+      '</div>' +
+      '<a href="./auth.html" class="btn btn-primary" style="white-space:nowrap;">Unlock Arena for ₹1 (3 Days) →</a>' +
+    '</div>' +
+    '<div class="metx-arena-promo-grid">' +
+      '<div class="metx-arena-promo-card">' +
+        '<div style="font-size:1.35rem;">🎯</div>' +
+        '<strong>Prop Evaluation Simulator</strong>' +
+        '<span>Test $10K, $50K &amp; $100K Phase-1 rules (+8% target, 10% max loss) and share your verified Pass Certificate.</span>' +
+      '</div>' +
+      '<div class="metx-arena-promo-card">' +
+        '<div style="font-size:1.35rem;">⚔️</div>' +
+        '<strong>Weekly $10,000 Battle</strong>' +
+        '<span>Compete Monday–Friday on live XAUUSD, BTC &amp; FX charts for a chance to win 1 Free Month of Pro.</span>' +
+      '</div>' +
+      '<div class="metx-arena-promo-card">' +
+        '<div style="font-size:1.35rem;">🔥</div>' +
+        '<strong>Discipline Streaks &amp; XP</strong>' +
+        '<span>Build daily rule-following streaks and unlock verified profile badges for the Traders Lounge.</span>' +
+      '</div>' +
+      '<div class="metx-arena-promo-card">' +
+        '<div style="font-size:1.35rem;">🕯️</div>' +
+        '<strong>Mystery Replay Quiz</strong>' +
+        '<span>Sharpen your price-action instincts with 60-second anonymous historical chart setups.</span>' +
+      '</div>' +
+    '</div>';
+
+  communitySec.parentNode.insertBefore(sec, communitySec);
+})();
+</script>
 </body>
 </html>
 
