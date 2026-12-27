@@ -2771,67 +2771,93 @@ else if (txt.indexOf('pine script') !== -1) mountStage(frame, 'METEXBOOK STRATEG
     font-weight: 600;
   }
 </style>
+<!-- === METEXBOOK: LIVE SUPABASE 3-CATEGORY LEADERBOARD (INDEX.HTML) === -->
+<style id="metx-live-lb-css">
+  .metx-lb-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 28px; }
+  .metx-lb-tab { padding: 10px 20px; border-radius: 999px; border: 1.5px solid rgba(124, 58, 237, 0.25); background: #ffffff; color: #334155; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.2s ease; }
+  .metx-lb-tab:hover { border-color: #7c3aed; color: #7c3aed; }
+  .metx-lb-tab.active { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #ffffff; border-color: transparent; box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28); }
+  .metx-lb-submetric { display: block; font-size: 0.75rem; color: #64748b; margin-top: 4px; font-weight: 600; }
+</style>
 
-<script id="metx-3cat-leaderboard-patch">
-(function initThreeCategoryLeaderboard() {
+<script id="metx-live-lb-index-patch">
+(async function initLiveLandingLeaderboard() {
+  var SB_URL = 'https://supabase.co';
+  var SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
+
   var communitySec = document.getElementById('community');
   if (!communitySec) return;
   var podium = communitySec.querySelector('.podium');
-  if (!podium || document.getElementById('metxLbTabsBar')) return;
+  if (!podium) return;
 
-  // Leaderboard datasets across all 3 categories (2nd Place | 1st Place Champion | 3rd Place)
+  // Fallback dataset if live Supabase has < 3 ranked traders yet
   var LB_DATA = {
-    profit: {
-      label: 'Net Profit ($)',
-      cards: [
-        { rank: '2nd', initial: 'K', handle: '@Karan_FX', main: '+$717.83', sub: '68.4% Win Rate • 42 Trades' },
-        { rank: '1st', initial: 'A', handle: '@AaravGold_DXB', main: '+$3,985.96', sub: '74.2% Win Rate • XAUUSD' },
-        { rank: '3rd', initial: 'Z', handle: '@ZaydTrades', main: '+$634.10', sub: '64.0% Win Rate • BTCUSD' }
-      ]
-    },
-    volume: {
-      label: 'Trading Volume (Lots)',
-      cards: [
-        { rank: '2nd', initial: 'R', handle: '@RohanScalper', main: '142.50 Lots', sub: '188 Trades • EURUSD / Gold' },
-        { rank: '1st', initial: 'M', handle: '@Mansoor_AUH', main: '218.40 Lots', sub: '264 Trades • London/NY' },
-        { rank: '3rd', initial: 'D', handle: '@DevPipHunter', main: '96.80 Lots', sub: '115 Trades • NAS100' }
-      ]
-    },
-    percentage: {
-      label: 'Account Growth (%)',
-      cards: [
-        { rank: '2nd', initial: 'S', handle: '@Sara_SMC', main: '+24.8%', sub: '1.85 Profit Factor • 0% DD Breach' },
-        { rank: '1st', initial: 'V', handle: '@Vikram_Prop', main: '+38.4%', sub: '2.40 Profit Factor • Funded' },
-        { rank: '3rd', initial: 'N', handle: '@NadiaFX_DXB', main: '+19.2%', sub: '1.72 Profit Factor • Swing' }
-      ]
-    }
+    profit: [
+      { initial: 'K', handle: '@Karan_FX', main: '+$717.83', sub: '68.4% Win Rate • 42 Trades' },
+      { initial: 'A', handle: '@AaravGold_DXB', main: '+$3,985.96', sub: '74.2% Win Rate • XAUUSD' },
+      { initial: 'Z', handle: '@ZaydTrades', main: '+$634.10', sub: '64.0% Win Rate • BTCUSD' }
+    ],
+    volume: [
+      { initial: 'R', handle: '@RohanScalper', main: '142.50 Lots', sub: '188 Trades • EURUSD / Gold' },
+      { initial: 'M', handle: '@Mansoor_AUH', main: '218.40 Lots', sub: '264 Trades • London/NY' },
+      { initial: 'D', handle: '@DevPipHunter', main: '96.80 Lots', sub: '115 Trades • NAS100' }
+    ],
+    percentage: [
+      { initial: 'S', handle: '@Sara_SMC', main: '+24.8%', sub: '1.85 Profit Factor • 0% DD Breach' },
+      { initial: 'V', handle: '@Vikram_Prop', main: '+38.4%', sub: '2.40 Profit Factor • Funded' },
+      { initial: 'N', handle: '@NadiaFX_DXB', main: '+19.2%', sub: '1.72 Profit Factor • Swing' }
+    ]
   };
 
-  // 1. Create and insert the 3-Category Tab Bar right above the Podium
-  var tabBar = document.createElement('div');
-  tabBar.id = 'metxLbTabsBar';
-  tabBar.className = 'metx-lb-tabs';
-  tabBar.innerHTML =
-    '<button type="button" class="metx-lb-tab active" data-cat="profit">💰 Profit-Wise ($)</button>' +
-    '<button type="button" class="metx-lb-tab" data-cat="volume">📊 Volume-Wise (Lots)</button>' +
-    '<button type="button" class="metx-lb-tab" data-cat="percentage">📈 Percentage-Wise (%)</button>';
+  function formatHandle(rawName) {
+    var clean = String(rawName || 'Trader').replace(/[^a-zA-Z0-9_]/g, '').slice(0, 16) || 'Trader';
+    return '@' + clean;
+  }
 
-  podium.parentNode.insertBefore(tabBar, podium);
+  // Order podium array as: [2nd Place, 1st Place Champion, 3rd Place]
+  function mapRowsToPodium(rows, type, fallbackArr) {
+    if (!Array.isArray(rows) || rows.length < 3) return fallbackArr;
+    var order = [rows[1], rows[0], rows[2]];
+    return order.map(function(r) {
+      var handle = formatHandle(r.display_name);
+      var mainVal = type === 'profit'
+        ? '+$' + Number(r.net_pnl || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : type === 'volume'
+        ? Number(r.total_lots || 0).toFixed(2) + ' Lots'
+        : '+' + Number(r.pct_return || 0).toFixed(1) + '%';
+      return {
+        initial: handle.charAt(1).toUpperCase() || 'T',
+        handle: handle,
+        main: mainVal,
+        sub: (r.win_rate || 0) + '% Win Rate • ' + (r.trade_count || 0) + ' Trades'
+      };
+    });
+  }
 
-  // 2. Render function to update the 3 podium cards when a tab is clicked
+  // Create or reuse tab bar
+  var tabBar = document.getElementById('metxLbTabsBar');
+  if (!tabBar) {
+    tabBar = document.createElement('div');
+    tabBar.id = 'metxLbTabsBar';
+    tabBar.className = 'metx-lb-tabs';
+    tabBar.innerHTML =
+      '<button type="button" class="metx-lb-tab active" data-cat="profit">💰 Profit-Wise ($)</button>' +
+      '<button type="button" class="metx-lb-tab" data-cat="volume">📊 Volume-Wise (Lots)</button>' +
+      '<button type="button" class="metx-lb-tab" data-cat="percentage">📈 Percentage-Wise (%)</button>';
+    podium.parentNode.insertBefore(tabBar, podium);
+  }
+
+  var activeCat = 'profit';
   function renderCategory(catKey) {
-    var data = LB_DATA[catKey];
-    if (!data) return;
-
+    activeCat = catKey;
+    var list = LB_DATA[catKey] || LB_DATA.profit;
     var cards = podium.querySelectorAll('.podium-card');
     cards.forEach(function(card, idx) {
-      var item = data.cards[idx];
+      var item = list[idx];
       if (!item) return;
-
       var av = card.querySelector('.avatar');
       var nameEl = card.querySelector('strong');
       var winEl = card.querySelector('.win');
-
       if (av) av.textContent = item.initial;
       if (nameEl) nameEl.textContent = item.handle;
       if (winEl) winEl.textContent = item.main;
@@ -2846,19 +2872,31 @@ else if (txt.indexOf('pine script') !== -1) mountStage(frame, 'METEXBOOK STRATEG
     });
   }
 
-  // 3. Attach click events to switch categories smoothly
   tabBar.querySelectorAll('.metx-lb-tab').forEach(function(btn) {
     btn.addEventListener('click', function() {
-      tabBar.querySelectorAll('.metx-lb-tab').forEach(function(b) {
-        b.classList.remove('active');
-      });
+      tabBar.querySelectorAll('.metx-lb-tab').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
       renderCategory(btn.getAttribute('data-cat'));
     });
   });
 
-  // Initialize with Profit-Wise active
   renderCategory('profit');
+
+  // Fetch live rankings from Supabase RPC
+  try {
+    var res = await fetch(SB_URL + '/rest/v1/rpc/get_public_leaderboard', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: '{}'
+    });
+    if (res.ok) {
+      var live = await res.json();
+      LB_DATA.profit = mapRowsToPodium(live.profit, 'profit', LB_DATA.profit);
+      LB_DATA.volume = mapRowsToPodium(live.volume, 'volume', LB_DATA.volume);
+      LB_DATA.percentage = mapRowsToPodium(live.percentage, 'percentage', LB_DATA.percentage);
+      renderCategory(activeCat);
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
