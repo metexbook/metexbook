@@ -3005,6 +3005,40 @@ else if (txt.indexOf('pine script') !== -1) mountStage(frame, 'METEXBOOK STRATEG
   setTimeout(clearSplashNode, 1200);
 })();
 </script>
+  <!-- === METEXBOOK: FIX ANDROID TWA NATIVE SPLASH HANDOFF === -->
+<script id="metx-twa-splash-handoff-fix">
+(function fixTwaSplashHandoff() {
+  var isApp = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+              document.referrer.indexOf('android-app://') === 0 ||
+              window.navigator.standalone === true;
+
+  if (!isApp) return;
+
+  // 1. Remove any HTML splash overlay immediately so Android TWA registers First Contentful Paint
+  var htmlSplash = document.getElementById('metxAppLaunchSplash');
+  if (htmlSplash && htmlSplash.parentNode) {
+    htmlSplash.parentNode.removeChild(htmlSplash);
+  }
+
+  // 2. Wait 700ms AFTER page load completes so Android TWA dismisses its native splash screen cleanly
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      var hasSession = false;
+      try {
+        hasSession = Object.keys(localStorage).some(function(k) {
+          return k.indexOf('metx_session') !== -1 || k.indexOf('sb-') !== -1;
+        });
+      } catch (e) {}
+
+      var target = hasSession ? './dashboard.html' : './auth.html';
+      if (window.location.pathname.indexOf('auth.html') === -1 &&
+          window.location.pathname.indexOf('dashboard.html') === -1) {
+        window.location.href = target;
+      }
+    }, 700);
+  });
+})();
+</script>
 </body>
 </html>
 
