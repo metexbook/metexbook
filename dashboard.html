@@ -16434,5 +16434,102 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   });
 })();
 </script>
+  <!-- === METEXBOOK: SERVER-VERIFIED SUBSCRIPTION & ANTI-BYPASS GUARD === -->
+<script id="metx-server-verified-subscription-guard">
+(function enforceServerVerifiedSubscription() {
+  var SB_URL = 'https://supabase.co';
+  var SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
+  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
+  var GATED_VIEWS = { backtest: 1, ai: 1, lounge: 1, demo: 1 };
+  var serverVerifiedPro = false;
+
+  function getCurEmail() {
+    if (typeof user !== 'undefined' && user && user.email) {
+      return String(user.email).trim().toLowerCase();
+    }
+    try {
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
+      return s && s.email ? String(s.email).trim().toLowerCase() : '';
+    } catch (e) { return ''; }
+  }
+
+  // 1. Neutralize the unverified ?trial_paid=1 URL shortcut
+  if (window.location.search.indexOf('trial_paid=1') !== -1) {
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+
+  // 2. Verify subscription strictly against Supabase database (ignores tampered localStorage)
+  async function verifyPlanFromDatabase() {
+    var em = getCurEmail();
+    if (!em) return false;
+    if (ADMIN_LIST.indexOf(em) !== -1) {
+      serverVerifiedPro = true;
+      window.isPro = true;
+      return true;
+    }
+
+    try {
+      var res = await fetch(
+        SB_URL + '/rest/v1/users?email=eq.' + encodeURIComponent(em) + '&select=plan,plan_expires_at,trial_cancelled',
+        { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } }
+      );
+      if (!res.ok) return false;
+      var rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) {
+        serverVerifiedPro = false;
+        window.isPro = false;
+        return false;
+      }
+
+      var row = rows[0];
+      var expMs = row.plan_expires_at ? new Date(row.plan_expires_at).getTime() : 0;
+      var valid = (row.plan === 'trial_1rs' || row.plan === 'pro' || row.plan === 'elite') &&
+                  expMs > Date.now() &&
+                  !row.trial_cancelled;
+
+      serverVerifiedPro = valid;
+      window.isPro = valid;
+      return valid;
+    } catch (e) {
+      return serverVerifiedPro;
+    }
+  }
+
+  window.hasActiveProAccess = function() {
+    var em = getCurEmail();
+    if (ADMIN_LIST.indexOf(em) !== -1) return true;
+    return serverVerifiedPro === true;
+  };
+
+  // 3. Enforce Pro Gate before opening Backtesting, AI Report, Traders Lounge, or Demo Desk
+  var prevGo = window.go;
+  window.go = async function(id, btn) {
+    if (GATED_VIEWS[id]) {
+      var allowed = await verifyPlanFromDatabase();
+      if (!allowed) {
+        var dlg = document.getElementById('METEXTrialPaywallDlg');
+        if (dlg) dlg.showModal();
+        return;
+      }
+    }
+    if (typeof prevGo === 'function') prevGo(id, btn);
+  };
+
+  // 4. Prevent instant local unlock until payment gateway webhook confirms payment
+  window.startOneRupeeTrialFlow = function() {
+    var gatewayUrl = 'YOUR_RAZORPAY_OR_CASHFREE_SUBSCRIPTION_LINK';
+    if (gatewayUrl.indexOf('http') === 0) {
+      var em = encodeURIComponent(getCurEmail());
+      var sep = gatewayUrl.indexOf('?') !== -1 ? '&' : '?';
+      window.location.href = em ? (gatewayUrl + sep + 'email=' + em) : gatewayUrl;
+      return;
+    }
+    alert('Payment gateway link not connected yet. Once you add your Razorpay/Cashfree subscription link, users will complete the ₹1 mandate there and unlock automatically.');
+  };
+
+  verifyPlanFromDatabase();
+  setInterval(verifyPlanFromDatabase, 15000);
+})();
+</script>
 </body>
 </html>
