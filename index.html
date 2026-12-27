@@ -2731,6 +2731,136 @@ else if (txt.indexOf('pine script') !== -1) mountStage(frame, 'METEXBOOK STRATEG
   footerBottom.appendChild(legalWrap);
 })();
 </script>
+  <!-- === METEXBOOK: 3-CATEGORY LEADERBOARD (PROFIT / VOLUME / PERCENTAGE) === -->
+<style id="metx-3cat-leaderboard-css">
+  .metx-lb-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 18px 0 28px;
+  }
+  .metx-lb-tab {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(124, 58, 237, 0.25);
+    background: #ffffff;
+    color: #334155;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+  .metx-lb-tab:hover {
+    border-color: #7c3aed;
+    color: #7c3aed;
+    transform: translateY(-1px);
+  }
+  .metx-lb-tab.active {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28);
+  }
+  .metx-lb-submetric {
+    display: block;
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+</style>
+
+<script id="metx-3cat-leaderboard-patch">
+(function initThreeCategoryLeaderboard() {
+  var communitySec = document.getElementById('community');
+  if (!communitySec) return;
+  var podium = communitySec.querySelector('.podium');
+  if (!podium || document.getElementById('metxLbTabsBar')) return;
+
+  // Leaderboard datasets across all 3 categories (2nd Place | 1st Place Champion | 3rd Place)
+  var LB_DATA = {
+    profit: {
+      label: 'Net Profit ($)',
+      cards: [
+        { rank: '2nd', initial: 'K', handle: '@Karan_FX', main: '+$717.83', sub: '68.4% Win Rate • 42 Trades' },
+        { rank: '1st', initial: 'A', handle: '@AaravGold_DXB', main: '+$3,985.96', sub: '74.2% Win Rate • XAUUSD' },
+        { rank: '3rd', initial: 'Z', handle: '@ZaydTrades', main: '+$634.10', sub: '64.0% Win Rate • BTCUSD' }
+      ]
+    },
+    volume: {
+      label: 'Trading Volume (Lots)',
+      cards: [
+        { rank: '2nd', initial: 'R', handle: '@RohanScalper', main: '142.50 Lots', sub: '188 Trades • EURUSD / Gold' },
+        { rank: '1st', initial: 'M', handle: '@Mansoor_AUH', main: '218.40 Lots', sub: '264 Trades • London/NY' },
+        { rank: '3rd', initial: 'D', handle: '@DevPipHunter', main: '96.80 Lots', sub: '115 Trades • NAS100' }
+      ]
+    },
+    percentage: {
+      label: 'Account Growth (%)',
+      cards: [
+        { rank: '2nd', initial: 'S', handle: '@Sara_SMC', main: '+24.8%', sub: '1.85 Profit Factor • 0% DD Breach' },
+        { rank: '1st', initial: 'V', handle: '@Vikram_Prop', main: '+38.4%', sub: '2.40 Profit Factor • Funded' },
+        { rank: '3rd', initial: 'N', handle: '@NadiaFX_DXB', main: '+19.2%', sub: '1.72 Profit Factor • Swing' }
+      ]
+    }
+  };
+
+  // 1. Create and insert the 3-Category Tab Bar right above the Podium
+  var tabBar = document.createElement('div');
+  tabBar.id = 'metxLbTabsBar';
+  tabBar.className = 'metx-lb-tabs';
+  tabBar.innerHTML =
+    '<button type="button" class="metx-lb-tab active" data-cat="profit">💰 Profit-Wise ($)</button>' +
+    '<button type="button" class="metx-lb-tab" data-cat="volume">📊 Volume-Wise (Lots)</button>' +
+    '<button type="button" class="metx-lb-tab" data-cat="percentage">📈 Percentage-Wise (%)</button>';
+
+  podium.parentNode.insertBefore(tabBar, podium);
+
+  // 2. Render function to update the 3 podium cards when a tab is clicked
+  function renderCategory(catKey) {
+    var data = LB_DATA[catKey];
+    if (!data) return;
+
+    var cards = podium.querySelectorAll('.podium-card');
+    cards.forEach(function(card, idx) {
+      var item = data.cards[idx];
+      if (!item) return;
+
+      var av = card.querySelector('.avatar');
+      var nameEl = card.querySelector('strong');
+      var winEl = card.querySelector('.win');
+
+      if (av) av.textContent = item.initial;
+      if (nameEl) nameEl.textContent = item.handle;
+      if (winEl) winEl.textContent = item.main;
+
+      var subEl = card.querySelector('.metx-lb-submetric');
+      if (!subEl) {
+        subEl = document.createElement('span');
+        subEl.className = 'metx-lb-submetric mono';
+        card.appendChild(subEl);
+      }
+      subEl.textContent = item.sub;
+    });
+  }
+
+  // 3. Attach click events to switch categories smoothly
+  tabBar.querySelectorAll('.metx-lb-tab').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      tabBar.querySelectorAll('.metx-lb-tab').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+      renderCategory(btn.getAttribute('data-cat'));
+    });
+  });
+
+  // Initialize with Profit-Wise active
+  renderCategory('profit');
+})();
+</script>
 </body>
 </html>
 
