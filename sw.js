@@ -1,4 +1,4 @@
-const CACHE_NAME = 'metexbook-v8';
+const CACHE_NAME = 'metexbook-v9';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -30,8 +30,6 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
-
-  // Never intercept .well-known/assetlinks.json so Android TWA verification always succeeds
   if (reqUrl.pathname.startsWith('/.well-known/')) return;
 
   event.respondWith(
@@ -43,25 +41,22 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/index.html')))
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/')))
   );
 });
 
-// Background Sync: Retry cloud trade sync when back online
 self.addEventListener('sync', (event) => {
   if (event.tag === 'metexbook-sync-trades') {
     event.waitUntil(Promise.resolve());
   }
 });
 
-// Background Periodic Sync: Check Red-Folder News in background
 self.addEventListener('periodicsync', (event) => {
   if (event.tag === 'METEX-refresh-rates' || event.tag === 'p2p-refresh-rates') {
     event.waitUntil(checkBackgroundNewsAlert());
   }
 });
 
-// Push Event Listener: Display server push alerts
 self.addEventListener('push', (event) => {
   let payload = { title: 'MetexBook Alert', body: 'New market update on MetexBook.' };
   try {
@@ -74,7 +69,6 @@ self.addEventListener('push', (event) => {
       body: payload.body,
       icon: '/icon-192.png',
       badge: '/icon-192.png',
-      vibrate:,
       data: { url: '/dashboard.html' }
     })
   );
@@ -96,7 +90,6 @@ async function checkBackgroundNewsAlert() {
           body: ev.country + ' • ' + ev.title + ' — High volatility ahead.',
           icon: '/icon-192.png',
           badge: '/icon-192.png',
-          vibrate:,
           tag: 'metexbook-bg-news-' + ev.title,
           data: { url: '/dashboard.html' }
         });
