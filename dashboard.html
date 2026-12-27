@@ -17342,5 +17342,63 @@ window.loadMetxArenaLedger();
   loadValidTvWidget(symSelect.value);
 })();
 </script>
+  <!-- === METEXBOOK: OFFICIAL TRADINGVIEW EMBED WIDGET FOR ARENA === -->
+<script id="metx-arena-official-tv-widget">
+(function mountOfficialTradingViewChart() {
+  var symSelect = document.getElementById('metxArenaSym');
+  var box = document.getElementById('metxArenaTvBox');
+  if (!symSelect || !box) return;
+
+  // Ensure Supabase URL is complete for Arena trade syncing
+  window.METX_ARENA_SB_URL = 'https://supabase.co';
+
+  function renderOfficialTvWidget(tvSym) {
+    var isDark = document.body.classList.contains('dark-mode');
+    box.innerHTML = '';
+
+    var wrap = document.createElement('div');
+    wrap.className = 'tradingview-widget-container';
+    wrap.style.cssText = 'width:100%; height:360px;';
+
+    var chartDiv = document.createElement('div');
+    chartDiv.className = 'tradingview-widget-container__widget';
+    chartDiv.style.cssText = 'width:100%; height:100%;';
+
+    var script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = 'https://tradingview.com';
+    script.async = true;
+    script.text = JSON.stringify({
+      autosize: true,
+      symbol: tvSym || 'OANDA:XAUUSD',
+      interval: '15',
+      timezone: 'Asia/Dubai',
+      theme: isDark ? 'dark' : 'light',
+      style: '1',
+      locale: 'en',
+      allow_symbol_change: true,
+      calendar: false,
+      support_host: 'https://tradingview.com'
+    });
+
+    wrap.appendChild(chartDiv);
+    wrap.appendChild(script);
+    box.appendChild(wrap);
+  }
+
+  symSelect.addEventListener('change', function() {
+    renderOfficialTvWidget(symSelect.value);
+  });
+
+  // Render on initial load and whenever Prop & Arcade tab is opened
+  renderOfficialTvWidget(symSelect.value);
+  var arenaBtn = document.getElementById('metxArenaNavBtn');
+  if (arenaBtn) {
+    arenaBtn.addEventListener('click', function() {
+      setTimeout(function() { renderOfficialTvWidget(symSelect.value); }, 100);
+    });
+  }
+})();
+</script>
 </body>
 </html>
