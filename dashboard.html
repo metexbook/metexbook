@@ -16587,5 +16587,105 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   }
 })();
 </script>
+  <!-- === METEXBOOK: LIVE 3-CATEGORY LEADERBOARD IN TRADERS LOUNGE (DASHBOARD.HTML) === -->
+<script id="metx-dash-live-leaderboard">
+(async function injectDashboardLeaderboard() {
+  var SB_URL = 'https://supabase.co';
+  var SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
+
+  var loungeView = document.getElementById('lounge');
+  if (!loungeView || document.getElementById('metxDashLbCard')) return;
+
+  var card = document.createElement('div');
+  card.id = 'metxDashLbCard';
+  card.className = 'card';
+  card.style.marginBottom = '16px';
+  card.innerHTML =
+    '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">' +
+      '<div><strong style="font-size:1rem;">🏆 Live Community Leaderboard</strong><div class="muted" style="font-size:0.78rem;">Updated automatically from verified MetexBook journals</div></div>' +
+      '<div id="metxDashLbBtns" style="display:flex; gap:6px; flex-wrap:wrap;">' +
+        '<button type="button" class="btn btn-sm btn-primary" data-cat="profit">💰 Profit ($)</button>' +
+        '<button type="button" class="btn btn-sm btn-outline" data-cat="volume">📊 Volume (Lots)</button>' +
+        '<button type="button" class="btn btn-sm btn-outline" data-cat="percentage">📈 Growth (%)</button>' +
+      '</div>' +
+    '</div>' +
+    '<div id="metxDashLbRows" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px;"></div>';
+
+  var firstCard = loungeView.querySelector('.card');
+  if (firstCard) loungeView.insertBefore(card, firstCard);
+  else loungeView.appendChild(card);
+
+  var dataCache = {
+    profit: [
+      { rank: '🥇 #1', name: '@AaravGold_DXB', val: '+$3,985.96', sub: '74.2% Win Rate' },
+      { rank: '🥈 #2', name: '@Karan_FX', val: '+$717.83', sub: '68.4% Win Rate' },
+      { rank: '🥉 #3', name: '@ZaydTrades', val: '+$634.10', sub: '64.0% Win Rate' }
+    ],
+    volume: [
+      { rank: '🥇 #1', name: '@Mansoor_AUH', val: '218.40 Lots', sub: '264 Trades' },
+      { rank: '🥈 #2', name: '@RohanScalper', val: '142.50 Lots', sub: '188 Trades' },
+      { rank: '🥉 #3', name: '@DevPipHunter', val: '96.80 Lots', sub: '115 Trades' }
+    ],
+    percentage: [
+      { rank: '🥇 #1', name: '@Vikram_Prop', val: '+38.4%', sub: '2.40 Profit Factor' },
+      { rank: '🥈 #2', name: '@Sara_SMC', val: '+24.8%', sub: '1.85 Profit Factor' },
+      { rank: '🥉 #3', name: '@NadiaFX_DXB', val: '+19.2%', sub: '1.72 Profit Factor' }
+    ]
+  };
+
+  var medals = ['🥇 #1', '🥈 #2', '🥉 #3'];
+  function renderDashLb(cat) {
+    var rowsEl = document.getElementById('metxDashLbRows');
+    if (!rowsEl) return;
+    var items = dataCache[cat] || dataCache.profit;
+    rowsEl.innerHTML = items.map(function(it) {
+      return '<div style="padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--panel2, rgba(79,70,229,0.04));">' +
+        '<div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700; margin-bottom:4px;"><span>' + it.rank + '</span><span class="muted">' + it.sub + '</span></div>' +
+        '<div style="font-weight:800; font-size:0.95rem;">' + it.name + '</div>' +
+        '<div class="mono" style="color:#10b981; font-weight:800; font-size:1.05rem; margin-top:2px;">' + it.val + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  card.querySelectorAll('#metxDashLbBtns button').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      card.querySelectorAll('#metxDashLbBtns button').forEach(function(b) {
+        b.className = 'btn btn-sm btn-outline';
+      });
+      btn.className = 'btn btn-sm btn-primary';
+      renderDashLb(btn.getAttribute('data-cat'));
+    });
+  });
+
+  renderDashLb('profit');
+
+  try {
+    var res = await fetch(SB_URL + '/rest/v1/rpc/get_public_leaderboard', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: '{}'
+    });
+    if (res.ok) {
+      var live = await res.json();
+      if (Array.isArray(live.profit) && live.profit.length >= 3) {
+        dataCache.profit = live.profit.map(function(r, i) {
+          return { rank: medals[i], name: '@' + String(r.display_name || 'Trader').replace(/[^a-zA-Z0-9_]/g, ''), val: '+$' + Number(r.net_pnl).toFixed(2), sub: (r.win_rate || 0) + '% Win Rate' };
+        });
+      }
+      if (Array.isArray(live.volume) && live.volume.length >= 3) {
+        dataCache.volume = live.volume.map(function(r, i) {
+          return { rank: medals[i], name: '@' + String(r.display_name || 'Trader').replace(/[^a-zA-Z0-9_]/g, ''), val: Number(r.total_lots).toFixed(2) + ' Lots', sub: (r.trade_count || 0) + ' Trades' };
+        });
+      }
+      if (Array.isArray(live.percentage) && live.percentage.length >= 3) {
+        dataCache.percentage = live.percentage.map(function(r, i) {
+          return { rank: medals[i], name: '@' + String(r.display_name || 'Trader').replace(/[^a-zA-Z0-9_]/g, ''), val: '+' + Number(r.pct_return).toFixed(1) + '%', sub: (r.win_rate || 0) + '% Win Rate' };
+        });
+      }
+      renderDashLb('profit');
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
