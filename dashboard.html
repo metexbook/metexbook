@@ -17082,5 +17082,239 @@ window.renderMetxArena();
 });
 })();
 </script>
+  <!-- === METEXBOOK: ARENA LIVE CHART, SUPABASE SYNC & ADMIN ANTI-CHEAT AUDIT === -->
+<script id="metx-arena-livechart-anticheat">
+(function enhanceArenaWithLiveChartAndAudit() {
+  var SB_URL = 'https://supabase.co';
+  var SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
+  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
+
+  var tabBar = document.getElementById('metxArenaTabBar');
+  var arenaSec = document.getElementById('metx-arena');
+  if (!tabBar || !arenaSec || document.getElementById('metxArenaLiveDesk')) return;
+
+  function getUserInfo() {
+    var em = (typeof user !== 'undefined' && user && user.email) ? String(user.email).trim().toLowerCase() : '';
+    var nm = (typeof user !== 'undefined' && user && (user.full_name || user.name)) ? (user.full_name || user.name) : (em.split('@')[0] || 'Trader');
+    return { email: em, name: nm, isAdmin: ADMIN_LIST.indexOf(em) !== -1 };
+  }
+
+  // 1. Add Admin-only "🛡️ Anti-Cheat Audit" tab if logged in as Admin
+  var info = getUserInfo();
+  if (info.isAdmin) {
+    var auditBtn = document.createElement('button');
+    auditBtn.type = 'button';
+    auditBtn.className = 'metx-arena-tab';
+    auditBtn.setAttribute('data-tab', 'audit');
+    auditBtn.innerHTML = '🛡️ 5. Anti-Cheat Audit (Admin)';
+    tabBar.appendChild(auditBtn);
+  }
+
+  // 2. Inject Live TradingView Chart + Paper Order Execution + Verified Ledger right above #metxArenaBody
+  var liveDesk = document.createElement('div');
+  liveDesk.id = 'metxArenaLiveDesk';
+  liveDesk.className = 'card';
+  liveDesk.style.marginBottom = '16px';
+  liveDesk.innerHTML =
+    '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">' +
+      '<div><strong>📈 Live Arena Execution Chart &amp; Anti-Cheat Sync</strong>' +
+      '<div class="muted" style="font-size:0.78rem;">All orders sync to Supabase with immutable server timestamps. Edited or deleted trades are blocked.</div></div>' +
+      '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">' +
+        '<select id="metxArenaSym" class="inp" style="padding:6px 10px; font-weight:700;">' +
+          '<option value="OANDA:XAUUSD">XAUUSD (Gold)</option>' +
+          '<option value="BINANCE:BTCUSDT">BTCUSDT</option>' +
+          '<option value="FX:EURUSD">EURUSD</option>' +
+          '<option value="NASDAQ:NDX">NAS100</option>' +
+          '<option value="FOREXCOM:US30">US30</option>' +
+        '</select>' +
+        '<input id="metxArenaLots" type="number" step="0.01" min="0.01" max="20" value="0.50" class="inp" style="width:82px; padding:6px 8px;" title="Lot Size">' +
+        '<input id="metxArenaEntry" type="number" step="any" placeholder="Entry Price" class="inp" style="width:110px; padding:6px 8px;">' +
+        '<input id="metxArenaExit" type="number" step="any" placeholder="Exit Price" class="inp" style="width:110px; padding:6px 8px;">' +
+        '<button type="button" class="btn btn-sm" style="background:#10b981; color:#fff; font-weight:700;" onclick="submitMetxArenaTrade(\'BUY\')">▲ Log BUY</button>' +
+        '<button type="button" class="btn btn-sm" style="background:#ef4444; color:#fff; font-weight:700;" onclick="submitMetxArenaTrade(\'SELL\')">▼ Log SELL</button>' +
+      '</div>' +
+    '</div>' +
+    '<div id="metxArenaTvBox" style="width:100%; height:340px; border-radius:12px; overflow:hidden; border:1px solid var(--border);"></div>' +
+    '<div style="margin-top:14px;">' +
+      '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
+        '<strong style="font-size:0.88rem;">🔒 Verified Server-Synced Trade Ledger (Tamper-Proof)</strong>' +
+        '<button type="button" class="btn btn-sm btn-outline" onclick="loadMetxArenaLedger()">↻ Sync Now</button>' +
+      '</div>' +
+      '<div style="overflow-x:auto;">' +
+        '<table style="width:100%; border-collapse:collapse; font-size:0.8rem;">' +
+          '<thead><tr style="text-align:left; border-bottom:1px solid var(--border); color:var(--muted);">' +
+            '<th style="padding:6px;">Server Time (UTC)</th><th style="padding:6px;">Trader</th><th style="padding:6px;">Symbol</th><th style="padding:6px;">Side</th><th style="padding:6px;">Lots</th><th style="padding:6px;">Entry → Exit</th><th style="padding:6px;">Net P&amp;L</th>' +
+          '</tr></thead>' +
+          '<tbody id="metxArenaLedgerBody"><tr><td colspan="7" style="padding:10px;" class="muted">Loading verified trades...</td></tr></tbody>' +
+        '</table>' +
+      '</div>' +
+    '</div>';
+
+  var arenaBody = document.getElementById('metxArenaBody');
+  arenaSec.insertBefore(liveDesk, arenaBody);
+
+  // 3. Load Live TradingView Chart Widget
+  function renderArenaTvChart(tvSym) {
+    var box = document.getElementById('metxArenaTvBox');
+    if (!box) return;
+    var isDark = document.body.classList.contains('dark-mode');
+    var src = 'https://tradingview.com' + encodeURIComponent(tvSym) +
+      '&interval=15&theme=' + (isDark ? 'dark' : 'light') +
+      '&style=1&timezone=Asia%2FDubai&withdateranges=1&hide_side_toolbar=0&allow_symbol_change=1&save_image=0';
+    box.innerHTML = '<iframe src="' + src + '" style="width:100%; height:100%; border:0;" allowtransparency="true" frameborder="0"></iframe>';
+  }
+
+  var symSelect = document.getElementById('metxArenaSym');
+  if (symSelect) {
+    symSelect.addEventListener('change', function() { renderArenaTvChart(symSelect.value); });
+    renderArenaTvChart(symSelect.value);
+  }
+
+  // 4. Submit Trade to Immutable Supabase Table (`arena_trades`)
+  window.submitMetxArenaTrade = async function(side) {
+    var u = getUserInfo();
+    if (!u.email) { alert('Please sign in first.'); return; }
+
+    var symFull = document.getElementById('metxArenaSym').value;
+    var sym = symFull.split(':')[1] || symFull;
+    var lots = parseFloat(document.getElementById('metxArenaLots').value);
+    var entry = parseFloat(document.getElementById('metxArenaEntry').value);
+    var exit = parseFloat(document.getElementById('metxArenaExit').value);
+
+    if (!lots || lots <= 0 || lots > 20) { alert('Enter a valid lot size between 0.01 and 20.00.'); return; }
+    if (!entry || !exit || entry <= 0 || exit <= 0) { alert('Enter both Entry Price and Exit Price from the live chart.'); return; }
+
+    // Contract multiplier calculation
+    var mult = sym.indexOf('XAU') !== -1 ? 100 : (sym.indexOf('BTC') !== -1 || sym.indexOf('NDX') !== -1 || sym.indexOf('US30') !== -1) ? 1 : 100000;
+    var diff = side === 'BUY' ? (exit - entry) : (entry - exit);
+    var pnl = Number((diff * lots * mult).toFixed(2));
+
+    // Anti-cheat sanity guard: block impossible price spikes (>10% single-trade move)
+    if (Math.abs((exit - entry) / entry) > 0.10) {
+      alert('⚠️ Anti-Cheat Check: Price difference exceeds 10% for a single intraday trade. Please verify your Entry and Exit prices.');
+      return;
+    }
+
+    try {
+      var res = await fetch(SB_URL + '/rest/v1/arena_trades', {
+        method: 'POST',
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+        body: JSON.stringify({
+          user_email: u.email,
+          trader_name: u.name,
+          mode: 'prop',
+          account_size: 50000,
+          symbol: sym,
+          side: side,
+          lots: lots,
+          entry_price: entry,
+          exit_price: exit,
+          pnl: pnl,
+          status: 'CLOSED'
+        })
+      });
+      if (!res.ok) {
+        alert('Trade rejected by server anti-cheat rules (check lot size or max P&L limit).');
+        return;
+      }
+      document.getElementById('metxArenaEntry').value = '';
+      document.getElementById('metxArenaExit').value = '';
+      await window.loadMetxArenaLedger();
+    } catch (e) {
+      alert('Network error syncing trade.');
+    }
+  };
+
+  // 5. Load Verified Trade Ledger & Admin Anti-Cheat Report
+  window.loadMetxArenaLedger = async function() {
+    var tbody = document.getElementById('metxArenaLedgerBody');
+    if (!tbody) return;
+    var u = getUserInfo();
+
+    try {
+      var query = u.isAdmin
+        ? SB_URL + '/rest/v1/arena_trades?order=created_at.desc&limit=50'
+        : SB_URL + '/rest/v1/arena_trades?user_email=eq.' + encodeURIComponent(u.email) + '&order=created_at.desc&limit=25';
+
+      var res = await fetch(query, {
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+      });
+      if (!res.ok) return;
+      var rows = await res.json();
+
+      if (!Array.isArray(rows) || !rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:10px;" class="muted">No Arena trades synced yet. Place your first trade above!</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function(r) {
+        var dt = new Date(r.created_at).toISOString().replace('T', ' ').slice(0, 16);
+        var pnlVal = Number(r.pnl || 0);
+        var pnlColor = pnlVal >= 0 ? '#10b981' : '#ef4444';
+        var traderLabel = u.isAdmin ? (r.trader_name + ' (' + r.user_email + ')') : ('@' + String(r.trader_name || 'Trader').replace(/[^a-zA-Z0-9_]/g, ''));
+        return '<tr style="border-bottom:1px solid var(--border);">' +
+          '<td class="mono" style="padding:6px;">' + dt + '</td>' +
+          '<td style="padding:6px; font-weight:700;">' + traderLabel + '</td>' +
+          '<td class="mono" style="padding:6px;">' + r.symbol + '</td>' +
+          '<td style="padding:6px; font-weight:800; color:' + (r.side==='BUY'?'#10b981':'#ef4444') + ';">' + r.side + '</td>' +
+          '<td class="mono" style="padding:6px;">' + Number(r.lots).toFixed(2) + '</td>' +
+          '<td class="mono" style="padding:6px;">' + r.entry_price + ' → ' + r.exit_price + '</td>' +
+          '<td class="mono" style="padding:6px; font-weight:800; color:' + pnlColor + ';">' + (pnlVal>=0?'+$':'-$') + Math.abs(pnlVal).toFixed(2) + '</td>' +
+'';
+}).join('');
+// Populate Admin Anti-Cheat Audit Tab if active
+if (u.isAdmin && arenaBody && document.querySelector('#metxArenaTabBar .active')?.getAttribute('data-tab') === 'audit') {
+renderAdminAuditReport(rows);
+}
+} catch (e) {}
+};
+function renderAdminAuditReport(rows) {
+var byUser = {};
+rows.forEach(function(r) {
+var em = r.user_email || 'unknown';
+if (!byUser[em]) byUser[em] = { name: r.trader_name, trades: [], pnl: 0, wins: 0, flags: [] };
+byUser[em].trades.push(r);
+byUser[em].pnl += Number(r.pnl || 0);
+if (Number(r.pnl || 0) > 0) byUser[em].wins += 1;
+});
+Object.keys(byUser).forEach(function(em) {
+var rec = byUser[em];
+var list = rec.trades;
+if (list.length >= 5 && rec.wins === list.length) rec.flags.push('⚠️ 100% Win Rate across ' + list.length + ' trades');
+for (var i = 1; i < list.length; i++) {
+var gapSec = Math.abs(new Date(list[i-1].created_at) - new Date(list[i].created_at)) / 1000;
+if (gapSec < 15) { rec.flags.push('⚠️ Rapid-fire trades (<15s apart)'); break; }
+}
+var maxLot = Math.max.apply(null, list.map(function(x) { return Number(x.lots || 0); }));
+var minLot = Math.min.apply(null, list.map(function(x) { return Number(x.lots || 0); }));
+if (maxLot >= minLot * 10 && list.length >= 2) rec.flags.push('⚠️ Lot size spike (' + minLot + ' → ' + maxLot + ' lots)');
+});
+arenaBody.innerHTML =
+'' +
+'🛡️ Admin Anti-Cheat Audit Inspector (Visible Only to Admins)' +
+'Automatically checks all challenge participants for rapid-fire trade spam, extreme lot-size spikes, and abnormal 100% win streaks.' +
+Object.keys(byUser).map(function(em) {
+var rec = byUser[em];
+var clean = rec.flags.length === 0;
+return '' +
+'' +
+'' + rec.name + ' (' + em + ')' +
+'' + (clean ? '✅ VERIFIED CLEAN' : rec.flags.join(' • ')) + '' +
+'' +
+'Trades: ' + rec.trades.length + ' • Wins: ' + rec.wins + ' • Net Arena P&L: $' + rec.pnl.toFixed(2) + '' +
+'';
+}).join('') +
+'';
+}
+tabBar.querySelectorAll('.metx-arena-tab').forEach(function(btn) {
+btn.addEventListener('click', function() {
+if (btn.getAttribute('data-tab') === 'audit') {
+window.loadMetxArenaLedger();
+}
+});
+});
+window.loadMetxArenaLedger();
+})();
+</script>
 </body>
 </html>
