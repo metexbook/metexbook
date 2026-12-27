@@ -16687,5 +16687,88 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   } catch (e) {}
 })();
 </script>
+  <!-- === METEXBOOK: LEADERBOARD PRIVACY OPT-IN/OUT TOGGLE (SETTINGS) === -->
+<script id="metx-leaderboard-privacy-toggle">
+(async function injectLeaderboardPrivacyToggle() {
+  var SB_URL = 'https://supabase.co';
+  var SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
+
+  var settingsView = document.getElementById('settings');
+  if (!settingsView || document.getElementById('metxLbPrivacyCard')) return;
+
+  function getUserEmail() {
+    if (typeof user !== 'undefined' && user && user.email) {
+      return String(user.email).trim().toLowerCase();
+    }
+    try {
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
+      return s && s.email ? String(s.email).trim().toLowerCase() : '';
+    } catch (e) { return ''; }
+  }
+
+  var em = getUserEmail();
+  if (!em) return;
+
+  // Build Privacy Toggle Card
+  var card = document.createElement('div');
+  card.id = 'metxLbPrivacyCard';
+  card.className = 'card';
+  card.style.marginTop = '16px';
+  card.innerHTML =
+    '<div style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">' +
+      '<div>' +
+        '<strong style="font-size:0.98rem;">🏆 Public Leaderboard Visibility</strong>' +
+        '<div class="muted" style="font-size:0.8rem; margin-top:3px;">Show your trader handle and verified stats (Profit, Volume, Growth %) on the MetexBook Community Leaderboard. Your email is never displayed.</div>' +
+      '</div>' +
+      '<label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; font-size:0.86rem;">' +
+        '<input type="checkbox" id="metxLbOptInChk" checked style="width:18px; height:18px; accent-color:#4f46e5; cursor:pointer;">' +
+        '<span id="metxLbOptInLabel">Visible</span>' +
+      '</label>' +
+    '</div>';
+
+  settingsView.appendChild(card);
+
+  var chk = document.getElementById('metxLbOptInChk');
+  var lbl = document.getElementById('metxLbOptInLabel');
+
+  // Load current preference from Supabase
+  try {
+    var res = await fetch(
+      SB_URL + '/rest/v1/users?email=eq.' + encodeURIComponent(em) + '&select=show_on_leaderboard',
+      { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } }
+    );
+    if (res.ok) {
+      var rows = await res.json();
+      if (Array.isArray(rows) && rows.length && rows[0].show_on_leaderboard === false) {
+        chk.checked = false;
+        lbl.textContent = 'Hidden';
+      }
+    }
+  } catch (e) {}
+
+  // Save changes immediately to Supabase when toggled
+  chk.addEventListener('change', async function() {
+    var isVisible = chk.checked;
+    lbl.textContent = 'Saving...';
+    try {
+      var upd = await fetch(
+        SB_URL + '/rest/v1/users?email=eq.' + encodeURIComponent(em),
+        {
+          method: 'PATCH',
+          headers: {
+            'apikey': SB_KEY,
+            'Authorization': 'Bearer ' + SB_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ show_on_leaderboard: isVisible })
+        }
+      );
+      lbl.textContent = upd.ok ? (isVisible ? 'Visible' : 'Hidden') : 'Error';
+    } catch (e) {
+      lbl.textContent = 'Error';
+    }
+  });
+})();
+</script>
 </body>
 </html>
