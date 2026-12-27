@@ -117,5 +117,23 @@
       &copy; 2026 MetexBook (metexbook.com). All rights reserved. &bull; <a href="./index.html">Back to MetexBook</a>
     </div>
   </div>
+  <!-- === METEXBOOK: PAYMENT GATEWAY BILLING PRIVACY ADDENDUM === -->
+<script id="metx-privacy-billing-patch">
+(function appendBillingPrivacySection() {
+  var contactHeading = Array.from(document.querySelectorAll('h2')).find(function(h) {
+    return h.textContent.indexOf('Contact Us') !== -1;
+  });
+  if (!contactHeading || document.getElementById('metxBillingPrivacySec')) return;
+
+  var sec = document.createElement('div');
+  sec.id = 'metxBillingPrivacySec';
+  sec.innerHTML =
+    '<h2>7. Payment Processing &amp; Subscription Billing</h2>' +
+    '<p>When you activate a <strong>₹1 3-Day Pro Trial</strong>, monthly subscription (<strong>₹350/month</strong>), or one-time indicator purchase, payment processing is handled securely by RBI/PCI-DSS compliant third-party payment gateways (such as Razorpay, Cashfree, or Stripe). MetexBook does <strong>not</strong> store your UPI PIN, bank login credentials, or full debit/credit card details—we only store your subscription status and transaction reference ID to unlock Pro access on your account.</p>';
+
+  contactHeading.textContent = '8. Contact Us';
+  contactHeading.parentNode.insertBefore(sec, contactHeading);
+})();
+</script>
 </body>
 </html>
