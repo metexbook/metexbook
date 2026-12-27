@@ -16770,5 +16770,317 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   });
 })();
 </script>
+  <!-- === METEXBOOK: PROP & ARCADE ARENA (PART 1 OF 2 — STYLES, GATE & LAYOUT) === -->
+<style id="metx-arena-module-css">
+  .metx-arena-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .metx-arena-tab { padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--panel); color: var(--text); font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.18s ease; }
+  .metx-arena-tab.active { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #ffffff; border-color: transparent; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25); }
+  .metx-arena-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .metx-arena-stat { padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel2, rgba(79, 70, 229, 0.04)); }
+  .metx-prog-bar { width: 100%; height: 9px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; margin-top: 8px; }
+  .metx-prog-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+  .metx-badge-pill { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); }
+  .metx-badge-pill.locked { opacity: 0.5; filter: grayscale(0.8); }
+  .metx-quiz-canvas { width: 100%; height: 220px; border-radius: 12px; background: #0f172a; border: 1px solid #334155; display: block; margin: 12px 0; }
+</style>
+
+<script id="metx-arena-part1">
+(function initMetxArenaShell() {
+  var sidebar = document.querySelector('.sidebar nav') || document.querySelector('.sidebar');
+  var mainWrap = document.querySelector('.main') || document.querySelector('main');
+  if (!sidebar || !mainWrap || document.getElementById('metx-arena')) return;
+
+  // 1. Add Sidebar Button right below Challenges with ₹1 TRIAL badge
+  var navBtn = document.createElement('button');
+  navBtn.type = 'button';
+  navBtn.className = 'nav-btn';
+  navBtn.id = 'metxArenaNavBtn';
+  navBtn.innerHTML = '<span>🏆 Prop &amp; Arcade</span><span class="tag-r">₹1 TRIAL</span>';
+  navBtn.onclick = function() {
+    if (typeof window.go === 'function') window.go('metx-arena', navBtn);
+  };
+
+  var challengesBtn = Array.from(sidebar.querySelectorAll('.nav-btn')).find(function(b) {
+    return b.textContent.toLowerCase().indexOf('challenge') !== -1;
+  });
+  if (challengesBtn && challengesBtn.parentNode) {
+    challengesBtn.parentNode.insertBefore(navBtn, challengesBtn.nextSibling);
+  } else {
+    sidebar.appendChild(navBtn);
+  }
+
+  // 2. Create Dedicated View Section (#metx-arena)
+  var sec = document.createElement('section');
+  sec.id = 'metx-arena';
+  sec.className = 'view';
+  sec.style.display = 'none';
+  sec.innerHTML =
+    '<div class="card" style="margin-bottom:14px;">' +
+      '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">' +
+        '<div><h2 style="margin:0; font-size:1.25rem;">🏆 Prop Firm &amp; Trader Arcade Arena</h2>' +
+        '<p class="muted" style="margin:4px 0 0; font-size:0.84rem;">Simulate funded evaluations, compete in weekly paper battles, build discipline streaks &amp; play daily chart quizzes.</p></div>' +
+        '<span class="tag-g mono" id="metxArenaXpPill">⚡ 0 XP • CHALLENGER</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="metx-arena-tabs" id="metxArenaTabBar">' +
+      '<button type="button" class="metx-arena-tab active" data-tab="prop">🎯 1. Prop Evaluation Simulator</button>' +
+      '<button type="button" class="metx-arena-tab" data-tab="battle">⚔️ 2. Weekly $10K Battle</button>' +
+      '<button type="button" class="metx-arena-tab" data-tab="streaks">🔥 3. Discipline Streaks &amp; Badges</button>' +
+      '<button type="button" class="metx-arena-tab" data-tab="quiz">🕯️ 4. Mystery Replay Quiz</button>' +
+    '</div>' +
+    '<div id="metxArenaBody"></div>';
+
+  mainWrap.appendChild(sec);
+
+  // 3. Gate #metx-arena behind ₹1 3-Day Pro Trial (Admins & active trial/Pro users pass)
+  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
+  function canOpenArena() {
+    var em = (typeof user !== 'undefined' && user && user.email) ? String(user.email).trim().toLowerCase() : '';
+    if (ADMIN_LIST.indexOf(em) !== -1) return true;
+    if (typeof window.hasActiveProAccess === 'function') return window.hasActiveProAccess();
+    return window.isPro === true;
+  }
+
+  var origGo = window.go;
+  window.go = function(id, btn) {
+    if (id === 'metx-arena') {
+      if (!canOpenArena()) {
+        var dlg = document.getElementById('METEXTrialPaywallDlg');
+        if (dlg) dlg.showModal();
+        return;
+      }
+      document.querySelectorAll('.view').forEach(function(v) { v.style.display = 'none'; v.classList.remove('active'); });
+      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+      sec.style.display = 'block';
+      sec.classList.add('active');
+      navBtn.classList.add('active');
+      if (typeof window.renderMetxArena === 'function') window.renderMetxArena();
+      return;
+    }
+    sec.style.display = 'none';
+    if (typeof origGo === 'function') origGo(id, btn);
+  };
+})();
+</script>
+<!-- === METEXBOOK: PROP & ARCADE ARENA (PART 2 OF 2 — INTERACTIVE LOGIC) === -->
+<script id="metx-arena-part2">
+(function initMetxArenaEngines() {
+  var tabBar = document.getElementById('metxArenaTabBar');
+  if (!tabBar) return;
+
+  function getUserKey() {
+    var em = (typeof user !== 'undefined' && user && user.email) ? user.email : 'guest';
+    return 'metx_arena_v1_' + String(em).trim().toLowerCase();
+  }
+
+  function loadArenaState() {
+    try {
+      var raw = localStorage.getItem(getUserKey());
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { propSize: 50000, propStartTs: Date.now(), battleJoined: false, quizIndex: 0, quizScore: 0, quizAnswered: false };
+  }
+
+  function saveArenaState(st) {
+    try { localStorage.setItem(getUserKey(), JSON.stringify(st)); } catch (e) {}
+  }
+
+  function getUserTradesList() {
+    return (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades : [];
+  }
+
+  var activeTab = 'prop';
+  var QUIZ_SETUPS = [
+    {
+      title: 'Setup #1: London Session Liquidity Sweep + Bullish FVG',
+      hint: 'Price swept Asian session lows with a sharp rejection wick and displaced above structure.',
+      candles: [[100,104,98,103],[103,105,100,101],[101,102,97,98],[98,99,95,96],[96,97,92,93],[93,95,88,94],[94,101,93,100],[100,103,98,102],[102,101,97,98]],
+      outcomeCandles: [[98,105,98,104],[104,109,103,108],[108,113,107,112]],
+      best: 'BUY',
+      explain: 'Classic London Judas Swing! Sweeping sell-side liquidity followed by strong displacement offered a high-probability Buy entry.'
+    },
+    {
+      title: 'Setup #2: NY Open Double Top at Daily Supply + Bearish Engulfing',
+      hint: 'Price tapped a higher-timeframe supply zone twice with weakening momentum.',
+      candles: [[90,94,89,93],[93,98,92,97],[97,102,96,101],[101,105,100,104],[104,103,99,100],[100,102,98,101],[101,105,100,104],[104,105,99,99]],
+      outcomeCandles: [[99,100,94,95],[95,96,90,91],[91,92,86,87]],
+      best: 'SELL',
+      explain: 'Equal highs at daily supply followed by a bearish engulfing close signaled institutional distribution—ideal Short setup.'
+    },
+    {
+      title: 'Setup #3: Mid-Session Tight Range Before High-Impact CPI News',
+      hint: 'High-impact USD news releases in 4 minutes; candles have overlapping wicks on both sides.',
+      candles: [[100,102,98,100],[100,101,99,100],[100,102,99,101],[101,102,98,99],[99,101,98,100],[100,102,99,100],[100,101,98,99],[99,101,99,100]],
+      outcomeCandles: [[100,108,92,101],[101,107,94,99],[99,103,97,100]],
+      best: 'WAIT',
+      explain: 'Smart discipline! Pre-news consolidation whipsaws both Buy and Sell stops—staying out preserves capital.'
+    }
+  ];
+
+  function drawQuizChart(candles, extraCandles) {
+    var cv = document.getElementById('metxQuizCanvas');
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var all = extraCandles ? candles.concat(extraCandles) : candles;
+    var W = cv.width = cv.offsetWidth || 600;
+    var H = cv.height = 220;
+    ctx.clearRect(0, 0, W, H);
+
+    var minP = Infinity, maxP = -Infinity;
+    all.forEach(function(c) { if (c[2] < minP) minP = c[2]; if (c[1] > maxP) maxP = c[1]; });
+    var pad = (maxP - minP) * 0.12 || 1;
+    minP -= pad; maxP += pad;
+
+    function yPos(p) { return H - ((p - minP) / (maxP - minP)) * (H - 24) - 12; }
+    var step = W / (all.length + 1);
+
+    all.forEach(function(c, idx) {
+      var x = (idx + 1) * step;
+      var bull = c[3] >= c[0];
+      ctx.strokeStyle = bull ? '#10b981' : '#ef4444';
+      ctx.fillStyle = bull ? '#10b981' : '#ef4444';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, yPos(c[1])); ctx.lineTo(x, yPos(c[2])); ctx.stroke();
+      var top = yPos(Math.max(c[0], c[3]));
+      var bot = yPos(Math.min(c[0], c[3]));
+      ctx.fillRect(x - 7, top, 14, Math.max(bot - top, 3));
+    });
+  }
+
+  window.renderMetxArena = function() {
+    var st = loadArenaState();
+    var allTrades = getUserTradesList();
+    var body = document.getElementById('metxArenaBody');
+    if (!body) return;
+
+    var totalTrades = allTrades.length;
+    var wins = allTrades.filter(function(t) { return Number(t.pnl || 0) > 0; }).length;
+    var xp = (totalTrades * 25) + (wins * 40) + (st.quizScore * 50);
+    var rankTitle = xp >= 1000 ? 'FUNDED ELITE' : xp >= 400 ? 'PRO SNIPER' : 'CHALLENGER';
+    var xpPill = document.getElementById('metxArenaXpPill');
+    if (xpPill) xpPill.textContent = '⚡ ' + xp + ' XP • ' + rankTitle;
+
+    if (activeTab === 'prop') {
+      var propTrades = allTrades.filter(function(t) {
+        var ts = t.date ? new Date(t.date).getTime() : Date.now();
+        return ts >= (st.propStartTs - 86400000);
+      });
+      var netPnl = propTrades.reduce(function(s, t) { return s + Number(t.pnl || 0); }, 0);
+      var targetAmt = st.propSize * 0.08;
+      var maxLossAmt = st.propSize * 0.10;
+      var pctToTarget = Math.max(0, Math.min(100, (netPnl / targetAmt) * 100));
+      var uniqueDays = new Set(propTrades.map(function(t) { return String(t.date || '').slice(0, 10); })).size;
+      var passed = netPnl >= targetAmt && uniqueDays >= 4;
+      var blown = netPnl <= -maxLossAmt;
+
+      body.innerHTML =
+        '<div class="card">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">' +
+            '<div><strong>🎯 Phase-1 Prop Evaluation ($' + st.propSize.toLocaleString() + ' Account)</strong>' +
+            '<div class="muted" style="font-size:0.8rem;">Rules: +8% Target ($' + targetAmt.toLocaleString() + ') • 10% Max Loss (-$' + maxLossAmt.toLocaleString() + ') • Min 4 Trading Days</div></div>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm ' + (st.propSize===10000?'btn-primary':'btn-outline') + '" onclick="setMetxPropSize(10000)">$10K</button>' +
+              '<button type="button" class="btn btn-sm ' + (st.propSize===50000?'btn-primary':'btn-outline') + '" onclick="setMetxPropSize(50000)">$50K</button>' +
+              '<button type="button" class="btn btn-sm ' + (st.propSize===100000?'btn-primary':'btn-outline') + '" onclick="setMetxPropSize(100000)">$100K</button>' +
+              '<button type="button" class="btn btn-sm btn-outline" onclick="resetMetxPropSim()">↻ Reset</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="metx-arena-grid">' +
+            '<div class="metx-arena-stat"><div class="muted" style="font-size:0.75rem;">CURRENT P&amp;L</div><div class="mono" style="font-size:1.2rem; font-weight:800; color:' + (netPnl>=0?'#10b981':'#ef4444') + ';">' + (netPnl>=0?'+$':'-$') + Math.abs(netPnl).toFixed(2) + '</div></div>' +
+            '<div class="metx-arena-stat"><div class="muted" style="font-size:0.75rem;">TARGET PROGRESS</div><div class="mono" style="font-size:1.2rem; font-weight:800;">' + pctToTarget.toFixed(1) + '%</div><div class="metx-prog-bar"><div class="metx-prog-fill" style="width:' + pctToTarget + '%; background:#10b981;"></div></div></div>' +
+            '<div class="metx-arena-stat"><div class="muted" style="font-size:0.75rem;">TRADING DAYS</div><div class="mono" style="font-size:1.2rem; font-weight:800;">' + uniqueDays + ' / 4 Days</div></div>' +
+            '<div class="metx-arena-stat"><div class="muted" style="font-size:0.75rem;">STATUS</div><div style="font-size:1.05rem; font-weight:800; color:' + (blown?'#ef4444':passed?'#10b981':'#4f46e5') + ';">' + (blown?'❌ BREACHED':passed?'🏆 PASSED!':'⏳ IN PROGRESS') + '</div></div>' +
+          '</div>' +
+          (passed
+            ? '<div style="padding:14px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid #10b981; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;"><div><strong>🎉 Evaluation Passed!</strong> Share your verified certificate on WhatsApp.</div><button type="button" class="btn btn-primary btn-sm" onclick="shareMetxPropCert()">📲 Share Pass Certificate</button></div>'
+            : '<div class="muted" style="font-size:0.8rem;">💡 Every trade logged in your Journal or Demo Desk automatically updates your Prop Evaluation progress.</div>') +
+        '</div>';
+    } else if (activeTab === 'battle') {
+      var battlePnl = allTrades.slice(-15).reduce(function(s, t) { return s + Number(t.pnl || 0); }, 0);
+      var battlePct = ((battlePnl / 10000) * 100).toFixed(2);
+      body.innerHTML =
+        '<div class="card">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">' +
+            '<div><strong>⚔️ Weekly $10,000 Paper-Trading Sprint (Mon–Fri)</strong><div class="muted" style="font-size:0.8rem;">Prize: <strong>#1 Percentage-Wise Trader wins 1 Free Month of MetexBook Pro!</strong></div></div>' +
+            '<button type="button" class="btn ' + (st.battleJoined?'btn-outline':'btn-primary') + ' btn-sm" onclick="toggleMetxBattleJoin()">' + (st.battleJoined?'✅ Enrolled in Weekly Battle':'🚀 Join Weekly Battle') + '</button>' +
+          '</div>' +
+          '<div class="metx-arena-grid">' +
+            '<div class="metx-arena-stat"><div class="muted" style="font-size:0.75rem;">BATTLE EQUITY</div><div class="mono" style="font-size:1.2rem; font-weight:800;">$' + (10000 + battlePnl).toFixed(2) + '</div></div>' +
+            '<div class="metx-arena-stat"><div class="muted" style="font-size:0.75rem;">WEEKLY RETURN (%)</div><div class="mono" style="font-size:1.2rem; font-weight:800; color:' + (battlePnl>=0?'#10b981':'#ef4444') + ';">' + (battlePnl>=0?'+':'') + battlePct + '%</div></div>' +
+            '<div class="metx-arena-stat"><div class="muted" style="font-size:0.75rem;">LEADER TO BEAT</div><div class="mono" style="font-size:1.05rem; font-weight:800;">@Vikram_Prop (+38.4%)</div></div>' +
+          '</div>' +
+        '</div>';
+    } else if (activeTab === 'streaks') {
+var streakDays = Math.min(30, new Set(allTrades.map(function(t) { return String(t.date || '').slice(0, 10); })).size);
+var badges = [
+{ icon: '🔥', title: '3-Day Consistency Flame', desc: 'Log disciplined trades across 3+ days', unlocked: streakDays >= 3 },
+{ icon: '🎯', title: 'Sniper Execution', desc: 'Achieve 5+ winning trades in journal', unlocked: wins >= 5 },
+{ icon: '🧠', title: 'Chart Pattern Master', desc: 'Score 2+ points in Mystery Replay Quiz', unlocked: st.quizScore >= 2 },
+{ icon: '💎', title: 'Prop Firm Ready', desc: 'Reach 10+ logged trades with positive edge', unlocked: totalTrades >= 10 }
+];
+body.innerHTML =
+'' +
+'🔥 Active Discipline Streak: ' + streakDays + ' Day' + (streakDays===1?'':'s') + '' +
+'Follow your checklist daily to unlock profile badges.' +
+'' +
+badges.map(function(b) {
+return '' + b.icon + '' + b.title + '' + b.desc + '' + (b.unlocked?'UNLOCKED':'LOCKED') + '';
+}).join('') +
+'' +
+'';
+} else if (activeTab === 'quiz') {
+var q = QUIZ_SETUPS[st.quizIndex % QUIZ_SETUPS.length];
+body.innerHTML =
+'' +
+'' +
+'🕯️ ' + q.title + '' + q.hint + '' +
+'Quiz Score: ' + st.quizScore + '' +
+'' +
+'' +
+'' +
+'📈 BUY (Long)' +
+'📉 SELL (Short)' +
+'✋ STAY OUT' +
+'Next Setup →' +
+'' +
+'' +
+'';
+setTimeout(function() { drawQuizChart(q.candles, null); }, 30);
+}
+};
+window.setMetxPropSize = function(sz) { var st = loadArenaState(); st.propSize = sz; saveArenaState(st); window.renderMetxArena(); };
+window.resetMetxPropSim = function() { var st = loadArenaState(); st.propStartTs = Date.now(); saveArenaState(st); window.renderMetxArena(); };
+window.shareMetxPropCert = function() {
+var st = loadArenaState();
+var msg = '🏆 I just PASSED the $' + st.propSize.toLocaleString() + ' Prop Firm Evaluation Simulator on MetexBook (METX)! Try it at https://metexbook.com';
+window.open('wa.me' + encodeURIComponent(msg), '_blank', 'noopener');
+};
+window.toggleMetxBattleJoin = function() { var st = loadArenaState(); st.battleJoined = !st.battleJoined; saveArenaState(st); window.renderMetxArena(); };
+window.answerMetxQuiz = function(choice) {
+var st = loadArenaState();
+var q = QUIZ_SETUPS[st.quizIndex % QUIZ_SETUPS.length];
+drawQuizChart(q.candles, q.outcomeCandles);
+if (!st.quizAnswered) {
+if (choice === q.best) st.quizScore += 1;
+st.quizAnswered = true;
+saveArenaState(st);
+}
+var fb = document.getElementById('metxQuizFeedback');
+if (fb) {
+var ok = choice === q.best;
+fb.innerHTML = '' + (ok?'✅ Spot On! (+50 XP)':'💡 Best Play Was: ' + q.best) + '' + q.explain + '';
+}
+};
+window.nextMetxQuiz = function() { var st = loadArenaState(); st.quizIndex += 1; st.quizAnswered = false; saveArenaState(st); window.renderMetxArena(); };
+tabBar.querySelectorAll('.metx-arena-tab').forEach(function(btn) {
+btn.addEventListener('click', function() {
+tabBar.querySelectorAll('.metx-arena-tab').forEach(function(b) { b.classList.remove('active'); });
+btn.classList.add('active');
+activeTab = btn.getAttribute('data-tab');
+window.renderMetxArena();
+});
+});
+})();
+</script>
 </body>
 </html>
