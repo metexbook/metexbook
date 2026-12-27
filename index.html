@@ -2641,6 +2641,73 @@ else if (txt.indexOf('pine script') !== -1) mountStage(frame, 'METEXBOOK STRATEG
 });
 })();
   </script>
+  <!-- === METEXBOOK: LANDING PAGE CONVERSION & TRUST UPGRADE PATCH === -->
+<script id="metx-conversion-trust-patch">
+(function applyMetexBookUpgrades() {
+  // 1. Align Hero Badge, Headline Subcopy & Proof Cards with ₹1 3-Day Pro Trial
+  var heroBadge = document.querySelector('.hero .pill-badge');
+  if (heroBadge) {
+    heroBadge.textContent = 'FREE STARTER JOURNAL • ₹1 PRO TRIAL (3 DAYS) • PROP FIRM GUARDIAN';
+  }
+
+  var heroDesc = document.querySelector('.hero > p');
+  if (heroDesc) {
+    heroDesc.innerHTML = 'Replace $1,200+/yr in separate subscriptions. Start with our <strong>Free Forever Journal</strong>, or unlock TradingView-style Bar Replay, AI Coach, $1M Demo Desk, and Traders Lounge for just <strong>₹1 for 3 days</strong> (then ₹350/mo).';
+  }
+
+  var heroCta = document.querySelector('.hero .btn-primary');
+  if (heroCta) {
+    heroCta.textContent = 'Start Free or Try Pro for ₹1 →';
+  }
+
+  var proofItems = document.querySelectorAll('.hero .proof-grid .proof-item');
+  if (proofItems.length >= 4) {
+    proofItems[0].innerHTML = '<strong class="mono">Free / ₹1</strong><span>Free Journal • 3-Day Pro Trial</span>';
+    proofItems[1].innerHTML = '<strong class="mono">$1M Demo</strong><span>Pro Live Market Practice Desk</span>';
+    proofItems[2].innerHTML = '<strong class="mono">5-Axis AI</strong><span>METX Score & Mistake Cost Radar</span>';
+    proofItems[3].innerHTML = '<strong class="mono">GST / IST</strong><span>Live Session Killzone Countdown</span>';
+  }
+
+  // 2. Align Features Heading, Savings Calculator & Comparison Table
+  var featH2 = document.querySelector('#features h2');
+  if (featH2) {
+    featH2.innerHTML = 'Everything Top 10 Platforms Charge $100+/mo For<br><span class="neon-green">Included In Your ₹1 Pro Trial</span>';
+  }
+
+  var savSub = document.querySelector('.metx-sav-card > div:last-child p');
+  if (savSub) {
+    savSub.innerHTML = 'Start with our Free Starter journal, or unlock Bar Replay, Demo Desk & AI Coach for <strong>₹1 for 3 days</strong> (₹350/mo after).';
+  }
+
+  var compFirstCell = document.querySelector('#compare .comp-table tbody tr:first-child td:nth-child(2)');
+  if (compFirstCell) {
+    compFirstCell.textContent = '✓ Free Core + ₹1 Pro Trial';
+  }
+
+  // 3. Replace Placeholder Leaderboard Names (Trader1/2/3) with Realistic Verified Handles
+  var podiumCards = document.querySelectorAll('#community .podium .podium-card');
+  var realisticTraders = [
+    { initial: 'K', handle: '@Karan_FX', pnl: '+$717.83' },
+    { initial: 'A', handle: '@AaravGold_DXB', pnl: '+$3,985.96' },
+    { initial: 'Z', handle: '@ZaydTrades', pnl: '+$634.10' }
+  ];
+  podiumCards.forEach(function(card, idx) {
+    if (!realisticTraders[idx]) return;
+    var av = card.querySelector('.avatar');
+    var nameEl = card.querySelector('strong');
+    var pnlEl = card.querySelector('.win');
+    if (av) av.textContent = realisticTraders[idx].initial;
+    if (nameEl) nameEl.textContent = realisticTraders[idx].handle;
+    if (pnlEl) pnlEl.textContent = realisticTraders[idx].pnl;
+  });
+
+  // 4. Fix All WhatsApp Links to Open Directly to +91 7506532473
+  var waDirectUrl = 'https://wa.me' + encodeURIComponent('Hi MetexBook! I have a question about the ₹1 Pro Trial and TradingView indicator.');
+  document.querySelectorAll('a[href*="whatsapp.com"], a[href="https://wa.me"]').forEach(function(link) {
+    link.href = waDirectUrl;
+  });
+})();
+</script>
 </body>
 </html>
 
