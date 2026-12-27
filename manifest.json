@@ -3,80 +3,25 @@
   "name": "MetexBook",
   "short_name": "METX",
   "description": "MetexBook — Trade • Track • Analyze • Grow. Institutional Forex, Gold & Crypto Trading Journal, Bar Replay Backtester, Live Demo Account & AI Performance Analytics.",
-  "start_url": "/index.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "dir": "ltr",
   "lang": "en",
-  "background_color": "#f8fafc",
+  "background_color": "#061826",
   "theme_color": "#4f46e5",
   "categories": ["finance", "business", "productivity"],
-  "iarc_rating_id": "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
   "prefer_related_applications": false,
   "related_applications": [],
   "launch_handler": {
     "client_mode": ["focus-existing", "auto"]
   },
   "handle_links": "preferred",
-  "edge_side_panel": {
-    "preferred_width": 420
-  },
   "scope_extensions": [
     { "origin": "https://metexbook.com" },
-    { "origin": "https://metexbook.com" }
-  ],
-  "note_taking": {
-    "new_note_url": "/dashboard.html#journal"
-  },
-  "file_handlers": [
-    {
-      "action": "/dashboard.html#trades",
-      "accept": {
-        "text/csv": [".csv"],
-        "text/html": [".html", ".htm"]
-      }
-    }
-  ],
-  "protocol_handlers": [
-    {
-      "protocol": "web+metexbook",
-      "url": "/dashboard.html?symbol=%s"
-    }
-  ],
-  "share_target": {
-    "action": "/dashboard.html#journal",
-    "method": "GET",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
-  },
-  "widgets": [
-    {
-      "name": "MetexBook Live P&L Summary",
-      "short_name": "METX P&L",
-      "description": "View your live trading journal P&L and session killzone status.",
-      "tag": "metexbook-pnl-widget",
-      "ms_ac_template": "/manifest.json",
-      "data": "/manifest.json",
-      "type": "application/json",
-      "screenshots": [
-        {
-          "src": "/icon-512.png",
-          "sizes": "512x512",
-          "label": "MetexBook Live P&L Widget"
-        }
-      ],
-      "icons": [
-        {
-          "src": "/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    }
+    { "origin": "https://www.metexbook.com" }
   ],
   "icons": [
     {
