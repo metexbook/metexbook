@@ -17400,5 +17400,66 @@ window.loadMetxArenaLedger();
   }
 })();
 </script>
+  <!-- === METEXBOOK: REUSE DASHBOARD'S NATIVE TRADINGVIEW.WIDGET IN ARENA === -->
+<script id="metx-arena-native-tv-clone">
+(function attachNativeDashboardTvWidget() {
+  var symSelect = document.getElementById('metxArenaSym');
+  var box = document.getElementById('metxArenaTvBox');
+  if (!symSelect || !box) return;
+
+  function bootNativeArenaChart(tvSym) {
+    var isDark = document.body.classList.contains('dark-mode');
+    box.style.height = '400px';
+    box.innerHTML = '<div id="metx_arena_tv_native" style="width:100%; height:400px;"></div>';
+
+    function instantiateWidget() {
+      if (typeof window.TradingView !== 'undefined' && typeof window.TradingView.widget === 'function') {
+        new window.TradingView.widget({
+          autosize: true,
+          symbol: tvSym || 'OANDA:XAUUSD',
+          interval: '15',
+          timezone: 'Asia/Dubai',
+          theme: isDark ? 'dark' : 'light',
+          style: '1',
+          locale: 'en',
+          toolbar_bg: isDark ? '#0f172a' : '#f1f5f9',
+          enable_publishing: false,
+          allow_symbol_change: true,
+          hide_side_toolbar: false,
+          container_id: 'metx_arena_tv_native'
+        });
+      }
+    }
+
+    // If tv.js from your METX Trading Chart is already loaded, render immediately; otherwise load tv.js
+    if (typeof window.TradingView !== 'undefined' && typeof window.TradingView.widget === 'function') {
+      instantiateWidget();
+    } else {
+      var s = document.createElement('script');
+      s.src = 'https://tradingview.com';
+      s.async = true;
+      s.onload = instantiateWidget;
+      document.head.appendChild(s);
+    }
+  }
+
+  symSelect.addEventListener('change', function() {
+    bootNativeArenaChart(symSelect.value);
+  });
+
+  var arenaBtn = document.getElementById('metxArenaNavBtn');
+  if (arenaBtn) {
+    arenaBtn.addEventListener('click', function() {
+      setTimeout(function() { bootNativeArenaChart(symSelect.value); }, 120);
+    });
+  }
+
+  // Render immediately if Arena tab is already open
+  var arenaSec = document.getElementById('metx-arena');
+  if (arenaSec && arenaSec.style.display !== 'none') {
+    bootNativeArenaChart(symSelect.value);
+  }
+})();
+</script>
 </body>
 </html>
