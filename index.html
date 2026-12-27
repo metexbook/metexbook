@@ -2986,6 +2986,25 @@ else if (txt.indexOf('pine script') !== -1) mountStage(frame, 'METEXBOOK STRATEG
   if (shield) shield.remove();
 })();
 </script>
+  <!-- === METEXBOOK: FORCE-CLEAR #metxAppLaunchSplash OVERLAY IN APP === -->
+<script id="metx-force-clear-app-splash">
+(function forceClearAppLaunchSplash() {
+  function clearSplashNode() {
+    var sp = document.getElementById('metxAppLaunchSplash');
+    if (sp) {
+      sp.style.transition = 'opacity 0.35s ease';
+      sp.style.opacity = '0';
+      sp.style.pointerEvents = 'none';
+      setTimeout(function() {
+        if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
+      }, 360);
+    }
+  }
+
+  // Always remove the HTML splash overlay after 1.2s so the screen can never stay frozen
+  setTimeout(clearSplashNode, 1200);
+})();
+</script>
 </body>
 </html>
 
