@@ -1025,7 +1025,7 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
 </style>
 </head>
 <body>
-  <div id="metxAppLaunchSplash" style="position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 42%,#0b2545 0%,#051226 52%,#020813 100%);display:none;">
+  <div id="metxAppLaunchSplash" style="position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 42%,#0b2545 0%,#051226 52%,#020813 100%);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity 0.4s ease,transform 0.4s ease;">
   <style>
     @keyframes metxExactStroke { to { stroke-dashoffset: 0; } }
     @keyframes metxExactFill { 0% { opacity: 0; transform: scale(0.96); } 100% { opacity: 1; transform: scale(1); } }
@@ -1133,27 +1133,35 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
     <div style="height:100%;background:linear-gradient(90deg,#fb7185,#fbbf24,#34d399);border-radius:99px;animation:metxBarFill 1.65s cubic-bezier(0.22,1,0.36,1) forwards;"></div>
   </div>
 
-    <script>
+      <script>
     (function() {
       var splash = document.getElementById('metxAppLaunchSplash');
       if (!splash) return;
-                var isApp = window.location.search.indexOf('app=1') !== -1 ||
+      var isApp = window.location.search.indexOf('app=1') !== -1 ||
                   window.matchMedia('(display-mode: standalone)').matches ||
                   document.referrer.indexOf('android-app://') === 0 ||
                   navigator.standalone === true;
-      if (!isApp) {
+
+      if (!isApp || sessionStorage.getItem('metx_app_splash_done') === '1') {
         splash.remove();
         return;
       }
+
+      sessionStorage.setItem('metx_app_splash_done', '1');
       splash.style.setProperty('display', 'flex', 'important');
 
       function dismissSplash() {
-        splash.classList.add('metx-hide');
+        var el = document.getElementById('metxAppLaunchSplash');
+        if (!el) return;
+        el.style.opacity = '0';
+        el.style.pointerEvents = 'none';
         setTimeout(function() {
-          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-        }, 500);
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, 420);
       }
-      setTimeout(dismissSplash, 1900);
+
+      setTimeout(dismissSplash, 1600);
+      window.addEventListener('load', function() { setTimeout(dismissSplash, 900); });
     })();
   </script>
 </div>
