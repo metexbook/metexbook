@@ -177,6 +177,119 @@
   </style>
 </head>
 <body>
+<!-- === METEXBOOK: APP-ONLY LAUNCH SPLASH -> INSTANT LOGIN REVEAL (AUTH.HTML) === -->
+<div id="metxAppLaunchSplash" style="display:none;position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 42%,#0b2545 0%,#051226 52%,#020813 100%);flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:opacity 0.45s ease,transform 0.45s ease;">
+  <style>
+    @keyframes metxExactStroke { to { stroke-dashoffset: 0; } }
+    @keyframes metxExactFill { 0% { opacity: 0; transform: scale(0.96); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes metxBgFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes metxExactSlide { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes metxBarFill { 0% { width: 0%; } 100% { width: 100%; } }
+    #metxAppLaunchSplash.metx-hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
+  </style>
+
+  <!-- Midnight Blue Grid + Candlestick Wings -->
+  <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;animation:metxBgFadeIn 0.7s ease forwards;">
+    <defs>
+      <pattern id="mxAuthGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+        <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(56, 189, 248, 0.14)" stroke-width="1"/>
+      </pattern>
+      <radialGradient id="mxAuthStar" cx="50%" cy="44%" r="36%">
+        <stop offset="0%" stop-color="rgba(56, 189, 248, 0.42)"/>
+        <stop offset="45%" stop-color="rgba(14, 165, 233, 0.14)"/>
+        <stop offset="100%" stop-color="rgba(2, 8, 19, 0)"/>
+      </radialGradient>
+    </defs>
+    <rect width="800" height="500" fill="url(#mxAuthGrid)"/>
+    <rect width="800" height="500" fill="url(#mxAuthStar)"/>
+    <g opacity="0.88">
+      <line x1="70" y1="150" x2="70" y2="235" stroke="#10b981" stroke-width="2"/><rect x="64" y="168" width="12" height="46" rx="1.5" fill="#10b981"/>
+      <line x1="94" y1="138" x2="94" y2="215" stroke="#fbbf24" stroke-width="2"/><rect x="88" y="152" width="12" height="42" rx="1.5" fill="#fbbf24"/>
+      <line x1="118" y1="162" x2="118" y2="250" stroke="#ef4444" stroke-width="2"/><rect x="112" y="180" width="12" height="50" rx="1.5" fill="#ef4444"/>
+      <line x1="142" y1="185" x2="142" y2="268" stroke="#10b981" stroke-width="2"/><rect x="136" y="200" width="12" height="48" rx="1.5" fill="#10b981"/>
+      <line x1="166" y1="172" x2="166" y2="245" stroke="#34d399" stroke-width="2"/><rect x="160" y="185" width="12" height="42" rx="1.5" fill="#34d399"/>
+      <line x1="190" y1="192" x2="190" y2="275" stroke="#ef4444" stroke-width="2"/><rect x="184" y="208" width="12" height="46" rx="1.5" fill="#ef4444"/>
+      <line x1="214" y1="175" x2="214" y2="255" stroke="#fbbf24" stroke-width="2"/><rect x="208" y="190" width="12" height="44" rx="1.5" fill="#fbbf24"/>
+      <line x1="238" y1="160" x2="238" y2="240" stroke="#10b981" stroke-width="2"/><rect x="232" y="176" width="12" height="42" rx="1.5" fill="#10b981"/>
+    </g>
+    <g opacity="0.88">
+      <line x1="562" y1="210" x2="562" y2="290" stroke="#10b981" stroke-width="2"/><rect x="556" y="224" width="12" height="44" rx="1.5" fill="#10b981"/>
+      <line x1="586" y1="198" x2="586" y2="278" stroke="#fbbf24" stroke-width="2"/><rect x="580" y="214" width="12" height="42" rx="1.5" fill="#fbbf24"/>
+      <line x1="610" y1="212" x2="610" y2="295" stroke="#ef4444" stroke-width="2"/><rect x="604" y="226" width="12" height="48" rx="1.5" fill="#ef4444"/>
+      <line x1="634" y1="195" x2="634" y2="275" stroke="#10b981" stroke-width="2"/><rect x="628" y="210" width="12" height="45" rx="1.5" fill="#10b981"/>
+      <line x1="658" y1="175" x2="658" y2="255" stroke="#fbbf24" stroke-width="2"/><rect x="652" y="188" width="12" height="44" rx="1.5" fill="#fbbf24"/>
+      <line x1="682" y1="158" x2="682" y2="240" stroke="#10b981" stroke-width="2"/><rect x="676" y="172" width="12" height="46" rx="1.5" fill="#10b981"/>
+      <line x1="706" y1="142" x2="706" y2="225" stroke="#34d399" stroke-width="2"/><rect x="700" y="156" width="12" height="44" rx="1.5" fill="#34d399"/>
+      <line x1="730" y1="155" x2="730" y2="235" stroke="#ef4444" stroke-width="2"/><rect x="724" y="170" width="12" height="42" rx="1.5" fill="#ef4444"/>
+    </g>
+  </svg>
+
+  <!-- Self-Drawing 3D Emblem -->
+  <div style="position:relative;z-index:2;width:230px;height:170px;margin-bottom:4px;">
+    <svg viewBox="0 0 280 205" style="width:100%;height:100%;overflow:visible;">
+      <defs>
+        <linearGradient id="mxARed" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fb7185"/><stop offset="40%" stop-color="#e11d48"/><stop offset="100%" stop-color="#4c0519"/></linearGradient>
+        <linearGradient id="mxAGreen" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#047857"/><stop offset="45%" stop-color="#10b981"/><stop offset="100%" stop-color="#d1fae5"/></linearGradient>
+        <linearGradient id="mxAGold" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b45309"/><stop offset="35%" stop-color="#fbbf24"/><stop offset="65%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+        <linearGradient id="mxAPages" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+      </defs>
+      <g style="opacity:0;animation:metxExactFill 0.5s ease 0.65s forwards;">
+        <path d="M 84 126 L 84 48 L 106 48 L 140 100 L 140 130 L 104 78 L 104 120 Z" fill="url(#mxARed)"/>
+        <polygon points="84,158 104,158 104,140" fill="url(#mxARed)"/>
+        <path d="M 134 122 L 182 44 L 168 36 L 204 20 L 200 58 L 188 50 L 196 64 L 196 158 L 176 158 L 176 86 L 140 132 Z" fill="url(#mxAGreen)"/>
+        <path d="M 56 116 C 42 130, 66 146, 134 126 C 188 110, 232 86, 234 68 C 238 86, 196 116, 136 135 C 64 156, 36 138, 56 116 Z" fill="url(#mxAGold)"/>
+        <path d="M 54 162 Q 96 150 140 162 Q 184 150 226 162 L 222 174 Q 182 162 140 174 Q 98 162 58 174 Z" fill="url(#mxAPages)"/>
+        <path d="M 48 168 Q 94 156 140 168 Q 186 156 232 168 L 228 178 Q 184 166 140 178 Q 96 166 52 178 Z" fill="url(#mxAGold)"/>
+      </g>
+      <path d="M 84 126 L 84 48 L 106 48 L 140 100 L 140 130 L 104 78 L 104 120 Z M 84 158 L 104 158 L 104 140 Z" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="460" stroke-dashoffset="460" style="animation:metxExactStroke 0.8s ease forwards;"/>
+      <path d="M 134 122 L 182 44 L 168 36 L 204 20 L 200 58 L 188 50 L 196 64 L 196 158 L 176 158 L 176 86 L 140 132 Z" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="540" stroke-dashoffset="540" style="animation:metxExactStroke 0.9s ease 0.1s forwards;"/>
+      <path d="M 56 116 C 42 130, 66 146, 134 126 C 188 110, 232 86, 234 68" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340" style="animation:metxExactStroke 0.8s ease 0.2s forwards;"/>
+    </svg>
+  </div>
+
+  <!-- Brand Wordmark & Crest -->
+  <div style="position:relative;z-index:2;font-family:system-ui,-apple-system,sans-serif;font-size:32px;font-weight:900;letter-spacing:1.8px;margin-bottom:6px;opacity:0;animation:metxExactSlide 0.45s ease 0.45s forwards;">
+    <span style="color:#f8fafc;">METEX</span><span style="color:#fbbf24;">BOOK</span>
+  </div>
+  <div style="position:relative;z-index:2;font-family:system-ui,-apple-system,sans-serif;font-size:10px;font-weight:800;color:#e2e8f0;letter-spacing:2px;margin-bottom:10px;opacity:0;animation:metxExactSlide 0.45s ease 0.55s forwards;">
+    TRADE • TRACK • ANALYZE • GROW
+  </div>
+  <div style="position:relative;z-index:2;padding:4px 18px;border:1.5px solid #fbbf24;border-radius:6px;background:rgba(15,23,42,0.75);font-family:system-ui,-apple-system,sans-serif;font-size:10px;font-weight:800;color:#fde68a;letter-spacing:1.8px;margin-bottom:16px;opacity:0;animation:metxExactSlide 0.45s ease 0.65s forwards;">
+    ◆ TRADING JOURNAL ◆
+  </div>
+
+  <!-- Progress Bar -->
+  <div style="position:relative;z-index:2;width:190px;height:4px;background:rgba(255,255,255,0.16);border-radius:99px;overflow:hidden;">
+    <div style="height:100%;background:linear-gradient(90deg,#fb7185,#fbbf24,#34d399);border-radius:99px;animation:metxBarFill 1.75s cubic-bezier(0.22,1,0.36,1) forwards;"></div>
+  </div>
+
+  <script>
+    (function() {
+      var splash = document.getElementById('metxAppLaunchSplash');
+      if (!splash) return;
+
+      var isApp = window.location.search.indexOf('app=1') !== -1 ||
+                  window.matchMedia('(display-mode: standalone)').matches ||
+                  document.referrer.indexOf('android-app://') === 0 ||
+                  navigator.standalone === true;
+
+      // Never show splash when visiting auth.html from desktop/mobile web browser
+      if (!isApp) {
+        splash.remove();
+        return;
+      }
+
+      // Show splash immediately on app launch, then dissolve smoothly into the login card
+      splash.style.setProperty('display', 'flex', 'important');
+      setTimeout(function() {
+        splash.classList.add('metx-hide');
+        setTimeout(function() {
+          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 460);
+      }, 1850);
+    })();
+  </script>
+</div>
 
   <canvas id="metxAuth3dBg"></canvas>
 
