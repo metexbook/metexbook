@@ -18060,10 +18060,14 @@ window.loadMetxArenaLedger();
       if (typeof window.mountDemoTradingView === 'function') setTimeout(window.mountDemoTradingView, 60);
     }
 
-    if (typeof window.renderAll === 'function') {
-      try { window.renderAll(); } catch (e) {}
-    }
-    window.dispatchEvent(new Event('resize'));
+        requestAnimationFrame(function() {
+      if (cleanKey === 'dashboard' || cleanKey === 'trades' || cleanKey === 'perf') {
+        if (typeof window.renderAll === 'function') {
+          try { window.renderAll(); } catch (e) {}
+        }
+      }
+      window.dispatchEvent(new Event('resize'));
+    });
   };
 
   // Rebind Prop & Arcade button and symbol dropdown
