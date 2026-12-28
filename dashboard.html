@@ -18307,6 +18307,29 @@ window.loadMetxArenaLedger();
       color: #818cf8 !important;
     }
   }
+      /* Fix z-index stacking trap so sidebar menu sits ABOVE #mobOverlay */
+    .app {
+      position: static !important;
+      z-index: auto !important;
+    }
+    #mobOverlay {
+      z-index: 10000 !important;
+    }
+    aside.sidebar {
+      z-index: 10001 !important;
+      padding-bottom: 90px !important;
+    }
+    aside.sidebar.sb-collapsed {
+      width: 265px !important;
+      min-width: 265px !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+    aside.sidebar.sb-collapsed .nav-btn span,
+    aside.sidebar.sb-collapsed .mini,
+    aside.sidebar.sb-collapsed small {
+      display: inline-flex !important;
+    }
 </style>
 
 <script id="metx-native-mobile-app-controller">
@@ -18332,29 +18355,34 @@ window.loadMetxArenaLedger();
       '<div class="ico-wrap">☰</div><span>All Tabs</span>' +
     '</button>';
 
-  function openMobileSidebarDrawer() {
+    function openMobileSidebarDrawer() {
     var sb = document.querySelector('aside.sidebar');
     var ov = document.getElementById('mobOverlay');
-    if (sb) sb.classList.add('mob-open');
+    if (sb) {
+      sb.classList.remove('sb-collapsed');
+      sb.classList.add('mob-open');
+    }
     if (ov) ov.classList.add('open');
   }
 
-  nav.querySelectorAll('button').forEach(function(btn) {
-    btn.onclick = function() {
-      var targetTab = btn.getAttribute('data-tab');
-      if (targetTab === '__drawer__') {
-        openMobileSidebarDrawer();
-        return;
-      }
-      nav.querySelectorAll('button').forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      if (typeof window.go === 'function') {
-        window.go(targetTab);
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-  });
+  function closeMobileSidebarDrawer() {
+    var sb = document.querySelector('aside.sidebar');
+    var ov = document.getElementById('mobOverlay');
+    if (sb) sb.classList.remove('mob-open');
+    if (ov) ov.classList.remove('open');
+  }
 
+  // Close drawer automatically whenever any sidebar link/tab is tapped
+  var sbEl = document.querySelector('aside.sidebar');
+  if (sbEl) {
+    sbEl.addEventListener('click', function(e) {
+      var clickedBtn = e.target && e.target.closest ? e.target.closest('.nav-btn, a') : null;
+      if (!clickedBtn) return;
+      var oc = clickedBtn.getAttribute('onclick') || '';
+      if (oc.indexOf('toggleAnalysisMenu') !== -1) return;
+      setTimeout(closeMobileSidebarDrawer, 60);
+    });
+  }
   // Sync bottom bar highlight whenever user picks a tab from the slide-out sidebar drawer
   var prevGo = window.go;
   window.go = function(id, btn) {
