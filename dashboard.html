@@ -17513,5 +17513,33 @@ window.loadMetxArenaLedger();
   setTimeout(revealDashboard, 1200);
 })();
 </script>
+  <!-- === METEXBOOK: LIVE RAZORPAY CHECKOUT CONNECTOR (DASHBOARD.HTML) === -->
+<script id="metx-final-razorpay-links">
+(function attachLiveRazorpayUrls() {
+  // PASTE YOUR 2 COPIED RAZORPAY LINKS BELOW:
+  var RZP_TRIAL_SUBSCRIPTION_URL = 'https://rzp.io/rzp/TV1GVjEQ';
+  var RZP_INDICATOR_PAYMENT_URL  = 'https://rzp.io/rzp/QzcR8sc';
+
+  function getCurEmail() {
+    if (typeof user !== 'undefined' && user && user.email) return String(user.email).trim().toLowerCase();
+    try {
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
+      return s && s.email ? String(s.email).trim().toLowerCase() : '';
+    } catch (e) { return ''; }
+  }
+
+  window.startOneRupeeTrialFlow = function() {
+    var em = encodeURIComponent(getCurEmail());
+    var sep = RZP_TRIAL_SUBSCRIPTION_URL.indexOf('?') !== -1 ? '&' : '?';
+    window.location.href = em ? (RZP_TRIAL_SUBSCRIPTION_URL + sep + 'email=' + em) : RZP_TRIAL_SUBSCRIPTION_URL;
+  };
+
+  window.payIndicatorUpi = function() {
+    var em = encodeURIComponent(getCurEmail());
+    var sep = RZP_INDICATOR_PAYMENT_URL.indexOf('?') !== -1 ? '&' : '?';
+    window.open(em ? (RZP_INDICATOR_PAYMENT_URL + sep + 'email=' + em) : RZP_INDICATOR_PAYMENT_URL, '_blank', 'noopener');
+  };
+})();
+</script>
 </body>
 </html>
