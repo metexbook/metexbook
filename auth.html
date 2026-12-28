@@ -263,7 +263,7 @@
     <div style="height:100%;background:linear-gradient(90deg,#fb7185,#fbbf24,#34d399);border-radius:99px;animation:metxBarFill 1.75s cubic-bezier(0.22,1,0.36,1) forwards;"></div>
   </div>
 
-  <script>
+    <script>
     (function() {
       var splash = document.getElementById('metxAppLaunchSplash');
       if (!splash) return;
@@ -273,14 +273,15 @@
                   document.referrer.indexOf('android-app://') === 0 ||
                   navigator.standalone === true;
 
-      // Never show splash when visiting auth.html from desktop/mobile web browser
-      if (!isApp) {
+      // Skip if not in app mode OR if index.html already played the splash
+      if (!isApp || sessionStorage.getItem('metx_splash_played') === '1') {
         splash.remove();
         return;
       }
 
-      // Show splash immediately on app launch, then dissolve smoothly into the login card
+      sessionStorage.setItem('metx_splash_played', '1');
       splash.style.setProperty('display', 'flex', 'important');
+
       setTimeout(function() {
         splash.classList.add('metx-hide');
         setTimeout(function() {
