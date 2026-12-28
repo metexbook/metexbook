@@ -16437,7 +16437,7 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   <!-- === METEXBOOK: SERVER-VERIFIED SUBSCRIPTION & ANTI-BYPASS GUARD === -->
 <script id="metx-server-verified-subscription-guard">
 (function enforceServerVerifiedSubscription() {
-  var SB_URL = 'https://supabase.co';
+  var SB_URL = 'https://bukouzlpxmkboyjqlsol.supabase.co';
   var SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
   var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
   var GATED_VIEWS = { backtest: 1, ai: 1, lounge: 1, demo: 1 };
@@ -16590,7 +16590,7 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   <!-- === METEXBOOK: LIVE 3-CATEGORY LEADERBOARD IN TRADERS LOUNGE (DASHBOARD.HTML) === -->
 <script id="metx-dash-live-leaderboard">
 (async function injectDashboardLeaderboard() {
-  var SB_URL = 'https://supabase.co';
+  var SB_URL = 'https://bukouzlpxmkboyjqlsol.supabase.co';
   var SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
 
   var loungeView = document.getElementById('lounge');
@@ -16690,7 +16690,7 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
   <!-- === METEXBOOK: LEADERBOARD PRIVACY OPT-IN/OUT TOGGLE (SETTINGS) === -->
 <script id="metx-leaderboard-privacy-toggle">
 (async function injectLeaderboardPrivacyToggle() {
-  var SB_URL = 'https://supabase.co';
+  var SB_URL = 'https://bukouzlpxmkboyjqlsol.supabase.co';
   var SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
 
   var settingsView = document.getElementById('settings');
@@ -17085,7 +17085,7 @@ window.renderMetxArena();
   <!-- === METEXBOOK: ARENA LIVE CHART, SUPABASE SYNC & ADMIN ANTI-CHEAT AUDIT === -->
 <script id="metx-arena-livechart-anticheat">
 (function enhanceArenaWithLiveChartAndAudit() {
-  var SB_URL = 'https://supabase.co';
+  var SB_URL = 'https://bukouzlpxmkboyjqlsol.supabase.co';
   var SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
   var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
 
@@ -17564,7 +17564,7 @@ window.loadMetxArenaLedger();
   <!-- === METEXBOOK: ARENA SUPABASE ENDPOINT & SYNC FIX === -->
 <script id="metx-arena-supabase-url-fix">
 (function fixArenaSupabaseSync() {
-  var REAL_SB_URL = 'https://supabase.co';
+  var REAL_SB_URL = 'https://bukouzlpxmkboyjqlsol.supabase.co';
   var REAL_SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
   var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
 
@@ -17913,422 +17913,38 @@ window.loadMetxArenaLedger();
   });
 })();
 </script>
-  <!-- === METEXBOOK: FIX VIEW SWITCHING BLANK BUG & AUTO-LOAD ARENA TV CHART === -->
-<style id="metx-view-switch-css-fix">
-  /* Ensure .view.active always displays cleanly even if inline display:none was previously set */
-  section.view.active, .view.active {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-  }
-  section.view:not(.active), .view:not(.active) {
+  <!-- === METEXBOOK: MASTER VIEW NAVIGATION, CHARTS & SUPABASE FIX === -->
+<style id="metx-master-tab-css">
+  section.view, #metx-arena {
     display: none !important;
   }
-</style>
-
-<script id="metx-arena-navigation-and-tv-fix">
-(function fixArenaNavigationAndChartInit() {
-  var arenaSec = document.getElementById('metx-arena');
-  var arenaBtn = document.getElementById('metxArenaNavBtn');
-  var symSelect = document.getElementById('metxArenaSym');
-  var tvBox = document.getElementById('metxArenaTvBox');
-  if (!arenaSec) return;
-
-  // 1. Cleanly load TradingView tv.js on demand so Arena chart works WITHOUT opening METX Trading Chart first
-  function mountArenaChartNow() {
-    if (!tvBox) return;
-    var sym = symSelect ? symSelect.value : 'OANDA:XAUUSD';
-    var isDark = document.body.classList.contains('dark-mode');
-    tvBox.style.height = '400px';
-    tvBox.innerHTML = '<div id="metx_arena_tv_clean" style="width:100%; height:400px;"></div>';
-
-    function createWidget() {
-      if (window.TradingView && typeof window.TradingView.widget === 'function') {
-        new window.TradingView.widget({
-          autosize: true,
-          symbol: sym,
-          interval: '15',
-          timezone: 'Asia/Dubai',
-          theme: isDark ? 'dark' : 'light',
-          style: '1',
-          locale: 'en',
-          toolbar_bg: isDark ? '#0f172a' : '#f1f5f9',
-          enable_publishing: false,
-          allow_symbol_change: true,
-          hide_side_toolbar: false,
-          container_id: 'metx_arena_tv_clean'
-        });
-      }
-    }
-
-    if (window.TradingView && typeof window.TradingView.widget === 'function') {
-      createWidget();
-    } else {
-      var existingScript = document.querySelector('script[src*="https://tradingview.com"]');
-      if (existingScript) {
-        existingScript.addEventListener('load', createWidget);
-      } else {
-        var s = document.createElement('script');
-        s.src = 'https://tradingview.com';
-        s.async = true;
-        s.onload = createWidget;
-        document.head.appendChild(s);
-      }
-    }
+  section.view.active, #metx-arena.active {
+    display: block !important;
   }
-
-  // 2. Unified view switcher that clears inline display overrides and preserves .active state
-  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
-  function hasArenaAccess() {
-    var em = (typeof user !== 'undefined' && user && user.email) ? String(user.email).trim().toLowerCase() : '';
-    if (ADMIN_LIST.indexOf(em) !== -1) return true;
-    if (typeof window.hasActiveProAccess === 'function') return window.hasActiveProAccess();
-    return window.isPro === true;
-  }
-
-  window.go = function(id, btn) {
-    if (id === 'metx-arena' && !hasArenaAccess()) {
-      var dlg = document.getElementById('METEXTrialPaywallDlg');
-      if (dlg) dlg.showModal();
-      return;
-    }
-
-    // Clear any inline display styles on all views and toggle .active class cleanly
-    document.querySelectorAll('.view').forEach(function(v) {
-      v.style.removeProperty('display');
-      v.classList.remove('active');
-    });
-    document.querySelectorAll('.nav-btn').forEach(function(b) {
-      b.classList.remove('active');
-    });
-
-    var target = document.getElementById(id);
-    if (target) {
-      target.classList.add('active');
-    }
-    if (btn) {
-      btn.classList.add('active');
-    }
-
-    // Initialize specific view content immediately
-    if (id === 'metx-arena') {
-      if (typeof window.renderMetxArena === 'function') window.renderMetxArena();
-      if (typeof window.loadMetxArenaLedger === 'function') window.loadMetxArenaLedger();
-      setTimeout(mountArenaChartNow, 60);
-    } else if (id === 'tv' && typeof window.initTradingView === 'function') {
-      try { window.initTradingView(); } catch (e) {}
-    }
-
-    if (typeof window.render === 'function') {
-      try { window.render(); } catch (e) {}
-    }
-  };
-
-  if (arenaBtn) {
-    arenaBtn.onclick = function() { window.go('metx-arena', arenaBtn); };
-  }
-  if (symSelect) {
-    symSelect.onchange = mountArenaChartNow;
-  }
-})();
-</script>
-  <!-- === METEXBOOK: RESTORE ALL VIEWS & LOAD https://tradingview.com === -->
-<style id="metx-clean-views-override">
-  .view.active { display: block !important; }
-  .view:not(.active) { display: none !important; }
-</style>
-
-<script id="metx-final-chart-and-nav-repair">
-(function repairChartsAndViewNavigation() {
-  var TV_SCRIPT_URL = 'https://tradingview.com';
-
-  // Helper: Guarantee https://tradingview.com is loaded before creating any chart
-  function ensureTradingViewLoaded(callback) {
-    if (window.TradingView && typeof window.TradingView.widget === 'function') {
-      callback();
-      return;
-    }
-    var badScript = document.querySelector('script[src="https://tradingview.com"]');
-    if (badScript) badScript.remove();
-
-    var existing = document.querySelector('script[src="' + TV_SCRIPT_URL + '"]');
-    if (existing) {
-      existing.addEventListener('load', callback);
-      return;
-    }
-    var s = document.createElement('script');
-    s.src = TV_SCRIPT_URL;
-    s.async = true;
-    s.onload = callback;
-    document.head.appendChild(s);
-  }
-
-  // Render Live Chart inside Prop & Arcade Arena
-  function renderArenaChartClean() {
-    var box = document.getElementById('metxArenaTvBox');
-    var symEl = document.getElementById('metxArenaSym');
-    if (!box) return;
-    var sym = symEl ? symEl.value : 'OANDA:XAUUSD';
-    var isDark = document.body.classList.contains('dark-mode');
-
-    box.style.height = '400px';
-    box.innerHTML = '<div id="metx_arena_tv_final" style="width:100%; height:400px;"></div>';
-
-    ensureTradingViewLoaded(function() {
-      new window.TradingView.widget({
-        autosize: true,
-        symbol: sym,
-        interval: '15',
-        timezone: 'Asia/Dubai',
-        theme: isDark ? 'dark' : 'light',
-        style: '1',
-        locale: 'en',
-        toolbar_bg: isDark ? '#0f172a' : '#f1f5f9',
-        enable_publishing: false,
-        allow_symbol_change: true,
-        hide_side_toolbar: false,
-        container_id: 'metx_arena_tv_final'
-      });
-    });
-  }
-
-  // Render Live Chart inside main METX Trading Chart tab (#tv) if empty
-  function renderMainTvChartClean() {
-    var tvContainer = document.getElementById('tv_chart_container') || document.querySelector('#tv [id*="tv"]');
-    if (!tvContainer || tvContainer.querySelector('iframe')) return;
-    var isDark = document.body.classList.contains('dark-mode');
-    ensureTradingViewLoaded(function() {
-      new window.TradingView.widget({
-        autosize: true,
-        symbol: 'OANDA:XAUUSD',
-        interval: '15',
-        timezone: 'Asia/Dubai',
-        theme: isDark ? 'dark' : 'light',
-        style: '1',
-        locale: 'en',
-        enable_publishing: false,
-        allow_symbol_change: true,
-        container_id: tvContainer.id
-      });
-    });
-  }
-
-  // Cleanly switch views using .active class ONLY (never inline style.display)
-  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
-  function checkProOk() {
-    var em = (typeof user !== 'undefined' && user && user.email) ? String(user.email).trim().toLowerCase() : '';
-    if (ADMIN_LIST.indexOf(em) !== -1) return true;
-    if (typeof window.hasActiveProAccess === 'function') return window.hasActiveProAccess();
-    return window.isPro === true;
-  }
-
-  window.go = function(id, btn) {
-    if (id === 'metx-arena' && !checkProOk()) {
-      var dlg = document.getElementById('METEXTrialPaywallDlg');
-      if (dlg) dlg.showModal();
-      return;
-    }
-
-    document.querySelectorAll('.view').forEach(function(v) {
-      v.removeAttribute('style');
-      v.classList.remove('active');
-    });
-    document.querySelectorAll('.nav-btn').forEach(function(b) {
-      b.classList.remove('active');
-    });
-
-    var target = document.getElementById(id);
-    if (target) target.classList.add('active');
-    if (btn) btn.classList.add('active');
-
-    if (id === 'metx-arena') {
-      if (typeof window.renderMetxArena === 'function') window.renderMetxArena();
-      if (typeof window.loadMetxArenaLedger === 'function') window.loadMetxArenaLedger();
-      setTimeout(renderArenaChartClean, 80);
-    } else if (id === 'tv') {
-      setTimeout(renderMainTvChartClean, 80);
-    }
-
-    if (typeof window.render === 'function') {
-      try { window.render(); } catch (e) {}
-    }
-  };
-
-  var symSelect = document.getElementById('metxArenaSym');
-  if (symSelect) symSelect.onchange = renderArenaChartClean;
-})();
-</script>
-  <!-- === METEXBOOK: RESTORE ORIGINAL NAVIGATION & FIX ARENA TV CHART === -->
-<script id="metx-restore-all-tabs-and-tv">
-(function restoreOriginalTabsAndArenaChart() {
-  // 1. Remove the conflicting .view CSS rules that hid Journal & METX Trading Chart
-  ['metx-view-switch-css-fix', 'metx-clean-views-override'].forEach(function(styleId) {
-    var el = document.getElementById(styleId);
-    if (el) el.remove();
-  });
-
-  // 2. Build the exact TradingView tv.js URL safely so it never gets shortened
-  var TV_JS_URL = 'https://' + 'https://tradingview.com' + '/tv.js';
-
-  function loadTvScript(cb) {
-    if (window.TradingView && typeof window.TradingView.widget === 'function') {
-      cb();
-      return;
-    }
-    var s = document.createElement('script');
-    s.src = TV_JS_URL;
-    s.async = true;
-    s.onload = cb;
-    document.head.appendChild(s);
-  }
-
-  function renderArenaLiveChart() {
-    var box = document.getElementById('metxArenaTvBox');
-    var symEl = document.getElementById('metxArenaSym');
-    if (!box) return;
-    var sym = symEl ? symEl.value : 'OANDA:XAUUSD';
-    var isDark = document.body.classList.contains('dark-mode');
-
-    box.style.height = '400px';
-    box.innerHTML = '<div id="metx_arena_tv_box_inner" style="width:100%; height:400px;"></div>';
-
-    loadTvScript(function() {
-      new window.TradingView.widget({
-        autosize: true,
-        symbol: sym,
-        interval: '15',
-        timezone: 'Asia/Dubai',
-        theme: isDark ? 'dark' : 'light',
-        style: '1',
-        locale: 'en',
-        toolbar_bg: isDark ? '#0f172a' : '#f1f5f9',
-        enable_publishing: false,
-        allow_symbol_change: true,
-        hide_side_toolbar: false,
-        container_id: 'metx_arena_tv_box_inner'
-      });
-    });
-  }
-
-  // 3. Reconstruct original tab switcher for all built-in pages + Prop & Arcade
-  var arenaSec = document.getElementById('metx-arena');
-  var arenaBtn = document.getElementById('metxArenaNavBtn');
-  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
-
-  function canAccessPro() {
-    var em = (typeof user !== 'undefined' && user && user.email) ? String(user.email).trim().toLowerCase() : '';
-    if (ADMIN_LIST.indexOf(em) !== -1) return true;
-    if (typeof window.hasActiveProAccess === 'function') return window.hasActiveProAccess();
-    return window.isPro === true;
-  }
-
-  // Detect whatever container class your dashboard uses (.page, .sec, .view, etc.)
-  var dashEl = document.getElementById('dash');
-  var pageClass = dashEl ? dashEl.className.split(/\s+/)[0] : 'page';
-
-  window.go = function(id, btn) {
-    if (id === 'metx-arena' && !canAccessPro()) {
-      var dlg = document.getElementById('METEXTrialPaywallDlg');
-      if (dlg) dlg.showModal();
-      return;
-    }
-
-    // Hide all built-in sections and Arena cleanly
-    if (pageClass) {
-      document.querySelectorAll('.' + pageClass).forEach(function(el) {
-        el.classList.remove('active');
-        el.style.display = 'none';
-      });
-    }
-    if (arenaSec) {
-      arenaSec.classList.remove('active');
-      arenaSec.style.display = 'none';
-    }
-    document.querySelectorAll('.nav-btn').forEach(function(b) {
-      b.classList.remove('active');
-    });
-
-    // Show the clicked section
-    var target = document.getElementById(id);
-    if (target) {
-      target.classList.add('active');
-      target.style.display = 'block';
-    }
-    if (btn) {
-      btn.classList.add('active');
-    }
-
-    // Trigger specific view initializers
-    if (id === 'metx-arena') {
-      if (typeof window.renderMetxArena === 'function') window.renderMetxArena();
-      if (typeof window.loadMetxArenaLedger === 'function') window.loadMetxArenaLedger();
-      setTimeout(renderArenaLiveChart, 80);
-    } else if (id === 'tv') {
-      // Ensure main METX Trading Chart initializes
-      if (typeof window.initTv === 'function') { try { window.initTv(); } catch (e) {} }
-      if (typeof window.initTradingView === 'function') { try { window.initTradingView(); } catch (e) {} }
-      var tvWrap = document.getElementById('tv_chart_container') || document.querySelector('#tv [id*="tv"]');
-      if (tvWrap && !tvWrap.querySelector('iframe')) {
-        loadTvScript(function() {
-          new window.TradingView.widget({
-            autosize: true,
-            symbol: 'OANDA:XAUUSD',
-            interval: '15',
-            timezone: 'Asia/Dubai',
-            theme: document.body.classList.contains('dark-mode') ? 'dark' : 'light',
-            style: '1',
-            locale: 'en',
-            enable_publishing: false,
-            allow_symbol_change: true,
-            container_id: tvWrap.id
-          });
-        });
-      }
-    }
-
-    if (typeof window.render === 'function') {
-      try { window.render(); } catch (e) {}
-    }
-  };
-
-  if (arenaBtn) {
-    arenaBtn.onclick = function() { window.go('metx-arena', arenaBtn); };
-  }
-  var symSelect = document.getElementById('metxArenaSym');
-  if (symSelect) {
-    symSelect.onchange = renderArenaLiveChart;
-  }
-
-  // Immediately restore the currently active tab on load
-  var activeNav = document.querySelector('.nav-btn.active');
-  if (activeNav && activeNav.getAttribute('onclick')) {
-    var m = activeNav.getAttribute('onclick').match(/go\(['"]([^'"]+)['"]/);
-    if (m && m[1]) window.go(m[1], activeNav);
-  } else if (dashEl) {
-    window.go('dash', document.querySelector('.nav-btn'));
-  }
-})();
-</script>
-  <!-- === METEXBOOK: CLEAN TAB SWITCHER FOR ALL SIDEBAR OPTIONS === -->
-<style id="metx-master-tab-css">
-  .sec, #metx-arena { display: none !important; }
-  .sec.active, #metx-arena.active { display: block !important; }
 </style>
 
 <script id="metx-master-tab-controller">
-(function fixAllSidebarTabs() {
-  // 1. Remove any earlier style/script elements that forced #dash to stay visible
+(function fixAllSidebarTabsAndCharts() {
+  // 1. Clean up old conflicting style tags
   ['metx-dash-mobile-paint-fix', 'metx-view-switch-css-fix', 'metx-clean-views-override'].forEach(function(id) {
     var oldEl = document.getElementById(id);
     if (oldEl) oldEl.remove();
   });
 
-  // 2. Clean TradingView tv.js loader (without double https://)
-  var tvScriptSrc = 'https://' + 'https://tradingview.com';
+  // 2. Load official TradingView widget script cleanly
+  var TV_WIDGET_SRC = 'https://tradingview.com';
   function ensureTvReady(cb) {
-    if (window.TradingView && typeof window.TradingView.widget === 'function') { cb(); return; }
+    if (window.TradingView && typeof window.TradingView.widget === 'function') {
+      cb();
+      return;
+    }
+    var existing = document.querySelector('script[src*="https://tradingview.com"]');
+    if (existing) {
+      existing.addEventListener('load', cb);
+      return;
+    }
     var s = document.createElement('script');
-    s.src = tvScriptSrc;
+    s.src = TV_WIDGET_SRC;
     s.async = true;
     s.onload = cb;
     document.head.appendChild(s);
@@ -18345,15 +17961,25 @@ window.loadMetxArenaLedger();
 
     ensureTvReady(function() {
       new window.TradingView.widget({
-        autosize: true, symbol: sym, interval: '15', timezone: 'Asia/Dubai',
-        theme: isDark ? 'dark' : 'light', style: '1', locale: 'en',
-        enable_publishing: false, allow_symbol_change: true, container_id: 'metx_arena_tv_master'
+        autosize: true,
+        symbol: sym,
+        interval: '15',
+        timezone: 'Asia/Dubai',
+        theme: isDark ? 'dark' : 'light',
+        style: '1',
+        locale: 'en',
+        enable_publishing: false,
+        allow_symbol_change: true,
+        hide_side_toolbar: false,
+        container_id: 'metx_arena_tv_master'
       });
     });
   }
 
-  // 3. Master tab switcher: hides every .sec and #metx-arena, then shows ONLY the clicked id
+  // 3. Access check for Pro / ₹2 Trial / Admin tabs
   var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
+  var GATED_VIEWS = { backtest: 1, ai: 1, lounge: 1, demo: 1, 'metx-arena': 1, 'v-metx-arena': 1 };
+
   function hasProOrAdmin() {
     var em = (typeof user !== 'undefined' && user && user.email) ? String(user.email).trim().toLowerCase() : '';
     if (ADMIN_LIST.indexOf(em) !== -1) return true;
@@ -18361,55 +17987,98 @@ window.loadMetxArenaLedger();
     return window.isPro === true;
   }
 
+  // 4. Unified Master Navigation Handler (supports both 'challenges' and 'v-challenges')
   window.go = function(id, btn) {
-    if (id === 'metx-arena' && !hasProOrAdmin()) {
+    var cleanKey = String(id || 'dashboard').replace(/^v-/, '');
+
+    if (GATED_VIEWS[cleanKey] && !hasProOrAdmin()) {
       var dlg = document.getElementById('METEXTrialPaywallDlg');
       if (dlg) dlg.showModal();
       return;
     }
 
-    // Hide all sections cleanly
-    document.querySelectorAll('.sec, #metx-arena').forEach(function(el) {
+    // Hide every view & clear any inline display overrides
+    document.querySelectorAll('section.view, .view, #metx-arena').forEach(function(el) {
       el.classList.remove('active');
       el.style.removeProperty('display');
     });
 
-    // Update active highlight in sidebar
+    // Highlight active sidebar button
     document.querySelectorAll('.nav-btn').forEach(function(b) {
       b.classList.remove('active');
     });
-    if (btn) btn.classList.add('active');
+    if (btn) {
+      btn.classList.add('active');
+    } else {
+      var autoBtn = document.querySelector('.nav-btn[onclick*="\'' + cleanKey + '\'"]');
+      if (autoBtn) autoBtn.classList.add('active');
+    }
 
-    // Show ONLY the selected section
-    var target = document.getElementById(id);
+    // Find target section (#v-challenges OR #metx-arena)
+    var target = document.getElementById('v-' + cleanKey) || document.getElementById(cleanKey);
     if (target) {
       target.classList.add('active');
     }
 
-    // Run tab-specific renderers
-    if (id === 'metx-arena') {
+    // Update Topbar Page Title
+    var titleMap = {
+      dashboard: 'Dashboard',
+      challenges: 'Challenges & XP',
+      'metx-arena': 'Prop & Arcade Arena',
+      trades: 'Trades',
+      journal: 'Trading Journal',
+      perf: 'Performance',
+      tanalysis: 'Trade Analysis',
+      market: 'Economic Calendar',
+      METEXchart: 'METX Trading Chart',
+      ai: 'AI Report',
+      backtest: 'Backtesting',
+      demo: 'Demo Account',
+      lounge: 'Traders Lounge',
+      leaderboard: 'Leaderboard',
+      tools: 'Trading Tools',
+      settings: 'Settings',
+      help: 'Help & Support',
+      sub: 'Subscription',
+      admin: 'Admin Panel'
+    };
+    var titleEl = document.getElementById('viewTitle');
+    if (titleEl) titleEl.textContent = titleMap[cleanKey] || cleanKey.toUpperCase();
+
+    // Run tab-specific initializers
+    if (cleanKey === 'metx-arena') {
       if (typeof window.renderMetxArena === 'function') window.renderMetxArena();
       if (typeof window.loadMetxArenaLedger === 'function') window.loadMetxArenaLedger();
       setTimeout(startArenaTvChart, 60);
-    } else if (id === 'tv') {
-      if (typeof window.initTv === 'function') { try { window.initTv(); } catch (e) {} }
-      if (typeof window.initTradingView === 'function') { try { window.initTradingView(); } catch (e) {} }
+    } else if (cleanKey === 'METEXchart') {
+      if (typeof window.loadMETEXChart === 'function') setTimeout(window.loadMETEXChart, 60);
+    } else if (cleanKey === 'journal') {
+      if (typeof window.renderEnhancedJournal === 'function') window.renderEnhancedJournal(0);
+    } else if (cleanKey === 'backtest') {
+      if (typeof window.loadFreeReplayChart === 'function') setTimeout(window.loadFreeReplayChart, 60);
+    } else if (cleanKey === 'demo') {
+      if (typeof window.mountDemoTradingView === 'function') setTimeout(window.mountDemoTradingView, 60);
     }
 
-    if (typeof window.render === 'function') {
-      try { window.render(); } catch (e) {}
+    if (typeof window.renderAll === 'function') {
+      try { window.renderAll(); } catch (e) {}
     }
+    window.dispatchEvent(new Event('resize'));
   };
 
+  // Rebind Prop & Arcade button and symbol dropdown
   var arenaBtn = document.getElementById('metxArenaNavBtn');
-  if (arenaBtn) arenaBtn.onclick = function() { window.go('metx-arena', arenaBtn); };
-
+  if (arenaBtn) {
+    arenaBtn.onclick = function() { window.go('metx-arena', arenaBtn); };
+  }
   var symEl = document.getElementById('metxArenaSym');
-  if (symEl) symEl.onchange = startArenaTvChart;
+  if (symEl) {
+    symEl.onchange = startArenaTvChart;
+  }
 
-  // Activate Dashboard (#dash) cleanly on initial load
-  window.go('dash', document.querySelector('.nav-btn'));
+  // Open Dashboard cleanly on initial load
+  window.go('dashboard', document.querySelector('.nav-btn[onclick*="dashboard"]'));
 })();
 </script>
-</body>
+  </body>
 </html>
