@@ -17541,5 +17541,25 @@ window.loadMetxArenaLedger();
   };
 })();
 </script>
+  <!-- === METEXBOOK: UPDATE ₹1 TRIAL COPY TO ₹2 === -->
+<script id="metx-two-rupee-trial-patch">
+(function updateOneRupeeToTwoRupees() {
+  function replaceCurrencyLabels(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE')) continue;
+      if (node.nodeValue.indexOf('₹1') !== -1 || node.nodeValue.indexOf('Rs 1') !== -1 || node.nodeValue.indexOf('rs1') !== -1) {
+        // Replace standalone ₹1 (without touching ₹1,499 or ₹100)
+        node.nodeValue = node.nodeValue
+          .replace(/₹1(?![0-9,])/g, '₹2')
+          .replace(/Rs\s*1(?![0-9,])/gi, '₹2');
+      }
+    }
+  }
+  replaceCurrencyLabels(document.body);
+  setTimeout(function() { replaceCurrencyLabels(document.body); }, 600);
+})();
+</script>
 </body>
 </html>
