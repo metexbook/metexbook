@@ -1,4 +1,4 @@
-const CACHE_NAME = 'metexbook-v9';
+const CACHE_NAME = 'metexbook-v10';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
   if (reqUrl.pathname.startsWith('/.well-known/')) return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-store' })
       .then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone();
