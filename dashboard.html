@@ -17561,5 +17561,125 @@ window.loadMetxArenaLedger();
   setTimeout(function() { replaceCurrencyLabels(document.body); }, 600);
 })();
 </script>
+  <!-- === METEXBOOK: ARENA SUPABASE ENDPOINT & SYNC FIX === -->
+<script id="metx-arena-supabase-url-fix">
+(function fixArenaSupabaseSync() {
+  var REAL_SB_URL = 'https://supabase.co';
+  var REAL_SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
+  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
+
+  function getCurUser() {
+    var em = (typeof user !== 'undefined' && user && user.email) ? String(user.email).trim().toLowerCase() : '';
+    var nm = (typeof user !== 'undefined' && user && (user.full_name || user.name)) ? (user.full_name || user.name) : (em.split('@')[0] || 'Trader');
+    return { email: em, name: nm, isAdmin: ADMIN_LIST.indexOf(em) !== -1 };
+  }
+
+  window.submitMetxArenaTrade = async function(side) {
+    var u = getCurUser();
+    if (!u.email) { alert('Please sign in first.'); return; }
+
+    var symFull = document.getElementById('metxArenaSym').value;
+    var sym = symFull.split(':')[1] || symFull;
+    var lots = parseFloat(document.getElementById('metxArenaLots').value);
+    var entry = parseFloat(document.getElementById('metxArenaEntry').value);
+    var exit = parseFloat(document.getElementById('metxArenaExit').value);
+
+    if (!lots || lots <= 0 || lots > 20) { alert('Enter a valid lot size between 0.01 and 20.00.'); return; }
+    if (!entry || !exit || entry <= 0 || exit <= 0) { alert('Enter both Entry Price and Exit Price.'); return; }
+
+    var mult = sym.indexOf('XAU') !== -1 ? 100 : (sym.indexOf('BTC') !== -1 || sym.indexOf('NDX') !== -1 || sym.indexOf('US30') !== -1) ? 1 : 100000;
+    var diff = side === 'BUY' ? (exit - entry) : (entry - exit);
+    var pnl = Number((diff * lots * mult).toFixed(2));
+
+    if (Math.abs((exit - entry) / entry) > 0.10) {
+      alert('⚠️ Anti-Cheat Check: Price difference exceeds 10% for a single trade.');
+      return;
+    }
+
+    try {
+      var res = await fetch(REAL_SB_URL + '/rest/v1/arena_trades', {
+        method: 'POST',
+        headers: {
+          'apikey': REAL_SB_KEY,
+          'Authorization': 'Bearer ' + REAL_SB_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=representation'
+        },
+        body: JSON.stringify({
+          user_email: u.email,
+          trader_name: u.name,
+          mode: 'prop',
+          account_size: 50000,
+          symbol: sym,
+          side: side,
+          lots: lots,
+          entry_price: entry,
+          exit_price: exit,
+          pnl: pnl,
+          status: 'CLOSED'
+        })
+      });
+
+      if (!res.ok) {
+        var errTxt = await res.text();
+        alert('Server rejected trade: ' + errTxt);
+        return;
+      }
+
+      document.getElementById('metxArenaEntry').value = '';
+      document.getElementById('metxArenaExit').value = '';
+      await window.loadMetxArenaLedger();
+    } catch (e) {
+      alert('Connection error: ' + (e.message || 'Check internet connection.'));
+    }
+  };
+
+  window.loadMetxArenaLedger = async function() {
+    var tbody = document.getElementById('metxArenaLedgerBody');
+    if (!tbody) return;
+    var u = getCurUser();
+    if (!u.email) return;
+
+    try {
+      var query = u.isAdmin
+        ? REAL_SB_URL + '/rest/v1/arena_trades?order=created_at.desc&limit=50'
+        : REAL_SB_URL + '/rest/v1/arena_trades?user_email=eq.' + encodeURIComponent(u.email) + '&order=created_at.desc&limit=25';
+
+      var res = await fetch(query, {
+        headers: { 'apikey': REAL_SB_KEY, 'Authorization': 'Bearer ' + REAL_SB_KEY }
+      });
+
+      if (!res.ok) {
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:10px; color:#ef4444;">Run the arena_trades SQL in Supabase first.</td></tr>';
+        return;
+      }
+
+      var rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:10px;" class="muted">No Arena trades synced yet. Log your first trade above!</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function(r) {
+        var dt = new Date(r.created_at).toISOString().replace('T', ' ').slice(0, 16);
+        var pnlVal = Number(r.pnl || 0);
+        var pnlColor = pnlVal >= 0 ? '#10b981' : '#ef4444';
+        var traderLabel = u.isAdmin ? (r.trader_name + ' (' + r.user_email + ')') : ('@' + String(r.trader_name || 'Trader').replace(/[^a-zA-Z0-9_]/g, ''));
+        return '<tr style="border-bottom:1px solid var(--border);">' +
+          '<td class="mono" style="padding:6px;">' + dt + '</td>' +
+          '<td style="padding:6px; font-weight:700;">' + traderLabel + '</td>' +
+          '<td class="mono" style="padding:6px;">' + r.symbol + '</td>' +
+          '<td style="padding:6px; font-weight:800; color:' + (r.side === 'BUY' ? '#10b981' : '#ef4444') + ';">' + r.side + '</td>' +
+          '<td class="mono" style="padding:6px;">' + Number(r.lots).toFixed(2) + '</td>' +
+          '<td class="mono" style="padding:6px;">' + r.entry_price + ' → ' + r.exit_price + '</td>' +
+          '<td class="mono" style="padding:6px; font-weight:800; color:' + pnlColor + ';">' + (pnlVal >= 0 ? '+$' : '-$') + Math.abs(pnlVal).toFixed(2) + '</td>' +
+        '</tr>';
+      }).join('');
+    } catch (e) {}
+  };
+
+  window.loadMetxArenaLedger();
+})();
+</script>
 </body>
 </html>
