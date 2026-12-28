@@ -18309,5 +18309,107 @@ window.loadMetxArenaLedger();
   }
 })();
 </script>
+  <!-- === METEXBOOK: CLEAN TAB SWITCHER FOR ALL SIDEBAR OPTIONS === -->
+<style id="metx-master-tab-css">
+  .sec, #metx-arena { display: none !important; }
+  .sec.active, #metx-arena.active { display: block !important; }
+</style>
+
+<script id="metx-master-tab-controller">
+(function fixAllSidebarTabs() {
+  // 1. Remove any earlier style/script elements that forced #dash to stay visible
+  ['metx-dash-mobile-paint-fix', 'metx-view-switch-css-fix', 'metx-clean-views-override'].forEach(function(id) {
+    var oldEl = document.getElementById(id);
+    if (oldEl) oldEl.remove();
+  });
+
+  // 2. Clean TradingView tv.js loader (without double https://)
+  var tvScriptSrc = 'https://' + 'https://tradingview.com';
+  function ensureTvReady(cb) {
+    if (window.TradingView && typeof window.TradingView.widget === 'function') { cb(); return; }
+    var s = document.createElement('script');
+    s.src = tvScriptSrc;
+    s.async = true;
+    s.onload = cb;
+    document.head.appendChild(s);
+  }
+
+  function startArenaTvChart() {
+    var box = document.getElementById('metxArenaTvBox');
+    var symEl = document.getElementById('metxArenaSym');
+    if (!box) return;
+    var sym = symEl ? symEl.value : 'OANDA:XAUUSD';
+    var isDark = document.body.classList.contains('dark-mode');
+    box.style.height = '400px';
+    box.innerHTML = '<div id="metx_arena_tv_master" style="width:100%; height:400px;"></div>';
+
+    ensureTvReady(function() {
+      new window.TradingView.widget({
+        autosize: true, symbol: sym, interval: '15', timezone: 'Asia/Dubai',
+        theme: isDark ? 'dark' : 'light', style: '1', locale: 'en',
+        enable_publishing: false, allow_symbol_change: true, container_id: 'metx_arena_tv_master'
+      });
+    });
+  }
+
+  // 3. Master tab switcher: hides every .sec and #metx-arena, then shows ONLY the clicked id
+  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
+  function hasProOrAdmin() {
+    var em = (typeof user !== 'undefined' && user && user.email) ? String(user.email).trim().toLowerCase() : '';
+    if (ADMIN_LIST.indexOf(em) !== -1) return true;
+    if (typeof window.hasActiveProAccess === 'function') return window.hasActiveProAccess();
+    return window.isPro === true;
+  }
+
+  window.go = function(id, btn) {
+    if (id === 'metx-arena' && !hasProOrAdmin()) {
+      var dlg = document.getElementById('METEXTrialPaywallDlg');
+      if (dlg) dlg.showModal();
+      return;
+    }
+
+    // Hide all sections cleanly
+    document.querySelectorAll('.sec, #metx-arena').forEach(function(el) {
+      el.classList.remove('active');
+      el.style.removeProperty('display');
+    });
+
+    // Update active highlight in sidebar
+    document.querySelectorAll('.nav-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    if (btn) btn.classList.add('active');
+
+    // Show ONLY the selected section
+    var target = document.getElementById(id);
+    if (target) {
+      target.classList.add('active');
+    }
+
+    // Run tab-specific renderers
+    if (id === 'metx-arena') {
+      if (typeof window.renderMetxArena === 'function') window.renderMetxArena();
+      if (typeof window.loadMetxArenaLedger === 'function') window.loadMetxArenaLedger();
+      setTimeout(startArenaTvChart, 60);
+    } else if (id === 'tv') {
+      if (typeof window.initTv === 'function') { try { window.initTv(); } catch (e) {} }
+      if (typeof window.initTradingView === 'function') { try { window.initTradingView(); } catch (e) {} }
+    }
+
+    if (typeof window.render === 'function') {
+      try { window.render(); } catch (e) {}
+    }
+  };
+
+  var arenaBtn = document.getElementById('metxArenaNavBtn');
+  if (arenaBtn) arenaBtn.onclick = function() { window.go('metx-arena', arenaBtn); };
+
+  var symEl = document.getElementById('metxArenaSym');
+  if (symEl) symEl.onchange = startArenaTvChart;
+
+  // Activate Dashboard (#dash) cleanly on initial load
+  window.go('dash', document.querySelector('.nav-btn'));
+})();
+</script>
 </body>
 </html>
