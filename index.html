@@ -366,30 +366,26 @@
     <div style="height:100%;background:linear-gradient(90deg,#fb7185,#fbbf24,#34d399);border-radius:99px;animation:metxBarFill 1.65s cubic-bezier(0.22,1,0.36,1) forwards;"></div>
   </div>
 
-    <script>
+      <script>
     (function() {
       var splash = document.getElementById('metxAppLaunchSplash');
       var isApp = window.matchMedia('(display-mode: standalone)').matches ||
                   document.referrer.indexOf('android-app://') === 0 ||
+                  window.location.search.indexOf('app=1') !== -1 ||
                   navigator.standalone === true;
 
-      function finishLandingSplash() {
-        if (isApp) {
-          var hasSession = Object.keys(localStorage).some(function(k) {
-            return k.indexOf('supabase') !== -1 || k.indexOf('metx') !== -1 || k.indexOf('p2p') !== -1 || k.indexOf('user') !== -1;
-          });
-          window.location.replace(hasSession ? './dashboard.html' : './auth.html');
-          return;
-        }
-        if (splash) {
-          splash.classList.add('metx-hide');
-          setTimeout(function() {
-            if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-          }, 500);
-        }
+      if (!isApp) {
+        if (splash) splash.remove();
+        return;
       }
 
-      setTimeout(finishLandingSplash, 1750);
+      // Play the full 3D splash animation for 2.1s, then go straight to Login (auth.html)
+      setTimeout(function() {
+        if (splash) splash.classList.add('metx-hide');
+        setTimeout(function() {
+          window.location.replace('./auth.html');
+        }, 420);
+      }, 2100);
     })();
   </script>
 </div>
@@ -2984,59 +2980,6 @@ else if (txt.indexOf('pine script') !== -1) mountStage(frame, 'METEXBOOK STRATEG
 (function allowAndroidTwaApp() {
   var shield = document.getElementById('metx-domain-shield');
   if (shield) shield.remove();
-})();
-</script>
-  <!-- === METEXBOOK: FORCE-CLEAR #metxAppLaunchSplash OVERLAY IN APP === -->
-<script id="metx-force-clear-app-splash">
-(function forceClearAppLaunchSplash() {
-  function clearSplashNode() {
-    var sp = document.getElementById('metxAppLaunchSplash');
-    if (sp) {
-      sp.style.transition = 'opacity 0.35s ease';
-      sp.style.opacity = '0';
-      sp.style.pointerEvents = 'none';
-      setTimeout(function() {
-        if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
-      }, 360);
-    }
-  }
-
-  // Always remove the HTML splash overlay after 1.2s so the screen can never stay frozen
-  setTimeout(clearSplashNode, 1200);
-})();
-</script>
-  <!-- === METEXBOOK: FIX ANDROID TWA NATIVE SPLASH HANDOFF === -->
-<script id="metx-twa-splash-handoff-fix">
-(function fixTwaSplashHandoff() {
-  var isApp = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-              document.referrer.indexOf('android-app://') === 0 ||
-              window.navigator.standalone === true;
-
-  if (!isApp) return;
-
-  // 1. Remove any HTML splash overlay immediately so Android TWA registers First Contentful Paint
-  var htmlSplash = document.getElementById('metxAppLaunchSplash');
-  if (htmlSplash && htmlSplash.parentNode) {
-    htmlSplash.parentNode.removeChild(htmlSplash);
-  }
-
-  // 2. Wait 700ms AFTER page load completes so Android TWA dismisses its native splash screen cleanly
-  window.addEventListener('load', function() {
-    setTimeout(function() {
-      var hasSession = false;
-      try {
-        hasSession = Object.keys(localStorage).some(function(k) {
-          return k.indexOf('metx_session') !== -1 || k.indexOf('sb-') !== -1;
-        });
-      } catch (e) {}
-
-      var target = hasSession ? './dashboard.html' : './auth.html';
-      if (window.location.pathname.indexOf('auth.html') === -1 &&
-          window.location.pathname.indexOf('dashboard.html') === -1) {
-        window.location.href = target;
-      }
-    }, 700);
-  });
 })();
 </script>
   <!-- === METEXBOOK: LIVE RAZORPAY INDICATOR LINK (INDEX.HTML) === -->
