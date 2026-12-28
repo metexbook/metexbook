@@ -3039,6 +3039,16 @@ else if (txt.indexOf('pine script') !== -1) mountStage(frame, 'METEXBOOK STRATEG
   });
 })();
 </script>
+  <!-- === METEXBOOK: LIVE RAZORPAY INDICATOR LINK (INDEX.HTML) === -->
+<script id="metx-index-razorpay-indicator">
+(function attachIndexIndicatorUrl() {
+  var RZP_INDICATOR_PAYMENT_URL = 'https://rzp.io/rzp/QzcR8sc';
+  document.querySelectorAll('a[href*="YOUR_INDICATOR_GATEWAY_LINK"], button[onclick*="payIndicator"]').forEach(function(el) {
+    if (el.tagName === 'A') el.href = RZP_INDICATOR_PAYMENT_URL;
+    else el.onclick = function() { window.open(RZP_INDICATOR_PAYMENT_URL, '_blank', 'noopener'); };
+  });
+})();
+</script>
 </body>
 </html>
 
