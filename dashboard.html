@@ -17913,5 +17913,124 @@ window.loadMetxArenaLedger();
   });
 })();
 </script>
+  <!-- === METEXBOOK: FIX VIEW SWITCHING BLANK BUG & AUTO-LOAD ARENA TV CHART === -->
+<style id="metx-view-switch-css-fix">
+  /* Ensure .view.active always displays cleanly even if inline display:none was previously set */
+  section.view.active, .view.active {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  section.view:not(.active), .view:not(.active) {
+    display: none !important;
+  }
+</style>
+
+<script id="metx-arena-navigation-and-tv-fix">
+(function fixArenaNavigationAndChartInit() {
+  var arenaSec = document.getElementById('metx-arena');
+  var arenaBtn = document.getElementById('metxArenaNavBtn');
+  var symSelect = document.getElementById('metxArenaSym');
+  var tvBox = document.getElementById('metxArenaTvBox');
+  if (!arenaSec) return;
+
+  // 1. Cleanly load TradingView tv.js on demand so Arena chart works WITHOUT opening METX Trading Chart first
+  function mountArenaChartNow() {
+    if (!tvBox) return;
+    var sym = symSelect ? symSelect.value : 'OANDA:XAUUSD';
+    var isDark = document.body.classList.contains('dark-mode');
+    tvBox.style.height = '400px';
+    tvBox.innerHTML = '<div id="metx_arena_tv_clean" style="width:100%; height:400px;"></div>';
+
+    function createWidget() {
+      if (window.TradingView && typeof window.TradingView.widget === 'function') {
+        new window.TradingView.widget({
+          autosize: true,
+          symbol: sym,
+          interval: '15',
+          timezone: 'Asia/Dubai',
+          theme: isDark ? 'dark' : 'light',
+          style: '1',
+          locale: 'en',
+          toolbar_bg: isDark ? '#0f172a' : '#f1f5f9',
+          enable_publishing: false,
+          allow_symbol_change: true,
+          hide_side_toolbar: false,
+          container_id: 'metx_arena_tv_clean'
+        });
+      }
+    }
+
+    if (window.TradingView && typeof window.TradingView.widget === 'function') {
+      createWidget();
+    } else {
+      var existingScript = document.querySelector('script[src*="https://tradingview.com"]');
+      if (existingScript) {
+        existingScript.addEventListener('load', createWidget);
+      } else {
+        var s = document.createElement('script');
+        s.src = 'https://tradingview.com';
+        s.async = true;
+        s.onload = createWidget;
+        document.head.appendChild(s);
+      }
+    }
+  }
+
+  // 2. Unified view switcher that clears inline display overrides and preserves .active state
+  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
+  function hasArenaAccess() {
+    var em = (typeof user !== 'undefined' && user && user.email) ? String(user.email).trim().toLowerCase() : '';
+    if (ADMIN_LIST.indexOf(em) !== -1) return true;
+    if (typeof window.hasActiveProAccess === 'function') return window.hasActiveProAccess();
+    return window.isPro === true;
+  }
+
+  window.go = function(id, btn) {
+    if (id === 'metx-arena' && !hasArenaAccess()) {
+      var dlg = document.getElementById('METEXTrialPaywallDlg');
+      if (dlg) dlg.showModal();
+      return;
+    }
+
+    // Clear any inline display styles on all views and toggle .active class cleanly
+    document.querySelectorAll('.view').forEach(function(v) {
+      v.style.removeProperty('display');
+      v.classList.remove('active');
+    });
+    document.querySelectorAll('.nav-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+
+    var target = document.getElementById(id);
+    if (target) {
+      target.classList.add('active');
+    }
+    if (btn) {
+      btn.classList.add('active');
+    }
+
+    // Initialize specific view content immediately
+    if (id === 'metx-arena') {
+      if (typeof window.renderMetxArena === 'function') window.renderMetxArena();
+      if (typeof window.loadMetxArenaLedger === 'function') window.loadMetxArenaLedger();
+      setTimeout(mountArenaChartNow, 60);
+    } else if (id === 'tv' && typeof window.initTradingView === 'function') {
+      try { window.initTradingView(); } catch (e) {}
+    }
+
+    if (typeof window.render === 'function') {
+      try { window.render(); } catch (e) {}
+    }
+  };
+
+  if (arenaBtn) {
+    arenaBtn.onclick = function() { window.go('metx-arena', arenaBtn); };
+  }
+  if (symSelect) {
+    symSelect.onchange = mountArenaChartNow;
+  }
+})();
+</script>
 </body>
 </html>
