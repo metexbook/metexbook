@@ -17867,5 +17867,51 @@ window.loadMetxArenaLedger();
   });
 })();
 </script>
+  <!-- === METEXBOOK: ZERO-CACHE API & INSTANT LIVE STATE SYNC === -->
+<script id="metx-nocache-live-sync">
+(function enforceZeroCacheAndLiveSync() {
+  // 1. Force all Supabase REST API calls to bypass browser cache (no Ctrl+Shift+R needed)
+  var origFetch = window.fetch;
+  window.fetch = function(input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    if (url.indexOf('supabase.co') !== -1) {
+      init = Object.assign({}, init, { cache: 'no-store' });
+    }
+    return origFetch.call(this, input, init);
+  };
+
+  // 2. Unregister stale Service Workers that serve cached HTML/API responses
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      regs.forEach(function(r) { r.update(); });
+    }).catch(function() {});
+  }
+
+  // 3. Re-render all dashboard metrics & Arena views immediately whenever data mutates
+  function triggerFullLiveRefresh() {
+    if (typeof window.syncTradesFromCloud === 'function') {
+      try { window.syncTradesFromCloud(); } catch (e) {}
+    }
+    if (typeof window.render === 'function') {
+      try { window.render(); } catch (e) {}
+    }
+    var arenaSec = document.getElementById('metx-arena');
+    if (arenaSec && arenaSec.style.display !== 'none') {
+      if (typeof window.loadMetxArenaLedger === 'function') window.loadMetxArenaLedger();
+      if (typeof window.renderMetxArena === 'function') window.renderMetxArena();
+    }
+  }
+
+  // Listen for any click on Save / Log / Sync / Delete buttons across the app
+  document.addEventListener('click', function(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!btn) return;
+    var txt = (btn.textContent || '').toLowerCase();
+    if (txt.indexOf('log') !== -1 || txt.indexOf('save') !== -1 || txt.indexOf('sync') !== -1 || txt.indexOf('add') !== -1 || txt.indexOf('delete') !== -1) {
+      setTimeout(triggerFullLiveRefresh, 450);
+    }
+  });
+})();
+</script>
 </body>
 </html>
