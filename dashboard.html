@@ -17821,5 +17821,51 @@ window.loadMetxArenaLedger();
   refreshArenaLedger();
 })();
 </script>
+  <!-- === METEXBOOK: AUTO-REFRESH VIEWS ON TAB SWITCH & TRADE SYNC === -->
+<script id="metx-auto-view-refresher">
+(function enableAutoViewRefresh() {
+  function refreshActiveViewData(viewId) {
+    // 1. Refresh Prop & Arcade Arena (Ledger + Progress Bars + XP)
+    if (viewId === 'metx-arena') {
+      if (typeof window.loadMetxArenaLedger === 'function') window.loadMetxArenaLedger();
+      if (typeof window.renderMetxArena === 'function') window.renderMetxArena();
+    }
+
+    // 2. Refresh Core Dashboard, Journal, Trades, Performance & Analytics
+    if (typeof window.render === 'function') {
+      try { window.render(); } catch (e) {}
+    }
+    if (typeof window.syncTradesFromCloud === 'function') {
+      try { window.syncTradesFromCloud(); } catch (e) {}
+    }
+  }
+
+  // Hook into sidebar navigation (window.go) so every tab click immediately refreshes its data
+  var prevGo = window.go;
+  window.go = function(id, btn) {
+    if (typeof prevGo === 'function') prevGo(id, btn);
+    setTimeout(function() { refreshActiveViewData(id); }, 40);
+  };
+
+  // Also refresh Arena progress cards immediately whenever a new Arena trade is synced
+  var prevLoadLedger = window.loadMetxArenaLedger;
+  if (typeof prevLoadLedger === 'function') {
+    window.loadMetxArenaLedger = async function() {
+      await prevLoadLedger();
+      if (typeof window.renderMetxArena === 'function') {
+        window.renderMetxArena();
+      }
+    };
+  }
+
+  // Refresh the currently open view when returning to the browser tab or app
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+      var activeSec = document.querySelector('.view.active');
+      if (activeSec && activeSec.id) refreshActiveViewData(activeSec.id);
+    }
+  });
+})();
+</script>
 </body>
 </html>
