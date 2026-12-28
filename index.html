@@ -366,7 +366,7 @@
     <div style="height:100%;background:linear-gradient(90deg,#fb7185,#fbbf24,#34d399);border-radius:99px;animation:metxBarFill 1.65s cubic-bezier(0.22,1,0.36,1) forwards;"></div>
   </div>
 
-        <script>
+          <script>
     (function() {
       var splash = document.getElementById('metxAppLaunchSplash');
       var isApp = window.matchMedia('(display-mode: standalone)').matches ||
@@ -379,16 +379,13 @@
         return;
       }
 
-      // Preload auth.html in the background while splash plays so transition is instant
-      var link = document.createElement('link');
-      link.rel = 'prefetch';
-      link.href = './auth.html';
-      document.head.appendChild(link);
+      // Mark that the splash has already played for this launch
+      sessionStorage.setItem('metx_splash_played', '1');
 
-      // Keep splash 100% opaque until auth.html opens (zero landing page flash)
+      // Keep splash 100% solid (no fade-out on index.html) until auth.html opens
       setTimeout(function() {
         window.location.replace('./auth.html');
-      }, 2000);
+      }, 1900);
     })();
   </script>
 </div>
