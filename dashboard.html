@@ -17932,22 +17932,31 @@ window.loadMetxArenaLedger();
   });
 
   // 2. Load official TradingView widget script cleanly
-  var TV_WIDGET_SRC = 'https://' + 's3.' + 'tradingview' + '.com/tv.js';
+   var TV_WIDGET_SRC = 'https://' + 's3.' + 'tradingview' + '.com/tv.js';
+  var tvLoadingStarted = false;
+
   function ensureTvReady(cb) {
     if (window.TradingView && typeof window.TradingView.widget === 'function') {
       cb();
       return;
     }
-    var existing = document.querySelector('script[src*="tv.js"]');
-    if (existing) {
-      existing.addEventListener('load', cb);
-      return;
+    if (!tvLoadingStarted) {
+      tvLoadingStarted = true;
+      var s = document.createElement('script');
+      s.src = TV_WIDGET_SRC;
+      s.async = true;
+      document.head.appendChild(s);
     }
-    var s = document.createElement('script');
-    s.src = TV_WIDGET_SRC;
-    s.async = true;
-    s.onload = cb;
-    document.head.appendChild(s);
+    var tries = 0;
+    var poll = setInterval(function() {
+      tries++;
+      if (window.TradingView && typeof window.TradingView.widget === 'function') {
+        clearInterval(poll);
+        cb();
+      } else if (tries > 40) {
+        clearInterval(poll);
+      }
+    }, 150);
   }
 
   function startArenaTvChart() {
@@ -17956,26 +17965,27 @@ window.loadMetxArenaLedger();
     if (!box) return;
     var sym = symEl ? symEl.value : 'OANDA:XAUUSD';
     var isDark = document.body.classList.contains('dark-mode');
-    box.style.height = '400px';
-    box.innerHTML = '<div id="metx_arena_tv_master" style="width:100%; height:400px;"></div>';
+    box.style.height = '420px';
+    box.innerHTML = '<div id="metx_arena_tv_master" style="width:100%; height:420px;"></div>';
 
     ensureTvReady(function() {
-      new window.TradingView.widget({
-        autosize: true,
-        symbol: sym,
-        interval: '15',
-        timezone: 'Asia/Dubai',
-        theme: isDark ? 'dark' : 'light',
-        style: '1',
-        locale: 'en',
-        enable_publishing: false,
-        allow_symbol_change: true,
-        hide_side_toolbar: false,
-        container_id: 'metx_arena_tv_master'
+      requestAnimationFrame(function() {
+        new window.TradingView.widget({
+          autosize: true,
+          symbol: sym,
+          interval: '15',
+          timezone: 'Asia/Dubai',
+          theme: isDark ? 'dark' : 'light',
+          style: '1',
+          locale: 'en',
+          enable_publishing: false,
+          allow_symbol_change: true,
+          hide_side_toolbar: false,
+          container_id: 'metx_arena_tv_master'
+        });
       });
     });
   }
-
   // 3. Access check for Pro / ₹2 Trial / Admin tabs
   var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
   var GATED_VIEWS = { backtest: 1, ai: 1, lounge: 1, demo: 1, 'metx-arena': 1, 'v-metx-arena': 1 };
@@ -18146,7 +18156,53 @@ window.loadMetxArenaLedger();
   if (symEl) {
     symEl.onchange = startArenaTvChart;
   }
+   // Live Bottom Scrolling News Ticker (Multi-Source + Instant Fallback)
+  async function updateBottomNewsTicker() {
+    var tickerEl = document.getElementById('liveNewsTicker');
+    if (!tickerEl) return;
 
+    var rssUrl = 'https://' + 'www.' + 'fxstreet' + '.com/rss/news';
+    var apis = [
+      'https://' + 'api.' + 'rss2json' + '.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl),
+      'https://' + 'api.' + 'allorigins' + '.win/get?url=' + encodeURIComponent(rssUrl)
+    ];
+
+    for (var i = 0; i < apis.length; i++) {
+      try {
+        var res = await fetch(apis[i]);
+        if (!res.ok) continue;
+        var data = await res.json();
+        if (data && Array.isArray(data.items) && data.items.length) {
+          tickerEl.innerHTML = data.items.slice(0, 14).map(function(item) {
+            var title = String(item.title || '').replace(/</g, '&lt;');
+            var isHigh = /CPI|NFP|FOMC|Fed|ECB|BoE|GDP|Rate|Inflation|Gold|XAU|USD|Powell|Oil/i.test(title);
+            return (isHigh ? '🔴 ' : '🟢 ') + '<strong>' + title + '</strong>';
+          }).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ');
+          return;
+        }
+      } catch (e) {}
+    }
+
+    try {
+      var pRes = await fetch('https://' + 'api.' + 'binance' + '.com/api/v3/ticker/24hr?symbols=' + encodeURIComponent('["PAXGUSDT","BTCUSDT","ETHUSDT","SOLUSDT"]'));
+      if (pRes.ok) {
+        var ticks = await pRes.json();
+        if (Array.isArray(ticks) && ticks.length) {
+          var labels = { PAXGUSDT: '🟡 XAU/USD (Gold)', BTCUSDT: '🟠 BTC/USD', ETHUSDT: '🔵 ETH/USD', SOLUSDT: '🟣 SOL/USD' };
+          tickerEl.innerHTML = ticks.map(function(t) {
+            var chg = parseFloat(t.priceChangePercent || 0);
+            var arrow = chg >= 0 ? '▲ +' + chg.toFixed(2) + '%' : '▼ ' + chg.toFixed(2) + '%';
+            return '<strong>' + (labels[t.symbol] || t.symbol) + ':</strong> $' + parseFloat(t.lastPrice).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' (' + arrow + ')';
+          }).join(' &nbsp;&nbsp;|&nbsp;&nbsp; ') + ' &nbsp;&nbsp;•&nbsp;&nbsp; 📅 Check <strong>Market</strong> tab for live TradingView Economic Calendar &amp; Top Stories';
+        }
+      }
+    } catch (e) {}
+  }
+
+  ensureTvReady(function() {});
+  updateBottomNewsTicker();
+  setInterval(updateBottomNewsTicker, 120000);
+  
   // Open Dashboard cleanly on initial load
   window.go('dashboard', document.querySelector('.nav-btn[onclick*="dashboard"]'));
 })();
