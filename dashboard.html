@@ -18032,5 +18032,131 @@ window.loadMetxArenaLedger();
   }
 })();
 </script>
+  <!-- === METEXBOOK: RESTORE ALL VIEWS & LOAD https://tradingview.com === -->
+<style id="metx-clean-views-override">
+  .view.active { display: block !important; }
+  .view:not(.active) { display: none !important; }
+</style>
+
+<script id="metx-final-chart-and-nav-repair">
+(function repairChartsAndViewNavigation() {
+  var TV_SCRIPT_URL = 'https://tradingview.com';
+
+  // Helper: Guarantee https://tradingview.com is loaded before creating any chart
+  function ensureTradingViewLoaded(callback) {
+    if (window.TradingView && typeof window.TradingView.widget === 'function') {
+      callback();
+      return;
+    }
+    var badScript = document.querySelector('script[src="https://tradingview.com"]');
+    if (badScript) badScript.remove();
+
+    var existing = document.querySelector('script[src="' + TV_SCRIPT_URL + '"]');
+    if (existing) {
+      existing.addEventListener('load', callback);
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = TV_SCRIPT_URL;
+    s.async = true;
+    s.onload = callback;
+    document.head.appendChild(s);
+  }
+
+  // Render Live Chart inside Prop & Arcade Arena
+  function renderArenaChartClean() {
+    var box = document.getElementById('metxArenaTvBox');
+    var symEl = document.getElementById('metxArenaSym');
+    if (!box) return;
+    var sym = symEl ? symEl.value : 'OANDA:XAUUSD';
+    var isDark = document.body.classList.contains('dark-mode');
+
+    box.style.height = '400px';
+    box.innerHTML = '<div id="metx_arena_tv_final" style="width:100%; height:400px;"></div>';
+
+    ensureTradingViewLoaded(function() {
+      new window.TradingView.widget({
+        autosize: true,
+        symbol: sym,
+        interval: '15',
+        timezone: 'Asia/Dubai',
+        theme: isDark ? 'dark' : 'light',
+        style: '1',
+        locale: 'en',
+        toolbar_bg: isDark ? '#0f172a' : '#f1f5f9',
+        enable_publishing: false,
+        allow_symbol_change: true,
+        hide_side_toolbar: false,
+        container_id: 'metx_arena_tv_final'
+      });
+    });
+  }
+
+  // Render Live Chart inside main METX Trading Chart tab (#tv) if empty
+  function renderMainTvChartClean() {
+    var tvContainer = document.getElementById('tv_chart_container') || document.querySelector('#tv [id*="tv"]');
+    if (!tvContainer || tvContainer.querySelector('iframe')) return;
+    var isDark = document.body.classList.contains('dark-mode');
+    ensureTradingViewLoaded(function() {
+      new window.TradingView.widget({
+        autosize: true,
+        symbol: 'OANDA:XAUUSD',
+        interval: '15',
+        timezone: 'Asia/Dubai',
+        theme: isDark ? 'dark' : 'light',
+        style: '1',
+        locale: 'en',
+        enable_publishing: false,
+        allow_symbol_change: true,
+        container_id: tvContainer.id
+      });
+    });
+  }
+
+  // Cleanly switch views using .active class ONLY (never inline style.display)
+  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
+  function checkProOk() {
+    var em = (typeof user !== 'undefined' && user && user.email) ? String(user.email).trim().toLowerCase() : '';
+    if (ADMIN_LIST.indexOf(em) !== -1) return true;
+    if (typeof window.hasActiveProAccess === 'function') return window.hasActiveProAccess();
+    return window.isPro === true;
+  }
+
+  window.go = function(id, btn) {
+    if (id === 'metx-arena' && !checkProOk()) {
+      var dlg = document.getElementById('METEXTrialPaywallDlg');
+      if (dlg) dlg.showModal();
+      return;
+    }
+
+    document.querySelectorAll('.view').forEach(function(v) {
+      v.removeAttribute('style');
+      v.classList.remove('active');
+    });
+    document.querySelectorAll('.nav-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+
+    var target = document.getElementById(id);
+    if (target) target.classList.add('active');
+    if (btn) btn.classList.add('active');
+
+    if (id === 'metx-arena') {
+      if (typeof window.renderMetxArena === 'function') window.renderMetxArena();
+      if (typeof window.loadMetxArenaLedger === 'function') window.loadMetxArenaLedger();
+      setTimeout(renderArenaChartClean, 80);
+    } else if (id === 'tv') {
+      setTimeout(renderMainTvChartClean, 80);
+    }
+
+    if (typeof window.render === 'function') {
+      try { window.render(); } catch (e) {}
+    }
+  };
+
+  var symSelect = document.getElementById('metxArenaSym');
+  if (symSelect) symSelect.onchange = renderArenaChartClean;
+})();
+</script>
 </body>
 </html>
