@@ -17932,13 +17932,13 @@ window.loadMetxArenaLedger();
   });
 
   // 2. Load official TradingView widget script cleanly
-  var TV_WIDGET_SRC = 'https://tradingview.com';
+  var TV_WIDGET_SRC = 'https://' + 's3.' + 'tradingview' + '.com/tv.js';
   function ensureTvReady(cb) {
     if (window.TradingView && typeof window.TradingView.widget === 'function') {
       cb();
       return;
     }
-    var existing = document.querySelector('script[src*="https://tradingview.com"]');
+    var existing = document.querySelector('script[src*="tv.js"]');
     if (existing) {
       existing.addEventListener('load', cb);
       return;
