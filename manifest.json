@@ -3,7 +3,7 @@
   "name": "MetexBook",
   "short_name": "METX",
   "description": "MetexBook — Trade • Track • Analyze • Grow. Institutional Forex, Gold & Crypto Trading Journal, Bar Replay Backtester, Live Demo Account & AI Performance Analytics.",
-  "start_url": "/",
+  "start_url": "/auth.html?app=1",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
