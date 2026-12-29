@@ -18425,7 +18425,7 @@ window.loadMetxArenaLedger();
   };
 })();
 </script>
- <!-- === METEXBOOK: SESSION HEATMAP + METX PULSE AI PLAYBOOKS + METX DAILY RISK SHIELD === -->
+ <!-- === METEXBOOK: PURE DOM SESSION HEATMAP + METX PULSE PLAYBOOKS + METX DAILY RISK SHIELD === -->
 <style id="metx-pulse-suite-css">
   .metx-hm-table {
     width: 100%;
@@ -18479,6 +18479,26 @@ window.loadMetxArenaLedger();
 
 <script id="metx-pulse-suite-js">
 (function initMetxPulseAndHeatmapSuite() {
+  function el(tag, props, children) {
+    var node = document.createElement(tag);
+    if (props) {
+      Object.keys(props).forEach(function(k) {
+        if (k === 'className') node.className = props[k];
+        else if (k === 'style') node.style.cssText = props[k];
+        else if (k === 'text') node.textContent = props[k];
+        else if (k.indexOf('on') === 0 && typeof props[k] === 'function') node[k] = props[k];
+        else node.setAttribute(k, props[k]);
+      });
+    }
+    if (Array.isArray(children)) {
+      children.forEach(function(c) {
+        if (typeof c === 'string') node.appendChild(document.createTextNode(c));
+        else if (c) node.appendChild(c);
+      });
+    }
+    return node;
+  }
+
   // === 1. METX DAILY RISK SHIELD ON DASHBOARD (#v-dashboard) ===
   function mountMetxDailyRiskShield() {
     var dashView = document.getElementById('v-dashboard');
@@ -18486,24 +18506,37 @@ window.loadMetxArenaLedger();
 
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem('metx_daily_risk_rules') || '{}'); } catch (e) {}
-    var maxLoss = saved.maxLoss || 200;
-    var maxTrades = saved.maxTrades || 5;
 
-    var card = document.createElement('div');
-    card.id = 'metxDailyRiskShieldCard';
-    card.className = 'card';
-    card.style.marginBottom = '16px';
-    card.innerHTML =
-      '<div class="card-h">' +
-        '<div><span>🛡️ METX Daily Risk Shield</span> <span id="metxRiskStatusPill" class="tag-g" style="margin-left:8px;">● ACTIVE</span></div>' +
-        '<div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">' +
-          '<small style="color:var(--muted);">Max Daily Loss ($):</small>' +
-          '<input type="number" id="metxMaxDailyLoss" value="' + maxLoss + '" style="width:82px; margin:0; padding:4px 8px; font-size:0.78rem;" onchange="saveMetxRiskRules()">' +
-          '<small style="color:var(--muted);">Max Trades/Day:</small>' +
-          '<input type="number" id="metxMaxDailyTrades" value="' + maxTrades + '" style="width:68px; margin:0; padding:4px 8px; font-size:0.78rem;" onchange="saveMetxRiskRules()">' +
-        '</div>' +
-      '</div>' +
-      '<div id="metxRiskShieldMessage" style="font-size:0.84rem; color:var(--muted);">Scanning today\'s discipline rules...</div>';
+    var lossInp = el('input', {
+      type: 'number',
+      id: 'metxMaxDailyLoss',
+      value: saved.maxLoss || 200,
+      style: 'width:82px; margin:0; padding:4px 8px; font-size:0.78rem;',
+      onchange: saveMetxRiskRules
+    });
+    var tradeInp = el('input', {
+      type: 'number',
+      id: 'metxMaxDailyTrades',
+      value: saved.maxTrades || 5,
+      style: 'width:68px; margin:0; padding:4px 8px; font-size:0.78rem;',
+      onchange: saveMetxRiskRules
+    });
+
+    var card = el('div', { id: 'metxDailyRiskShieldCard', className: 'card', style: 'margin-bottom:16px;' }, [
+      el('div', { className: 'card-h' }, [
+        el('div', null, [
+          el('span', { text: '🛡️ METX Daily Risk Shield' }),
+          el('span', { id: 'metxRiskStatusPill', className: 'tag-g', style: 'margin-left:8px;', text: '● ACTIVE' })
+        ]),
+        el('div', { style: 'display:flex; gap:6px; align-items:center; flex-wrap:wrap;' }, [
+          el('small', { style: 'color:var(--muted);', text: 'Max Daily Loss ($):' }),
+          lossInp,
+          el('small', { style: 'color:var(--muted);', text: 'Max Trades/Day:' }),
+          tradeInp
+        ])
+      ]),
+      el('div', { id: 'metxRiskShieldMessage', style: 'font-size:0.84rem; color:var(--muted);', text: 'Scanning today\'s discipline rules...' })
+    ]);
 
     dashView.insertBefore(card, dashView.children[1] || null);
   }
@@ -18533,18 +18566,19 @@ window.loadMetxArenaLedger();
     var lossBreached = todayPnl <= -maxLoss;
     var countBreached = todayList.length >= maxTrades;
 
+    msgEl.innerHTML = '';
     if (lossBreached || countBreached) {
       pill.textContent = '🛑 RULE LIMIT REACHED';
       pill.className = 'tag-r';
-      msgEl.innerHTML = '<strong class="loss">METX Risk Shield Alert:</strong> You have reached ' +
-        todayList.length + '/' + maxTrades + ' daily trades (Today P&L: ' +
-        (todayPnl >= 0 ? '+$' : '-$') + Math.abs(todayPnl).toFixed(2) +
-        '). Pause trading for today to protect your capital.';
+      msgEl.appendChild(el('strong', { className: 'loss', text: 'METX Risk Shield Alert: ' }));
+      msgEl.appendChild(document.createTextNode('Reached ' + todayList.length + '/' + maxTrades + ' daily trades (Today P&L: ' + (todayPnl >= 0 ? '+$' : '-$') + Math.abs(todayPnl).toFixed(2) + '). Pause trading for today to protect capital.'));
     } else {
       pill.textContent = '● WITHIN SAFE LIMITS';
       pill.className = 'tag-g';
-      msgEl.innerHTML = 'Today: <strong>' + todayList.length + ' / ' + maxTrades + ' trades</strong> used • ' +
-        'Daily Loss Buffer Remaining: <strong class="win">$' + Math.max(0, maxLoss + todayPnl).toFixed(2) + '</strong>.';
+      msgEl.appendChild(document.createTextNode('Today: '));
+      msgEl.appendChild(el('strong', { text: todayList.length + ' / ' + maxTrades + ' trades' }));
+      msgEl.appendChild(document.createTextNode(' used • Daily Loss Buffer Remaining: '));
+      msgEl.appendChild(el('strong', { className: 'win', text: '$' + Math.max(0, maxLoss + todayPnl).toFixed(2) }));
     }
   }
 
@@ -18561,19 +18595,26 @@ window.loadMetxArenaLedger();
     var perfView = document.getElementById('v-perf');
     if (!perfView || document.getElementById('metxSessionPairHeatmapCard')) return;
 
-    var card = document.createElement('div');
-    card.id = 'metxSessionPairHeatmapCard';
-    card.className = 'card';
-    card.innerHTML =
-      '<div class="card-h">' +
-        '<div><span>🔥 Interactive Pair × Session Edge Heatmap</span> <span class="tag-g" style="margin-left:8px;">LIVE MATRIX</span></div>' +
-        '<select id="hmMetricSel" onchange="renderSessionPairHeatmap()" style="width:auto; margin:0; padding:4px 9px; font-size:0.76rem; font-weight:700;">' +
-          '<option value="pnl">View: Net P&amp;L ($)</option>' +
-          '<option value="wr">View: Win Rate (%)</option>' +
-        '</select>' +
-      '</div>' +
-      '<div style="overflow-x:auto;" id="metxHeatmapMatrixWrap"></div>' +
-      '<div id="metxHeatmapDrilldown" style="margin-top:10px; font-size:0.8rem; color:var(--muted);">Click any cell above to inspect your pair &amp; session breakdown.</div>';
+    var sel = el('select', {
+      id: 'hmMetricSel',
+      style: 'width:auto; margin:0; padding:4px 9px; font-size:0.76rem; font-weight:700;',
+      onchange: renderSessionPairHeatmap
+    }, [
+      el('option', { value: 'pnl', text: 'View: Net P&L ($)' }),
+      el('option', { value: 'wr', text: 'View: Win Rate (%)' })
+    ]);
+
+    var card = el('div', { id: 'metxSessionPairHeatmapCard', className: 'card' }, [
+      el('div', { className: 'card-h' }, [
+        el('div', null, [
+          el('span', { text: '🔥 Interactive Pair × Session Edge Heatmap' }),
+          el('span', { className: 'tag-g', style: 'margin-left:8px;', text: 'LIVE MATRIX' })
+        ]),
+        sel
+      ]),
+      el('div', { id: 'metxHeatmapMatrixWrap', style: 'overflow-x:auto;' }),
+      el('div', { id: 'metxHeatmapDrilldown', style: 'margin-top:10px; font-size:0.8rem; color:var(--muted);', text: 'Click any cell above to inspect your pair & session breakdown.' })
+    ]);
 
     perfView.insertBefore(card, perfView.children[1] || null);
   }
@@ -18582,13 +18623,14 @@ window.loadMetxArenaLedger();
     mountSessionPairHeatmap();
     var wrap = document.getElementById('metxHeatmapMatrixWrap');
     if (!wrap) return;
+    wrap.innerHTML = '';
 
     var closed = (typeof trades !== 'undefined' && Array.isArray(trades))
       ? trades.filter(function(t) { return !t.open; })
       : [];
 
     if (!closed.length) {
-      wrap.innerHTML = '<div class="mini" style="text-align:center; color:var(--muted);">Log closed trades with symbols and open times to populate your Pair × Session heatmap.</div>';
+      wrap.appendChild(el('div', { className: 'mini', style: 'text-align:center; color:var(--muted);', text: 'Log closed trades with symbols and open times to populate your Pair × Session heatmap.' }));
       return;
     }
 
@@ -18612,17 +18654,17 @@ window.loadMetxArenaLedger();
       if (pnl > 0) matrix[sym][ses].w += 1;
     });
 
-    var symbols = Object.keys(matrix).slice(0, 8);
-    var html = '<table class="metx-hm-table"><thead><tr><th style="text-align:left;">PAIR</th>' +
-      sessions.map(function(s) { return '<th>' + s.toUpperCase() + '</th>'; }).join('') +
-      '</tr></thead><tbody>';
+    var theadRow = el('tr', null, [el('th', { style: 'text-align:left;', text: 'PAIR' })].concat(
+      sessions.map(function(s) { return el('th', { text: s.toUpperCase() }); })
+    ));
+    var tbody = el('tbody');
 
-    symbols.forEach(function(sym) {
-      html += '<tr><td style="font-weight:800; border:none;">' + sym + '</td>';
+    Object.keys(matrix).slice(0, 8).forEach(function(sym) {
+      var cells = [el('td', { style: 'font-weight:800; border:none;', text: sym })];
       sessions.forEach(function(ses) {
         var cell = matrix[sym][ses];
         if (!cell.n) {
-          html += '<td><div class="metx-hm-cell" style="opacity:0.45;"><small>—</small></div></td>';
+          cells.push(el('td', null, [el('div', { className: 'metx-hm-cell', style: 'opacity:0.45;' }, [el('small', { text: '—' })])]));
           return;
         }
         var wr = Math.round((cell.w / cell.n) * 100);
@@ -18630,48 +18672,65 @@ window.loadMetxArenaLedger();
         var bg = isPos ? 'rgba(16, 185, 129, 0.15)' : 'rgba(225, 29, 72, 0.14)';
         var bdr = isPos ? 'rgba(16, 185, 129, 0.45)' : 'rgba(225, 29, 72, 0.45)';
         var mainVal = metric === 'wr' ? (wr + '% WR') : ((cell.pnl >= 0 ? '+$' : '-$') + Math.abs(cell.pnl).toFixed(0));
-
-        html += '<td><div class="metx-hm-cell" style="background:' + bg + '; border-color:' + bdr + ';" ' +
-          'onclick="inspectHeatmapCell(\'' + sym + '\',\'' + ses + '\',' + cell.n + ',' + wr + ',' + cell.pnl.toFixed(2) + ')">' +
-          '<strong class="' + (isPos ? 'win' : 'loss') + '" style="display:block; font-size:0.9rem;">' + mainVal + '</strong>' +
-          '<small>' + cell.n + ' trade' + (cell.n === 1 ? '' : 's') + ' • ' + (metric === 'wr' ? ((cell.pnl >= 0 ? '+$' : '-$') + Math.abs(cell.pnl).toFixed(0)) : (wr + '% WR')) + '</small>' +
-        '</div></td>';
-      });
-      html += '</tr>';
-    });
-
-    html += '</tbody></table>';
-    wrap.innerHTML = html;
-  };
-
-  window.inspectHeatmapCell = function(sym, ses, count, wr, pnl) {
-    var box = document.getElementById('metxHeatmapDrilldown');
-    if (!box) return;
-    box.innerHTML =
-      '<div class="mini" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
-        '<span>📌 <strong>' + sym + '</strong> during <strong>' + ses + ' Session</strong>: ' + count + ' closed trades • <strong>' + wr + '% Win Rate</strong></span>' +
-'' + (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(2) + ' Net' +
-'';
+var subVal = cell.n + ' trade' + (cell.n === 1 ? '' : 's') + ' • ' + (metric === 'wr' ? ((cell.pnl >= 0 ? '+$' : '-$') + Math.abs(cell.pnl).toFixed(0)) : (wr + '% WR'));
+var cellDiv = el('div', {
+className: 'metx-hm-cell',
+style: 'background:' + bg + '; border-color:' + bdr + ';',
+onclick: function() { inspectHeatmapCell(sym, ses, cell.n, wr, cell.pnl); }
+}, [
+el('strong', { className: isPos ? 'win' : 'loss', style: 'display:block; font-size:0.9rem;', text: mainVal }),
+el('small', { text: subVal })
+]);
+cells.push(el('td', null, [cellDiv]));
+});
+tbody.appendChild(el('tr', null, cells));
+});
+wrap.appendChild(el('table', { className: 'metx-hm-table' }, [el('thead', null, [theadRow]), tbody]));
+};
+window.inspectHeatmapCell = function(sym, ses, count, wr, pnl) {
+var box = document.getElementById('metxHeatmapDrilldown');
+if (!box) return;
+box.innerHTML = '';
+box.appendChild(el('div', { className: 'mini', style: 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;' }, [
+el('span', null, [
+document.createTextNode('📌 '),
+el('strong', { text: sym }),
+document.createTextNode(' during '),
+el('strong', { text: ses + ' Session' }),
+document.createTextNode(': ' + count + ' closed trades • '),
+el('strong', { text: wr + '% Win Rate' })
+]),
+el('strong', { className: pnl >= 0 ? 'win' : 'loss', text: (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(2) + ' Net' })
+]));
 };
 // === 3. METX PULSE AI PLAYBOOKS (#v-ai) ===
 function mountMetxPulsePlaybooks() {
 var aiView = document.getElementById('v-ai');
 if (!aiView || document.getElementById('metxPulsePlaybooksCard')) return;
-var card = document.createElement('div');
-card.id = 'metxPulsePlaybooksCard';
-card.className = 'card';
-card.innerHTML =
-'' +
-'⚡ METX Pulse AI Playbooks (Practice & Simulation) PRESET TP / SL' +
-'' +
-'All Styles' +
-'Scalping' +
-'Intraday' +
-'Swing / Reversal' +
-'' +
-'' +
-'Select an original MetexBook strategy blueprint with predefined Risk:Reward, Stop Loss, and Target levels to practice in your Demo Desk or log in your Journal.' +
-'';
+var filterSel = el('select', {
+id: 'metxPulseStyleFilter',
+style: 'width:auto; margin:0; padding:5px 10px; font-size:0.78rem; font-weight:700;',
+onchange: renderMetxPulsePlaybooks
+}, [
+el('option', { value: 'ALL', text: 'All Styles' }),
+el('option', { value: 'SCALP', text: 'Scalping' }),
+el('option', { value: 'INTRADAY', text: 'Intraday' }),
+el('option', { value: 'SWING', text: 'Swing / Reversal' })
+]);
+var card = el('div', { id: 'metxPulsePlaybooksCard', className: 'card' }, [
+el('div', { className: 'card-h' }, [
+el('div', null, [
+el('span', { text: '⚡ METX Pulse AI Playbooks (Practice & Simulation)' }),
+el('span', { className: 'tag-g', style: 'margin-left:8px;', text: 'PRESET TP / SL' })
+]),
+filterSel
+]),
+el('p', {
+style: 'color:var(--muted); font-size:0.84rem; margin:0 0 10px;',
+text: 'Select an original MetexBook strategy blueprint with predefined Risk:Reward, Stop Loss, and Target levels to practice in your Demo Desk or log in your Journal.'
+}),
+el('div', { id: 'metxPulseStrategiesGrid', className: 'metx-pulse-grid' })
+]);
 aiView.appendChild(card);
 }
 window.deployPulseToJournal = function(sym, side, name, slPts, tpPts) {
@@ -18703,6 +18762,7 @@ window.renderMetxPulsePlaybooks = function() {
 mountMetxPulsePlaybooks();
 var grid = document.getElementById('metxPulseStrategiesGrid');
 if (!grid) return;
+grid.innerHTML = '';
 var filter = document.getElementById('metxPulseStyleFilter') ? document.getElementById('metxPulseStyleFilter').value : 'ALL';
 var setups = [
 {
@@ -18758,23 +18818,35 @@ tp: 12.5,
 desc: 'Sweeps Asian session liquidity pool before London open, followed by a 5m Fair Value Gap displacement entry.'
 }
 ];
-var shown = setups.filter(function(s) { return filter === 'ALL' || s.style === filter; });
-grid.innerHTML = shown.map(function(st) {
-return '' +
-'' +
-'' +
-'' + st.tag + '' +
-'' + st.rr + '' +
-'' +
-'' + st.title + ' (' + st.sym + ')' +
-'' + st.desc + '' +
-'' +
-'' +
-'💹 Practice in Demo' +
-'📒 Log Setup' +
-'' +
-'';
-}).join('');
+setups.filter(function(s) { return filter === 'ALL' || s.style === filter; }).forEach(function(st) {
+var cardNode = el('div', { className: 'metx-pulse-card' }, [
+el('div', null, [
+el('div', { style: 'display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;' }, [
+el('span', { className: 'metx-pulse-badge', style: 'background:' + st.tagBg + '; color:' + st.tagCol + ';', text: st.tag }),
+el('strong', { className: 'win', style: 'font-size:0.8rem;', text: st.rr })
+]),
+el('strong', { style: 'font-size:0.98rem; display:block; margin-bottom:5px;', text: st.title + ' (' + st.sym + ')' }),
+el('p', { style: 'color:var(--muted); font-size:0.8rem; margin:0; line-height:1.45;', text: st.desc })
+]),
+el('div', { style: 'display:flex; gap:8px; padding-top:10px; border-top:1px solid var(--border);' }, [
+el('button', {
+type: 'button',
+className: 'btn-g',
+style: 'flex:1; padding:7px 10px; font-size:0.78rem;',
+text: '💹 Practice in Demo',
+onclick: function() { deployPulseToDemo(st.sym, st.sl, st.tp); }
+}),
+el('button', {
+type: 'button',
+className: 'btn-o',
+style: 'flex:1; padding:7px 10px; font-size:0.78rem;',
+text: '📒 Log Setup',
+onclick: function() { deployPulseToJournal(st.sym, st.side, st.title, st.sl, st.tp); }
+})
+])
+]);
+grid.appendChild(cardNode);
+});
 };
 var prevRender = window.renderAll;
 window.renderAll = function() {
