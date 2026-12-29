@@ -18425,8 +18425,8 @@ window.loadMetxArenaLedger();
   };
 })();
 </script>
-  <!-- === METEXBOOK: SESSION HEATMAP + LEMONN ZING AI STRATEGIES + DASH AI RULE GUARD === -->
-<style id="metx-lemon-suite-css">
+ <!-- === METEXBOOK: SESSION HEATMAP + METX PULSE AI PLAYBOOKS + METX DAILY RISK SHIELD === -->
+<style id="metx-pulse-suite-css">
   .metx-hm-table {
     width: 100%;
     border-collapse: separate;
@@ -18452,13 +18452,13 @@ window.loadMetxArenaLedger();
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(79, 70, 229, 0.14);
   }
-  .metx-zing-grid {
+  .metx-pulse-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
     gap: 12px;
     margin-top: 12px;
   }
-  .metx-zing-card {
+  .metx-pulse-card {
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 14px;
@@ -18468,7 +18468,7 @@ window.loadMetxArenaLedger();
     justify-content: space-between;
     gap: 10px;
   }
-  .metx-zing-badge {
+  .metx-pulse-badge {
     display: inline-block;
     padding: 3px 9px;
     border-radius: 999px;
@@ -18477,52 +18477,52 @@ window.loadMetxArenaLedger();
   }
 </style>
 
-<script id="metx-lemon-suite-js">
-(function initMetxLemonAndHeatmapSuite() {
-  // === 1. DASH AI RULE GUARD ON DASHBOARD (#v-dashboard) ===
-  function mountDashAiRuleGuard() {
+<script id="metx-pulse-suite-js">
+(function initMetxPulseAndHeatmapSuite() {
+  // === 1. METX DAILY RISK SHIELD ON DASHBOARD (#v-dashboard) ===
+  function mountMetxDailyRiskShield() {
     var dashView = document.getElementById('v-dashboard');
-    if (!dashView || document.getElementById('metxDashAiGuardCard')) return;
+    if (!dashView || document.getElementById('metxDailyRiskShieldCard')) return;
 
     var saved = {};
-    try { saved = JSON.parse(localStorage.getItem('metx_dash_ai_rules') || '{}'); } catch (e) {}
+    try { saved = JSON.parse(localStorage.getItem('metx_daily_risk_rules') || '{}'); } catch (e) {}
     var maxLoss = saved.maxLoss || 200;
     var maxTrades = saved.maxTrades || 5;
 
     var card = document.createElement('div');
-    card.id = 'metxDashAiGuardCard';
+    card.id = 'metxDailyRiskShieldCard';
     card.className = 'card';
     card.style.marginBottom = '16px';
     card.innerHTML =
       '<div class="card-h">' +
-        '<div><span>🤖 Dash AI Rule Guardian</span> <span id="dashAiStatusPill" class="tag-g" style="margin-left:8px;">● ACTIVE</span></div>' +
+        '<div><span>🛡️ METX Daily Risk Shield</span> <span id="metxRiskStatusPill" class="tag-g" style="margin-left:8px;">● ACTIVE</span></div>' +
         '<div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">' +
           '<small style="color:var(--muted);">Max Daily Loss ($):</small>' +
-          '<input type="number" id="dashAiMaxLoss" value="' + maxLoss + '" style="width:82px; margin:0; padding:4px 8px; font-size:0.78rem;" onchange="saveDashAiRules()">' +
+          '<input type="number" id="metxMaxDailyLoss" value="' + maxLoss + '" style="width:82px; margin:0; padding:4px 8px; font-size:0.78rem;" onchange="saveMetxRiskRules()">' +
           '<small style="color:var(--muted);">Max Trades/Day:</small>' +
-          '<input type="number" id="dashAiMaxTrades" value="' + maxTrades + '" style="width:68px; margin:0; padding:4px 8px; font-size:0.78rem;" onchange="saveDashAiRules()">' +
+          '<input type="number" id="metxMaxDailyTrades" value="' + maxTrades + '" style="width:68px; margin:0; padding:4px 8px; font-size:0.78rem;" onchange="saveMetxRiskRules()">' +
         '</div>' +
       '</div>' +
-      '<div id="dashAiRuleMessage" style="font-size:0.84rem; color:var(--muted);">Scanning today\'s discipline rules...</div>';
+      '<div id="metxRiskShieldMessage" style="font-size:0.84rem; color:var(--muted);">Scanning today\'s discipline rules...</div>';
 
     dashView.insertBefore(card, dashView.children[1] || null);
   }
 
-  window.saveDashAiRules = function() {
-    var maxLoss = Math.max(10, parseFloat(document.getElementById('dashAiMaxLoss').value) || 200);
-    var maxTrades = Math.max(1, parseInt(document.getElementById('dashAiMaxTrades').value, 10) || 5);
-    localStorage.setItem('metx_dash_ai_rules', JSON.stringify({ maxLoss: maxLoss, maxTrades: maxTrades }));
-    evaluateDashAiRules();
+  window.saveMetxRiskRules = function() {
+    var maxLoss = Math.max(10, parseFloat(document.getElementById('metxMaxDailyLoss').value) || 200);
+    var maxTrades = Math.max(1, parseInt(document.getElementById('metxMaxDailyTrades').value, 10) || 5);
+    localStorage.setItem('metx_daily_risk_rules', JSON.stringify({ maxLoss: maxLoss, maxTrades: maxTrades }));
+    evaluateMetxRiskRules();
   };
 
-  function evaluateDashAiRules() {
-    mountDashAiRuleGuard();
-    var msgEl = document.getElementById('dashAiRuleMessage');
-    var pill = document.getElementById('dashAiStatusPill');
+  function evaluateMetxRiskRules() {
+    mountMetxDailyRiskShield();
+    var msgEl = document.getElementById('metxRiskShieldMessage');
+    var pill = document.getElementById('metxRiskStatusPill');
     if (!msgEl || !pill) return;
 
-    var maxLoss = parseFloat(document.getElementById('dashAiMaxLoss').value) || 200;
-    var maxTrades = parseInt(document.getElementById('dashAiMaxTrades').value, 10) || 5;
+    var maxLoss = parseFloat(document.getElementById('metxMaxDailyLoss').value) || 200;
+    var maxTrades = parseInt(document.getElementById('metxMaxDailyTrades').value, 10) || 5;
     var todayIso = new Date().toISOString().slice(0, 10);
 
     var list = (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades : [];
@@ -18536,7 +18536,7 @@ window.loadMetxArenaLedger();
     if (lossBreached || countBreached) {
       pill.textContent = '🛑 RULE LIMIT REACHED';
       pill.className = 'tag-r';
-      msgEl.innerHTML = '<strong class="loss">Dash AI Stop-Overtrading Alert:</strong> You have reached ' +
+      msgEl.innerHTML = '<strong class="loss">METX Risk Shield Alert:</strong> You have reached ' +
         todayList.length + '/' + maxTrades + ' daily trades (Today P&L: ' +
         (todayPnl >= 0 ? '+$' : '-$') + Math.abs(todayPnl).toFixed(2) +
         '). Pause trading for today to protect your capital.';
@@ -18650,20 +18650,19 @@ window.loadMetxArenaLedger();
     box.innerHTML =
       '<div class="mini" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
         '<span>📌 <strong>' + sym + '</strong> during <strong>' + ses + ' Session</strong>: ' + count + ' closed trades • <strong>' + wr + '% Win Rate</strong></span>' +
-        '<strong class="' + (pnl >= 0 ? 'win' : 'loss') + '">' + (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(2) + ' Net</strong>' +
-      '</div>';
-  };
-
-// === 3. LEMONN ZING-STYLE PRE-BUILT AI STRATEGIES (#v-ai) ===
-function mountZingAiStrategies() {
+'' + (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(2) + ' Net' +
+'';
+};
+// === 3. METX PULSE AI PLAYBOOKS (#v-ai) ===
+function mountMetxPulsePlaybooks() {
 var aiView = document.getElementById('v-ai');
-if (!aiView || document.getElementById('metxZingAiCard')) return;
+if (!aiView || document.getElementById('metxPulsePlaybooksCard')) return;
 var card = document.createElement('div');
-card.id = 'metxZingAiCard';
+card.id = 'metxPulsePlaybooksCard';
 card.className = 'card';
 card.innerHTML =
 '' +
-'⚡ ZING AI Pre-Built Trading Strategies (Practice & Simulation) AUTO TP / SL' +
+'⚡ METX Pulse AI Playbooks (Practice & Simulation) PRESET TP / SL' +
 '' +
 'All Styles' +
 'Scalping' +
@@ -18671,21 +18670,21 @@ card.innerHTML =
 'Swing / Reversal' +
 '' +
 '' +
-'Select a structured strategy with predefined Risk:Reward, Stop Loss, and Target rules. Test it in your Demo Desk or log it directly to your Journal.' +
+'Select an original MetexBook strategy blueprint with predefined Risk:Reward, Stop Loss, and Target levels to practice in your Demo Desk or log in your Journal.' +
 '';
 aiView.appendChild(card);
 }
-window.deployZingToJournal = function(sym, side, name, slPts, tpPts) {
+window.deployPulseToJournal = function(sym, side, name, slPts, tpPts) {
 var dlg = document.getElementById('tradeDlg');
 if (!dlg) return;
 if (document.getElementById('tSym')) document.getElementById('tSym').value = sym;
 if (document.getElementById('tSide')) document.getElementById('tSide').value = side;
 if (document.getElementById('tNot')) {
-document.getElementById('tNot').value = 'ZING AI Strategy: ' + name + ' | Predefined SL: ' + slPts + ' pts • TP: ' + tpPts + ' pts';
+document.getElementById('tNot').value = 'METX Pulse Playbook: ' + name + ' | Preset SL: ' + slPts + ' pts • TP: ' + tpPts + ' pts';
 }
 dlg.showModal();
 };
-window.deployZingToDemo = function(sym, slPts, tpPts) {
+window.deployPulseToDemo = function(sym, slPts, tpPts) {
 if (typeof window.go === 'function') window.go('demo');
 setTimeout(function() {
 var dd = document.getElementById('dmPairDropdown');
@@ -18700,18 +18699,18 @@ if (document.getElementById('dmTp')) document.getElementById('dmTp').value = (p.
 }
 }, 150);
 };
-window.renderZingAiStrategies = function() {
-mountZingAiStrategies();
-var grid = document.getElementById('metxZingStrategiesGrid');
+window.renderMetxPulsePlaybooks = function() {
+mountMetxPulsePlaybooks();
+var grid = document.getElementById('metxPulseStrategiesGrid');
 if (!grid) return;
-var filter = document.getElementById('zingStyleFilter') ? document.getElementById('zingStyleFilter').value : 'ALL';
+var filter = document.getElementById('metxPulseStyleFilter') ? document.getElementById('metxPulseStyleFilter').value : 'ALL';
 var setups = [
 {
 style: 'SCALP',
-tag: '⚡ PRIME SCALPER EMA',
+tag: '⚡ METX MOMENTUM EMA',
 tagBg: 'rgba(79, 70, 229, 0.14)',
 tagCol: '#4f46e5',
-title: 'EMA 20/50 Momentum Scalp',
+title: 'EMA 20/50 Trend Scalp',
 sym: 'XAUUSD',
 side: 'Long',
 rr: '1 : 2.0 R:R',
@@ -18721,7 +18720,7 @@ desc: '15m EMA 20 crosses above EMA 50 during London/NY overlap with RSI > 55 co
 },
 {
 style: 'INTRADAY',
-tag: '🕯️ INSIDE CANDLE BREAKOUT',
+tag: '🕯️ METX RANGE BREAKOUT BOX',
 tagBg: 'rgba(16, 185, 129, 0.14)',
 tagCol: '#059669',
 title: 'London Session Inside Bar',
@@ -18730,24 +18729,24 @@ side: 'Long',
 rr: '1 : 2.5 R:R',
 sl: 350,
 tp: 875,
-desc: 'Wait for a tight 1H consolidation inside mother bar, then enter on clean breakout close with hard stop below mother low.'
+desc: 'Wait for a tight 1H consolidation inside the mother candle, then enter on clean breakout close with stop below range low.'
 },
 {
 style: 'SWING',
-tag: '🎯 MEAN REVERSION BOLLINGER',
+tag: '🎯 METX BAND SNAP REVERSAL',
 tagBg: 'rgba(14, 165, 233, 0.14)',
 tagCol: '#0284c7',
-title: 'Bollinger Band Liquidity Snap',
+title: 'Volatility Band Liquidity Snap',
 sym: 'EURUSD',
 side: 'Long',
 rr: '1 : 3.0 R:R',
 sl: 0.0015,
 tp: 0.0045,
-desc: 'Price pierces outer 20-period Bollinger Band (2.0 SD) at HTF support with RSI divergence; targets middle VWAP/SMA band.'
+desc: 'Price pierces outer 20-period volatility band (2.0 SD) at HTF support with RSI divergence; targets middle VWAP band.'
 },
 {
 style: 'INTRADAY',
-tag: '🛡️ SWINGKING SNIPER',
+tag: '🛡️ METX APEX LIQUIDITY SNIPER',
 tagBg: 'rgba(245, 158, 11, 0.16)',
 tagCol: '#b45309',
 title: 'Asian Range Sweep & Retest',
@@ -18756,7 +18755,7 @@ side: 'Long',
 rr: '1 : 2.5 R:R',
 sl: 5.0,
 tp: 12.5,
-desc: 'Sweeps Asian session liquidity pool before London open, followed by 5m Fair Value Gap displacement entry.'
+desc: 'Sweeps Asian session liquidity pool before London open, followed by a 5m Fair Value Gap displacement entry.'
 }
 ];
 var shown = setups.filter(function(s) { return filter === 'ALL' || s.style === filter; });
@@ -18777,17 +18776,16 @@ return '' +
 '';
 }).join('');
 };
-// Hook into renderAll so all 3 modules stay synced with live trades
 var prevRender = window.renderAll;
 window.renderAll = function() {
 if (typeof prevRender === 'function') prevRender();
-evaluateDashAiRules();
+evaluateMetxRiskRules();
 renderSessionPairHeatmap();
-renderZingAiStrategies();
+renderMetxPulsePlaybooks();
 };
-evaluateDashAiRules();
+evaluateMetxRiskRules();
 renderSessionPairHeatmap();
-renderZingAiStrategies();
+renderMetxPulsePlaybooks();
 })();
 </script>
   </body>
