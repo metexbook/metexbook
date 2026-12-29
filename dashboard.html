@@ -18923,5 +18923,110 @@ renderMetxPulsePlaybooks();
   setTimeout(sweepAllTrialCopy, 1800);
 })();
 </script>
+  <!-- === METEXBOOK: REMOVE ALL BLACK BOXES IN CHALLENGES & REPLACE WITH ROYAL INDIGO / SKY BLUE === -->
+<style id="metx-challenges-clean-palette">
+  /* 1. Day Mode: Replace every black pill, avatar ring, progress track & roadmap node */
+  html body:not(.dark-mode) #v-challenges .mra-topbar > div:first-child {
+    background: linear-gradient(90deg, #4f46e5 0%, #0284c7 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    font-weight: 900 !important;
+  }
+
+  /* XP Coin Pill & "+" Button */
+  html body:not(.dark-mode) #v-challenges .mra-topbar > div:last-child > div {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%) !important;
+    border: 1.5px solid #818cf8 !important;
+    color: #4338ca !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12) !important;
+  }
+  html body:not(.dark-mode) #v-challenges .mra-topbar button[title="Add Trade"] {
+    background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%) !important;
+    color: #ffffff !important;
+  }
+
+  /* Avatar Circle */
+  html body:not(.dark-mode) #v-challenges .mra-av-inner {
+    background: linear-gradient(135deg, #eef2ff 0%, #dbeafe 100%) !important;
+    color: #4f46e5 !important;
+    font-weight: 900 !important;
+  }
+
+  /* Cadet Rank Badge */
+  html body:not(.dark-mode) #v-challenges #mraTierPill {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+  }
+
+  /* XP Progress Bar Track (Replaces Black Bar) */
+  html body:not(.dark-mode) #v-challenges #mraXpBarFill {
+    background: linear-gradient(90deg, #4f46e5 0%, #0ea5e9 100%) !important;
+  }
+  html body:not(.dark-mode) #v-challenges div:has(> #mraXpBarFill) {
+    background: #e2e8f0 !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  html body:not(.dark-mode) #v-challenges #mraXpSubText,
+  html body:not(.dark-mode) #v-challenges #mraLevelLabel {
+    color: #4338ca !important;
+    font-weight: 800 !important;
+  }
+
+  /* Bull & Bear Illustration Container (Remove black box around image) */
+  html body:not(.dark-mode) #v-challenges img[alt="METEX Market Bull and Bear"] {
+    mix-blend-mode: multiply !important;
+    filter: contrast(1.06) saturate(1.15) !important;
+  }
+
+  /* Trader Progression Roadmap Circles (Replaces Black Lvl 1, 2, 3, 4, Whale Circles) */
+  html body:not(.dark-mode) #v-challenges .rm-dot {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e0e7ff 100%) !important;
+    border: 2px solid #a5b4fc !important;
+    color: #4338ca !important;
+  }
+  html body:not(.dark-mode) #v-challenges .rm-node.active .rm-dot {
+    background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%) !important;
+    border-color: #4f46e5 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3) !important;
+  }
+  html body:not(.dark-mode) #v-challenges .rm-node.next .rm-dot {
+    background: #eef2ff !important;
+    border-color: #4f46e5 !important;
+    color: #4f46e5 !important;
+  }
+
+  /* 2. Dark Mode: Replace Harsh Pure Black with Deep Royal Slate */
+  html body.dark-mode #v-challenges .mra-topbar > div:last-child > div,
+  html body.dark-mode #v-challenges .mra-av-inner,
+  html body.dark-mode #v-challenges div:has(> #mraXpBarFill),
+  html body.dark-mode #v-challenges .rm-dot {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+  }
+</style>
+
+<script id="metx-challenges-inline-black-cleaner">
+(function cleanInlineBlackInChallenges() {
+  function scrubBlackInlineStyles() {
+    var ch = document.getElementById('v-challenges');
+    if (!ch || document.body.classList.contains('dark-mode')) return;
+    ch.querySelectorAll('[style]').forEach(function(el) {
+      var st = el.getAttribute('style') || '';
+      if (/#090f1f|#0c1322|#05080f|#0a111a|#060a14/i.test(st)) {
+        if (el.id === 'mraXpBarFill') return;
+        el.style.background = '#e2e8f0';
+        el.style.borderColor = '#cbd5e1';
+        el.style.color = '#1e293b';
+      }
+    });
+  }
+  scrubBlackInlineStyles();
+  setTimeout(scrubBlackInlineStyles, 500);
+  setTimeout(scrubBlackInlineStyles, 1500);
+})();
+</script>
   </body>
 </html>
