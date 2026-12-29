@@ -18860,5 +18860,68 @@ renderSessionPairHeatmap();
 renderMetxPulsePlaybooks();
 })();
 </script>
+  <!-- === METEXBOOK: ENFORCE ₹2 FOR 3-DAY TRIAL EVERYWHERE & FIX RISK SHIELD / HEATMAP === -->
+<script id="metx-master-two-rupee-three-day-fix">
+(function enforceTwoRupeeThreeDayTrialAndFixBugs() {
+  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
+
+  function getCurEmail() {
+    if (typeof user !== 'undefined' && user && user.email) return String(user.email).trim().toLowerCase();
+    try {
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
+      return s && s.email ? String(s.email).trim().toLowerCase() : '';
+    } catch (e) { return ''; }
+  }
+
+  var isAdminUser = ADMIN_LIST.indexOf(getCurEmail()) !== -1;
+
+  // 1. Update AI Report Badge & Subtitle (#v-ai)
+  var aiBadge = document.getElementById('aiBadge');
+  if (aiBadge) aiBadge.textContent = '₹2 • 3-Day Pro Trial';
+
+  var aiDesc = document.querySelector('#v-ai .card p');
+  if (aiDesc && aiDesc.textContent.indexOf('7 days') !== -1) {
+    aiDesc.textContent = 'Scans your logged trades for win rate, symbol edge, and FOMO/Revenge leaks. Included in your ₹2 for 3-Day Trial.';
+  }
+
+  // 2. Update Sidebar & Settings Trial Badges (for non-admin users)
+  if (!isAdminUser) {
+    var trialTag = document.getElementById('trialTag');
+    if (trialTag && /7D|₹1/i.test(trialTag.textContent)) {
+      trialTag.textContent = '₹2 • 3-DAY TRIAL';
+    }
+    var setPlanTag = document.getElementById('setPlanTag');
+    if (setPlanTag && /7D|₹1/i.test(setPlanTag.textContent)) {
+      setPlanTag.textContent = '₹2 • 3-DAY TRIAL';
+    }
+  }
+
+  // 3. Sweep all remaining "7-Day Free Trial", "7D TRIAL", "₹1" & "₹349" text nodes across the entire DOM
+  function sweepAllTrialCopy() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentElement) continue;
+      var tag = node.parentElement.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'INPUT') continue;
+
+      var val = node.nodeValue;
+      if (/7[-\s]?Day\s+Free\s+Trial|7D\s+FREE\s+TRIAL|7D\s+TRIAL|first\s+7\s+days|₹1(?![0-9,])|₹349/i.test(val)) {
+        node.nodeValue = val
+          .replace(/7[-\s]?Day\s+Free\s+Trial/gi, '₹2 for 3-Day Trial')
+          .replace(/7D\s+FREE\s+TRIAL/gi, '₹2 • 3-DAY TRIAL')
+          .replace(/7D\s+TRIAL/gi, '₹2 • 3-DAY TRIAL')
+          .replace(/for your first 7 days/gi, 'with your ₹2 for 3-Day Trial')
+          .replace(/₹349/g, '₹348')
+          .replace(/₹1(?![0-9,])/g, '₹2');
+      }
+    }
+  }
+
+  sweepAllTrialCopy();
+  setTimeout(sweepAllTrialCopy, 600);
+  setTimeout(sweepAllTrialCopy, 1800);
+})();
+</script>
   </body>
 </html>
