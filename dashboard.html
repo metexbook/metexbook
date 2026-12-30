@@ -19179,5 +19179,73 @@ renderMetxPulsePlaybooks();
   }
 })();
 </script>
+  <!-- === METEXBOOK: SPACIOUS SIDEBAR + CLEAN QUICK ACTIONS COLLAPSE === -->
+<style id="metx-spacious-sidebar-and-topbar-fix">
+  /* 1. Give every sidebar link generous, comfortable vertical breathing room */
+  aside.sidebar {
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+    padding: 18px 14px 28px !important;
+    gap: 5px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  aside.sidebar .nav-btn {
+    padding: 10px 12px !important;
+    margin-bottom: 4px !important;
+    font-size: 0.86rem !important;
+    line-height: 1.4 !important;
+    min-height: 38px !important;
+  }
+  aside.sidebar #analysisSubMenu {
+    gap: 4px !important;
+    margin: 4px 0 6px 0 !important;
+  }
+  aside.sidebar .nav-sub {
+    padding: 9px 12px 9px 26px !important;
+    font-size: 0.83rem !important;
+  }
+  aside.sidebar .prof-card {
+    padding: 12px !important;
+    margin-bottom: 14px !important;
+    min-height: 58px !important;
+  }
+
+  /* 2. Hide duplicate topbar buttons that belong inside Quick Actions dropdown */
+  .topbar #pwaInstallBtn,
+  .topbar #visibleWeeklyShareBtn,
+  .topbar #visiblePnlShareBtn,
+  .topbar #weeklyCardTopBtn,
+  .topbar #shareFlexBtn {
+    display: none !important;
+  }
+</style>
+
+<script id="metx-quick-actions-sync">
+(function syncQuickActionsDropdown() {
+  var qaMenu = document.querySelector('#metxQuickActionsWrap .metx-qa-menu');
+  if (!qaMenu || qaMenu.children.length > 0) return;
+
+  var items = [
+    { id: 'pwaInstallBtn', label: '📲 Install App' },
+    { id: 'visibleWeeklyShareBtn', label: '🐂 Weekly Battle Card' },
+    { id: 'visiblePnlShareBtn', label: '📸 Share P&L Card' }
+  ];
+
+  items.forEach(function(it) {
+    var origBtn = document.getElementById(it.id);
+    if (!origBtn) return;
+    var menuBtn = document.createElement('button');
+    menuBtn.type = 'button';
+    menuBtn.textContent = it.label;
+    menuBtn.onclick = function() {
+      qaMenu.classList.remove('open');
+      origBtn.click();
+    };
+    qaMenu.appendChild(menuBtn);
+  });
+})();
+</script>
 </body>
 </html>
