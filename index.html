@@ -1076,178 +1076,430 @@
       });
     })();
 
-    (function initAutomaticSeasonAndFestivalTheme() {
+        /* 1. Automatic Winter / Christmas / Seasonal Hero Surfaces */
+    body.season-christmas .hero-band,
+    body.season-winter .hero-band {
+      background:
+        radial-gradient(ellipse 85% 55% at 15% 0%, rgba(56, 189, 248, 0.28), transparent 65%),
+        radial-gradient(ellipse 80% 55% at 85% 8%, rgba(79, 70, 229, 0.22), transparent 65%),
+        linear-gradient(180deg, #e0f2fe 0%, #eef2ff 52%, #f8fafc 100%) !important;
+    }
+    body.season-rainy .hero-band {
+      background:
+        radial-gradient(ellipse 85% 55% at 20% 0%, rgba(2, 132, 199, 0.24), transparent 65%),
+        linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 60%, #f8fafc 100%) !important;
+    }
+    body.season-summer .hero-band,
+    body.season-diwali .hero-band {
+      background:
+        radial-gradient(ellipse 85% 55% at 20% 0%, rgba(245, 158, 11, 0.22), transparent 65%),
+        linear-gradient(180deg, #fef3c7 0%, #f5f3ff 55%, #f8fafc 100%) !important;
+    }
+    .metx-festive-garland {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 10px;
+      pointer-events: none;
+    }
+    .metx-bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      animation: metxBulbTwinkle 1.4s infinite alternate;
+    }
+    @keyframes metxBulbTwinkle {
+      0% { opacity: 0.35; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* 2. 5-Second Live Looping Video Reel Frame */
+    .metx-reel-frame {
+      background: #0b0f19;
+      border: 1.5px solid rgba(79, 70, 229, 0.35);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.16);
+      transform: rotateY(-3deg) rotateX(2deg);
+      transition: transform 0.25s ease;
+    }
+    .showcase.reverse .metx-reel-frame {
+      transform: rotateY(3deg) rotateX(2deg);
+    }
+    .metx-reel-frame:hover {
+      transform: rotateY(0deg) rotateX(0deg) translateY(-4px);
+    }
+    .metx-reel-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      font-family: 'Space Mono', monospace;
+      padding-bottom: 9px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .metx-rec-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      margin-right: 6px;
+      animation: metxBulbTwinkle 0.8s infinite alternate;
+    }
+    .metx-reel-cvs {
+      width: 100%;
+      height: 220px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 35%, #162038 0%, #090d16 100%);
+      border: 1px solid #1e293b;
+      display: block;
+    }
+    .metx-reel-bar {
+      height: 4px;
+      background: #1e293b;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 9px;
+    }
+    .metx-reel-prog {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #10b981);
+    }
+  </style>
+
+
+  <script>
+    (function initVisibleSeasonAndChristmasSnow() {
       var now = new Date();
       var m = now.getMonth() + 1;
       var d = now.getDate();
       var chip = document.getElementById('metxSeasonChip');
-      var root = document.documentElement.style;
+      var heroEl = document.querySelector('.hero');
 
-      var theme = {
-        mode: 'winter',
-        label: '❄️ Winter Trading Season • Institutional Discipline',
-        g1: 'rgba(79, 70, 229, 0.16)',
-        g2: 'rgba(14, 165, 233, 0.18)',
-        color: '#38bdf8'
-      };
+      var season = 'winter';
+      var bannerText = '❄️ Winter Trading Season • Crisp Execution & Discipline';
+      var isChristmas = (m === 12 && d >= 15) || (m === 1 && d <= 5);
 
-      // Automatic Festival Overrides (New Year, Eid/Ramadan, Diwali, Christmas)
-      if ((m === 12 && d >= 20) || (m === 1 && d <= 5)) {
-        theme = {
-          mode: 'festive_gold',
-          label: '🎆 Festive & New Year Trading Season • Start Strong',
-          g1: 'rgba(245, 158, 11, 0.18)',
-          g2: 'rgba(79, 70, 229, 0.16)',
-          color: '#f59e0b'
-        };
+      if (isChristmas) {
+        season = 'christmas';
+        bannerText = '🎄❄️ Christmas & Winter Holiday Edition • Trade With Discipline';
+      } else if (m === 12 || m === 1 || m === 2) {
+        season = 'winter';
+        bannerText = '❄️ Winter Snow Edition • Institutional Trading Suite';
       } else if ((m === 10 && d >= 18) || (m === 11 && d <= 12)) {
-        theme = {
-          mode: 'diwali',
-          label: '🪔 Festival of Lights Edition • Prosperous Markets',
-          g1: 'rgba(245, 158, 11, 0.2)',
-          g2: 'rgba(239, 68, 68, 0.14)',
-          color: '#f59e0b'
-        };
+        season = 'diwali';
+        bannerText = '🪔 Festival of Lights Edition • Prosperous Markets';
       } else if ((m === 3 && d >= 15) || (m === 4 && d <= 15)) {
-        theme = {
-          mode: 'eid_spring',
-          label: '🌙 Festive Crescent & Spring Edition • Disciplined Edge',
-          g1: 'rgba(16, 185, 129, 0.18)',
-          g2: 'rgba(79, 70, 229, 0.15)',
-          color: '#10b981'
-        };
+        season = 'spring';
+        bannerText = '🌙 Festive Crescent & Spring Edition • Disciplined Edge';
       } else if (m >= 6 && m <= 9) {
-        theme = {
-          mode: 'rainy',
-          label: '🌧️ Monsoon Liquidity Season • High-Precision Execution',
-          g1: 'rgba(14, 165, 233, 0.18)',
-          g2: 'rgba(79, 70, 229, 0.16)',
-          color: '#0284c7'
-        };
-      } else if (m >= 4 && m <= 5) {
-        theme = {
-          mode: 'summer',
-          label: '☀️ Summer Markets Edition • Clear Trends & Low Noise',
-          g1: 'rgba(245, 158, 11, 0.15)',
-          g2: 'rgba(14, 165, 233, 0.15)',
-          color: '#eab308'
-        };
+        season = 'rainy';
+        bannerText = '🌧️ Monsoon Liquidity Season • High-Precision Execution';
+      } else {
+        season = 'summer';
+        bannerText = '☀️ Summer Markets Edition • Clear Trends & Low Noise';
       }
 
-      root.setProperty('--hero-g1', theme.g1);
-      root.setProperty('--hero-g2', theme.g2);
-      if (chip) chip.textContent = theme.label;
+      document.body.classList.add('season-' + season);
+      if (chip) chip.textContent = bannerText;
+
+      // Add glowing festive garland lights during Christmas / New Year
+      if (isChristmas && heroEl && !document.getElementById('metxGarlandRow')) {
+        var garland = document.createElement('div');
+        garland.id = 'metxGarlandRow';
+        garland.className = 'metx-festive-garland';
+        var colors = new Array('#ef4444', '#10b981', '#f59e0b', '#38bdf8', '#4f46e5');
+        for (var b = 0; b < 14; b++) {
+          var bulb = document.createElement('span');
+          bulb.className = 'metx-bulb';
+          bulb.style.background = colors.at(b % colors.length);
+          bulb.style.boxShadow = '0 0 10px ' + colors.at(b % colors.length);
+          bulb.style.animationDelay = (b * 0.15) + 's';
+          garland.appendChild(bulb);
+        }
+        heroEl.insertBefore(garland, heroEl.firstChild);
+      }
 
       var cvs = document.getElementById('metxSeason3dCanvas');
       if (!cvs) return;
       var ctx = cvs.getContext('2d');
       var W = 0, H = 0;
 
-      function resizeCvs() {
+      function resizeSnow() {
         W = cvs.width = cvs.parentElement.offsetWidth || window.innerWidth;
-        H = cvs.height = cvs.parentElement.offsetHeight || 680;
+        H = cvs.height = cvs.parentElement.offsetHeight || 720;
       }
-      resizeCvs();
-      window.addEventListener('resize', resizeCvs);
+      resizeSnow();
+      window.addEventListener('resize', resizeSnow);
 
-      var particles = new Array();
-      for (var i = 0; i < 42; i++) {
-        particles.push({
+      var flakes = new Array();
+      var count = (season === 'christmas' || season === 'winter') ? 75 : 50;
+      for (var i = 0; i < count; i++) {
+        flakes.push({
           x: Math.random() * 1400,
           y: Math.random() * 750,
-          z: 0.4 + Math.random() * 0.9,
-          r: 2 + Math.random() * 3.5,
-          vx: theme.mode === 'rainy' ? -1.4 : (Math.random() - 0.5) * 0.6,
-          vy: theme.mode === 'rainy' ? (5.5 + Math.random() * 4) : (0.6 + Math.random() * 1.1),
-          rot: Math.random() * Math.PI
+          r: 2.5 + Math.random() * 4.5,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: season === 'rainy' ? (6 + Math.random() * 4) : (0.9 + Math.random() * 1.5),
+          wobble: Math.random() * Math.PI * 2
         });
       }
 
-      var cubes = new Array();
-      for (var c = 0; c < 6; c++) {
-        cubes.push({
-          x: 120 + Math.random() * 1100,
-          y: 80 + Math.random() * 520,
-          size: 18 + Math.random() * 18,
-          rx: Math.random() * Math.PI,
-          ry: Math.random() * Math.PI
-        });
-      }
-
-      function drawMini3dCube(cx, cy, sz, rx, ry) {
-        var verts = new Array(
-          new Array(-1,-1,-1), new Array(1,-1,-1), new Array(1,1,-1), new Array(-1,1,-1),
-          new Array(-1,-1,1),  new Array(1,-1,1),  new Array(1,1,1),  new Array(-1,1,1)
-        );
-        var edges = new Array(
-          new Array(0,1), new Array(1,2), new Array(2,3), new Array(3,0),
-          new Array(4,5), new Array(5,6), new Array(6,7), new Array(7,4),
-          new Array(0,4), new Array(1,5), new Array(2,6), new Array(3,7)
-        );
-        var proj = new Array();
-        var cxA = Math.cos(rx), sxA = Math.sin(rx), cyA = Math.cos(ry), syA = Math.sin(ry);
-        for (var i = 0; i < verts.length; i++) {
-          var v = verts.at(i);
-          var x = v.at(0) * sz, y = v.at(1) * sz, z = v.at(2) * sz;
-          var y1 = y * cxA - z * sxA, z1 = y * sxA + z * cxA;
-          var x2 = x * cyA + z1 * syA, z2 = -x * syA + z1 * cyA;
-          var sc = 180 / (180 + z2);
-          proj.push(new Array(cx + x2 * sc, cy + y1 * sc));
-        }
-        ctx.strokeStyle = 'rgba(79, 70, 229, 0.16)';
-        ctx.lineWidth = 1.2;
+      function drawSnowCrystal(x, y, r) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.lineWidth = 1.4;
+        ctx.shadowColor = '#38bdf8';
+        ctx.shadowBlur = 8;
         ctx.beginPath();
-        for (var e = 0; e < edges.length; e++) {
-          var ed = edges.at(e);
-          ctx.moveTo(proj.at(ed.at(0)).at(0), proj.at(ed.at(0)).at(1));
-          ctx.lineTo(proj.at(ed.at(1)).at(0), proj.at(ed.at(1)).at(1));
+        ctx.arc(0, 0, r * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+        for (var k = 0; k < 3; k++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(-r * 1.4, 0);
+          ctx.lineTo(r * 1.4, 0);
+          ctx.stroke();
         }
-        ctx.stroke();
+        ctx.restore();
       }
 
-      function animateSeason3d() {
+      function renderSeasonCanvas() {
         ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes.at(i);
+          f.wobble += 0.03;
+          f.x += f.vx + Math.sin(f.wobble) * 0.45;
+          f.y += f.vy;
+          if (f.y > H + 16) { f.y = -16; f.x = Math.random() * W; }
+          if (f.x > W + 16) f.x = -16;
+          if (f.x < -16) f.x = W + 16;
 
-        for (var c = 0; c < cubes.length; c++) {
-          var cb = cubes.at(c);
-          cb.rx += 0.008;
-          cb.ry += 0.011;
-          drawMini3dCube(cb.x % W, cb.y % H, cb.size, cb.rx, cb.ry);
-        }
-
-        for (var i = 0; i < particles.length; i++) {
-          var p = particles.at(i);
-          p.x += p.vx * p.z;
-          p.y += p.vy * p.z;
-          p.rot += 0.03;
-          if (p.y > H + 15) { p.y = -15; p.x = Math.random() * W; }
-          if (p.x < -15) p.x = W + 15;
-          if (p.x > W + 15) p.x = -15;
-
-          ctx.save();
-          if (theme.mode === 'rainy') {
-            ctx.strokeStyle = 'rgba(2, 132, 199, 0.34)';
-            ctx.lineWidth = 1.4;
+          if (season === 'christmas' || season === 'winter') {
+            drawSnowCrystal(f.x, f.y, f.r);
+          } else if (season === 'rainy') {
+            ctx.strokeStyle = 'rgba(2, 132, 199, 0.45)';
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p.x - 3, p.y + 12 * p.z);
+            ctx.moveTo(f.x, f.y);
+            ctx.lineTo(f.x - 3, f.y + 14);
             ctx.stroke();
-          } else if (theme.mode === 'winter') {
-            ctx.fillStyle = 'rgba(14, 165, 233, 0.35)';
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r * p.z, 0, Math.PI * 2);
-            ctx.fill();
           } else {
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            ctx.fillStyle = 'rgba(245, 158, 11, 0.32)';
-            ctx.fillRect(-p.r, -p.r, p.r * 2, p.r * 2);
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.45)';
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
           }
-          ctx.restore();
         }
-        requestAnimationFrame(animateSeason3d);
+        requestAnimationFrame(renderSeasonCanvas);
       }
-      animateSeason3d();
+      renderSeasonCanvas();
+    })();
+
+
+    (function initFiveSecondFeatureVideoReels() {
+      var cards = document.querySelectorAll('section.showcase .chart-3d-card');
+      if (!cards.length) return;
+
+      function drawCandle(ctx, x, o, c, h, l, w) {
+        var up = c <= o;
+        ctx.strokeStyle = up ? '#10b981' : '#ef4444';
+        ctx.fillStyle = up ? '#10b981' : '#ef4444';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(x + w / 2, h);
+        ctx.lineTo(x + w / 2, l);
+        ctx.stroke();
+        ctx.fillRect(x, Math.min(o, c), w, Math.max(4, Math.abs(c - o)));
+      }
+
+      var scenes = new Array(
+        // Reel 1 (5s): Bar Replay Scissor Cut & Live TP Hit
+        {
+          title: 'BAR REPLAY • XAUUSD 15m',
+          badge: '5.0s VIDEO REEL',
+          draw: function(ctx, W, H, p) {
+            ctx.clearRect(0, 0, W, H);
+            var seq = new Array(175,162,168,150,158,136,144,122,130,108,116,94,102,80,88,66,74,52,60,38);
+            var vis = Math.max(5, Math.floor(5 + p * (seq.length - 5)));
+            ctx.fillStyle = 'rgba(16,185,129,0.16)';
+            ctx.strokeStyle = '#10b981';
+            ctx.fillRect(150, 22, W - 170, 56);
+            ctx.strokeRect(150, 22, W - 170, 56);
+            ctx.fillStyle = '#10b981';
+            ctx.font = 'bold 11px monospace';
+            ctx.fillText('TP TARGET (+3.4R • +$2,410.00)', 162, 40);
+
+            for (var i = 0; i < vis; i++) {
+              var o = i === 0 ? 185 : seq.at(i - 1);
+              var c = seq.at(i);
+              drawCandle(ctx, 24 + i * 24, o, c, Math.min(o, c) - 8, Math.max(o, c) + 8, 13);
+            }
+            var cx = 24 + (vis - 1) * 24 + 6;
+            ctx.strokeStyle = '#818cf8';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(cx, 12); ctx.lineTo(cx, H - 12); ctx.stroke();
+            ctx.fillStyle = '#c7d2fe';
+            ctx.fillText('✂️ BAR #' + (120 + vis), Math.min(W - 95, cx + 8), 22);
+          }
+        },
+        // Reel 2 (5s): Cloud Journal Ctrl+V Paste & Voice Waveform
+        {
+          title: 'CLOUD JOURNAL • CTRL+V + VOICE',
+          badge: '5.0s VIDEO REEL',
+          draw: function(ctx, W, H, p) {
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = '#111827';
+            ctx.strokeStyle = '#4f46e5';
+            ctx.fillRect(18, 18, 220, 184);
+            ctx.strokeRect(18, 18, 220, 184);
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 11px monospace';
+            ctx.fillText('XAUUSD LONG   +$790.00', 30, 44);
+            ctx.fillStyle = '#10b981';
+            ctx.fillText('✓ Ctrl+V Chart Attached', 30, 72);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText('🎙️ Dictating Voice Note...', 30, 102);
+
+            for (var b = 0; b < 16; b++) {
+              var bh = 8 + Math.abs(Math.sin(p * 28 + b * 0.7)) * 34;
+              ctx.fillStyle = b % 2 === 0 ? '#4f46e5' : '#10b981';
+              ctx.fillRect(30 + b * 12, 175 - bh, 7, bh);
+            }
+
+            var popScale = Math.min(1, p * 3.5);
+            ctx.save();
+            ctx.translate(395, 110);
+            ctx.scale(popScale, popScale);
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = '#10b981';
+            ctx.fillRect(-130, -88, 260, 176);
+            ctx.strokeRect(-130, -88, 260, 176);
+            ctx.fillStyle = '#10b981';
+            ctx.fillText('📸 PASTED SNAPSHOT (1:3.5 R:R)', -116, -64);
+            for (var k = 0; k < 8; k++) {
+              drawCandle(ctx, -110 + k * 28, 30 - k * 7, 16 - k * 7, 8 - k * 7, 38 - k * 7, 14);
+            }
+            ctx.restore();
+          }
+        },
+        // Reel 3 (5s): 5-Axis METX Score & What-If Disciplined Equity Curve
+        {
+          title: '5-AXIS METX SCORE & WHAT-IF AI',
+          badge: '5.0s VIDEO REEL',
+          draw: function(ctx, W, H, p) {
+            ctx.clearRect(0, 0, W, H);
+            var pts = 18;
+            var vis = Math.max(3, Math.floor(p * pts));
+            ctx.strokeStyle = '#64748b';
+            ctx.setLineDash(new Array(4, 4));
+            ctx.beginPath();
+            for (var i = 0; i < vis; i++) {
+              var x = 28 + i * 28;
+              var y = 185 - i * 6.5 + Math.sin(i * 1.3) * 14;
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.setLineDash(new Array());
+
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (var j = 0; j < vis; j++) {
+              var gx = 28 + j * 28;
+              var gy = 185 - j * 9.2;
+              if (j === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = '#10b981';
+            ctx.font = 'bold 12px monospace';
+            ctx.fillText('WHAT-IF DISCIPLINED EDGE: +$8,120.00', 28, 28);
+            ctx.fillStyle = '#818cf8';
+            ctx.fillText('METX SCORE: ' + Math.round(62 + p * 27) + ' / 100', 28, 48);
+          }
+        },
+        // Reel 4 (5s): TradingView Pine Script v6 Liquidity Sweep & Auto TP
+        {
+          title: 'PINE SCRIPT v6 • AUTO R:R BOXES',
+          badge: '5.0s VIDEO REEL',
+          draw: function(ctx, W, H, p) {
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = 'rgba(239,68,68,0.18)';
+            ctx.strokeStyle = '#ef4444';
+            ctx.fillRect(24, 20, 210, 28);
+            ctx.strokeRect(24, 20, 210, 28);
+            ctx.fillStyle = '#fca5a5';
+            ctx.font = 'bold 10px monospace';
+            ctx.fillText('HTF LIQUIDITY POOL SWEPT', 34, 38);
+
+            var boxW = 90 + p * 150;
+            ctx.fillStyle = 'rgba(16,185,129,0.18)';
+            ctx.strokeStyle = '#10b981';
+            ctx.fillRect(260, 48, boxW, 86);
+            ctx.strokeRect(260, 48, boxW, 86);
+            ctx.fillStyle = '#6ee7b7';
+            ctx.fillText('AUTO TP (1 : 4.2 R:R)', 270, 68);
+
+            var seq = new Array(165,148,158,134,144,34,116,138,108,86,66,48);
+            for (var i = 0; i < seq.length; i++) {
+              var o = i === 0 ? 176 : seq.at(i - 1);
+              var c = seq.at(i);
+              drawCandle(ctx, 26 + i * 26, o, c, Math.min(o, c) - 7, Math.max(o, c) + 7, 13);
+            }
+          }
+        }
+      );
+
+      cards.forEach(function(card, idx) {
+        if (idx >= scenes.length) return;
+        var sc = scenes.at(idx);
+        card.className = 'metx-reel-frame';
+        card.innerHTML = '';
+
+        var hdr = document.createElement('div');
+        hdr.className = 'metx-reel-hdr';
+        var left = document.createElement('span');
+        var dot = document.createElement('span');
+        dot.className = 'metx-rec-dot';
+        left.appendChild(dot);
+        left.appendChild(document.createTextNode(sc.title));
+        var right = document.createElement('span');
+        right.style.color = '#10b981';
+        right.textContent = sc.badge;
+        hdr.appendChild(left);
+        hdr.appendChild(right);
+
+        var cvs = document.createElement('canvas');
+        cvs.className = 'metx-reel-cvs';
+        cvs.width = 540;
+        cvs.height = 220;
+
+        var bar = document.createElement('div');
+        bar.className = 'metx-reel-bar';
+        var prog = document.createElement('div');
+        prog.className = 'metx-reel-prog';
+        bar.appendChild(prog);
+
+        card.appendChild(hdr);
+        card.appendChild(cvs);
+        card.appendChild(bar);
+
+        var ctx = cvs.getContext('2d');
+        function loopReel(now) {
+          var p = (now % 5000) / 5000;
+          prog.style.width = (p * 100).toFixed(1) + '%';
+          sc.draw(ctx, cvs.width, cvs.height, p);
+          requestAnimationFrame(loopReel);
+        }
+        requestAnimationFrame(loopReel);
+      });
     })();
   </script>
 </body>
