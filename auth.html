@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script>
+  <script>
     (function() {
       var isLogout = location.search.indexOf('logout=1') !== -1 ||
                      sessionStorage.getItem('metx_just_logged_out') === '1' ||
@@ -20,7 +20,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Sign In — MetexBook</title>
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#7c3aed">
+  <meta name="theme-color" content="#4f46e5">
   <script>
     (function() {
       var s = document.createElement('script');
@@ -43,27 +43,35 @@
   </script>
   <style>
     :root {
-      --bg: #f4f1ff;
-      --border: rgba(124, 58, 237, 0.24);
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --elev: #f1f5f9;
+      --border: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
-      --green: #7c3aed;
-      --cyan: #0ea5e9;
-      --red: #e11d48;
-      --gold: #6d28d9;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    html.dark-mode {
+      --bg: #0b0f19;
+      --card: #111827;
+      --elev: #1e293b;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 40%, #e0f2fe 75%, #bae6fd 100%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: grid;
       grid-template-columns: 1fr 1.05fr;
       -webkit-font-smoothing: antialiased;
-      -webkit-user-select: none;
-      user-select: none;
       position: relative;
       overflow-x: hidden;
     }
@@ -76,1226 +84,1080 @@
       pointer-events: none;
     }
     .left-box, .right-box { position: relative; z-index: 2; }
-    input, select { -webkit-user-select: text; user-select: text; }
-    @media (max-width: 880px) { body { grid-template-columns: 1fr; } .right-box { display: none !important; } }
-    .mono { font-family: 'Space Mono', monospace; }
-    .left-box { padding: 28px 20px; display: flex; flex-direction: column; justify-content: space-between; }
-    .logo { font-weight: 900; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0f172a; }
-    .badge {
-      background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%);
-      color: #ffffff; padding: 5px 10px; border-radius: 8px; font-weight: 900; font-size: 0.78rem;
-      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+    .mono { font-family: 'Space Mono', monospace; font-variant-numeric: tabular-nums; }
+    @media (max-width: 920px) {
+      body { grid-template-columns: 1fr; }
+      .right-box { display: none !important; }
     }
-    .brand-grad {
-      background: linear-gradient(90deg, #7c3aed 0%, #0284c7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .left-box {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .top-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 900;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .badge {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+    .brand-grad { color: var(--primary); }
+    .theme-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-weight: 700;
+      cursor: pointer;
     }
     .form-wrap {
-      max-width: 455px; width: 100%; margin: auto;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 245, 255, 0.95) 100%);
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1.5px solid rgba(124, 58, 237, 0.28);
-      border-radius: 24px; padding: 28px 26px;
-      box-shadow: 0 24px 60px rgba(124, 58, 237, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      position: relative; overflow: hidden;
+      max-width: 470px;
+      width: 100%;
+      margin: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      position: relative;
+      overflow: hidden;
     }
     .form-wrap::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-      background: linear-gradient(90deg, #7c3aed, #0ea5e9, #38bdf8);
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--primary);
+    }
+    .welcome-pill {
+      background: rgba(79, 70, 229, 0.08);
+      border: 1px solid rgba(79, 70, 229, 0.24);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
     .google-btn {
-      width: 100%; padding: 12px 16px; border-radius: 12px;
-      background: #ffffff; color: #0f172a; border: 1px solid rgba(124, 58, 237, 0.24);
-      font-weight: 800; font-size: 0.92rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.08);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 11px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.18s ease;
     }
-    .google-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #7c3aed; box-shadow: 0 10px 24px rgba(124, 58, 237, 0.16); }
+    .google-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--elev);
+    }
     .divider {
-      display: flex; align-items: center; gap: 10px; margin: 16px 0;
-      color: var(--muted); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
     }
-    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: rgba(124, 58, 237, 0.16); }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
     .auth-tabs {
-      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px;
-      background: rgba(243, 240, 255, 0.95); border: 1px solid rgba(124, 58, 237, 0.18);
-      padding: 4px; border-radius: 12px; margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5px;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 11px;
+      margin-bottom: 16px;
     }
     .auth-tab {
-      background: transparent; border: none; color: var(--muted);
-      padding: 8px 4px; border-radius: 9px; font-weight: 700; font-size: 0.76rem; cursor: pointer; transition: all 0.2s;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
     }
     .auth-tab.active {
-      background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%);
-      color: #ffffff; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.24);
     }
-    .form-wrap h2 { font-size: 1.38rem; font-weight: 800; margin: 0 0 6px; color: #0f172a; }
-    label { font-size: 0.8rem; font-weight: 700; color: #334155; display: block; }
+    .sub-pill-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 14px;
+    }
+    .sub-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .sub-pill-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .form-wrap h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin: 0 0 5px;
+      color: var(--text);
+    }
+    label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
     input, select {
-      width: 100%; background: #ffffff; border: 1px solid rgba(124, 58, 237, 0.24);
-      color: #0f172a; padding: 12px 14px; border-radius: 12px; margin: 6px 0 14px; font-size: 0.94rem;
-      font-family: inherit; transition: all 0.2s ease;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 11px;
+      margin: 5px 0 13px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      transition: all 0.18s ease;
     }
-    input:focus, select:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15); }
-    .phone-row { display: grid; grid-template-columns: 108px 1fr; gap: 8px; }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    /* Widened country-code dropdown so AE +971 never clips */
+    .phone-row {
+      display: grid;
+      grid-template-columns: minmax(134px, 146px) 1fr;
+      gap: 8px;
+    }
+    .phone-row select {
+      padding-left: 8px;
+      padding-right: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
     .btn {
-      width: 100%; padding: 13px; border-radius: 12px;
-      background: linear-gradient(135deg, #7c3aed 0%, #0ea5e9 100%);
-      color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.5); font-weight: 800; cursor: pointer; font-size: 0.94rem;
-      box-shadow: 0 10px 26px rgba(124, 58, 237, 0.28);
-      transition: all 0.2s ease;
+      width: 100%;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.94rem;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+      transition: all 0.18s ease;
     }
-    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(14, 165, 233, 0.36); }
+    .btn:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-link {
-      background: transparent; border: none; color: var(--cyan); font-weight: 700;
-      font-size: 0.8rem; cursor: pointer; padding: 6px 0; text-decoration: underline;
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 4px 0;
+      text-decoration: underline;
     }
-    .msg { padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 14px; display: none; line-height: 1.45; }
-    .msg.err { display: block; background: rgba(225, 29, 72, 0.1); border: 1px solid var(--red); color: #be123c; font-weight: 600; }
-    .msg.ok { display: block; background: rgba(16, 185, 129, 0.12); border: 1px solid #059669; color: #047857; font-weight: 600; }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-bottom: 13px;
+      display: none;
+      line-height: 1.45;
+    }
+    .msg.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--red);
+      color: var(--red);
+      font-weight: 600;
+    }
+    .msg.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--green);
+      color: #059669;
+      font-weight: 600;
+    }
     .step { display: none; }
     .step.active { display: block; }
+
+    /* Vertically balanced Right Showcase Panel with Compact Dashboard Preview */
     .right-box {
-      margin: 24px; border-radius: 26px; padding: 44px;
-      background:
-        radial-gradient(circle at 82% 15%, rgba(167, 139, 250, 0.34), transparent 55%),
-        radial-gradient(circle at 18% 85%, rgba(56, 189, 248, 0.32), transparent 55%),
-        linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(224, 242, 254, 0.92) 100%);
-      backdrop-filter: blur(18px);
-      border: 1.5px solid rgba(124, 58, 237, 0.26);
-      box-shadow: 0 24px 60px rgba(124, 58, 237, 0.14);
-      display: flex; flex-direction: column; justify-content: center;
+      margin: 24px;
+      border-radius: 24px;
+      padding: 36px 40px;
+      background: linear-gradient(155deg, rgba(79, 70, 229, 0.08) 0%, rgba(16, 185, 129, 0.06) 100%), var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
     }
-    .right-box h1 { font-size: 2.35rem; font-weight: 900; line-height: 1.15; margin: 12px 0; color: #0f172a; }
-    .perk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
-    .perk-card { background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(124, 58, 237, 0.2); border-radius: 14px; padding: 14px; box-shadow: 0 6px 18px rgba(124, 58, 237, 0.06); }
-    .perk-card strong { display: block; font-size: 0.9rem; color: #6d28d9; margin-bottom: 3px; }
-    .perk-card span { font-size: 0.78rem; color: var(--muted); }
-  </style>
-</head>
-<body>
-<!-- === METEXBOOK: APP-ONLY LAUNCH SPLASH -> INSTANT LOGIN REVEAL (AUTH.HTML) === -->
-<div id="metxAppLaunchSplash" style="display:none;position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 42%,#0b2545 0%,#051226 52%,#020813 100%);flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:opacity 0.45s ease,transform 0.45s ease;">
-  <style>
-    @keyframes metxExactStroke { to { stroke-dashoffset: 0; } }
-    @keyframes metxExactFill { 0% { opacity: 0; transform: scale(0.96); } 100% { opacity: 1; transform: scale(1); } }
-    @keyframes metxBgFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
-    @keyframes metxExactSlide { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
-    @keyframes metxBarFill { 0% { width: 0%; } 100% { width: 100%; } }
-    #metxAppLaunchSplash.metx-hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
-  </style>
-
-  <!-- Midnight Blue Grid + Candlestick Wings -->
-  <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;animation:metxBgFadeIn 0.7s ease forwards;">
-    <defs>
-      <pattern id="mxAuthGrid" width="36" height="36" patternUnits="userSpaceOnUse">
-        <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(56, 189, 248, 0.14)" stroke-width="1"/>
-      </pattern>
-      <radialGradient id="mxAuthStar" cx="50%" cy="44%" r="36%">
-        <stop offset="0%" stop-color="rgba(56, 189, 248, 0.42)"/>
-        <stop offset="45%" stop-color="rgba(14, 165, 233, 0.14)"/>
-        <stop offset="100%" stop-color="rgba(2, 8, 19, 0)"/>
-      </radialGradient>
-    </defs>
-    <rect width="800" height="500" fill="url(#mxAuthGrid)"/>
-    <rect width="800" height="500" fill="url(#mxAuthStar)"/>
-    <g opacity="0.88">
-      <line x1="70" y1="150" x2="70" y2="235" stroke="#10b981" stroke-width="2"/><rect x="64" y="168" width="12" height="46" rx="1.5" fill="#10b981"/>
-      <line x1="94" y1="138" x2="94" y2="215" stroke="#fbbf24" stroke-width="2"/><rect x="88" y="152" width="12" height="42" rx="1.5" fill="#fbbf24"/>
-      <line x1="118" y1="162" x2="118" y2="250" stroke="#ef4444" stroke-width="2"/><rect x="112" y="180" width="12" height="50" rx="1.5" fill="#ef4444"/>
-      <line x1="142" y1="185" x2="142" y2="268" stroke="#10b981" stroke-width="2"/><rect x="136" y="200" width="12" height="48" rx="1.5" fill="#10b981"/>
-      <line x1="166" y1="172" x2="166" y2="245" stroke="#34d399" stroke-width="2"/><rect x="160" y="185" width="12" height="42" rx="1.5" fill="#34d399"/>
-      <line x1="190" y1="192" x2="190" y2="275" stroke="#ef4444" stroke-width="2"/><rect x="184" y="208" width="12" height="46" rx="1.5" fill="#ef4444"/>
-      <line x1="214" y1="175" x2="214" y2="255" stroke="#fbbf24" stroke-width="2"/><rect x="208" y="190" width="12" height="44" rx="1.5" fill="#fbbf24"/>
-      <line x1="238" y1="160" x2="238" y2="240" stroke="#10b981" stroke-width="2"/><rect x="232" y="176" width="12" height="42" rx="1.5" fill="#10b981"/>
-    </g>
-    <g opacity="0.88">
-      <line x1="562" y1="210" x2="562" y2="290" stroke="#10b981" stroke-width="2"/><rect x="556" y="224" width="12" height="44" rx="1.5" fill="#10b981"/>
-      <line x1="586" y1="198" x2="586" y2="278" stroke="#fbbf24" stroke-width="2"/><rect x="580" y="214" width="12" height="42" rx="1.5" fill="#fbbf24"/>
-      <line x1="610" y1="212" x2="610" y2="295" stroke="#ef4444" stroke-width="2"/><rect x="604" y="226" width="12" height="48" rx="1.5" fill="#ef4444"/>
-      <line x1="634" y1="195" x2="634" y2="275" stroke="#10b981" stroke-width="2"/><rect x="628" y="210" width="12" height="45" rx="1.5" fill="#10b981"/>
-      <line x1="658" y1="175" x2="658" y2="255" stroke="#fbbf24" stroke-width="2"/><rect x="652" y="188" width="12" height="44" rx="1.5" fill="#fbbf24"/>
-      <line x1="682" y1="158" x2="682" y2="240" stroke="#10b981" stroke-width="2"/><rect x="676" y="172" width="12" height="46" rx="1.5" fill="#10b981"/>
-      <line x1="706" y1="142" x2="706" y2="225" stroke="#34d399" stroke-width="2"/><rect x="700" y="156" width="12" height="44" rx="1.5" fill="#34d399"/>
-      <line x1="730" y1="155" x2="730" y2="235" stroke="#ef4444" stroke-width="2"/><rect x="724" y="170" width="12" height="42" rx="1.5" fill="#ef4444"/>
-    </g>
-  </svg>
-
-  <!-- Self-Drawing 3D Emblem -->
-  <div style="position:relative;z-index:2;width:230px;height:170px;margin-bottom:4px;">
-    <svg viewBox="0 0 280 205" style="width:100%;height:100%;overflow:visible;">
-      <defs>
-        <linearGradient id="mxARed" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fb7185"/><stop offset="40%" stop-color="#e11d48"/><stop offset="100%" stop-color="#4c0519"/></linearGradient>
-        <linearGradient id="mxAGreen" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#047857"/><stop offset="45%" stop-color="#10b981"/><stop offset="100%" stop-color="#d1fae5"/></linearGradient>
-        <linearGradient id="mxAGold" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b45309"/><stop offset="35%" stop-color="#fbbf24"/><stop offset="65%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
-        <linearGradient id="mxAPages" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
-      </defs>
-      <g style="opacity:0;animation:metxExactFill 0.5s ease 0.65s forwards;">
-        <path d="M 84 126 L 84 48 L 106 48 L 140 100 L 140 130 L 104 78 L 104 120 Z" fill="url(#mxARed)"/>
-        <polygon points="84,158 104,158 104,140" fill="url(#mxARed)"/>
-        <path d="M 134 122 L 182 44 L 168 36 L 204 20 L 200 58 L 188 50 L 196 64 L 196 158 L 176 158 L 176 86 L 140 132 Z" fill="url(#mxAGreen)"/>
-        <path d="M 56 116 C 42 130, 66 146, 134 126 C 188 110, 232 86, 234 68 C 238 86, 196 116, 136 135 C 64 156, 36 138, 56 116 Z" fill="url(#mxAGold)"/>
-        <path d="M 54 162 Q 96 150 140 162 Q 184 150 226 162 L 222 174 Q 182 162 140 174 Q 98 162 58 174 Z" fill="url(#mxAPages)"/>
-        <path d="M 48 168 Q 94 156 140 168 Q 186 156 232 168 L 228 178 Q 184 166 140 178 Q 96 166 52 178 Z" fill="url(#mxAGold)"/>
-      </g>
-      <path d="M 84 126 L 84 48 L 106 48 L 140 100 L 140 130 L 104 78 L 104 120 Z M 84 158 L 104 158 L 104 140 Z" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="460" stroke-dashoffset="460" style="animation:metxExactStroke 0.8s ease forwards;"/>
-      <path d="M 134 122 L 182 44 L 168 36 L 204 20 L 200 58 L 188 50 L 196 64 L 196 158 L 176 158 L 176 86 L 140 132 Z" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="540" stroke-dashoffset="540" style="animation:metxExactStroke 0.9s ease 0.1s forwards;"/>
-      <path d="M 56 116 C 42 130, 66 146, 134 126 C 188 110, 232 86, 234 68" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340" style="animation:metxExactStroke 0.8s ease 0.2s forwards;"/>
-    </svg>
-  </div>
-
-  <!-- Brand Wordmark & Crest -->
-  <div style="position:relative;z-index:2;font-family:system-ui,-apple-system,sans-serif;font-size:32px;font-weight:900;letter-spacing:1.8px;margin-bottom:6px;opacity:0;animation:metxExactSlide 0.45s ease 0.45s forwards;">
-    <span style="color:#f8fafc;">METEX</span><span style="color:#fbbf24;">BOOK</span>
-  </div>
-  <div style="position:relative;z-index:2;font-family:system-ui,-apple-system,sans-serif;font-size:10px;font-weight:800;color:#e2e8f0;letter-spacing:2px;margin-bottom:10px;opacity:0;animation:metxExactSlide 0.45s ease 0.55s forwards;">
-    TRADE • TRACK • ANALYZE • GROW
-  </div>
-  <div style="position:relative;z-index:2;padding:4px 18px;border:1.5px solid #fbbf24;border-radius:6px;background:rgba(15,23,42,0.75);font-family:system-ui,-apple-system,sans-serif;font-size:10px;font-weight:800;color:#fde68a;letter-spacing:1.8px;margin-bottom:16px;opacity:0;animation:metxExactSlide 0.45s ease 0.65s forwards;">
-    ◆ TRADING JOURNAL ◆
-  </div>
-
-  <!-- Progress Bar -->
-  <div style="position:relative;z-index:2;width:190px;height:4px;background:rgba(255,255,255,0.16);border-radius:99px;overflow:hidden;">
-    <div style="height:100%;background:linear-gradient(90deg,#fb7185,#fbbf24,#34d399);border-radius:99px;animation:metxBarFill 1.75s cubic-bezier(0.22,1,0.36,1) forwards;"></div>
-  </div>
-
-    <script>
-    (function() {
-      var splash = document.getElementById('metxAppLaunchSplash');
-      if (!splash) return;
-
-      var isApp = window.location.search.indexOf('app=1') !== -1 ||
-                  window.matchMedia('(display-mode: standalone)').matches ||
-                  document.referrer.indexOf('android-app://') === 0 ||
-                  navigator.standalone === true;
-
-      // Skip if not in app mode OR if index.html already played the splash
-      if (!isApp || sessionStorage.getItem('metx_splash_played') === '1') {
-        splash.remove();
-        return;
-      }
-
-      sessionStorage.setItem('metx_splash_played', '1');
-      splash.style.setProperty('display', 'flex', 'important');
-
-      setTimeout(function() {
-        splash.classList.add('metx-hide');
-        setTimeout(function() {
-          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-        }, 460);
-      }, 1850);
-    })();
-  </script>
-</div>
-
-  <canvas id="metxAuth3dBg"></canvas>
-
-  <div class="left-box">
-       <a href="index.html" class="logo"><span class="badge">METX</span> <span>Metex<span class="brand-grad">Book</span></span></a>
-
-    <div class="form-wrap">
-      <div style="background:linear-gradient(135deg, rgba(124,58,237,0.12), rgba(14,165,233,0.12)); border:1px solid rgba(124,58,237,0.32); border-radius:12px; padding:9px 12px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <div>
-          <strong style="font-size:0.76rem; color:#5b21b6; display:block;">🛡️ PLAYER SPAWN: LEVEL 0 CADET</strong>
-          <small style="color:var(--muted); font-size:0.7rem;">Hit <strong>$100 Profit</strong> to reach Level 1 &amp; unlock Perk Cards</small>
-        </div>
-        <span class="mono" style="background:rgba(124,58,237,0.14); color:#6d28d9; padding:4px 8px; border-radius:6px; font-size:0.72rem; font-weight:800;">+100 XP</span>
-      </div>
-
-      <button type="button" id="googleSignInBtn" class="google-btn" onclick="signInWithGoogle()">
-        <svg width="20" height="20" viewBox="0 0 48 48">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-        </svg>
-        <span>Continue with Google</span>
-      </button>
-
-      <div class="divider">OR SIGN IN WITH</div>
-
-      <div class="auth-tabs">
-        <button type="button" id="tabOtpMode" class="auth-tab active" onclick="setAuthMode('otp')">✉️ Email OTP</button>
-<button type="button" id="tabPhoneMode" class="auth-tab" onclick="setAuthMode('phone')">📱 Mobile SMS</button>
-        <button type="button" id="tabPassMode" class="auth-tab" onclick="setAuthMode('pass')">🔑 Password</button>
-      </div>
-
-      <div id="statusBox" class="msg"></div>
-      <div id="stepPhone" class="step">
-        <h2>Mobile Number Sign In</h2>
-        <p style="color:var(--muted); font-size:0.84rem; margin-bottom:12px;">Enter your mobile number. Your phone will <strong>automatically fetch &amp; verify</strong> the SMS code.</p>
-        <label>Mobile Number</label>
-        <div class="phone-row">
-                    <select id="countryCode">
-            <option value="+971">🇦🇪 +971 (UAE)</option>
-            <option value="+91">🇮🇳 +91 (India)</option>
-            <option value="+93">🇦🇫 +93 (Afghanistan)</option>
-            <option value="+355">🇦🇱 +355 (Albania)</option>
-            <option value="+213">🇩🇿 +213 (Algeria)</option>
-            <option value="+1684">🇦🇸 +1684 (American Samoa)</option>
-            <option value="+376">🇦🇩 +376 (Andorra)</option>
-            <option value="+244">🇦🇴 +244 (Angola)</option>
-            <option value="+1264">🇦🇮 +1264 (Anguilla)</option>
-            <option value="+1268">🇦🇬 +1268 (Antigua &amp; Barbuda)</option>
-            <option value="+54">🇦🇷 +54 (Argentina)</option>
-            <option value="+374">🇦🇲 +374 (Armenia)</option>
-            <option value="+297">🇦🇼 +297 (Aruba)</option>
-            <option value="+61">🇦🇺 +61 (Australia)</option>
-            <option value="+43">🇦🇹 +43 (Austria)</option>
-            <option value="+994">🇦🇿 +994 (Azerbaijan)</option>
-            <option value="+1242">🇧🇸 +1242 (Bahamas)</option>
-            <option value="+973">🇧🇭 +973 (Bahrain)</option>
-            <option value="+880">🇧🇩 +880 (Bangladesh)</option>
-            <option value="+1246">🇧🇧 +1246 (Barbados)</option>
-            <option value="+375">🇧🇾 +375 (Belarus)</option>
-            <option value="+32">🇧🇪 +32 (Belgium)</option>
-            <option value="+501">🇧🇿 +501 (Belize)</option>
-            <option value="+229">🇧🇯 +229 (Benin)</option>
-            <option value="+1441">🇧🇲 +1441 (Bermuda)</option>
-            <option value="+975">🇧🇹 +975 (Bhutan)</option>
-            <option value="+591">🇧🇴 +591 (Bolivia)</option>
-            <option value="+387">🇧🇦 +387 (Bosnia &amp; Herzegovina)</option>
-            <option value="+267">🇧🇼 +267 (Botswana)</option>
-            <option value="+55">🇧🇷 +55 (Brazil)</option>
-            <option value="+246">🇮🇴 +246 (British Indian Ocean Territory)</option>
-            <option value="+1284">🇻🇬 +1284 (British Virgin Islands)</option>
-            <option value="+673">🇧🇳 +673 (Brunei)</option>
-            <option value="+359">🇧🇬 +359 (Bulgaria)</option>
-            <option value="+226">🇧🇫 +226 (Burkina Faso)</option>
-            <option value="+257">🇧🇮 +257 (Burundi)</option>
-            <option value="+855">🇰🇭 +855 (Cambodia)</option>
-            <option value="+237">🇨🇲 +237 (Cameroon)</option>
-            <option value="+1">🇨🇦 +1 (Canada)</option>
-            <option value="+238">🇨🇻 +238 (Cape Verde)</option>
-            <option value="+1345">🇰🇾 +1345 (Cayman Islands)</option>
-            <option value="+236">🇨🇫 +236 (Central African Republic)</option>
-            <option value="+235">🇹🇩 +235 (Chad)</option>
-            <option value="+56">🇨🇱 +56 (Chile)</option>
-            <option value="+86">🇨🇳 +86 (China)</option>
-            <option value="+57">🇨🇴 +57 (Colombia)</option>
-            <option value="+269">🇰🇲 +269 (Comoros)</option>
-            <option value="+242">🇨🇬 +242 (Congo - Brazzaville)</option>
-            <option value="+243">🇨🇩 +243 (Congo - Kinshasa)</option>
-            <option value="+682">🇨🇰 +682 (Cook Islands)</option>
-            <option value="+506">🇨🇷 +506 (Costa Rica)</option>
-            <option value="+225">🇨🇮 +225 (Côte d'Ivoire)</option>
-            <option value="+385">🇭🇷 +385 (Croatia)</option>
-            <option value="+53">🇨🇺 +53 (Cuba)</option>
-            <option value="+599">🇨🇼 +599 (Curaçao)</option>
-            <option value="+357">🇨🇾 +357 (Cyprus)</option>
-            <option value="+420">🇨🇿 +420 (Czechia)</option>
-            <option value="+45">🇩🇰 +45 (Denmark)</option>
-            <option value="+253">🇩🇯 +253 (Djibouti)</option>
-            <option value="+1767">🇩🇲 +1767 (Dominica)</option>
-            <option value="+1809">🇩🇴 +1809 (Dominican Republic)</option>
-            <option value="+593">🇪🇨 +593 (Ecuador)</option>
-            <option value="+20">🇪🇬 +20 (Egypt)</option>
-            <option value="+503">🇸🇻 +503 (El Salvador)</option>
-            <option value="+240">🇬🇶 +240 (Equatorial Guinea)</option>
-            <option value="+291">🇪🇷 +291 (Eritrea)</option>
-            <option value="+372">🇪🇪 +372 (Estonia)</option>
-            <option value="+268">🇸🇿 +268 (Eswatini)</option>
-            <option value="+251">🇪🇹 +251 (Ethiopia)</option>
-            <option value="+500">🇫🇰 +500 (Falkland Islands)</option>
-            <option value="+298">🇫🇴 +298 (Faroe Islands)</option>
-            <option value="+679">🇫🇯 +679 (Fiji)</option>
-            <option value="+358">🇫🇮 +358 (Finland)</option>
-            <option value="+33">🇫🇷 +33 (France)</option>
-            <option value="+594">🇬🇫 +594 (French Guiana)</option>
-            <option value="+689">🇵🇫 +689 (French Polynesia)</option>
-            <option value="+241">🇬🇦 +241 (Gabon)</option>
-            <option value="+220">🇬🇲 +220 (Gambia)</option>
-            <option value="+995">🇬🇪 +995 (Georgia)</option>
-            <option value="+49">🇩🇪 +49 (Germany)</option>
-            <option value="+233">🇬🇭 +233 (Ghana)</option>
-            <option value="+350">🇬🇮 +350 (Gibraltar)</option>
-            <option value="+30">🇬🇷 +30 (Greece)</option>
-            <option value="+299">🇬🇱 +299 (Greenland)</option>
-            <option value="+1473">🇬🇩 +1473 (Grenada)</option>
-            <option value="+590">🇬🇵 +590 (Guadeloupe)</option>
-            <option value="+1671">🇬🇺 +1671 (Guam)</option>
-            <option value="+502">🇬🇹 +502 (Guatemala)</option>
-            <option value="+224">🇬🇳 +224 (Guinea)</option>
-            <option value="+245">🇬🇼 +245 (Guinea-Bissau)</option>
-            <option value="+592">🇬🇾 +592 (Guyana)</option>
-            <option value="+509">🇭🇹 +509 (Haiti)</option>
-            <option value="+504">🇭🇳 +504 (Honduras)</option>
-            <option value="+852">🇭🇰 +852 (Hong Kong)</option>
-            <option value="+36">🇭🇺 +36 (Hungary)</option>
-            <option value="+354">🇮🇸 +354 (Iceland)</option>
-            <option value="+62">🇮🇩 +62 (Indonesia)</option>
-            <option value="+98">🇮🇷 +98 (Iran)</option>
-            <option value="+964">🇮🇶 +964 (Iraq)</option>
-            <option value="+353">🇮🇪 +353 (Ireland)</option>
-            <option value="+972">🇮🇱 +972 (Israel)</option>
-            <option value="+39">🇮🇹 +39 (Italy)</option>
-            <option value="+1876">🇯🇲 +1876 (Jamaica)</option>
-            <option value="+81">🇯🇵 +81 (Japan)</option>
-            <option value="+962">🇯🇴 +962 (Jordan)</option>
-            <option value="+7">🇰🇿 +7 (Kazakhstan)</option>
-            <option value="+254">🇰🇪 +254 (Kenya)</option>
-            <option value="+686">🇰🇮 +686 (Kiribati)</option>
-            <option value="+383">🇽🇰 +383 (Kosovo)</option>
-            <option value="+965">🇰🇼 +965 (Kuwait)</option>
-            <option value="+996">🇰🇬 +996 (Kyrgyzstan)</option>
-            <option value="+856">🇱🇦 +856 (Laos)</option>
-            <option value="+371">🇱🇻 +371 (Latvia)</option>
-            <option value="+961">🇱🇧 +961 (Lebanon)</option>
-            <option value="+266">🇱🇸 +266 (Lesotho)</option>
-            <option value="+231">🇱🇷 +231 (Liberia)</option>
-            <option value="+218">🇱🇾 +218 (Libya)</option>
-            <option value="+423">🇱🇮 +423 (Liechtenstein)</option>
-            <option value="+370">🇱🇹 +370 (Lithuania)</option>
-            <option value="+352">🇱🇺 +352 (Luxembourg)</option>
-            <option value="+853">🇲🇴 +853 (Macau)</option>
-            <option value="+261">🇲🇬 +261 (Madagascar)</option>
-            <option value="+265">🇲🇼 +265 (Malawi)</option>
-            <option value="+60">🇲🇾 +60 (Malaysia)</option>
-            <option value="+960">🇲🇻 +960 (Maldives)</option>
-            <option value="+223">🇲🇱 +223 (Mali)</option>
-            <option value="+356">🇲🇹 +356 (Malta)</option>
-            <option value="+692">🇲🇭 +692 (Marshall Islands)</option>
-            <option value="+596">🇲🇶 +596 (Martinique)</option>
-            <option value="+222">🇲🇷 +222 (Mauritania)</option>
-            <option value="+230">🇲🇺 +230 (Mauritius)</option>
-            <option value="+52">🇲🇽 +52 (Mexico)</option>
-            <option value="+691">🇫🇲 +691 (Micronesia)</option>
-            <option value="+373">🇲🇩 +373 (Moldova)</option>
-            <option value="+377">🇲🇨 +377 (Monaco)</option>
-            <option value="+976">🇲🇳 +976 (Mongolia)</option>
-            <option value="+382">🇲🇪 +382 (Montenegro)</option>
-            <option value="+1664">🇲🇸 +1664 (Montserrat)</option>
-            <option value="+212">🇲🇦 +212 (Morocco)</option>
-            <option value="+258">🇲🇿 +258 (Mozambique)</option>
-            <option value="+95">🇲🇲 +95 (Myanmar)</option>
-            <option value="+264">🇳🇦 +264 (Namibia)</option>
-            <option value="+674">🇳🇷 +674 (Nauru)</option>
-            <option value="+977">🇳🇵 +977 (Nepal)</option>
-            <option value="+31">🇳🇱 +31 (Netherlands)</option>
-            <option value="+687">🇳🇨 +687 (New Caledonia)</option>
-            <option value="+64">🇳🇿 +64 (New Zealand)</option>
-            <option value="+505">🇳🇮 +505 (Nicaragua)</option>
-            <option value="+227">🇳🇪 +227 (Niger)</option>
-            <option value="+234">🇳🇬 +234 (Nigeria)</option>
-            <option value="+683">🇳🇺 +683 (Niue)</option>
-            <option value="+850">🇰🇵 +850 (North Korea)</option>
-            <option value="+389">🇲🇰 +389 (North Macedonia)</option>
-            <option value="+1670">🇲🇵 +1670 (Northern Mariana Islands)</option>
-            <option value="+47">🇳🇴 +47 (Norway)</option>
-            <option value="+968">🇴🇲 +968 (Oman)</option>
-            <option value="+92">🇵🇰 +92 (Pakistan)</option>
-            <option value="+680">🇵🇼 +680 (Palau)</option>
-            <option value="+970">🇵🇸 +970 (Palestine)</option>
-            <option value="+507">🇵🇦 +507 (Panama)</option>
-            <option value="+675">🇵🇬 +675 (Papua New Guinea)</option>
-            <option value="+595">🇵🇾 +595 (Paraguay)</option>
-            <option value="+51">🇵🇪 +51 (Peru)</option>
-            <option value="+63">🇵🇭 +63 (Philippines)</option>
-            <option value="+48">🇵🇱 +48 (Poland)</option>
-            <option value="+351">🇵🇹 +351 (Portugal)</option>
-            <option value="+1787">🇵🇷 +1787 (Puerto Rico)</option>
-            <option value="+974">🇶🇦 +974 (Qatar)</option>
-            <option value="+262">🇷🇪 +262 (Réunion)</option>
-            <option value="+40">🇷🇴 +40 (Romania)</option>
-            <option value="+7">🇷🇺 +7 (Russia)</option>
-            <option value="+250">🇷🇼 +250 (Rwanda)</option>
-            <option value="+1869">🇰🇳 +1869 (Saint Kitts &amp; Nevis)</option>
-            <option value="+1758">🇱🇨 +1758 (Saint Lucia)</option>
-            <option value="+1784">🇻🇨 +1784 (Saint Vincent &amp; Grenadines)</option>
-            <option value="+685">🇼🇸 +685 (Samoa)</option>
-            <option value="+378">🇸🇲 +378 (San Marino)</option>
-            <option value="+239">🇸🇹 +239 (São Tomé &amp; Príncipe)</option>
-            <option value="+966">🇸🇦 +966 (Saudi Arabia)</option>
-            <option value="+221">🇸🇳 +221 (Senegal)</option>
-            <option value="+381">🇷🇸 +381 (Serbia)</option>
-            <option value="+248">🇸🇨 +248 (Seychelles)</option>
-            <option value="+232">🇸🇱 +232 (Sierra Leone)</option>
-            <option value="+65">🇸🇬 +65 (Singapore)</option>
-            <option value="+1721">🇸🇽 +1721 (Sint Maarten)</option>
-            <option value="+421">🇸🇰 +421 (Slovakia)</option>
-            <option value="+386">🇸🇮 +386 (Slovenia)</option>
-            <option value="+677">🇸🇧 +677 (Solomon Islands)</option>
-            <option value="+252">🇸🇴 +252 (Somalia)</option>
-            <option value="+27">🇿🇦 +27 (South Africa)</option>
-            <option value="+82">🇰🇷 +82 (South Korea)</option>
-            <option value="+211">🇸🇸 +211 (South Sudan)</option>
-            <option value="+34">🇪🇸 +34 (Spain)</option>
-            <option value="+94">🇱🇰 +94 (Sri Lanka)</option>
-            <option value="+249">🇸🇩 +249 (Sudan)</option>
-            <option value="+597">🇸🇷 +597 (Suriname)</option>
-            <option value="+46">🇸🇪 +46 (Sweden)</option>
-            <option value="+41">🇨🇭 +41 (Switzerland)</option>
-            <option value="+963">🇸🇾 +963 (Syria)</option>
-            <option value="+886">🇹🇼 +886 (Taiwan)</option>
-            <option value="+992">🇹🇯 +992 (Tajikistan)</option>
-            <option value="+255">🇹🇿 +255 (Tanzania)</option>
-            <option value="+66">🇹🇭 +66 (Thailand)</option>
-            <option value="+670">🇹🇱 +670 (Timor-Leste)</option>
-            <option value="+228">🇹🇬 +228 (Togo)</option>
-            <option value="+676">🇹🇴 +676 (Tonga)</option>
-            <option value="+1868">🇹🇹 +1868 (Trinidad &amp; Tobago)</option>
-            <option value="+216">🇹🇳 +216 (Tunisia)</option>
-            <option value="+90">🇹🇷 +90 (Turkey)</option>
-            <option value="+993">🇹🇲 +993 (Turkmenistan)</option>
-            <option value="+1649">🇹🇨 +1649 (Turks &amp; Caicos Islands)</option>
-            <option value="+688">🇹🇻 +688 (Tuvalu)</option>
-            <option value="+256">🇺🇬 +256 (Uganda)</option>
-            <option value="+380">🇺🇦 +380 (Ukraine)</option>
-            <option value="+44">🇬🇧 +44 (United Kingdom)</option>
-            <option value="+1">🇺🇸 +1 (United States)</option>
-            <option value="+598">🇺🇾 +598 (Uruguay)</option>
-            <option value="+998">🇺🇿 +998 (Uzbekistan)</option>
-            <option value="+678">🇻🇺 +678 (Vanuatu)</option>
-            <option value="+379">🇻🇦 +379 (Vatican City)</option>
-            <option value="+58">🇻🇪 +58 (Venezuela)</option>
-            <option value="+84">🇻🇳 +84 (Vietnam)</option>
-            <option value="+1340">🇻🇮 +1340 (US Virgin Islands)</option>
-            <option value="+681">🇼🇫 +681 (Wallis &amp; Futuna)</option>
-            <option value="+967">🇾🇪 +967 (Yemen)</option>
-            <option value="+260">🇿🇲 +260 (Zambia)</option>
-            <option value="+263">🇿🇼 +263 (Zimbabwe)</option>
-          </select>
-          <input type="tel" id="userPhone" placeholder="50 123 4567" autocomplete="tel-national" onkeydown="if(event.key==='Enter'){event.preventDefault();sendSmsOtpNow();}">
-        </div>
-        <button type="button" id="sendSmsBtn" class="btn" onclick="sendSmsOtpNow()">Send Auto-Verify SMS OTP →</button>
-      </div>
-
-      <div id="stepEmail" class="step active">
-        <h2>Email OTP Sign In</h2>
-        <p style="color:var(--muted); font-size:0.84rem; margin-bottom:12px;">Paste your 6-digit email code—it will <strong>verify automatically</strong> and open your dashboard.</p>
-        <label>Email address</label>
-        <input type="email" id="userEmail" placeholder="you@example.com" autocomplete="email" onkeydown="if(event.key==='Enter'){event.preventDefault();sendEmailOtpNow();}">
-        <button type="button" id="sendOtpBtn" class="btn" onclick="sendEmailOtpNow()">Send Email OTP →</button>
-      </div>
-
-      <div id="stepPasswordLogin" class="step">
-        <h2>Welcome Back, Trader</h2>
-        <p style="color:var(--muted); font-size:0.84rem; margin-bottom:12px;">Sign in directly with your registered email and password.</p>
-        <label>Email address</label>
-        <input type="email" id="loginEmail" placeholder="you@example.com" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('loginPass').focus();}">
-        <label>Password</label>
-        <input type="password" id="loginPass" placeholder="Enter your password" onkeydown="if(event.key==='Enter'){event.preventDefault();loginWithPassword();}">
-        <button type="button" id="passLoginBtn" class="btn" onclick="loginWithPassword()">Sign In to MetexBook →</button>
-      </div>
-      <div id="stepOtp" class="step">
-        <h2>Auto-Verifying Code</h2>
-        <p style="color:var(--muted); font-size:0.84rem;">
-          Sent to <strong id="displayTarget" style="color:#0f172a;"></strong>.
-          <span id="autoListenHint" style="color:var(--green); font-weight:700;">Listening for SMS / paste...</span>
-        </p>
-        <input type="text" id="otpInput" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="000000"
-          onpaste="handleOtpAutoPaste(event, this)"
-          oninput="handleOtpAutoInput(this)"
-          onkeydown="if(event.key==='Enter'){event.preventDefault();verifyOtpNow();}"
-          style="text-align:center; letter-spacing:8px; font-size:1.35rem; font-weight:800; font-family:'Space Mono',monospace;">
-        <button type="button" id="verifyOtpBtn" class="btn" onclick="verifyOtpNow()">Verify &amp; Continue →</button>
-        <div style="display:flex; justify-content:space-between; margin-top:10px;">
-          <button type="button" class="btn-link" onclick="goBackFromOtp()">← Change Number / Email</button>
-          <button type="button" class="btn-link" onclick="resendActiveOtp()">Resend Code</button>
-        </div>
-      </div>
-
-      <div id="stepCreds" class="step">
-        <h2>Complete Your Profile</h2>
-        <p style="color:var(--muted); font-size:0.84rem;">Set your trader handle to launch your free cloud MetexBook.</p>
-        <label>Trader Name</label>
-        <input type="text" id="traderName" placeholder="e.g. Shafee Trader" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCredsNow();}">
-        <label id="emailOptionalLabel" style="display:none;">Email Address (for cloud sync)</label>
-        <input type="email" id="traderEmailLink" style="display:none;" placeholder="you@example.com (Optional)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCredsNow();}">
-        <label>Create Password (Optional)</label>
-        <input type="password" id="traderPass" placeholder="Minimum 6 characters" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCredsNow();}">
-        <button type="button" id="saveCredsBtn" class="btn" onclick="saveCredsNow()">Launch Free Dashboard →</button>
-      </div>
-
-      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; color:var(--muted);">
-        <span>🔒 Cloud Encrypted Sync</span>
-        <span class="mono" style="color:var(--green); font-weight:700;">$0.00 / Forever Free</span>
-      </div>
-    </div>
-
-    <a href="index.html" style="color:var(--muted); font-size:0.84rem; text-decoration:none; font-weight:700;">← Back to MetexBook Home</a>
-  </div>
-
-  <div class="right-box">
-    <div style="display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(124,58,237,0.12); border:1px solid rgba(124,58,237,0.3); color:#5b21b6; font-size:0.72rem; font-weight:800; letter-spacing:0.08em; width:fit-content;">
-      ⚡ METEXBOOK INSTITUTIONAL TERMINAL
-    </div>
-    <h1>Track Trades. <span class="brand-grad">Analyze PnL.</span><br>Master Markets.</h1>
-    <p style="color:var(--muted); font-size:0.96rem; max-width:460px; margin:0 0 8px;">
-      Sign in once to sync your journal, Bar Replay sessions, Prop Firm 30% Rule Auditor, and AI Performance Coach across desktop and mobile.
-    </p>
-    <div class="perk-grid">
-      <div class="perk-card">
-        <strong>↺ Free Bar Replay</strong>
-        <span>Candle-by-candle backtesting on XAUUSD, BTC &amp; FX pairs</span>
-      </div>
-      <div class="perk-card">
-        <strong>📊 5-Axis METX Score</strong>
-        <span>AI mistake cost radar &amp; 250-path Monte Carlo risk engine</span>
-      </div>
-      <div class="perk-card">
-        <strong>🛡️ Prop Firm Guardian</strong>
-        <span>Live 30% consistency rule &amp; daily drawdown tracking</span>
-      </div>
-      <div class="perk-card">
-        <strong>🎮 Trader RPG &amp; XP</strong>
-        <span>Level up from Cadet to Whale and unlock collectible Perk Cards</span>
-      </div>
-    </div>
-  </div>
-  <script>
-    var EMAILJS_PUBLIC_KEY = "rqcWNupkkxRinzHkV";
-    var EMAILJS_SERVICE_ID = "service_jlras8h";
-    var EMAILJS_TEMPLATE_ID = "template_55dtoki";
-
-    var SB_URL = "https://" + "bukouzlpxmkboyjqlsol.supabase.co";
-    var SB_KEY = "sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G";
-    var sbClient = null;
-
-    function getSbClient() {
-      if (sbClient) return sbClient;
-      var lockedOut = window.location.search.indexOf('logout=1') !== -1 ||
-                      sessionStorage.getItem('metx_just_logged_out') === '1' ||
-                      localStorage.getItem('metx_logged_out_lock') === '1' ||
-                      sessionStorage.getItem('p2p_just_logged_out') === '1' ||
-                      localStorage.getItem('p2p_logged_out_lock') === '1';
-      if (window.supabase && typeof window.supabase.createClient === "function") {
-        sbClient = window.supabase.createClient(SB_URL, SB_KEY, {
-          auth: {
-            persistSession: !lockedOut,
-            autoRefreshToken: !lockedOut,
-            detectSessionInUrl: !lockedOut
-          }
-        });
-      }
-      return sbClient;
+    .mini-dash-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
     }
+    .mini-dash-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+margin: 10px 0;
+}
+.mini-kpi-box {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: 8px 10px;
+}
+.right-box h1 {
+font-size: 2.15rem;
+font-weight: 900;
+line-height: 1.15;
+margin: 0;
+color: var(--text);
+}
+.perk-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+.perk-card {
+background: var(--bg);
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 14px;
+}
+.perk-card strong {
+display: block;
+font-size: 0.9rem;
+color: var(--primary);
+margin-bottom: 3px;
+}
+.perk-card span {
+font-size: 0.78rem;
+color: var(--muted);
+}
 
-    var generatedEmailOtp = "";
-    var activeChannel = "phone";
-    var activeEmail = "";
-    var activePhone = "";
-    var isVerifyingNow = false;
-    var webOtpAbortCtrl = null;
 
-    function clearLogoutLock() {
-      try {
-        sessionStorage.removeItem('metx_just_logged_out');
-        localStorage.removeItem('metx_logged_out_lock');
-        sessionStorage.removeItem('p2p_just_logged_out');
-        localStorage.removeItem('p2p_logged_out_lock');
-      } catch (e) {}
-    }
+if (localStorage.getItem('metx_theme_mode') === 'dark') {
+document.documentElement.classList.add('dark-mode');
+}
 
-    function showStatus(text, type) {
-      var box = document.getElementById('statusBox');
-      if (!box) return;
-      box.textContent = text;
-      box.className = 'msg ' + type;
-    }
 
-    function setAuthMode(mode) {
-      var box = document.getElementById('statusBox');
-      if (box) box.className = 'msg';
-      document.getElementById('tabPhoneMode').className = mode === 'phone' ? 'auth-tab active' : 'auth-tab';
-      document.getElementById('tabOtpMode').className = mode === 'otp' ? 'auth-tab active' : 'auth-tab';
-      document.getElementById('tabPassMode').className = mode === 'pass' ? 'auth-tab active' : 'auth-tab';
-      if (mode === 'phone') switchStep('stepPhone');
-      else if (mode === 'otp') switchStep('stepEmail');
-      else switchStep('stepPasswordLogin');
-    }
 
-    function switchStep(id) {
-      document.querySelectorAll('.step').forEach(function(s) { s.classList.remove('active'); });
-      var activeStep = document.getElementById(id);
-      if (!activeStep) return;
-      activeStep.classList.add('active');
-      var firstInput = activeStep.querySelector('input');
-      if (firstInput) setTimeout(function() { firstInput.focus(); }, 40);
-      if (id !== 'stepOtp' && webOtpAbortCtrl) {
-        webOtpAbortCtrl.abort();
-        webOtpAbortCtrl = null;
-      }
-    }
 
-    function goBackFromOtp() {
-      switchStep(activeChannel === 'phone' ? 'stepPhone' : 'stepEmail');
-    }
 
-    function resendActiveOtp() {
-      if (activeChannel === 'phone') sendSmsOtpNow();
-      else sendEmailOtpNow();
-    }
+@keyframes metxExactStroke { to { stroke-dashoffset: 0; } }
+@keyframes metxExactFill { 0% { opacity: 0; transform: scale(0.96); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes metxExactSlide { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes metxBarFill { 0% { width: 0%; } 100% { width: 100%; } }
+#metxAppLaunchSplash.metx-hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
 
-    function saveSessionAndGo(userObj) {
-      clearLogoutLock();
-      var payload = JSON.stringify({
-        email: userObj.email || "",
-        phone: userObj.phone || "",
-        name: userObj.name || "Trader",
-        avatar: userObj.avatar_url || userObj.avatar || "",
-        createdAt: userObj.created_at || userObj.createdAt || new Date().toISOString()
-      });
-      sessionStorage.setItem('metx_session', payload);
-      sessionStorage.setItem('p2p_fx_session', payload);
-      try {
-        localStorage.setItem('metx_session', payload);
-        localStorage.setItem('p2p_fx_session', payload);
-      } catch (e) {}
-      window.location.replace("./dashboard.html");
-    }
 
-    async function signInWithGoogle() {
-      clearLogoutLock();
-      var btn = document.getElementById('googleSignInBtn');
-      var client = getSbClient();
-      if (!client) {
-        showStatus("Google SDK loading... wait 1 second and tap again.", "err");
-        return;
-      }
-      btn.disabled = true;
-      showStatus("Redirecting to Google Sign-In...", "ok");
 
-      try {
-        var redirectTo = window.location.origin + window.location.pathname;
-        var res = await client.auth.signInWithOAuth({
-          provider: 'google',
-          options: { redirectTo: redirectTo, queryParams: { prompt: 'select_account' } }
-        });
-        if (res.error) throw res.error;
-      } catch (err) {
-        btn.disabled = false;
-        showStatus("Google Sign-In error: " + err.message, "err");
-      }
-    }
-    async function syncGoogleOAuthSession(session) {
-      if (!session || !session.user) return;
-      if (localStorage.getItem('metx_logged_out_lock') === '1' || localStorage.getItem('p2p_logged_out_lock') === '1') return;
 
-      var gUser = session.user;
-      var email = (gUser.email || "").trim().toLowerCase();
-      if (!email) return;
 
-      var meta = gUser.user_metadata || {};
-      var fullName = meta.full_name || meta.name || email.split('@').at(0) || "Trader";
-      var avatarUrl = meta.avatar_url || meta.picture || "";
 
-      showStatus("Google account verified! Opening MetexBook...", "ok");
 
-      try {
-        var res = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=email,name,avatar_url,created_at", {
-          headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
-        });
-        var rows = res.ok ? await res.json() : new Array();
-        var firstRow = Array.isArray(rows) ? rows.at(0) : null;
 
-        if (firstRow) {
-          saveSessionAndGo({
-            email: firstRow.email,
-            name: firstRow.name || fullName,
-            avatar_url: firstRow.avatar_url || avatarUrl,
-            created_at: firstRow.created_at
-          });
-        } else {
-          var newProfile = {
-            email: email,
-            name: fullName,
-            avatar_url: avatarUrl,
-            password: "google_oauth_user",
-            created_at: new Date().toISOString()
-          };
-          await fetch(SB_URL + "/rest/v1/users?on_conflict=email", {
-            method: "POST",
-            headers: {
-              "apikey": SB_KEY,
-              "Authorization": "Bearer " + SB_KEY,
-              "Content-Type": "application/json",
-              "Prefer": "resolution=merge-duplicates"
-            },
-            body: JSON.stringify(newProfile)
-          });
-          saveSessionAndGo(newProfile);
-        }
-      } catch (e) {
-        saveSessionAndGo({ email: email, name: fullName, avatar_url: avatarUrl });
-      }
-    }
 
-    (function waitForSupabaseAndListen() {
-      var isLogout = window.location.search.indexOf('logout=1') !== -1 ||
-                     sessionStorage.getItem('metx_just_logged_out') === '1' ||
-                     localStorage.getItem('metx_logged_out_lock') === '1' ||
-                     sessionStorage.getItem('p2p_just_logged_out') === '1' ||
-                     localStorage.getItem('p2p_logged_out_lock') === '1';
 
-      if (isLogout) {
-        try {
-          localStorage.setItem('metx_logged_out_lock', '1');
-          localStorage.setItem('p2p_logged_out_lock', '1');
-          sessionStorage.removeItem('metx_session');
-          localStorage.removeItem('metx_session');
-          sessionStorage.removeItem('p2p_fx_session');
-          localStorage.removeItem('p2p_fx_session');
-          Object.keys(localStorage).forEach(function(k) {
-            if (k.indexOf('sb-') === 0 || k.indexOf('supabase') !== -1) {
-              localStorage.removeItem(k);
-            }
-          });
-        } catch (e) {}
-      }
 
-      var client = getSbClient();
-      if (!client) {
-        setTimeout(waitForSupabaseAndListen, 200);
-        return;
-      }
 
-      if (isLogout) {
-        client.auth.signOut({ scope: 'local' }).catch(function() {});
-        try { window.history.replaceState({}, document.title, window.location.pathname); } catch (e) {}
-        return;
-      }
 
-      var hasOAuthCallback = window.location.hash.indexOf('access_token=') !== -1 ||
-                             window.location.search.indexOf('code=') !== -1;
 
-      client.auth.onAuthStateChange(function(event, session) {
-        if (localStorage.getItem('metx_logged_out_lock') === '1' || localStorage.getItem('p2p_logged_out_lock') === '1') return;
-        if (event === 'SIGNED_IN' && hasOAuthCallback && session && session.user && session.user.email) {
-          syncGoogleOAuthSession(session);
-        }
-      });
-    })();
 
-    function startWebOtpAutoReader() {
-      if (!('OTPCredential' in window) || !navigator.credentials) return;
-      if (webOtpAbortCtrl) webOtpAbortCtrl.abort();
-      webOtpAbortCtrl = new AbortController();
 
-      navigator.credentials.get({
-        otp: { transport: new Array('sms') },
-        signal: webOtpAbortCtrl.signal
-      }).then(function(otpObj) {
-        if (otpObj && otpObj.code) {
-          var digits = String(otpObj.code).replace(/\D/g, '').slice(0, 6);
-          var inp = document.getElementById('otpInput');
-          if (inp && digits.length === 6) {
-            inp.value = digits;
-            showStatus("SMS code fetched automatically! Verifying...", "ok");
-            verifyOtpNow();
-          }
-        }
-      }).catch(function() {});
-    }
-    async function sendSmsOtpNow() {
-      clearLogoutLock();
-      var cc = document.getElementById('countryCode').value;
-      var rawNum = document.getElementById('userPhone').value.replace(/\D/g, '');
-      if (rawNum.length < 7) {
-        showStatus("Please enter a valid mobile number.", "err");
-        return;
-      }
 
-      var client = getSbClient();
-      if (!client) {
-        showStatus("SMS service loading... wait 1 second and try again.", "err");
-        return;
-      }
 
-      activeChannel = "phone";
-      activePhone = cc + rawNum;
-      var btn = document.getElementById('sendSmsBtn');
-      btn.disabled = true;
-      btn.textContent = "Sending SMS OTP...";
 
-      try {
-        var res = await client.auth.signInWithOtp({ phone: activePhone });
-        if (res.error) throw res.error;
+METEXBOOK
 
-        document.getElementById('displayTarget').textContent = activePhone;
-        document.getElementById('autoListenHint').textContent = "Auto-reading incoming SMS...";
-        document.getElementById('otpInput').value = "";
-        showStatus("SMS code sent to " + activePhone + ". Waiting for automatic SMS fetch...", "ok");
-        switchStep('stepOtp');
-        startWebOtpAutoReader();
-      } catch (err) {
-        showStatus("SMS Error: " + err.message, "err");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Send Auto-Verify SMS OTP →";
-      }
-    }
 
-    async function sendEmailOtpNow() {
-      clearLogoutLock();
-      var inp = document.getElementById('userEmail').value.trim().toLowerCase();
-      if (inp) activeEmail = inp;
-      if (!activeEmail || activeEmail.indexOf('@') === -1) {
-        showStatus("Please enter a valid email address.", "err");
-        return;
-      }
 
-      activeChannel = "email";
-      var btn = document.getElementById('sendOtpBtn');
-      generatedEmailOtp = Math.floor(100000 + Math.random() * 900000).toString();
-      var dt = new Date(Date.now() + 15 * 60000);
-      var hh = String(dt.getHours()).padStart(2, '0');
-      var mm = String(dt.getMinutes()).padStart(2, '0');
-      var expiryTime = hh + ":" + mm;
-      btn.disabled = true;
-      btn.textContent = "Sending Email OTP...";
-      try {
-        var apiUrl = ["https://", "api.", "emailjs.com", "/api/v1.0/email/send"].join("");
-        var res = await fetch(apiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            service_id: EMAILJS_SERVICE_ID,
-            template_id: EMAILJS_TEMPLATE_ID,
-            user_id: EMAILJS_PUBLIC_KEY,
-            template_params: { to_email: activeEmail, to_name: activeEmail.split('@')[0], email: activeEmail, otp_code: generatedEmailOtp, time: expiryTime }
-          })
-        });
-        if (!res.ok) throw new Error(await res.text());
-        document.getElementById('displayTarget').textContent = activeEmail;
-        document.getElementById('autoListenHint').textContent = "Paste code to auto-verify...";
-        document.getElementById('otpInput').value = "";
-        showStatus("OTP sent to " + activeEmail + "! Paste the 6-digit code to auto-continue.", "ok");
-        switchStep('stepOtp');
-      } catch (err) {
-        showStatus("Error: " + err.message, "err");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Send Email OTP →";
-      }
-    }
 
-    function handleOtpAutoPaste(e, inp) {
-      var pasted = (e.clipboardData || window.clipboardData).getData('text') || "";
-      var digits = pasted.replace(/\D/g, '').slice(0, 6);
-      if (digits.length === 6) {
-        e.preventDefault();
-        inp.value = digits;
-        verifyOtpNow();
-      }
-    }
 
-    function handleOtpAutoInput(inp) {
-      var clean = inp.value.replace(/\D/g, '').slice(0, 6);
-      if (inp.value !== clean) inp.value = clean;
-      if (clean.length === 6 && !isVerifyingNow) {
-        verifyOtpNow();
-      }
-    }
-    async function verifyOtpNow() {
-      if (isVerifyingNow) return;
-      var code = document.getElementById('otpInput').value.replace(/\D/g, '').trim();
-      if (code.length !== 6) {
-        showStatus("Please enter the full 6-digit code.", "err");
-        return;
-      }
-      isVerifyingNow = true;
-      var btn = document.getElementById('verifyOtpBtn');
-      btn.disabled = true;
-      btn.textContent = "Verifying...";
-      try {
-        if (activeChannel === "phone") {
-          var client = getSbClient();
-          if (!client) throw new Error("SMS service unavailable. Refresh and try again.");
-          var vRes = await client.auth.verifyOtp({
-            phone: activePhone,
-            token: code,
-            type: 'sms'
-          });
-          if (vRes.error) throw vRes.error;
-          var res = await fetch(SB_URL + "/rest/v1/users?phone=eq." + encodeURIComponent(activePhone) + "&select=email,name,phone,avatar_url,created_at", {
-            headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
-          });
-          var rows = res.ok ? await res.json() : new Array();
-          var phoneUser = Array.isArray(rows) ? rows.at(0) : null;
-          if (phoneUser) {
-            showStatus("Mobile verified! Launching MetexBook...", "ok");
-            saveSessionAndGo(phoneUser);
-          } else {
-            showStatus("Mobile verified! Enter your trader name to finish setup.", "ok");
-            document.getElementById('emailOptionalLabel').style.display = 'block';
-            document.getElementById('traderEmailLink').style.display = 'block';
-            switchStep('stepCreds');
-          }
-        } else {
-          if (code !== generatedEmailOtp) {
-            throw new Error("Invalid OTP code. Please check your email and try again.");
-          }
-          var eRes = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(activeEmail) + "&select=email,name,avatar_url,created_at", {
-            headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
-          });
-          var eRows = eRes.ok ? await eRes.json() : new Array();
-          var emailUser = Array.isArray(eRows) ? eRows.at(0) : null;
-          if (emailUser) {
-            showStatus("Welcome back! Loading MetexBook...", "ok");
-            saveSessionAndGo(emailUser);
-          } else {
-            showStatus("Email verified! Create your trader profile below.", "ok");
-            document.getElementById('emailOptionalLabel').style.display = 'none';
-            document.getElementById('traderEmailLink').style.display = 'none';
-            switchStep('stepCreds');
-          }
-        }
-      } catch (err) {
-        showStatus(err.message, "err");
-      } finally {
-        isVerifyingNow = false;
-        btn.disabled = false;
-        btn.textContent = "Verify & Continue →";
-      }
-    }
-
-    async function saveCredsNow() {
-      var name = document.getElementById('traderName').value.trim();
-      var linkedEmail = document.getElementById('traderEmailLink').value.trim().toLowerCase();
-      var password = document.getElementById('traderPass').value;
-      if (!name) {
-        showStatus("Please enter your Trader Name.", "err");
-        return;
-      }
-      var finalEmail = activeChannel === "email"
-        ? activeEmail
-        : (linkedEmail && linkedEmail.indexOf('@') !== -1 ? linkedEmail : activePhone.replace('+', '') + "@metexbook.com");
-      var btn = document.getElementById('saveCredsBtn');
-      btn.disabled = true;
-      btn.textContent = "Launching MetexBook...";
-      var newUser = {
-        email: finalEmail,
-        phone: activePhone || null,
-        name: name,
-        password: password || "otp_verified_user",
-        created_at: new Date().toISOString()
-      };
-      try {
-        var res = await fetch(SB_URL + "/rest/v1/users?on_conflict=email", {
-          method: "POST",
-          headers: {
-            "apikey": SB_KEY,
-            "Authorization": "Bearer " + SB_KEY,
-            "Content-Type": "application/json",
-            "Prefer": "resolution=merge-duplicates"
-          },
-          body: JSON.stringify(newUser)
-        });
-        if (!res.ok) throw new Error(await res.text());
-        saveSessionAndGo(newUser);
-      } catch (err) {
-        showStatus("Could not save account: " + err.message, "err");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Launch Free Dashboard →";
-      }
-    }
-
-    async function loginWithPassword() {
-      clearLogoutLock();
-      var email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      var pass = document.getElementById('loginPass').value;
-      if (!email || email.indexOf('@') === -1 || !pass) {
-        showStatus("Enter your registered email and password.", "err");
-        return;
-      }
-      var btn = document.getElementById('passLoginBtn');
-      btn.disabled = true;
-      btn.textContent = "Signing in...";
-      try {
-        var res = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=email,name,password,avatar_url,created_at", {
-          headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
-        });
-        if (!res.ok) throw new Error(await res.text());
-        var rows = await res.json();
-        var foundUser = Array.isArray(rows) ? rows.at(0) : null;
-        if (!foundUser) {
-          showStatus("Account not found. Sign in via Google, Mobile SMS, or Email OTP.", "err");
-          return;
-        }
-        if (foundUser.password !== pass) {
-          showStatus("Incorrect password. Try again or use OTP / Google login.", "err");
-          return;
-        }
-        showStatus("Welcome back! Opening MetexBook...", "ok");
-        saveSessionAndGo(foundUser);
-      } catch (err) {
-        showStatus("Login error: " + err.message, "err");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Sign In to MetexBook →";
-      }
-    }
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key !== 'Enter') return;
-      if (document.getElementById('stepPhone').classList.contains('active')) { e.preventDefault(); sendSmsOtpNow(); }
-      else if (document.getElementById('stepEmail').classList.contains('active')) { e.preventDefault(); sendEmailOtpNow(); }
-      else if (document.getElementById('stepPasswordLogin').classList.contains('active')) { e.preventDefault(); loginWithPassword(); }
-      else if (document.getElementById('stepOtp').classList.contains('active')) { e.preventDefault(); verifyOtpNow(); }
-      else if (document.getElementById('stepCreds').classList.contains('active')) { e.preventDefault(); saveCredsNow(); }
-    });
-
-    // === METEXBOOK: LIVE 3D FLOATING CUBES & LIGHT WAVE BACKGROUND (AUTH.HTML) ===
-    (function initAuth3dBackground() {
-      var cvs = document.getElementById('metxAuth3dBg');
-      if (!cvs) return;
-      var ctx = cvs.getContext('2d');
-      var W = 0, H = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
-
-      function resize() {
-        W = cvs.width = window.innerWidth;
-        H = cvs.height = window.innerHeight;
-      }
-      resize();
-      window.addEventListener('resize', resize);
-      window.addEventListener('mousemove', function(e) {
-        tmx = (e.clientX / Math.max(1, W) - 0.5) * 75;
-        tmy = (e.clientY / Math.max(1, H) - 0.5) * 50;
-      });
-
-      var cubes = [];
-      for (var i = 0; i < 12; i++) {
-        cubes.push({
-          x: (Math.random() - 0.5) * 1400,
-          y: (Math.random() - 0.5) * 800,
-          z: 240 + Math.random() * 720,
-          size: 24 + Math.random() * 30,
-          rx: Math.random() * Math.PI,
-          ry: Math.random() * Math.PI,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: -0.22 - Math.random() * 0.3,
-          sky: i % 2 === 0
-        });
-      }
-
-      function drawWireCube(cx, cy, size, rx, ry, isSky) {
-        var verts = [
-          [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
-          [-1, -1,  1], [1, -1,  1], [1, 1,  1], [-1, 1,  1]
-        ];
-        var edges = [
-          [0,1],[1,2],[2,3],[3,0],
-          [4,5],[5,6],[6,7],[7,4],
-          [0,4],[1,5],[2,6],[3,7]
-        ];
-        var proj = [];
-        var cosX = Math.cos(rx), sinX = Math.sin(rx);
-        var cosY = Math.cos(ry), sinY = Math.sin(ry);
-
-        for (var i = 0; i < verts.length; i++) {
-          var vx = verts[i][0] * size;
-          var vy = verts[i][1] * size;
-          var vz = verts[i][2] * size;
-          var y1 = vy * cosX - vz * sinX;
-          var z1 = vy * sinX + vz * cosX;
-          var x2 = vx * cosY + z1 * sinY;
-          var z2 = -vx * sinY + z1 * cosY;
-          var pScale = 260 / (260 + z2);
-          proj.push([cx + x2 * pScale, cy + y1 * pScale]);
-        }
-
-        ctx.strokeStyle = isSky ? 'rgba(14, 165, 233, 0.25)' : 'rgba(124, 58, 237, 0.22)';
-        ctx.lineWidth = 1.3;
-        ctx.beginPath();
-        for (var e = 0; e < edges.length; e++) {
-          var a = proj[edges[e][0]];
-          var b = proj[edges[e][1]];
-          ctx.moveTo(a[0], a[1]);
-          ctx.lineTo(b[0], b[1]);
-        }
-        ctx.stroke();
-      }
-
-      function render(now) {
-        var t = now * 0.001;
-        mx += (tmx - mx) * 0.05;
-        my += (tmy - my) * 0.05;
-        ctx.clearRect(0, 0, W, H);
-
-        for (var w = 0; w < 2; w++) {
-          ctx.beginPath();
-          ctx.strokeStyle = w === 0 ? 'rgba(124, 58, 237, 0.16)' : 'rgba(14, 165, 233, 0.18)';
-          ctx.lineWidth = 2.2;
-          for (var x = 0; x <= W; x += 26) {
-            var wy = H * (0.35 + w * 0.28) + Math.sin(x * 0.0045 + t * (1 + w * 0.25)) * 36 - my * 0.3;
-            if (x === 0) ctx.moveTo(x, wy);
-            else ctx.lineTo(x, wy);
-          }
-          ctx.stroke();
-        }
-
-        var fov = 440;
-        for (var c = 0; c < cubes.length; c++) {
-          var cb = cubes[c];
-          cb.x += cb.vx;
-          cb.y += cb.vy;
-          cb.rx += 0.007;
-          cb.ry += 0.01;
-          if (cb.y < -480) {
-            cb.y = 480;
-            cb.x = (Math.random() - 0.5) * 1400;
-          }
-          var s = fov / cb.z;
-          var cx = W * 0.5 + (cb.x - mx * 1.3) * s;
-          var cy = H * 0.5 + (cb.y - my * 1.3) * s;
-          if (cx > -80 && cx < W + 80 && cy > -80 && cy < H + 80) {
-            drawWireCube(cx, cy, cb.size * s, cb.rx, cb.ry, cb.sky);
-          }
-        }
-        requestAnimationFrame(render);
-      }
-      requestAnimationFrame(render);
-    })();
-  </script>
-    <!-- === METEXBOOK: AUTH PAGE TRIAL & COPY ALIGNMENT PATCH === -->
-<!-- === METEXBOOK: AUTH PAGE ₹2 3-DAY TRIAL & COPY ALIGNMENT PATCH === -->
-<script id="metx-auth-copy-patch">
-(function alignAuthTrialCopy() {
-  var footerBadges = document.querySelectorAll('.form-wrap span.mono');
-  footerBadges.forEach(function(el) {
-    if (el.textContent.indexOf('Forever Free') !== -1 || el.textContent.indexOf('₹1') !== -1) {
-      el.textContent = 'Free Starter • ₹2 Pro Trial (3 Days)';
-    }
-  });
-
-  var credsH2 = document.querySelector('#stepCreds h2');
-  if (credsH2) credsH2.textContent = 'Complete Your Trader Profile';
-
-  var credsP = document.querySelector('#stepCreds p');
-  if (credsP) {
-    credsP.innerHTML = 'Set your trader handle to enter MetexBook (Free Starter included, or activate your <strong>₹2 3-Day Pro Trial</strong> inside).';
-  }
-
-  var saveBtn = document.getElementById('saveCredsBtn');
-  if (saveBtn) {
-    saveBtn.textContent = 'Launch MetexBook Dashboard →';
-  }
-
-  var perkCards = document.querySelectorAll('.right-box .perk-card');
-  if (perkCards.length >= 1) {
-    var firstStrong = perkCards[0].querySelector('strong');
-    var firstSpan = perkCards[0].querySelector('span');
-    if (firstStrong) firstStrong.textContent = '↺ Bar Replay (₹2 3-Day Trial)';
-    if (firstSpan) firstSpan.textContent = 'Candle-by-candle backtesting on XAUUSD, BTC & FX pairs';
-  }
-
-  var rightDesc = document.querySelector('.right-box > p');
-  if (rightDesc) {
-    rightDesc.innerHTML = 'Start with your <strong>Free Starter Journal</strong>, or unlock Bar Replay, Prop Firm 30% Rule Auditor, $1M Demo Desk, and AI Coach for <strong>₹2 for 3 days</strong>.';
-  }
+(function() {
+var splash = document.getElementById('metxAppLaunchSplash');
+if (!splash) return;
+var isApp = window.location.search.indexOf('app=1') !== -1 ||
+window.matchMedia('(display-mode: standalone)').matches ||
+document.referrer.indexOf('android-app://') === 0 ||
+navigator.standalone === true;
+if (!isApp || sessionStorage.getItem('metx_splash_played') === '1') {
+splash.remove();
+return;
+}
+sessionStorage.setItem('metx_splash_played', '1');
+splash.style.setProperty('display', 'flex', 'important');
+setTimeout(function() {
+splash.classList.add('metx-hide');
+setTimeout(function() { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
+}, 1750);
 })();
-</script>
-    <!-- === METEXBOOK: ALLOW ANDROID TWA APP & CLOUDFLARE PAGES === -->
-<script id="metx-twa-app-fix">
-(function allowAndroidTwaApp() {
-  var shield = document.getElementById('metx-domain-shield');
-  if (shield) shield.remove();
+
+METX MetexBook
+☀️ / 🌙
+🎁 WELCOME BONUS: LEVEL 0 CADET
+Free Starter Journal + ₹2 Pro Trial (3 Days) unlocked inside
+
++100 XP
+Continue with Google
+OR CONTINUE WITH
+✉️ Email OTP
+📱 Mobile SMS
+🔑 Password
+Mobile Number Sign In
+Enter your mobile number. Your device will automatically fetch & verify the SMS code.
+Mobile Number
+🇦🇪 +971 (UAE)
+🇮🇳 +91 (India)
+🇺🇸 +1 (USA)
+🇬🇧 +44 (UK)
+🇸🇦 +966 (KSA)
+🇶🇦 +974 (Qatar)
+🇰🇼 +965 (Kuwait)
+🇧🇭 +973 (Bahrain)
+🇴🇲 +968 (Oman)
+🇸🇬 +65 (Singapore)
+🇦🇺 +61 (Australia)
+🇨🇦 +1 (Canada)
+🇩🇪 +49 (Germany)
+🇫🇷 +33 (France)
+🇿🇦 +27 (South Africa)
+🇳🇬 +234 (Nigeria)
+🇵🇰 +92 (Pakistan)
+🇧🇩 +880 (Bangladesh)
+🇲🇾 +60 (Malaysia)
+🇮🇩 +62 (Indonesia)
+
+
+
+Send Auto-Verify SMS OTP →
+Email OTP Sign In
+Paste your 6-digit email code—it will verify automatically and open your dashboard.
+Email address
+Send Email OTP →
+Sign In
+Create Account
+Welcome Back, Trader
+Sign in directly with your registered email and password.
+Email address
+Password
+Forgot password?
+
+
+Sign In to MetexBook →
+Create Free Account
+Register with your email and password to sync your trades across devices.
+Trader Display Name
+Email address
+Create Password (min. 6 characters)
+Create Account & Launch →
+
+Auto-Verifying Code
+Sent to .
+Verify & Continue →
+
+← Change Number / Email
+Resend Code
+
+Complete Your Trader Profile
+Set your trader handle to enter MetexBook (Free Starter included, or activate your ₹2 3-Day Pro Trial inside).
+Trader Handle / Display Name
+Email Address (for cloud sync)
+Create Password (Optional)
+Launch MetexBook Dashboard →
+🔒 Cloud Encrypted Sync
+Free Starter • ₹2 Pro Trial (3 Days)
+
+← Back to MetexBook Home
+MetexBook Terminal • Institutional Suite
+● CLOUD SYNCED
+
+
+
+NET P&L
++$6,737.50
+
+
+WIN RATE
+68.4%
+
+
+METX SCORE
+89 / 100
+
+
+
+
+
+⚡ METEXBOOK INSTITUTIONAL TERMINAL
+
+Track Trades. Analyze PnL.
+Master Markets.
+Start with your Free Starter Journal, or unlock Bar Replay, Prop Firm 30% Rule Auditor, $1M Demo Desk, and AI Coach for ₹2 for 3 days.
+↺ Bar Replay (₹2 Trial)
+Candle-by-candle backtesting on XAUUSD, BTC & FX pairs
+
+
+📊 5-Axis METX Score
+AI mistake cost radar & 250-path Monte Carlo risk engine
+
+
+🛡️ Prop Firm Guardian
+Live 30% consistency rule & daily drawdown tracking
+
+
+📱 Web + Mobile Sync
+Seamless cloud sync across desktop and Android/iOS app
+
+
+var EMAILJS_PUBLIC_KEY = "rqcWNupkkxRinzHkV";
+var EMAILJS_SERVICE_ID = "service_jlras8h";
+var EMAILJS_TEMPLATE_ID = "template_55dtoki";
+var SB_URL = "https://" + "bukouzlpxmkboyjqlsol.supabase.co";
+var SB_KEY = "sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G";
+var sbClient = null;
+function toggleAuthTheme() {
+var isDark = document.documentElement.classList.toggle('dark-mode');
+localStorage.setItem('metx_theme_mode', isDark ? 'dark' : 'light');
+}
+function getSbClient() {
+if (sbClient) return sbClient;
+var lockedOut = window.location.search.indexOf('logout=1') !== -1 ||
+sessionStorage.getItem('metx_just_logged_out') === '1' ||
+localStorage.getItem('metx_logged_out_lock') === '1';
+if (window.supabase && typeof window.supabase.createClient === "function") {
+sbClient = window.supabase.createClient(SB_URL, SB_KEY, {
+auth: {
+persistSession: !lockedOut,
+autoRefreshToken: !lockedOut,
+detectSessionInUrl: !lockedOut
+}
+});
+}
+return sbClient;
+}
+var generatedEmailOtp = "";
+var activeChannel = "email";
+var activeEmail = "";
+var activePhone = "";
+var isVerifyingNow = false;
+var webOtpAbortCtrl = null;
+function clearLogoutLock() {
+try {
+sessionStorage.removeItem('metx_just_logged_out');
+localStorage.removeItem('metx_logged_out_lock');
+sessionStorage.removeItem('p2p_just_logged_out');
+localStorage.removeItem('p2p_logged_out_lock');
+} catch (e) {}
+}
+function showStatus(text, type) {
+var box = document.getElementById('statusBox');
+if (!box) return;
+box.textContent = text;
+box.className = 'msg ' + type;
+}
+function setAuthMode(mode) {
+var box = document.getElementById('statusBox');
+if (box) box.className = 'msg';
+document.getElementById('tabPhoneMode').className = mode === 'phone' ? 'auth-tab active' : 'auth-tab';
+document.getElementById('tabOtpMode').className = mode === 'otp' ? 'auth-tab active' : 'auth-tab';
+document.getElementById('tabPassMode').className = mode === 'pass' ? 'auth-tab active' : 'auth-tab';
+if (mode === 'phone') switchStep('stepPhone');
+else if (mode === 'otp') switchStep('stepEmail');
+else switchStep('stepPasswordLogin');
+}
+function setPasswordSubMode(sub) {
+var isSignIn = sub === 'signin';
+document.getElementById('pwModeSignInBtn').className = isSignIn ? 'sub-pill-btn active' : 'sub-pill-btn';
+document.getElementById('pwModeSignUpBtn').className = !isSignIn ? 'sub-pill-btn active' : 'sub-pill-btn';
+document.getElementById('pwSignInPane').style.display = isSignIn ? 'block' : 'none';
+document.getElementById('pwSignUpPane').style.display = !isSignIn ? 'block' : 'none';
+}
+function triggerForgotPassword() {
+var prefill = document.getElementById('loginEmail').value.trim();
+setAuthMode('otp');
+if (prefill) document.getElementById('userEmail').value = prefill;
+showStatus("Enter your email below to sign in instantly via 6-digit OTP and reset your password in Settings.", "ok");
+}
+function switchStep(id) {
+document.querySelectorAll('.step').forEach(function(s) { s.classList.remove('active'); });
+var activeStep = document.getElementById(id);
+if (!activeStep) return;
+activeStep.classList.add('active');
+var firstInput = activeStep.querySelector('input');
+if (firstInput) setTimeout(function() { firstInput.focus(); }, 40);
+if (id !== 'stepOtp' && webOtpAbortCtrl) {
+webOtpAbortCtrl.abort();
+webOtpAbortCtrl = null;
+}
+}
+function goBackFromOtp() {
+switchStep(activeChannel === 'phone' ? 'stepPhone' : 'stepEmail');
+}
+function resendActiveOtp() {
+if (activeChannel === 'phone') sendSmsOtpNow();
+else sendEmailOtpNow();
+}
+function saveSessionAndGo(userObj) {
+clearLogoutLock();
+var payload = JSON.stringify({
+email: userObj.email || "",
+phone: userObj.phone || "",
+name: userObj.name || "Trader",
+avatar: userObj.avatar_url || userObj.avatar || "",
+createdAt: userObj.created_at || userObj.createdAt || new Date().toISOString()
+});
+sessionStorage.setItem('metx_session', payload);
+sessionStorage.setItem('p2p_fx_session', payload);
+try {
+localStorage.setItem('metx_session', payload);
+localStorage.setItem('p2p_fx_session', payload);
+} catch (e) {}
+window.location.replace("./dashboard.html");
+}
+async function signInWithGoogle() {
+clearLogoutLock();
+var btn = document.getElementById('googleSignInBtn');
+var client = getSbClient();
+if (!client) {
+showStatus("Google SDK loading... wait 1 second and tap again.", "err");
+return;
+}
+btn.disabled = true;
+showStatus("Redirecting to Google Sign-In...", "ok");
+try {
+var redirectTo = window.location.origin + window.location.pathname;
+var res = await client.auth.signInWithOAuth({
+provider: 'google',
+options: { redirectTo: redirectTo, queryParams: { prompt: 'select_account' } }
+});
+if (res.error) throw res.error;
+} catch (err) {
+btn.disabled = false;
+showStatus("Google Sign-In error: " + err.message, "err");
+}
+}
+async function syncGoogleOAuthSession(session) {
+if (!session || !session.user) return;
+if (localStorage.getItem('metx_logged_out_lock') === '1') return;
+var gUser = session.user;
+var email = (gUser.email || "").trim().toLowerCase();
+if (!email) return;
+var meta = gUser.user_metadata || {};
+var fullName = meta.full_name || meta.name || email.split('@')[0] || "Trader";
+var avatarUrl = meta.avatar_url || meta.picture || "";
+showStatus("Google account verified! Opening MetexBook...", "ok");
+try {
+var res = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=email,name,avatar_url,created_at", {
+headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
+});
+var rows = res.ok ? await res.json() : [];
+var firstRow = Array.isArray(rows) ? rows[0] : null;
+if (firstRow) {
+saveSessionAndGo({
+email: firstRow.email,
+name: firstRow.name || fullName,
+avatar_url: firstRow.avatar_url || avatarUrl,
+created_at: firstRow.created_at
+});
+} else {
+var newProfile = {
+email: email,
+name: fullName,
+avatar_url: avatarUrl,
+password: "google_oauth_user",
+created_at: new Date().toISOString()
+};
+await fetch(SB_URL + "/rest/v1/users?on_conflict=email", {
+method: "POST",
+headers: {
+"apikey": SB_KEY,
+"Authorization": "Bearer " + SB_KEY,
+"Content-Type": "application/json",
+"Prefer": "resolution=merge-duplicates"
+},
+body: JSON.stringify(newProfile)
+});
+saveSessionAndGo(newProfile);
+}
+} catch (e) {
+saveSessionAndGo({ email: email, name: fullName, avatar_url: avatarUrl });
+}
+}
+(function waitForSupabaseAndListen() {
+var isLogout = window.location.search.indexOf('logout=1') !== -1 ||
+sessionStorage.getItem('metx_just_logged_out') === '1' ||
+localStorage.getItem('metx_logged_out_lock') === '1';
+if (isLogout) {
+try {
+localStorage.setItem('metx_logged_out_lock', '1');
+sessionStorage.removeItem('metx_session');
+localStorage.removeItem('metx_session');
+Object.keys(localStorage).forEach(function(k) {
+if (k.indexOf('sb-') === 0 || k.indexOf('supabase') !== -1) localStorage.removeItem(k);
+});
+} catch (e) {}
+}
+var client = getSbClient();
+if (!client) {
+setTimeout(waitForSupabaseAndListen, 200);
+return;
+}
+if (isLogout) {
+client.auth.signOut({ scope: 'local' }).catch(function() {});
+try { window.history.replaceState({}, document.title, window.location.pathname); } catch (e) {}
+return;
+}
+var hasOAuthCallback = window.location.hash.indexOf('access_token=') !== -1 ||
+window.location.search.indexOf('code=') !== -1;
+client.auth.onAuthStateChange(function(event, session) {
+if (localStorage.getItem('metx_logged_out_lock') === '1') return;
+if (event === 'SIGNED_IN' && hasOAuthCallback && session && session.user && session.user.email) {
+syncGoogleOAuthSession(session);
+}
+});
+})();
+function startWebOtpAutoReader() {
+if (!('OTPCredential' in window) || !navigator.credentials) return;
+if (webOtpAbortCtrl) webOtpAbortCtrl.abort();
+webOtpAbortCtrl = new AbortController();
+navigator.credentials.get({
+otp: { transport: ['sms'] },
+signal: webOtpAbortCtrl.signal
+}).then(function(otpObj) {
+if (otpObj && otpObj.code) {
+var digits = String(otpObj.code).replace(/\D/g, '').slice(0, 6);
+var inp = document.getElementById('otpInput');
+if (inp && digits.length === 6) {
+inp.value = digits;
+showStatus("SMS code fetched automatically! Verifying...", "ok");
+verifyOtpNow();
+}
+}
+}).catch(function() {});
+}
+async function sendSmsOtpNow() {
+clearLogoutLock();
+var cc = document.getElementById('countryCode').value;
+var rawNum = document.getElementById('userPhone').value.replace(/\D/g, '');
+if (rawNum.length < 7) {
+showStatus("Please enter a valid mobile number.", "err");
+return;
+}
+var client = getSbClient();
+if (!client) {
+showStatus("SMS service loading... wait 1 second and try again.", "err");
+return;
+}
+activeChannel = "phone";
+activePhone = cc + rawNum;
+var btn = document.getElementById('sendSmsBtn');
+btn.disabled = true;
+btn.textContent = "Sending SMS OTP...";
+try {
+var res = await client.auth.signInWithOtp({ phone: activePhone });
+if (res.error) throw res.error;
+document.getElementById('displayTarget').textContent = activePhone;
+document.getElementById('autoListenHint').textContent = "Auto-reading incoming SMS...";
+document.getElementById('otpInput').value = "";
+showStatus("SMS code sent to " + activePhone + ". Waiting for automatic SMS fetch...", "ok");
+switchStep('stepOtp');
+startWebOtpAutoReader();
+} catch (err) {
+showStatus("SMS Error: " + err.message, "err");
+} finally {
+btn.disabled = false;
+btn.textContent = "Send Auto-Verify SMS OTP →";
+}
+}
+async function sendEmailOtpNow() {
+clearLogoutLock();
+var inp = document.getElementById('userEmail').value.trim().toLowerCase();
+if (inp) activeEmail = inp;
+if (!activeEmail || activeEmail.indexOf('@') === -1) {
+showStatus("Please enter a valid email address.", "err");
+return;
+}
+activeChannel = "email";
+var btn = document.getElementById('sendOtpBtn');
+generatedEmailOtp = Math.floor(100000 + Math.random() * 900000).toString();
+var dt = new Date(Date.now() + 15 * 60000);
+var expiryTime = String(dt.getHours()).padStart(2, '0') + ":" + String(dt.getMinutes()).padStart(2, '0');
+btn.disabled = true;
+btn.textContent = "Sending Email OTP...";
+try {
+var apiUrl = ["https://", "api.", "emailjs.com", "/api/v1.0/email/send"].join("");
+var res = await fetch(apiUrl, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+service_id: EMAILJS_SERVICE_ID,
+template_id: EMAILJS_TEMPLATE_ID,
+user_id: EMAILJS_PUBLIC_KEY,
+template_params: { to_email: activeEmail, to_name: activeEmail.split('@')[0], email: activeEmail, otp_code: generatedEmailOtp, time: expiryTime }
+})
+});
+if (!res.ok) throw new Error(await res.text());
+document.getElementById('displayTarget').textContent = activeEmail;
+document.getElementById('autoListenHint').textContent = "Paste code to auto-verify...";
+document.getElementById('otpInput').value = "";
+showStatus("OTP sent to " + activeEmail + "! Paste the 6-digit code to auto-continue.", "ok");
+switchStep('stepOtp');
+} catch (err) {
+showStatus("Error: " + err.message, "err");
+} finally {
+btn.disabled = false;
+btn.textContent = "Send Email OTP →";
+}
+}
+function handleOtpAutoPaste(e, inp) {
+var pasted = (e.clipboardData || window.clipboardData).getData('text') || "";
+var digits = pasted.replace(/\D/g, '').slice(0, 6);
+if (digits.length === 6) {
+e.preventDefault();
+inp.value = digits;
+verifyOtpNow();
+}
+}
+function handleOtpAutoInput(inp) {
+var clean = inp.value.replace(/\D/g, '').slice(0, 6);
+if (inp.value !== clean) inp.value = clean;
+if (clean.length === 6 && !isVerifyingNow) {
+verifyOtpNow();
+}
+}
+async function verifyOtpNow() {
+if (isVerifyingNow) return;
+var code = document.getElementById('otpInput').value.replace(/\D/g, '').trim();
+if (code.length !== 6) {
+showStatus("Please enter the full 6-digit code.", "err");
+return;
+}
+isVerifyingNow = true;
+var btn = document.getElementById('verifyOtpBtn');
+btn.disabled = true;
+btn.textContent = "Verifying...";
+try {
+if (activeChannel === "phone") {
+var client = getSbClient();
+if (!client) throw new Error("SMS service unavailable. Refresh and try again.");
+var vRes = await client.auth.verifyOtp({
+phone: activePhone,
+token: code,
+type: 'sms'
+});
+if (vRes.error) throw vRes.error;
+var res = await fetch(SB_URL + "/rest/v1/users?phone=eq." + encodeURIComponent(activePhone) + "&select=email,name,phone,avatar_url,created_at", {
+headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
+});
+var rows = res.ok ? await res.json() : [];
+var phoneUser = Array.isArray(rows) ? rows[0] : null;
+if (phoneUser) {
+showStatus("Mobile verified! Launching MetexBook...", "ok");
+saveSessionAndGo(phoneUser);
+} else {
+showStatus("Mobile verified! Enter your trader handle to finish setup.", "ok");
+document.getElementById('emailOptionalLabel').style.display = 'block';
+document.getElementById('traderEmailLink').style.display = 'block';
+switchStep('stepCreds');
+}
+} else {
+if (code !== generatedEmailOtp) {
+throw new Error("Invalid OTP code. Please check your email and try again.");
+}
+var eRes = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(activeEmail) + "&select=email,name,avatar_url,created_at", {
+headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
+});
+var eRows = eRes.ok ? await eRes.json() : [];
+var emailUser = Array.isArray(eRows) ? eRows[0] : null;
+if (emailUser) {
+showStatus("Welcome back! Loading MetexBook...", "ok");
+saveSessionAndGo(emailUser);
+} else {
+showStatus("Email verified! Create your trader profile below.", "ok");
+document.getElementById('emailOptionalLabel').style.display = 'none';
+document.getElementById('traderEmailLink').style.display = 'none';
+switchStep('stepCreds');
+}
+}
+} catch (err) {
+showStatus(err.message, "err");
+} finally {
+isVerifyingNow = false;
+btn.disabled = false;
+btn.textContent = "Verify & Continue →";
+}
+}
+async function saveCredsNow() {
+var name = document.getElementById('traderName').value.trim();
+var linkedEmail = document.getElementById('traderEmailLink').value.trim().toLowerCase();
+var password = document.getElementById('traderPass').value;
+if (!name) {
+showStatus("Please enter your Trader Handle.", "err");
+return;
+}
+var finalEmail = activeChannel === "email"
+? activeEmail
+: (linkedEmail && linkedEmail.indexOf('@') !== -1 ? linkedEmail : activePhone.replace('+', '') + "@metexbook.com");
+var btn = document.getElementById('saveCredsBtn');
+btn.disabled = true;
+btn.textContent = "Launching MetexBook...";
+var newUser = {
+email: finalEmail,
+phone: activePhone || null,
+name: name,
+password: password || "otp_verified_user",
+created_at: new Date().toISOString()
+};
+try {
+var res = await fetch(SB_URL + "/rest/v1/users?on_conflict=email", {
+method: "POST",
+headers: {
+"apikey": SB_KEY,
+"Authorization": "Bearer " + SB_KEY,
+"Content-Type": "application/json",
+"Prefer": "resolution=merge-duplicates"
+},
+body: JSON.stringify(newUser)
+});
+if (!res.ok) throw new Error(await res.text());
+saveSessionAndGo(newUser);
+} catch (err) {
+showStatus("Could not save account: " + err.message, "err");
+} finally {
+btn.disabled = false;
+btn.textContent = "Launch MetexBook Dashboard →";
+}
+}
+async function loginWithPassword() {
+clearLogoutLock();
+var email = document.getElementById('loginEmail').value.trim().toLowerCase();
+var pass = document.getElementById('loginPass').value;
+if (!email || email.indexOf('@') === -1 || !pass) {
+showStatus("Enter your registered email and password.", "err");
+return;
+}
+var btn = document.getElementById('passLoginBtn');
+btn.disabled = true;
+btn.textContent = "Signing in...";
+try {
+var res = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=email,name,password,avatar_url,created_at", {
+headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
+});
+if (!res.ok) throw new Error(await res.text());
+var rows = await res.json();
+var foundUser = Array.isArray(rows) ? rows[0] : null;
+if (!foundUser) {
+showStatus("Account not found. Switch to Create Account or sign in via Google / Email OTP.", "err");
+return;
+}
+if (foundUser.password !== pass) {
+showStatus("Incorrect password. Try again or use Forgot password? / Email OTP.", "err");
+return;
+}
+showStatus("Welcome back! Opening MetexBook...", "ok");
+saveSessionAndGo(foundUser);
+} catch (err) {
+showStatus("Login error: " + err.message, "err");
+} finally {
+btn.disabled = false;
+btn.textContent = "Sign In to MetexBook →";
+}
+}
+async function registerWithPassword() {
+clearLogoutLock();
+var name = document.getElementById('regName').value.trim();
+var email = document.getElementById('regEmail').value.trim().toLowerCase();
+var pass = document.getElementById('regPass').value;
+if (!name || !email || email.indexOf('@') === -1 || pass.length < 6) {
+showStatus("Enter a Trader Name, valid email, and password (at least 6 characters).", "err");
+return;
+}
+var btn = document.getElementById('passSignUpBtn');
+btn.disabled = true;
+btn.textContent = "Creating Account...";
+try {
+var checkRes = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=email", {
+headers: { "apikey": SB_KEY, "Authorization": "Bearer "
+• SB_KEY, "Accept": "application/json" }
+});
+var existing = checkRes.ok ? await checkRes.json() : [];
+if (Array.isArray(existing) && existing.length > 0) {
+showStatus("This email is already registered. Switch to Sign In or use Email OTP.", "err");
+return;
+}
+var newUser = {
+email: email,
+name: name,
+password: pass,
+created_at: new Date().toISOString()
+};
+var res = await fetch(SB_URL + "/rest/v1/users?on_conflict=email", {
+method: "POST",
+headers: {
+"apikey": SB_KEY,
+"Authorization": "Bearer " + SB_KEY,
+"Content-Type": "application/json",
+"Prefer": "resolution=merge-duplicates"
+},
+body: JSON.stringify(newUser)
+});
+if (!res.ok) throw new Error(await res.text());
+showStatus("Account created! Launching MetexBook...", "ok");
+saveSessionAndGo(newUser);
+} catch (err) {
+showStatus("Registration error: " + err.message, "err");
+} finally {
+btn.disabled = false;
+btn.textContent = "Create Account & Launch →";
+}
+}(function initAuth3dBackground() {
+var cvs = document.getElementById('metxAuth3dBg');
+if (!cvs) return;
+var ctx = cvs.getContext('2d');
+var W = 0, H = 0, mx = 0, my = 0, tmx = 0, tmy = 0;function resize() {
+W = cvs.width = window.innerWidth;
+H = cvs.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+window.addEventListener('mousemove', function(e) {
+tmx = (e.clientX / Math.max(1, W) - 0.5) * 65;
+tmy = (e.clientY / Math.max(1, H) - 0.5) * 45;
+});var cubes = [];
+for (var i = 0; i < 10; i++) {
+cubes.push({
+x: (Math.random() - 0.5) * 1400,
+y: (Math.random() - 0.5) * 800,
+z: 260 + Math.random() * 720,
+size: 22 + Math.random() * 28,
+rx: Math.random() * Math.PI,
+ry: Math.random() * Math.PI,
+vx: (Math.random() - 0.5) * 0.3,
+vy: -0.2 - Math.random() * 0.25
+});
+}function drawWireCube(cx, cy, size, rx, ry) {
+var verts = [
+[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+[-1, -1,  1], [1, -1,  1], [1, 1,  1], [-1, 1,  1]
+];
+var edges = [
+[0,1],[1,2],[2,3],[3,0],
+[4,5],[5,6],[6,7],[7,4],
+[0,4],[1,5],[2,6],[3,7]
+];
+var proj = [];
+var cosX = Math.cos(rx), sinX = Math.sin(rx);
+var cosY = Math.cos(ry), sinY = Math.sin(ry);for (var i = 0; i < verts.length; i++) {
+var vx = verts[i][0] * size;
+var vy = verts[i][1] * size;
+var vz = verts[i][2] * size;
+var y1 = vy * cosX - vz * sinX;
+var z1 = vy * sinX + vz * cosX;
+var x2 = vx * cosY + z1 * sinY;
+var z2 = -vx * sinY + z1 * cosY;
+var pScale = 260 / (260 + z2);
+proj.push([cx + x2 * pScale, cy + y1 * pScale]);
+}ctx.strokeStyle = 'rgba(79, 70, 229, 0.16)';
+ctx.lineWidth = 1.2;
+ctx.beginPath();
+for (var e = 0; e < edges.length; e++) {
+var a = proj[edges[e][0]];
+var b = proj[edges[e][1]];
+ctx.moveTo(a[0], a[1]);
+ctx.lineTo(b[0], b[1]);
+}
+ctx.stroke();
+}function render() {
+mx += (tmx - mx) * 0.05;
+my += (tmy - my) * 0.05;
+ctx.clearRect(0, 0, W, H);var fov = 440;
+for (var c = 0; c < cubes.length; c++) {
+var cb = cubes[c];
+cb.x += cb.vx;
+cb.y += cb.vy;
+cb.rx += 0.006;
+cb.ry += 0.009;
+if (cb.y < -480) {
+cb.y = 480;
+cb.x = (Math.random() - 0.5) * 1400;
+}
+var s = fov / cb.z;
+var cx = W * 0.5 + (cb.x - mx * 1.2) * s;
+var cy = H * 0.5 + (cb.y - my * 1.2) * s;
+if (cx > -80 && cx < W + 80 && cy > -80 && cy < H + 80) {
+drawWireCube(cx, cy, cb.size * s, cb.rx, cb.ry);
+}
+}
+requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
 })();
 </script>
 </body>
