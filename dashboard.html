@@ -19599,5 +19599,33 @@ renderMetxPulsePlaybooks();
   renderCleanSubscriptionView();
 })();
 </script>
+  <!-- === METEXBOOK: ZERO HORIZONTAL SCROLLING (VERTICAL SCROLL ONLY) === -->
+<style id="metx-vertical-scroll-only">
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  .app, main.main {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+  aside.sidebar {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  aside.sidebar * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  aside.sidebar .nav-btn {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  #sbResizer {
+    right: 0 !important;
+    width: 4px !important;
+  }
+</style>
 </body>
 </html>
