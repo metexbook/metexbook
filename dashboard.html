@@ -19659,5 +19659,175 @@ setTimeout(mountExactTradingView, 60);
 };
 })();
 </script>
+  <!-- === METEXBOOK: MT5 MOBILE FLOATING P&L PILL & OPEN POSITIONS DRAWER === -->
+<style id="metx-mt5-floating-drawer-css">
+  @media (display-mode: standalone), (max-width: 820px) {
+    /* Adjust chart height slightly to fit the floating MT5 P&L strip cleanly */
+    body.mt5-chart-active #METEXTvContainer {
+      height: calc(100vh - 216px) !important;
+    }
+
+    .metx-mt5-pnl-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111827;
+      border-bottom: 1px solid #1e293b;
+      padding: 6px 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .metx-mt5-pos-drawer {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 120px;
+      max-height: 44vh;
+      overflow-y: auto;
+      z-index: 9995;
+      background: #0b0f19;
+      border-top: 1.5px solid #4f46e5;
+      border-radius: 16px 16px 0 0;
+      padding: 12px;
+      box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.75);
+      color: #f8fafc;
+    }
+    .metx-mt5-pos-drawer.open {
+      display: block;
+    }
+    .metx-mt5-pos-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+    }
+  }
+</style>
+
+<script id="metx-mt5-floating-drawer-js">
+(function initMt5FloatingPositionsDrawer() {
+  var isMobileOrApp = window.matchMedia('(display-mode: standalone)').matches || window.innerWidth <= 820;
+  if (!isMobileOrApp) return;
+
+  var chartSec = document.getElementById('v-METEXchart');
+  var chartCard = document.getElementById('METEXChartCard');
+  var tvContainer = document.getElementById('METEXTvContainer');
+  if (!chartSec || !chartCard || !tvContainer || document.getElementById('metxMt5PnlStrip')) return;
+
+  // 1. Floating Live P&L & Equity Strip right above the chart
+  var pnlStrip = document.createElement('div');
+  pnlStrip.id = 'metxMt5PnlStrip';
+  pnlStrip.className = 'metx-mt5-pnl-bar';
+  pnlStrip.innerHTML =
+    '<div>' +
+      '<span style="color:#94a3b8;">BAL:</span> <strong id="mt5FloatBal">$10,000</strong> ' +
+      '<span style="color:#94a3b8; margin-left:6px;">EQ:</span> <strong id="mt5FloatEq">$10,000</strong>' +
+    '</div>' +
+    '<div style="display:flex; align-items:center; gap:6px;">' +
+      '<strong id="mt5FloatPnlVal" style="color:#10b981;">+$0.00</strong>' +
+      '<span id="mt5FloatCountPill" style="background:#4f46e5; color:#fff; padding:2px 7px; border-radius:999px; font-size:0.68rem; font-weight:800;">0 Open ▴</span>' +
+    '</div>';
+
+  chartCard.insertBefore(pnlStrip, tvContainer);
+
+  // 2. Slide-Up Open Positions Drawer
+  var drawer = document.createElement('div');
+  drawer.id = 'metxMt5PosDrawer';
+  drawer.className = 'metx-mt5-pos-drawer';
+  drawer.innerHTML =
+    '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #1e293b;">' +
+      '<strong style="font-size:0.86rem;">📂 Active Positions (Tap to Close)</strong>' +
+      '<div style="display:flex; gap:6px;">' +
+        '<button type="button" onclick="if(typeof closeAllDemoPositions===\'function\')closeAllDemoPositions();" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-size:0.7rem; font-weight:800;">Close All</button>' +
+        '<button type="button" onclick="toggleMt5PosDrawer(false)" style="background:#1e293b; color:#cbd5e1; border:none; border-radius:6px; padding:4px 8px; font-size:0.74rem; font-weight:800;">✕</button>' +
+      '</div>' +
+    '</div>' +
+    '<div id="mt5DrawerList"></div>';
+
+  chartSec.appendChild(drawer);
+
+  window.toggleMt5PosDrawer = function(forceState) {
+    if (typeof forceState === 'boolean') {
+      drawer.classList.toggle('open', forceState);
+    } else {
+      drawer.classList.toggle('open');
+    }
+    var pill = document.getElementById('mt5FloatCountPill');
+    if (pill) {
+      var openCount = (typeof demoState !== 'undefined' && demoState && Array.isArray(demoState.positions)) ? demoState.positions.length : 0;
+      pill.textContent = openCount + ' Open ' + (drawer.classList.contains('open') ? '▾' : '▴');
+    }
+  };
+
+  pnlStrip.onclick = function() {
+    window.toggleMt5PosDrawer();
+  };
+
+  // 3. Live 1-Second Sync for Floating P&L, Equity & Position Rows
+  function syncMt5DrawerData() {
+    var balEl = document.getElementById('mt5FloatBal');
+    var eqEl = document.getElementById('mt5FloatEq');
+    var pnlEl = document.getElementById('mt5FloatPnlVal');
+    var pillEl = document.getElementById('mt5FloatCountPill');
+    var listEl = document.getElementById('mt5DrawerList');
+    if (!balEl || !listEl) return;
+
+    var hasAcc = typeof demoState !== 'undefined' && demoState && Array.isArray(demoState.positions);
+    var bal = hasAcc ? Number(demoState.balance || 10000) : 10000;
+    var positions = hasAcc ? demoState.positions : new Array();
+
+    var totalFloat = 0;
+    var rowsHtml = '';
+
+    for (var i = 0; i < positions.length; i++) {
+      var pos = positions.at(i);
+      var cfg = (typeof demoPairs !== 'undefined' && demoPairs[pos.sym]) ? demoPairs[pos.sym] : { bid: pos.entry, ask: pos.entry, dec: 2, mult: 100 };
+      var curPrice = pos.side === 'BUY' ? cfg.bid : cfg.ask;
+      var diff = pos.side === 'BUY' ? (curPrice - pos.entry) : (pos.entry - curPrice);
+      var pnl = +(diff * pos.lots * cfg.mult).toFixed(2);
+      totalFloat += pnl;
+
+      var isWin = pnl >= 0;
+      rowsHtml +=
+        '<div class="metx-mt5-pos-row">' +
+          '<div>' +
+            '<strong style="font-size:0.84rem;">' + pos.sym + '</strong> ' +
+            '<span style="color:' + (pos.side === 'BUY' ? '#10b981' : '#ef4444') + '; font-weight:800;">' + pos.side + ' ' + pos.lots + '</span>' +
+            '<div style="color:#94a3b8; font-size:0.7rem; font-family:monospace;">' + pos.entry.toFixed(cfg.dec) + ' → ' + curPrice.toFixed(cfg.dec) + '</div>' +
+          '</div>' +
+          '<div style="display:flex; align-items:center; gap:8px;">' +
+            '<strong class="mono" style="color:' + (isWin ? '#10b981' : '#ef4444') + '; font-size:0.86rem;">' + (isWin ? '+$' : '-$') + Math.abs(pnl).toFixed(2) + '</strong>' +
+            '<button type="button" onclick="if(typeof closeDemoPosition===\'function\')closeDemoPosition(\'' + pos.ticket + '\')" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:5px 9px; font-size:0.72rem; font-weight:800; cursor:pointer;">✕</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    var eq = bal + totalFloat;
+    balEl.textContent = '$' + bal.toLocaleString('en-US', { maximumFractionDigits: 0 });
+    eqEl.textContent = '$' + eq.toLocaleString('en-US', { maximumFractionDigits: 0 });
+    pnlEl.textContent = (totalFloat >= 0 ? '+$' : '-$') + Math.abs(totalFloat).toFixed(2);
+    pnlEl.style.color = totalFloat >= 0 ? '#10b981' : '#ef4444';
+
+    if (pillEl) {
+      pillEl.textContent = positions.length + ' Open ' + (drawer.classList.contains('open') ? '▾' : '▴');
+    }
+
+    listEl.innerHTML = rowsHtml || '<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:12px;">No open positions. Tap SELL or BUY below to open an instant trade.</div>';
+  }
+
+  syncMt5DrawerData();
+  setInterval(syncMt5DrawerData, 1000);
+})();
+</script>
 </body>
 </html>
