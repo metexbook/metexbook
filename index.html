@@ -1502,5 +1502,370 @@
       });
     })();
   </script>
+  <!-- === METEXBOOK: SELF-CONTAINED WINTER SNOW + 5-SECOND VIDEO REELS === -->
+<style id="metx-winter-and-reels-css">
+  .hero-band {
+    position: relative !important;
+    overflow: hidden !important;
+    background:
+      radial-gradient(ellipse 85% 60% at 15% 0%, rgba(14, 165, 233, 0.28), transparent 65%),
+      radial-gradient(ellipse 80% 60% at 85% 10%, rgba(79, 70, 229, 0.24), transparent 65%),
+      linear-gradient(180deg, #dbeafe 0%, #e0e7ff 50%, #f8fafc 100%) !important;
+  }
+  #metxLiveSnowOverlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .metx-festive-lights {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .metx-festive-lights span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: metxTwinkle 1.1s infinite alternate;
+  }
+  @keyframes metxTwinkle {
+    0% { opacity: 0.35; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1.25); }
+  }
+  .metx-vid-box {
+    background: #0b0f19 !important;
+    border: 1.5px solid #4f46e5 !important;
+    border-radius: 20px !important;
+    padding: 14px !important;
+    box-shadow: 0 22px 50px rgba(15, 23, 42, 0.18) !important;
+  }
+  .metx-vid-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #e2e8f0;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.74rem;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .metx-vid-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    margin-right: 6px;
+    animation: metxTwinkle 0.7s infinite alternate;
+  }
+  .metx-vid-cvs {
+    width: 100%;
+    height: 225px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 35%, #172554 0%, #090d16 100%);
+    border: 1px solid #1e293b;
+    display: block;
+  }
+  .metx-vid-track {
+    height: 4px;
+    background: #1e293b;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 9px;
+  }
+  .metx-vid-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4f46e5, #10b981);
+  }
+</style>
+
+<script id="metx-winter-and-reels-js">
+(function bootWinterSnowAndVideoReels() {
+  // 1. Automatic Season & Christmas Snowfall Engine
+  var heroBand = document.querySelector('.hero-band') || document.querySelector('.hero');
+  var heroInner = document.querySelector('.hero');
+  var now = new Date();
+  var m = now.getMonth() + 1;
+  var d = now.getDate();
+  var isChristmas = (m === 12 && d >= 15) || (m === 1 && d <= 5);
+  var isWinter = (m === 12 || m === 1 || m === 2);
+
+  if (heroInner && !document.getElementById('metxFestiveLights')) {
+    if (isChristmas) {
+      var lights = document.createElement('div');
+      lights.id = 'metxFestiveLights';
+      lights.className = 'metx-festive-lights';
+      var palette = new Array('#ef4444', '#10b981', '#f59e0b', '#38bdf8', '#4f46e5');
+      for (var b = 0; b < 14; b++) {
+        var dot = document.createElement('span');
+        var col = palette.at(b % palette.length);
+        dot.style.background = col;
+        dot.style.boxShadow = '0 0 12px ' + col;
+        dot.style.animationDelay = (b * 0.14) + 's';
+        lights.appendChild(dot);
+      }
+      heroInner.insertBefore(lights, heroInner.firstChild);
+    }
+    var chip = document.getElementById('metxSeasonChip');
+    if (chip) {
+      chip.textContent = isChristmas
+        ? '🎄❄️ Christmas & Winter Holiday Edition • Trade With Discipline'
+        : (isWinter ? '❄️ Winter Snow Season • Institutional Trading Suite' : '☀️ Seasonal Markets Edition • Institutional Trading Suite');
+    }
+  }
+
+  if (heroBand && !document.getElementById('metxLiveSnowOverlay')) {
+    heroBand.style.position = 'relative';
+    var snowCvs = document.createElement('canvas');
+    snowCvs.id = 'metxLiveSnowOverlay';
+    heroBand.appendChild(snowCvs);
+
+    var sCtx = snowCvs.getContext('2d');
+    var sW = 0, sH = 0;
+
+    function fitSnow() {
+      sW = snowCvs.width = heroBand.offsetWidth || window.innerWidth;
+      sH = snowCvs.height = heroBand.offsetHeight || 760;
+    }
+    fitSnow();
+    window.addEventListener('resize', fitSnow);
+
+    var flakes = new Array();
+    for (var i = 0; i < 85; i++) {
+      flakes.push({
+        x: Math.random() * 1500,
+        y: Math.random() * 800,
+        r: 3 + Math.random() * 5,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: 1.1 + Math.random() * 1.8,
+        phase: Math.random() * 6.28
+      });
+    }
+
+    function drawSnowflake(x, y, r) {
+      sCtx.save();
+      sCtx.translate(x, y);
+      sCtx.strokeStyle = '#ffffff';
+      sCtx.fillStyle = '#ffffff';
+      sCtx.lineWidth = 1.6;
+      sCtx.shadowColor = '#0284c7';
+      sCtx.shadowBlur = 10;
+      sCtx.beginPath();
+      sCtx.arc(0, 0, r * 0.5, 0, Math.PI * 2);
+      sCtx.fill();
+      for (var arm = 0; arm < 3; arm++) {
+        sCtx.rotate(Math.PI / 3);
+        sCtx.beginPath();
+        sCtx.moveTo(-r * 1.5, 0);
+        sCtx.lineTo(r * 1.5, 0);
+        sCtx.stroke();
+      }
+      sCtx.restore();
+    }
+
+    function loopSnow() {
+      sCtx.clearRect(0, 0, sW, sH);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes.at(i);
+        f.phase += 0.03;
+        f.x += f.vx + Math.sin(f.phase) * 0.55;
+        f.y += f.vy;
+        if (f.y > sH + 15) { f.y = -15; f.x = Math.random() * sW; }
+        if (f.x > sW + 15) f.x = -15;
+        if (f.x < -15) f.x = sW + 15;
+        drawSnowflake(f.x, f.y, f.r);
+      }
+      requestAnimationFrame(loopSnow);
+    }
+    loopSnow();
+  }
+
+  // 2. 5-Second Looping 60fps Video Reels for All 4 Feature Showcases
+  function drawBar(ctx, x, o, c, h, l, w) {
+    var up = c <= o;
+    ctx.strokeStyle = up ? '#10b981' : '#ef4444';
+    ctx.fillStyle = up ? '#10b981' : '#ef4444';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(x + w / 2, h);
+    ctx.lineTo(x + w / 2, l);
+    ctx.stroke();
+    ctx.fillRect(x, Math.min(o, c), w, Math.max(4, Math.abs(c - o)));
+  }
+
+  var reels = new Array(
+    {
+      label: 'BAR REPLAY • XAUUSD 15m',
+      render: function(ctx, W, H, p) {
+        ctx.clearRect(0, 0, W, H);
+        var pts = new Array(180,166,172,154,162,140,148,126,134,112,120,98,106,84,92,70,78,56,64,42);
+        var vis = Math.max(5, Math.floor(5 + p * (pts.length - 5)));
+        ctx.fillStyle = 'rgba(16,185,129,0.18)';
+        ctx.strokeStyle = '#10b981';
+        ctx.fillRect(150, 20, W - 170, 56);
+        ctx.strokeRect(150, 20, W - 170, 56);
+        ctx.fillStyle = '#34d399';
+        ctx.font = 'bold 11px monospace';
+        ctx.fillText('TP TARGET (+3.4R • +$2,410.00)', 162, 40);
+
+        for (var i = 0; i < vis; i++) {
+          var o = i === 0 ? 190 : pts.at(i - 1);
+          var c = pts.at(i);
+          drawBar(ctx, 22 + i * 24, o, c, Math.min(o, c) - 8, Math.max(o, c) + 8, 13);
+        }
+        var cutX = 22 + (vis - 1) * 24 + 6;
+        ctx.strokeStyle = '#818cf8';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cutX, 10); ctx.lineTo(cutX, H - 10); ctx.stroke();
+        ctx.fillStyle = '#c7d2fe';
+        ctx.fillText('✂️ BAR #' + (120 + vis), Math.min(W - 95, cutX + 8), 22);
+      }
+    },
+    {
+      label: 'CLOUD JOURNAL • CTRL+V + VOICE',
+      render: function(ctx, W, H, p) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#111827';
+        ctx.strokeStyle = '#4f46e5';
+        ctx.fillRect(16, 18, 225, 188);
+        ctx.strokeRect(16, 18, 225, 188);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 11px monospace';
+        ctx.fillText('XAUUSD LONG   +$790.00', 28, 44);
+        ctx.fillStyle = '#10b981';
+        ctx.fillText('✓ Ctrl+V Chart Attached', 28, 72);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('🎙️ Dictating Voice Note...', 28, 102);
+
+        for (var b = 0; b < 16; b++) {
+          var bh = 8 + Math.abs(Math.sin(p * 30 + b * 0.7)) * 34;
+          ctx.fillStyle = b % 2 === 0 ? '#4f46e5' : '#10b981';
+          ctx.fillRect(28 + b * 12, 180 - bh, 7, bh);
+        }
+
+        var sc = Math.min(1, p * 3.5);
+        ctx.save();
+        ctx.translate(395, 112);
+        ctx.scale(sc, sc);
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#10b981';
+        ctx.fillRect(-130, -88, 260, 176);
+        ctx.strokeRect(-130, -88, 260, 176);
+        ctx.fillStyle = '#34d399';
+        ctx.fillText('📸 PASTED SNAPSHOT (1:3.5 R:R)', -116, -64);
+        for (var k = 0; k < 8; k++) {
+          drawBar(ctx, -110 + k * 28, 30 - k * 7, 16 - k * 7, 8 - k * 7, 38 - k * 7, 14);
+        }
+        ctx.restore();
+      }
+    },
+    {
+      label: '5-AXIS METX SCORE & WHAT-IF AI',
+      render: function(ctx, W, H, p) {
+        ctx.clearRect(0, 0, W, H);
+        var pts = 18;
+        var vis = Math.max(3, Math.floor(p * pts));
+        ctx.strokeStyle = '#64748b';
+        ctx.setLineDash(new Array(4, 4));
+        ctx.beginPath();
+        for (var i = 0; i < vis; i++) {
+          var x = 26 + i * 28;
+          var y = 188 - i * 6.5 + Math.sin(i * 1.3) * 14;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.setLineDash(new Array());
+
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (var j = 0; j < vis; j++) {
+          var gx = 26 + j * 28;
+          var gy = 188 - j * 9.4;
+          if (j === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#34d399';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText('WHAT-IF DISCIPLINED EDGE: +$8,120.00', 26, 28);
+        ctx.fillStyle = '#818cf8';
+        ctx.fillText('METX SCORE: ' + Math.round(62 + p * 27) + ' / 100', 26, 48);
+      }
+    },
+    {
+      label: 'PINE SCRIPT v6 • AUTO R:R BOXES',
+      render: function(ctx, W, H, p) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(239,68,68,0.2)';
+        ctx.strokeStyle = '#ef4444';
+ctx.fillRect(22, 20, 210, 28);
+ctx.strokeRect(22, 20, 210, 28);
+ctx.fillStyle = '#fca5a5';
+ctx.font = 'bold 10px monospace';
+ctx.fillText('HTF LIQUIDITY POOL SWEPT', 32, 38);
+var boxW = 90 + p * 150;
+ctx.fillStyle = 'rgba(16,185,129,0.2)';
+ctx.strokeStyle = '#10b981';
+ctx.fillRect(258, 48, boxW, 86);
+ctx.strokeRect(258, 48, boxW, 86);
+ctx.fillStyle = '#6ee7b7';
+ctx.fillText('AUTO TP (1 : 4.2 R:R)', 268, 68);
+var seq = new Array(168,150,160,136,146,34,118,140,110,88,68,50);
+for (var i = 0; i < seq.length; i++) {
+var o = i === 0 ? 178 : seq.at(i - 1);
+var c = seq.at(i);
+drawBar(ctx, 24 + i * 26, o, c, Math.min(o, c) - 7, Math.max(o, c) + 7, 13);
+}
+}
+}
+);
+var featureCards = document.querySelectorAll('section.showcase .chart-3d-card');
+featureCards.forEach(function(card, idx) {
+if (idx >= reels.length) return;
+var r = reels.at(idx);
+card.className = 'metx-vid-box';
+card.innerHTML = '';
+var top = document.createElement('div');
+top.className = 'metx-vid-top';
+var left = document.createElement('span');
+var dot = document.createElement('span');
+dot.className = 'metx-vid-dot';
+left.appendChild(dot);
+left.appendChild(document.createTextNode(r.label));
+var right = document.createElement('span');
+right.style.color = '#10b981';
+right.textContent = '5.0s LIVE REEL';
+top.appendChild(left);
+top.appendChild(right);
+var cvs = document.createElement('canvas');
+cvs.className = 'metx-vid-cvs';
+cvs.width = 540;
+cvs.height = 225;
+var track = document.createElement('div');
+track.className = 'metx-vid-track';
+var fill = document.createElement('div');
+fill.className = 'metx-vid-fill';
+track.appendChild(fill);
+card.appendChild(top);
+card.appendChild(cvs);
+card.appendChild(track);
+var ctx = cvs.getContext('2d');
+function playLoop(now) {
+var progress = (now % 5000) / 5000;
+fill.style.width = (progress * 100).toFixed(1) + '%';
+r.render(ctx, cvs.width, cvs.height, progress);
+requestAnimationFrame(playLoop);
+}
+requestAnimationFrame(playLoop);
+});
+})();
+</script>
 </body>
 </html>
