@@ -1967,5 +1967,72 @@ requestAnimationFrame(playLoop);
 });
 })();
 </script>
+  <!-- === METEXBOOK: CONTACT FORM EMAILJS & WHATSAPP HANDLER === -->
+<script id="metx-contact-form-fix">
+(function fixContactFormSubmit() {
+  var oldForm = document.getElementById('metxContactForm');
+  if (!oldForm) return;
+
+  // Clone form once to clear any stalled listeners
+  var form = oldForm.cloneNode(true);
+  oldForm.parentNode.replaceChild(form, oldForm);
+
+  var EMAILJS_PUBLIC_KEY = 'rqcWNupkkxRinzHkV';
+  var EMAILJS_SERVICE_ID = 'service_jlras8h';
+  var EMAILJS_TEMPLATE_ID = 'template_5c6twkl';
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    var inputs = form.querySelectorAll('input, textarea');
+    var senderName = inputs.item(0) ? inputs.item(0).value.trim() : '';
+    var senderEmail = inputs.item(1) ? inputs.item(1).value.trim() : '';
+    var messageBody = inputs.item(2) ? inputs.item(2).value.trim() : '';
+
+    if (!senderName || !senderEmail || !messageBody) {
+      alert('Please fill in your Name, Email Address, and Message.');
+      return;
+    }
+
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '⏳ Sending Message...';
+    }
+
+    try {
+      var apiUrl = ['https://', 'api.', 'emailjs.com', '/api/v1.0/email/send'].join('');
+      var res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service_id: EMAILJS_SERVICE_ID,
+          template_id: EMAILJS_TEMPLATE_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: {
+            from_name: senderName,
+            reply_to: senderEmail,
+            to_email: 'support@metexbook.com',
+            message: messageBody
+          }
+        })
+      });
+      if (!res.ok) throw new Error(await res.text());
+      alert('✅ Message sent to support@metexbook.com! We will reply to ' + senderEmail + ' shortly.');
+      form.reset();
+    } catch (err) {
+      var waText = encodeURIComponent(
+        'Hi MetexBook Support,\nName: ' + senderName + '\nEmail: ' + senderEmail + '\nMessage: ' + messageBody
+      );
+      window.open('https://' + 'wa.me/917506532473?text=' + waText, '_blank', 'noopener');
+      form.reset();
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Send Message →';
+      }
+    }
+  });
+})();
+</script>
 </body>
 </html>
