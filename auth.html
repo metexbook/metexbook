@@ -1116,7 +1116,7 @@
         btn.textContent = "Launch MetexBook Dashboard →";
       }
     }
-    async function loginWithPassword() {
+        async function loginWithPassword() {
       clearLogoutLock();
       var email = document.getElementById('loginEmail').value.trim().toLowerCase();
       var pass = document.getElementById('loginPass').value;
@@ -1133,72 +1133,73 @@
         });
         if (!res.ok) throw new Error(await res.text());
         var rows = await res.json();
-        var foundUser = Array.isArray(rows) && rows.length ? rows[0] : null;
+        var foundUser = Array.isArray(rows) && rows.length ? rows.at(0) : null;
         if (!foundUser) {
-showStatus("Account not found. Switch to Create Account or sign in via Google / Email OTP.", "err");
-return;
-}
-if (foundUser.password !== pass) {
-showStatus("Incorrect password. Try again or use Forgot password? / Email OTP.", "err");
-return;
-}
-showStatus("Welcome back! Opening MetexBook...", "ok");
-saveSessionAndGo(foundUser);
-} catch (err) {
-showStatus("Login error: " + err.message, "err");
-} finally {
-btn.disabled = false;
-btn.textContent = "Sign In to MetexBook →";
-}
-}
-async function registerWithPassword() {
-clearLogoutLock();
-var name = document.getElementById('regName').value.trim();
-var email = document.getElementById('regEmail').value.trim().toLowerCase();
-var pass = document.getElementById('regPass').value;
-if (!name || !email || email.indexOf('@') === -1 || pass.length < 6) {
-showStatus("Enter a Trader Name, valid email, and password (at least 6 characters).", "err");
-return;
-}
-var btn = document.getElementById('passSignUpBtn');
-btn.disabled = true;
-btn.textContent = "Creating Account...";
-try {
-var checkRes = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=email", {
-headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
-});
-var existing = checkRes.ok ? await checkRes.json() : [];
-if (Array.isArray(existing) && existing.length > 0) {
-showStatus("This email is already registered. Switch to Sign In or use Email OTP.", "err");
-return;
-}
-var newUser = {
-email: email,
-name: name,
-password: pass,
-created_at: new Date().toISOString()
-};
-var res = await fetch(SB_URL + "/rest/v1/users?on_conflict=email", {
-method: "POST",
-headers: {
-"apikey": SB_KEY,
-"Authorization": "Bearer " + SB_KEY,
-"Content-Type": "application/json",
-"Prefer": "resolution=merge-duplicates"
-},
-body: JSON.stringify(newUser)
-});
-if (!res.ok) throw new Error(await res.text());
-showStatus("Account created! Launching MetexBook...", "ok");
-saveSessionAndGo(newUser);
-} catch (err) {
-showStatus("Registration error: " + err.message, "err");
-} finally {
-btn.disabled = false;
-btn.textContent = "Create Account & Launch →";
-}
-}
-    ```javascript
+          showStatus("Account not found. Switch to Create Account or sign in via Google / Email OTP.", "err");
+          return;
+        }
+        if (foundUser.password !== pass) {
+          showStatus("Incorrect password. Try again or use Forgot password? / Email OTP.", "err");
+          return;
+        }
+        showStatus("Welcome back! Opening MetexBook...", "ok");
+        saveSessionAndGo(foundUser);
+      } catch (err) {
+        showStatus("Login error: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In to MetexBook →";
+      }
+    }
+
+    async function registerWithPassword() {
+      clearLogoutLock();
+      var name = document.getElementById('regName').value.trim();
+      var email = document.getElementById('regEmail').value.trim().toLowerCase();
+      var pass = document.getElementById('regPass').value;
+      if (!name || !email || email.indexOf('@') === -1 || pass.length < 6) {
+        showStatus("Enter a Trader Name, valid email, and password (at least 6 characters).", "err");
+        return;
+      }
+      var btn = document.getElementById('passSignUpBtn');
+      btn.disabled = true;
+      btn.textContent = "Creating Account...";
+      try {
+        var checkRes = await fetch(SB_URL + "/rest/v1/users?email=eq." + encodeURIComponent(email) + "&select=email", {
+          headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" }
+        });
+        var existing = checkRes.ok ? await checkRes.json() : new Array();
+        if (Array.isArray(existing) && existing.length > 0) {
+          showStatus("This email is already registered. Switch to Sign In or use Email OTP.", "err");
+          return;
+        }
+        var newUser = {
+          email: email,
+          name: name,
+          password: pass,
+          created_at: new Date().toISOString()
+        };
+        var res = await fetch(SB_URL + "/rest/v1/users?on_conflict=email", {
+          method: "POST",
+          headers: {
+            "apikey": SB_KEY,
+            "Authorization": "Bearer " + SB_KEY,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates"
+          },
+          body: JSON.stringify(newUser)
+        });
+        if (!res.ok) throw new Error(await res.text());
+        showStatus("Account created! Launching MetexBook...", "ok");
+        saveSessionAndGo(newUser);
+      } catch (err) {
+        showStatus("Registration error: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Account & Launch →";
+      }
+    }
+
     (function initAuth3dBackground() {
       var cvs = document.getElementById('metxAuth3dBg');
       if (!cvs) return;
@@ -1216,7 +1217,7 @@ btn.textContent = "Create Account & Launch →";
         tmy = (e.clientY / Math.max(1, H) - 0.5) * 45;
       });
 
-      var cubes = [];
+      var cubes = new Array();
       for (var i = 0; i < 10; i++) {
         cubes.push({
           x: (Math.random() - 0.5) * 1400,
@@ -1230,42 +1231,43 @@ btn.textContent = "Create Account & Launch →";
         });
       }
 
+      var verts = new Array(
+        new Array(-1, -1, -1), new Array(1, -1, -1), new Array(1, 1, -1), new Array(-1, 1, -1),
+        new Array(-1, -1, 1), new Array(1, -1, 1), new Array(1, 1, 1), new Array(-1, 1, 1)
+      );
+      var edges = new Array(
+        new Array(0, 1), new Array(1, 2), new Array(2, 3), new Array(3, 0),
+        new Array(4, 5), new Array(5, 6), new Array(6, 7), new Array(7, 4),
+        new Array(0, 4), new Array(1, 5), new Array(2, 6), new Array(3, 7)
+      );
+
       function drawWireCube(cx, cy, size, rx, ry) {
-        var verts = [
-          [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
-          [-1, -1,  1], [1, -1,  1], [1, 1,  1], [-1, 1,  1]
-        ];
-        var edges = [, [1, 2], [2, 3], [3, 0],
-, [5, 6], [6, 7], [7, 4],
-, [1, 5], [2, 6], [3, 7]
-        ];
-        var proj = [];
+        var proj = new Array();
         var cosX = Math.cos(rx), sinX = Math.sin(rx);
         var cosY = Math.cos(ry), sinY = Math.sin(ry);
 
-Part 16 of 16 — Ambient 3D Canvas Render Loop & Closing Tags
-
-javascript
         for (var i = 0; i < verts.length; i++) {
-          var vx = verts[i][0] * size;
-          var vy = verts[i][1] * size;
-          var vz = verts[i][2] * size;
+          var v = verts.at(i);
+          var vx = v.at(0) * size;
+          var vy = v.at(1) * size;
+          var vz = v.at(2) * size;
           var y1 = vy * cosX - vz * sinX;
           var z1 = vy * sinX + vz * cosX;
           var x2 = vx * cosY + z1 * sinY;
           var z2 = -vx * sinY + z1 * cosY;
           var pScale = 260 / (260 + z2);
-          proj.push([cx + x2 * pScale, cy + y1 * pScale]);
+          proj.push(new Array(cx + x2 * pScale, cy + y1 * pScale));
         }
 
         ctx.strokeStyle = 'rgba(79, 70, 229, 0.16)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         for (var e = 0; e < edges.length; e++) {
-          var a = proj[edges[e][0]];
-          var b = proj[edges[e][1]];
-          ctx.moveTo(a[0], a[1]);
-          ctx.lineTo(b[0], b[1]);
+          var ed = edges.at(e);
+          var a = proj.at(ed.at(0));
+          var b = proj.at(ed.at(1));
+          ctx.moveTo(a.at(0), a.at(1));
+          ctx.lineTo(b.at(0), b.at(1));
         }
         ctx.stroke();
       }
@@ -1277,7 +1279,7 @@ javascript
 
         var fov = 440;
         for (var c = 0; c < cubes.length; c++) {
-          var cb = cubes[c];
+          var cb = cubes.at(c);
           cb.x += cb.vx;
           cb.y += cb.vy;
           cb.rx += 0.006;
