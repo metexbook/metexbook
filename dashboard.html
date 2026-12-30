@@ -19599,39 +19599,30 @@ renderMetxPulsePlaybooks();
   renderCleanSubscriptionView();
 })();
 </script>
-  <!-- === METEXBOOK: ZERO HORIZONTAL SCROLLING (VERTICAL SCROLL ONLY) === -->
-<style id="metx-vertical-scroll-only">
+ <!-- === METEXBOOK: ZERO HORIZONTAL SCROLL + EXECUTIVE RESIZABLE SIDEBAR === -->
+<style id="metx-pro-resizable-sidebar-css">
+  :root {
+    --sb-w: 256px;
+  }
+
   html, body {
     max-width: 100vw !important;
     overflow-x: hidden !important;
   }
+
   .app, main.main {
     max-width: 100% !important;
     overflow-x: hidden !important;
   }
+
   aside.sidebar {
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-  }
-  aside.sidebar * {
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  aside.sidebar .nav-btn {
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
-  }
-  #sbResizer {
-    right: 0 !important;
-    width: 4px !important;
-  }
-</style>
-  <!-- === METEXBOOK: SLEEK SAAS SIDEBAR REDESIGN === -->
-<style id="metx-sleek-sidebar-polish">
-  aside.sidebar {
-    width: 248px !important;
-    min-width: 248px !important;
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: var(--sb-w) !important;
+    min-width: var(--sb-w) !important;
+    max-width: var(--sb-w) !important;
+    height: 100vh !important;
     padding: 16px 12px 24px !important;
     background: var(--side) !important;
     border-right: 1px solid var(--border) !important;
@@ -19640,65 +19631,123 @@ renderMetxPulsePlaybooks();
     gap: 2px !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
+    user-select: none;
     scrollbar-width: thin;
+    transition: width 0.16s ease, min-width 0.16s ease, max-width 0.16s ease;
+  }
+  aside.sidebar.resizing {
+    transition: none !important;
   }
   aside.sidebar::-webkit-scrollbar { width: 4px; }
-  aside.sidebar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 99px; }
+  aside.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 99px;
+  }
 
-  /* Hide the clunky "Drag Edge / Hide" bar at the top */
-  aside.sidebar > button:first-child[title*="Collapse"],
-  #sbResizer {
+  /* Hide legacy top drag box */
+  aside.sidebar > button:first-child[title*="Collapse"] {
     display: none !important;
   }
 
-  /* Clean Brand Header */
-  aside.sidebar .logo {
-    padding: 4px 6px 12px !important;
-    margin-bottom: 8px !important;
-    border-bottom: 1px solid var(--border) !important;
-    font-size: 1.08rem !important;
+  /* Sleek Right-Edge Drag Handle (Zero Horizontal Overflow) */
+  #metxSbDragHandle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 60;
+    background: transparent;
+    transition: background 0.15s ease;
+  }
+  #metxSbDragHandle:hover,
+  #metxSbDragHandle.active {
+    background: #4f46e5;
   }
 
-  /* Compact User Profile Pill */
+  /* Executive Brand Header + Collapse Toggle Button */
+  aside.sidebar .logo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 4px 4px 14px !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .metx-logo-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .metx-sb-toggle-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--elev);
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    font-weight: 800;
+    transition: all 0.15s ease;
+  }
+  .metx-sb-toggle-btn:hover {
+    border-color: #4f46e5;
+    color: #4f46e5;
+  }
+
+  /* Clean Profile Card */
   aside.sidebar .prof-card {
-    padding: 9px 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px !important;
     margin-bottom: 10px !important;
     border-radius: 12px !important;
     background: var(--elev) !important;
     border: 1px solid var(--border) !important;
     box-shadow: none !important;
+    overflow: hidden !important;
   }
 
-  /* Subtle Uppercase Section Dividers */
+  /* Subtle Section Headers */
   aside.sidebar .metx-nav-group {
-    font-size: 0.64rem !important;
+    font-size: 0.65rem !important;
     font-weight: 800 !important;
-    letter-spacing: 0.09em !important;
+    letter-spacing: 0.08em !important;
     color: var(--muted) !important;
     padding: 12px 10px 4px !important;
-    margin-top: 2px !important;
-    opacity: 0.85;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
   }
 
-  /* Crisp Uniform Nav Items */
+  /* Crisp Uniform Navigation Buttons */
   aside.sidebar .nav-btn {
     width: 100% !important;
     padding: 9px 11px !important;
     margin: 1px 0 !important;
     border-radius: 10px !important;
-    font-size: 0.84rem !important;
+    font-size: 0.85rem !important;
     font-weight: 600 !important;
     color: var(--muted) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 8px !important;
-    transition: all 0.16s ease !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    transition: background 0.15s ease, color 0.15s ease !important;
   }
   aside.sidebar .nav-btn > span:first-child {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 9px !important;
+    gap: 10px !important;
     min-width: 0 !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
@@ -19706,8 +19755,8 @@ renderMetxPulsePlaybooks();
   }
   aside.sidebar .pro-nav-svg {
     margin-right: 0 !important;
-    width: 17px !important;
-    height: 17px !important;
+    width: 18px !important;
+    height: 18px !important;
     flex-shrink: 0 !important;
   }
   aside.sidebar .nav-btn:hover {
@@ -19718,26 +19767,26 @@ renderMetxPulsePlaybooks();
     background: #4f46e5 !important;
     color: #ffffff !important;
     font-weight: 700 !important;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25) !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.24) !important;
   }
   aside.sidebar .nav-btn.active span,
   aside.sidebar .nav-btn.active svg {
     color: #ffffff !important;
   }
 
-  /* Sub-items under Analysis */
+  /* Nested Analysis Submenu */
   aside.sidebar #analysisSubMenu {
-    padding-left: 14px !important;
-    margin: 2px 0 4px 14px !important;
+    padding-left: 12px !important;
+    margin: 2px 0 4px 15px !important;
     border-left: 1.5px solid var(--border) !important;
     gap: 2px !important;
   }
   aside.sidebar .nav-sub {
     padding: 7px 10px !important;
-    font-size: 0.8rem !important;
+    font-size: 0.81rem !important;
   }
 
-  /* Low-saturation subtle status pills */
+  /* Low-Saturation Badges */
   aside.sidebar .tag-g,
   aside.sidebar .tag-r {
     font-size: 0.6rem !important;
@@ -19753,12 +19802,140 @@ renderMetxPulsePlaybooks();
     border-color: transparent !important;
   }
 
-  /* Clean Bottom Footer Section */
-  aside.sidebar > div:last-child {
-    margin-top: 12px !important;
-    padding-top: 10px !important;
-    border-top: 1px solid var(--border) !important;
+  /* Collapsed Icon-Rail Mode (68px) */
+  aside.sidebar.is-rail {
+    --sb-w: 68px;
+    padding: 16px 8px 24px !important;
+  }
+  aside.sidebar.is-rail .metx-logo-text,
+  aside.sidebar.is-rail .prof-card > div:not(.av),
+  aside.sidebar.is-rail .metx-nav-group,
+  aside.sidebar.is-rail .nav-btn .tag-g,
+  aside.sidebar.is-rail .nav-btn .tag-r,
+  aside.sidebar.is-rail #analysisArrow,
+  aside.sidebar.is-rail #analysisSubMenu {
+    display: none !important;
+  }
+  aside.sidebar.is-rail .logo {
+    justify-content: center !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  aside.sidebar.is-rail .prof-card {
+    justify-content: center !important;
+    padding: 8px !important;
+  }
+  aside.sidebar.is-rail .nav-btn {
+    justify-content: center !important;
+    padding: 10px 6px !important;
+  }
+  aside.sidebar.is-rail .nav-btn > span:first-child {
+    width: 18px !important;
+    justify-content: center !important;
+  }
+  aside.sidebar.is-rail .nav-btn > span:first-child > *:not(.pro-nav-svg) {
+    display: none !important;
   }
 </style>
+
+<script id="metx-pro-resizable-sidebar-js">
+(function initProAdjustableSidebar() {
+  var sb = document.querySelector('aside.sidebar');
+  if (!sb || window.innerWidth <= 820) return;
+
+  var logo = sb.querySelector('.logo');
+  if (logo && !document.getElementById('metxSbToggleBtn')) {
+    var existingHtml = logo.innerHTML;
+    logo.innerHTML =
+      '<div class="metx-logo-left">' + existingHtml + '</div>' +
+      '<button type="button" id="metxSbToggleBtn" class="metx-sb-toggle-btn" title="Collapse / Expand Sidebar">◧</button>';
+
+    var leftBox = logo.querySelector('.metx-logo-left');
+    Array.from(leftBox.childNodes).forEach(function(n) {
+      if (n.nodeType === 3 && n.nodeValue.trim()) {
+        var sp = document.createElement('span');
+        sp.className = 'metx-logo-text';
+        sp.textContent = n.nodeValue;
+        leftBox.replaceChild(sp, n);
+      } else if (n.nodeType === 1 && !n.classList.contains('badge')) {
+        n.classList.add('metx-logo-text');
+      }
+    });
+  }
+
+  sb.querySelectorAll('.nav-btn').forEach(function(btn) {
+    var cleanTitle = btn.textContent.replace(/\s+/g, ' ').trim();
+    if (cleanTitle) btn.title = cleanTitle;
+  });
+
+  var savedWidth = parseInt(localStorage.getItem('metx_pro_sb_width') || '256', 10);
+  var isRail = localStorage.getItem('metx_pro_sb_rail') === '1';
+
+  function applySidebarWidth(px) {
+    var clamped = Math.max(210, Math.min(340, px));
+    sb.style.setProperty('--sb-w', clamped + 'px');
+    localStorage.setItem('metx_pro_sb_width', String(clamped));
+  }
+
+  if (isRail) {
+    sb.classList.add('is-rail');
+  } else {
+    applySidebarWidth(savedWidth);
+  }
+
+  var toggleBtn = document.getElementById('metxSbToggleBtn');
+  if (toggleBtn) {
+    toggleBtn.onclick = function() {
+      var nowRail = sb.classList.toggle('is-rail');
+      localStorage.setItem('metx_pro_sb_rail', nowRail ? '1' : '0');
+      if (!nowRail) {
+        var w = parseInt(localStorage.getItem('metx_pro_sb_width') || '256', 10);
+        applySidebarWidth(w);
+      } else {
+        sb.style.removeProperty('--sb-w');
+      }
+      setTimeout(function() { window.dispatchEvent(new Event('resize')); }, 180);
+    };
+  }
+
+  var oldResizer = document.getElementById('sbResizer');
+  if (oldResizer) oldResizer.remove();
+
+  if (!document.getElementById('metxSbDragHandle')) {
+    var handle = document.createElement('div');
+    handle.id = 'metxSbDragHandle';
+    handle.title = 'Drag to resize sidebar width';
+    sb.appendChild(handle);
+
+    var isDragging = false;
+    handle.addEventListener('mousedown', function(e) {
+      e.preventDefault();
+      isDragging = true;
+      handle.classList.add('active');
+      sb.classList.add('resizing');
+      document.body.style.cursor = 'col-resize';
+      if (sb.classList.contains('is-rail')) {
+        sb.classList.remove('is-rail');
+        localStorage.setItem('metx_pro_sb_rail', '0');
+      }
+    });
+
+    window.addEventListener('mousemove', function(e) {
+      if (!isDragging) return;
+      var newW = e.clientX - sb.getBoundingClientRect().left;
+      applySidebarWidth(newW);
+    });
+
+    window.addEventListener('mouseup', function() {
+      if (!isDragging) return;
+      isDragging = false;
+      handle.classList.remove('active');
+      sb.classList.remove('resizing');
+      document.body.style.cursor = '';
+window.dispatchEvent(new Event('resize'));
+});
+}
+})();
+</script>
 </body>
 </html>
