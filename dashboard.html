@@ -19376,5 +19376,288 @@ renderMetxPulsePlaybooks();
   if (typeof window.renderAll === 'function') window.renderAll();
 })();
 </script>
+  <!-- === METEXBOOK: NATIVE MT5-STYLE FULL-SCREEN MOBILE CHART & EXECUTION TERMINAL === -->
+<style id="metx-mt5-mobile-chart-css">
+  @media (display-mode: standalone), (max-width: 820px) {
+    /* Full-Screen Edge-to-Edge MT5 Chart Layout when viewing Chart or Demo */
+    body.mt5-chart-active .main {
+      padding: 0 !important;
+    }
+    body.mt5-chart-active .topbar {
+      display: none !important;
+    }
+    body.mt5-chart-active #v-METEXchart,
+    body.mt5-chart-active #v-demo {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    body.mt5-chart-active #METEXChartCard,
+    body.mt5-chart-active #dmTvChartCard {
+      border-radius: 0 !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+    }
+    body.mt5-chart-active #METEXTvContainer,
+    body.mt5-chart-active #dmTvContainer {
+      height: calc(100vh - 178px) !important;
+      border-radius: 0 !important;
+      border-left: none !important;
+      border-right: none !important;
+    }
+
+    /* MT5 Top Header & Timeframe Strip */
+    .metx-mt5-hdr {
+      display: flex;
+      flex-direction: column;
+      background: #0b0f19;
+      color: #f8fafc;
+      border-bottom: 1px solid #1e293b;
+      padding: 8px 10px 6px;
+      gap: 6px;
+    }
+    .metx-mt5-toprow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .metx-mt5-tfs {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .metx-mt5-tf-btn {
+      flex: 1;
+      background: #111827;
+      border: 1px solid #1e293b;
+      color: #94a3b8;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .metx-mt5-tf-btn.active {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #6366f1;
+    }
+
+    /* MT5 Bottom One-Click Execution Dock (Above App Bottom Nav) */
+    .metx-mt5-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 66px;
+      z-index: 9990;
+      background: #0b0f19;
+      border-top: 1px solid #1e293b;
+      padding: 6px 10px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .metx-mt5-sell {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-family: 'Space Mono', monospace;
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-align: left;
+      cursor: pointer;
+    }
+    .metx-mt5-buy {
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-family: 'Space Mono', monospace;
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-align: right;
+      cursor: pointer;
+    }
+    .metx-mt5-lotbox {
+      display: flex;
+      align-items: center;
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .metx-mt5-lotbox button {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-weight: 900;
+      width: 24px;
+      height: 28px;
+      cursor: pointer;
+    }
+    .metx-mt5-lotbox input {
+      width: 48px !important;
+      margin: 0 !important;
+      padding: 2px !important;
+      text-align: center;
+      background: transparent !important;
+      border: none !important;
+      color: #ffffff !important;
+      font-family: 'Space Mono', monospace;
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+  }
+</style>
+
+<script id="metx-mt5-mobile-chart-js">
+(function initMt5MobileChartTerminal() {
+  var isMobileOrApp = window.matchMedia('(display-mode: standalone)').matches || window.innerWidth <= 820;
+  if (!isMobileOrApp) return;
+
+  // 1. Add "Chart" directly into the 5-Tab Bottom App Bar (replacing Challenges in bottom bar; Challenges stays in All Tabs)
+  var nav = document.getElementById('appBottomNav');
+  if (nav) {
+    nav.innerHTML =
+      '<button type="button" class="active" data-tab="dashboard">' +
+        '<div class="ico-wrap">📊</div><span>Quotes</span>' +
+      '</button>' +
+      '<button type="button" data-tab="METEXchart">' +
+        '<div class="ico-wrap">🕯️</div><span>Chart</span>' +
+      '</button>' +
+      '<button type="button" data-tab="demo">' +
+        '<div class="ico-wrap">⚡</div><span>Trade</span>' +
+      '</button>' +
+      '<button type="button" data-tab="journal">' +
+        '<div class="ico-wrap">📒</div><span>History</span>' +
+      '</button>' +
+      '<button type="button" data-tab="__drawer__">' +
+        '<div class="ico-wrap">☰</div><span>Menu</span>' +
+      '</button>';
+  }
+
+  // 2. Build MT5 Top Bar & Bottom One-Click Execution Dock inside #v-METEXchart
+  var chartSec = document.getElementById('v-METEXchart');
+  var chartCard = document.getElementById('METEXChartCard');
+  if (chartSec && chartCard && !document.getElementById('metxMt5Header')) {
+    var origTopBar = chartCard.firstElementChild;
+    if (origTopBar) origTopBar.style.display = 'none';
+
+    var mt5Hdr = document.createElement('div');
+    mt5Hdr.id = 'metxMt5Header';
+    mt5Hdr.className = 'metx-mt5-hdr';
+    mt5Hdr.innerHTML =
+      '<div class="metx-mt5-toprow">' +
+        '<div style="display:flex; align-items:center; gap:6px;">' +
+          '<button type="button" onclick="window.go(\'dashboard\')" style="background:#1e293b; border:none; color:#fff; border-radius:6px; padding:5px 9px; font-weight:800;">←</button>' +
+          '<select id="mt5MobSym" style="width:auto; margin:0; padding:5px 8px; background:#111827 !important; color:#fff !important; border:1px solid #334155 !important; font-weight:800; font-size:0.84rem;">' +
+            '<option value="OANDA:XAUUSD">XAUUSD • Gold</option>' +
+            '<option value="BINANCE:BTCUSDT">BTCUSD • Bitcoin</option>' +
+            '<option value="FX:EURUSD">EURUSD</option>' +
+            '<option value="FX:GBPUSD">GBPUSD</option>' +
+            '<option value="FX:USDJPY">USDJPY</option>' +
+            '<option value="FOREXCOM:NSXUSD">NAS100</option>' +
+          '</select>' +
+        '</div>' +
+        '<div style="display:flex; gap:6px;">' +
+          '<button type="button" onclick="window.go(\'demo\')" style="background:#4f46e5; border:none; color:#fff; border-radius:6px; padding:5px 10px; font-size:0.74rem; font-weight:800;">NEW ORDER</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="metx-mt5-tfs" id="mt5MobTfRow">' +
+        '<button type="button" class="metx-mt5-tf-btn" data-tf="1">M1</button>' +
+        '<button type="button" class="metx-mt5-tf-btn" data-tf="5">M5</button>' +
+        '<button type="button" class="metx-mt5-tf-btn active" data-tf="15">M15</button>' +
+        '<button type="button" class="metx-mt5-tf-btn" data-tf="60">H1</button>' +
+        '<button type="button" class="metx-mt5-tf-btn" data-tf="240">H4</button>' +
+        '<button type="button" class="metx-mt5-tf-btn" data-tf="D">D1</button>' +
+      '</div>';
+
+    chartCard.insertBefore(mt5Hdr, chartCard.firstChild);
+
+    // MT5 Bottom Sell / Lot / Buy Execution Dock
+    var dock = document.createElement('div');
+    dock.id = 'metxMt5Dock';
+    dock.className = 'metx-mt5-dock';
+    dock.innerHTML =
+      '<button type="button" class="metx-mt5-sell" onclick="mt5QuickTrade(\'SELL\')">SELL<br><span id="mt5DockBid" style="font-size:0.86rem;">MARKET</span></button>' +
+      '<div class="metx-mt5-lotbox">' +
+        '<button type="button" onclick="stepMt5Lot(-0.01)">−</button>' +
+        '<input type="number" id="mt5DockLot" value="0.10" step="0.01" min="0.01">' +
+        '<button type="button" onclick="stepMt5Lot(0.01)">+</button>' +
+      '</div>' +
+      '<button type="button" class="metx-mt5-buy" onclick="mt5QuickTrade(\'BUY\')">BUY<br><span id="mt5DockAsk" style="font-size:0.86rem;">MARKET</span></button>';
+    chartSec.appendChild(dock);
+
+    // Sync Symbol & Timeframe with TradingView Widget
+    var symSel = document.getElementById('mt5MobSym');
+    symSel.onchange = function() {
+      var mainSel = document.getElementById('METEXTvSymbolSelect');
+      if (mainSel) mainSel.value = symSel.value;
+      if (typeof mountExactTradingView === 'function') mountExactTradingView(symSel.value);
+    };
+
+    mt5Hdr.querySelectorAll('.metx-mt5-tf-btn').forEach(function(b) {
+      b.onclick = function() {
+        mt5Hdr.querySelectorAll('.metx-mt5-tf-btn').forEach(function(x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        var mainTf = document.getElementById('METEXTvTfSelect');
+        if (mainTf) mainTf.value = b.getAttribute('data-tf');
+        if (typeof mountExactTradingView === 'function') mountExactTradingView();
+      };
+    });
+  }
+
+  window.stepMt5Lot = function(delta) {
+    var inp = document.getElementById('mt5DockLot');
+    if (!inp) return;
+    var val = Math.max(0.01, (parseFloat(inp.value) || 0.10) + delta);
+    inp.value = val.toFixed(2);
+  };
+
+  window.mt5QuickTrade = function(side) {
+    var lotVal = document.getElementById('mt5DockLot') ? document.getElementById('mt5DockLot').value : '0.10';
+    var dmLotInp = document.getElementById('dmLots');
+    if (dmLotInp) dmLotInp.value = lotVal;
+    if (typeof placeDemoOrder === 'function') {
+      if (typeof demoState === 'undefined' || !demoState) {
+        if (typeof createDemoAccount === 'function') createDemoAccount();
+      }
+      placeDemoOrder(side);
+      alert('✅ MT5 Instant ' + side + ' (' + lotVal + ' Lots) executed in your Demo Account!');
+    }
+  };
+
+  // Update live Bid/Ask prices on the MT5 Dock every 2s
+  setInterval(function() {
+    var symSel = document.getElementById('mt5MobSym');
+    if (!symSel || typeof demoPairs === 'undefined') return;
+    var rawKey = (symSel.value.split(':')[1] || 'XAUUSD').replace('USDT', 'USD');
+    var p = demoPairs[rawKey] || demoPairs.XAUUSD;
+    if (p) {
+var bidEl = document.getElementById('mt5DockBid');
+var askEl = document.getElementById('mt5DockAsk');
+if (bidEl) bidEl.textContent = p.bid.toFixed(p.dec);
+if (askEl) askEl.textContent = p.ask.toFixed(p.dec);
+}
+}, 1500);
+// Toggle edge-to-edge full-screen MT5 mode when Chart tab is active
+var prevGoMt5 = window.go;
+window.go = function(id, btn) {
+if (typeof prevGoMt5 === 'function') prevGoMt5(id, btn);
+var clean = String(id || '').replace(/^v-/, '');
+document.body.classList.toggle('mt5-chart-active', clean === 'METEXchart');
+if (clean === 'METEXchart' && typeof mountExactTradingView === 'function') {
+setTimeout(mountExactTradingView, 60);
+}
+};
+})();
+</script>
 </body>
 </html>
