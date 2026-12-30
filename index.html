@@ -1502,7 +1502,7 @@
       });
     })();
   </script>
-  <!-- === METEXBOOK: FULL-PAGE WINTER SNOW + 5-SECOND VIDEO REELS === -->
+ <!-- === METEXBOOK: FULL-PAGE WINTER SNOW, 5s REELS & ALL INTERACTIVE CONTROLS === -->
 <style id="metx-fullpage-snow-theme">
   #metxSeasonChip,
   #metxLiveSnowOverlay,
@@ -1520,7 +1520,7 @@
       linear-gradient(180deg, #e0f2fe 0%, #eef2ff 30%, #f8fafc 70%, #eff6ff 100%) !important;
   }
   .clean-surface-band {
-    background: rgba(255, 255, 255, 0.85) !important;
+    background: rgba(255, 255, 255, 0.88) !important;
     backdrop-filter: blur(8px);
   }
   #metxFullPageSnow {
@@ -1530,13 +1530,14 @@
     width: 100vw;
     height: 100vh;
     z-index: 9998;
-    pointer-events: none;
+    pointer-events: none !important;
   }
   .metx-festive-lights {
     display: flex;
     justify-content: center;
     gap: 16px;
     margin-bottom: 12px;
+    pointer-events: none;
   }
   .metx-festive-lights span {
     width: 10px;
@@ -1597,231 +1598,312 @@
   }
 </style>
 
-<script id="metx-fullpage-snow-and-reels-js">
-(function bootFullPageWinterAndReels() {
-  var chip = document.getElementById('metxSeasonChip');
-  if (chip) chip.remove();
+<script id="metx-master-landing-controller">
+  // 1. Global Interactive Handlers (Guaranteed Clickable Everywhere)
+  window.openJournalApp = function() {
+    window.location.href = './auth.html';
+  };
 
-  var old1 = document.getElementById('metxLiveSnowOverlay');
-  if (old1) old1.remove();
-  var old2 = document.getElementById('metxFullPageSnow');
-  if (old2) old2.remove();
+  window.closeNav = function() {
+    var nav = document.getElementById('mainNavLinks');
+    if (nav) nav.classList.remove('open');
+  };
 
-  var heroInner = document.querySelector('.hero');
-  var now = new Date();
-  var m = now.getMonth() + 1;
-  var d = now.getDate();
-  var isChristmas = (m === 12 && d >= 15) || (m === 1 && d <= 5);
-  var isWinter = (m === 12 || m === 1 || m === 2);
-
-  if (heroInner && isChristmas && !document.getElementById('metxFestiveLights')) {
-    var lights = document.createElement('div');
-    lights.id = 'metxFestiveLights';
-    lights.className = 'metx-festive-lights';
-    var palette = new Array('#ef4444', '#10b981', '#f59e0b', '#38bdf8', '#4f46e5');
-    for (var b = 0; b < 14; b++) {
-      var dot = document.createElement('span');
-      var col = palette.at(b % palette.length);
-      dot.style.background = col;
-      dot.style.boxShadow = '0 0 12px ' + col;
-      dot.style.animationDelay = (b * 0.14) + 's';
-      lights.appendChild(dot);
-    }
-    heroInner.insertBefore(lights, heroInner.firstChild);
-  }
-
-  // 1. Full-Page Winter Snowfall Across Entire Website
-  var cvs = document.createElement('canvas');
-  cvs.id = 'metxFullPageSnow';
-  document.body.appendChild(cvs);
-
-  var ctx = cvs.getContext('2d');
-  var W = 0, H = 0;
-
-  function resizeCanvas() {
-    W = cvs.width = window.innerWidth;
-    H = cvs.height = window.innerHeight;
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-
-  var flakes = new Array();
-  for (var i = 0; i < 95; i++) {
-    flakes.push({
-      x: Math.random() * 1920,
-      y: Math.random() * 1080,
-      r: 3 + Math.random() * 4.5,
-      vx: (Math.random() - 0.5) * 0.85,
-      vy: 1.0 + Math.random() * 1.7,
-      phase: Math.random() * 6.28
+  window.recalcMetxSavings = function() {
+    var chks = document.querySelectorAll('.metx-tool-chk');
+    var monthly = 0;
+    chks.forEach(function(c) {
+      if (c.checked) monthly += parseFloat(c.value) || 0;
     });
-  }
+    var out = document.getElementById('metxSavedYearAmt');
+    if (out) out.textContent = '$' + (monthly * 12).toLocaleString('en-US') + ' / yr';
+  };
 
-  function drawSnowflake(x, y, r) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.strokeStyle = 'rgba(2, 132, 199, 0.55)';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-    ctx.lineWidth = 1.5;
-    ctx.shadowColor = 'rgba(56, 189, 248, 0.75)';
-    ctx.shadowBlur = 8;
+  window.setLandingCurrency = function(curr) {
+    var isInr = curr === 'INR';
+    var inrBtn = document.getElementById('lpCurrInrBtn');
+    var usdBtn = document.getElementById('lpCurrUsdBtn');
+    if (inrBtn) inrBtn.className = isInr ? 'bill-btn active' : 'bill-btn';
+    if (usdBtn) usdBtn.className = !isInr ? 'bill-btn active' : 'bill-btn';
 
-    ctx.beginPath();
-    ctx.arc(0, 0, r * 0.52, 0, Math.PI * 2);
-    ctx.fill();
+    var freeAmt = document.getElementById('lpFreeAmt');
+    var proAmt = document.getElementById('lpProAmt');
+    var proSub = document.getElementById('lpProSub');
+    var proCta = document.getElementById('lpProCtaBtn');
+    var eliteAmt = document.getElementById('lpEliteAmt');
+    var eliteSub = document.getElementById('lpEliteSub');
 
-    for (var k = 0; k < 3; k++) {
-      ctx.rotate(Math.PI / 3);
+    if (freeAmt) freeAmt.innerHTML = (isInr ? '₹0' : '$0') + ' <span>/ forever</span>';
+    if (proAmt) proAmt.innerHTML = (isInr ? '₹2' : '$0.0235') + ' <span style="font-size:0.95rem;">for 3 days</span>';
+    if (proSub) {
+      proSub.innerHTML = isInr
+        ? 'Then <strong>₹350/mo</strong> • Cancel anytime in 1 click'
+        : 'Then <strong>$9.99/mo</strong> (or $12.99/mo standard) • Cancel anytime';
+    }
+    if (proCta) {
+      proCta.textContent = isInr ? '🚀 Try 3 Days for ₹2 →' : '🚀 Try 3 Days for $0.0235 →';
+    }
+    if (eliteAmt) eliteAmt.innerHTML = (isInr ? '₹1,499' : '$19') + ' <span style="font-size:0.9rem;">/ lifetime</span>';
+    if (eliteSub) {
+      eliteSub.textContent = 'Official TradingView Pine Script v6 Add-On (or $24.99/mo Elite)';
+    }
+  };
+
+  window.switchHeroPreview = function(mode, btn) {
+    document.querySelectorAll('.hd-tab').forEach(function(b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+
+    var pnl = document.getElementById('hdKpiPnl');
+    var wr = document.getElementById('hdKpiWr');
+    var pf = document.getElementById('hdKpiPf');
+    var sc = document.getElementById('hdKpiScore');
+    var lbl = document.getElementById('hdChartLabel');
+    if (!pnl) return;
+
+    if (mode === 'prop') {
+      pnl.textContent = '+$8,420.00';
+      wr.textContent = '71.2%';
+      pf.textContent = '3.15';
+      sc.textContent = 'PASSED (+8.4%)';
+      lbl.textContent = '🏆 $100K Prop Evaluation Progress (30% Rule Safe)';
+    } else if (mode === 'replay') {
+      pnl.textContent = '+$4,190.00';
+      wr.textContent = '66.0%';
+      pf.textContent = '2.64';
+      sc.textContent = '48 Bars Replayed';
+      lbl.textContent = '✂️ XAUUSD 15m Historical Bar Replay Session';
+    } else {
+      pnl.textContent = '+$12,840.50';
+      wr.textContent = '68.4%';
+      pf.textContent = '2.91';
+      sc.textContent = '89 / 100';
+      lbl.textContent = '📈 Cumulative Equity Growth';
+    }
+  };
+
+  (function bootAllLandingEnhancements() {
+    // A. Fix all WhatsApp Links cleanly
+    var waPhone = '917506532473';
+    var waText = encodeURIComponent('Hi MetexBook! I have a question about the ₹2 Pro Trial and TradingView indicator.');
+    var waDirect = 'https://' + 'wa.me/' + waPhone + '?text=' + waText;
+    document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp.com"]').forEach(function(a) {
+      if (a.href.indexOf('https://whatsapp.com') === -1) {
+        a.href = waDirect;
+      }
+    });
+
+    // B. Remove Seasonal Text Chip & Mount Full-Page Winter Snowfall
+    var chip = document.getElementById('metxSeasonChip');
+    if (chip) chip.remove();
+    var oldSnow1 = document.getElementById('metxLiveSnowOverlay');
+    if (oldSnow1) oldSnow1.remove();
+    var oldSnow2 = document.getElementById('metxFullPageSnow');
+    if (oldSnow2) oldSnow2.remove();
+
+    var heroInner = document.querySelector('.hero');
+    var now = new Date();
+    var m = now.getMonth() + 1;
+    var d = now.getDate();
+    var isChristmas = (m === 12 && d >= 15) || (m === 1 && d <= 5);
+    var isWinter = (m === 12 || m === 1 || m === 2);
+
+    if (heroInner && isChristmas && !document.getElementById('metxFestiveLights')) {
+      var lights = document.createElement('div');
+      lights.id = 'metxFestiveLights';
+      lights.className = 'metx-festive-lights';
+      var palette = new Array('#ef4444', '#10b981', '#f59e0b', '#38bdf8', '#4f46e5');
+      for (var b = 0; b < 14; b++) {
+        var dot = document.createElement('span');
+        var col = palette.at(b % palette.length);
+        dot.style.background = col;
+        dot.style.boxShadow = '0 0 12px ' + col;
+        dot.style.animationDelay = (b * 0.14) + 's';
+        lights.appendChild(dot);
+      }
+      heroInner.insertBefore(lights, heroInner.firstChild);
+    }
+
+    var cvs = document.createElement('canvas');
+    cvs.id = 'metxFullPageSnow';
+    document.body.appendChild(cvs);
+    var ctx = cvs.getContext('2d');
+    var W = 0, H = 0;
+
+    function resizeCanvas() {
+      W = cvs.width = window.innerWidth;
+      H = cvs.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    var flakes = new Array();
+    for (var i = 0; i < 95; i++) {
+      flakes.push({
+        x: Math.random() * 1920,
+        y: Math.random() * 1080,
+        r: 3 + Math.random() * 4.5,
+        vx: (Math.random() - 0.5) * 0.85,
+        vy: 1.0 + Math.random() * 1.7,
+        phase: Math.random() * 6.28
+      });
+    }
+
+    function drawSnowflake(x, y, r) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.strokeStyle = 'rgba(2, 132, 199, 0.55)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.lineWidth = 1.5;
+      ctx.shadowColor = 'rgba(56, 189, 248, 0.75)';
+      ctx.shadowBlur = 8;
       ctx.beginPath();
-      ctx.moveTo(-r * 1.45, 0);
-      ctx.lineTo(r * 1.45, 0);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  function loopFullSnow() {
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes.at(i);
-      f.phase += 0.025;
-      f.x += f.vx + Math.sin(f.phase) * 0.5;
-      f.y += f.vy;
-      if (f.y > H + 15) { f.y = -15; f.x = Math.random() * W; }
-      if (f.x > W + 15) f.x = -15;
-      if (f.x < -15) f.x = W + 15;
-
-      if (isChristmas || isWinter) {
-        drawSnowflake(f.x, f.y, f.r);
-      } else {
-        ctx.fillStyle = 'rgba(79, 70, 229, 0.35)';
+      ctx.arc(0, 0, r * 0.52, 0, Math.PI * 2);
+      ctx.fill();
+      for (var k = 0; k < 3; k++) {
+        ctx.rotate(Math.PI / 3);
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(-r * 1.45, 0);
+        ctx.lineTo(r * 1.45, 0);
+        ctx.stroke();
       }
+      ctx.restore();
     }
-    requestAnimationFrame(loopFullSnow);
-  }
-  loopFullSnow();
 
-  // 2. 5-Second Looping 60fps Video Reels for All 4 Feature Showcases
-  function drawBar(c2d, x, o, c, h, l, w) {
-    var up = c <= o;
-    c2d.strokeStyle = up ? '#10b981' : '#ef4444';
-    c2d.fillStyle = up ? '#10b981' : '#ef4444';
-    c2d.lineWidth = 1.6;
-    c2d.beginPath();
-    c2d.moveTo(x + w / 2, h);
-    c2d.lineTo(x + w / 2, l);
-    c2d.stroke();
-    c2d.fillRect(x, Math.min(o, c), w, Math.max(4, Math.abs(c - o)));
-  }
-
-  var reels = new Array(
-    {
-      label: 'BAR REPLAY • XAUUSD 15m',
-      render: function(c2d, cW, cH, p) {
-        c2d.clearRect(0, 0, cW, cH);
-        var pts = new Array(180,166,172,154,162,140,148,126,134,112,120,98,106,84,92,70,78,56,64,42);
-        var vis = Math.max(5, Math.floor(5 + p * (pts.length - 5)));
-        c2d.fillStyle = 'rgba(16,185,129,0.18)';
-        c2d.strokeStyle = '#10b981';
-        c2d.fillRect(150, 20, cW - 170, 56);
-        c2d.strokeRect(150, 20, cW - 170, 56);
-        c2d.fillStyle = '#34d399';
-        c2d.font = 'bold 11px monospace';
-        c2d.fillText('TP TARGET (+3.4R • +$2,410.00)', 162, 40);
-
-        for (var i = 0; i < vis; i++) {
-          var o = i === 0 ? 190 : pts.at(i - 1);
-          var c = pts.at(i);
-          drawBar(c2d, 22 + i * 24, o, c, Math.min(o, c) - 8, Math.max(o, c) + 8, 13);
+    function loopFullSnow() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes.at(i);
+        f.phase += 0.025;
+        f.x += f.vx + Math.sin(f.phase) * 0.5;
+        f.y += f.vy;
+        if (f.y > H + 15) { f.y = -15; f.x = Math.random() * W; }
+        if (f.x > W + 15) f.x = -15;
+        if (f.x < -15) f.x = W + 15;
+        if (isChristmas || isWinter) {
+          drawSnowflake(f.x, f.y, f.r);
+        } else {
+          ctx.fillStyle = 'rgba(79, 70, 229, 0.35)';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
         }
-        var cutX = 22 + (vis - 1) * 24 + 6;
-        c2d.strokeStyle = '#818cf8';
-        c2d.lineWidth = 2;
-        c2d.beginPath(); c2d.moveTo(cutX, 10); c2d.lineTo(cutX, cH - 10); c2d.stroke();
-        c2d.fillStyle = '#c7d2fe';
-        c2d.fillText('✂️ BAR #' + (120 + vis), Math.min(cW - 95, cutX + 8), 22);
       }
-    },
-    {
-      label: 'CLOUD JOURNAL • CTRL+V + VOICE',
-      render: function(c2d, cW, cH, p) {
-        c2d.clearRect(0, 0, cW, cH);
-        c2d.fillStyle = '#111827';
-        c2d.strokeStyle = '#4f46e5';
-        c2d.fillRect(16, 18, 225, 188);
-        c2d.strokeRect(16, 18, 225, 188);
-        c2d.fillStyle = '#f8fafc';
-        c2d.font = 'bold 11px monospace';
-        c2d.fillText('XAUUSD LONG   +$790.00', 28, 44);
-        c2d.fillStyle = '#10b981';
-        c2d.fillText('✓ Ctrl+V Chart Attached', 28, 72);
-        c2d.fillStyle = '#94a3b8';
-        c2d.fillText('🎙️ Dictating Voice Note...', 28, 102);
+      requestAnimationFrame(loopFullSnow);
+    }
+    loopFullSnow();
 
-        for (var b = 0; b < 16; b++) {
-          var bh = 8 + Math.abs(Math.sin(p * 30 + b * 0.7)) * 34;
-          c2d.fillStyle = b % 2 === 0 ? '#4f46e5' : '#10b981';
-          c2d.fillRect(28 + b * 12, 180 - bh, 7, bh);
-        }
-
-        var sc = Math.min(1, p * 3.5);
-        c2d.save();
-        c2d.translate(395, 112);
-        c2d.scale(sc, sc);
-        c2d.fillStyle = '#0f172a';
-        c2d.strokeStyle = '#10b981';
-        c2d.fillRect(-130, -88, 260, 176);
-        c2d.strokeRect(-130, -88, 260, 176);
-        c2d.fillStyle = '#34d399';
-        c2d.fillText('📸 PASTED SNAPSHOT (1:3.5 R:R)', -116, -64);
-        for (var k = 0; k < 8; k++) {
-          drawBar(c2d, -110 + k * 28, 30 - k * 7, 16 - k * 7, 8 - k * 7, 38 - k * 7, 14);
-        }
-        c2d.restore();
-      }
-    },
-    {
-      label: '5-AXIS METX SCORE & WHAT-IF AI',
-      render: function(c2d, cW, cH, p) {
-        c2d.clearRect(0, 0, cW, cH);
-        var pts = 18;
-        var vis = Math.max(3, Math.floor(p * pts));
-        c2d.strokeStyle = '#64748b';
-        c2d.setLineDash(new Array(4, 4));
-        c2d.beginPath();
-        for (var i = 0; i < vis; i++) {
-          var x = 26 + i * 28;
-          var y = 188 - i * 6.5 + Math.sin(i * 1.3) * 14;
-          if (i === 0) c2d.moveTo(x, y); else c2d.lineTo(x, y);
-        }
-        c2d.stroke();
-        c2d.setLineDash(new Array());
-
-        c2d.strokeStyle = '#10b981';
-        c2d.lineWidth = 3;
-        c2d.beginPath();
-        for (var j = 0; j < vis; j++) {
-          var gx = 26 + j * 28;
-          var gy = 188 - j * 9.4;
-          if (j === 0) c2d.moveTo(gx, gy); else c2d.lineTo(gx, gy);
-        }
-        c2d.stroke();
-
-        c2d.fillStyle = '#34d399';
-        c2d.font = 'bold 12px monospace';
-        c2d.fillText('WHAT-IF DISCIPLINED EDGE: +$8,120.00', 26, 28);
-        c2d.fillStyle = '#818cf8';
-        c2d.fillText('METX SCORE: ' + Math.round(62 + p * 27) + ' / 100', 26, 48);
-      }
-    },
-    {
-      label: 'PINE SCRIPT v6 • AUTO R:R BOXES',
-      render: function(c2d, cW, cH, p) {
-        c2d.clearRect(0, 0, cW, cH);
-        c2d.fillStyle = 'rgba(239,68,68,0.2)';
+    // C. 5-Second Looping 60fps Video Reels for All 4 Feature Showcases
+    function drawBar(c2d, x, o, c, h, l, w) {
+      var up = c <= o;
+      c2d.strokeStyle = up ? '#10b981' : '#ef4444';
+      c2d.fillStyle = up ? '#10b981' : '#ef4444';
+c2d.lineWidth = 1.6;
+c2d.beginPath();
+c2d.moveTo(x + w / 2, h);
+c2d.lineTo(x + w / 2, l);
+c2d.stroke();
+c2d.fillRect(x, Math.min(o, c), w, Math.max(4, Math.abs(c - o)));
+}
+var reels = new Array(
+{
+label: 'BAR REPLAY • XAUUSD 15m',
+render: function(c2d, cW, cH, p) {
+c2d.clearRect(0, 0, cW, cH);
+var pts = new Array(180,166,172,154,162,140,148,126,134,112,120,98,106,84,92,70,78,56,64,42);
+var vis = Math.max(5, Math.floor(5 + p * (pts.length - 5)));
+c2d.fillStyle = 'rgba(16,185,129,0.18)';
+c2d.strokeStyle = '#10b981';
+c2d.fillRect(150, 20, cW - 170, 56);
+c2d.strokeRect(150, 20, cW - 170, 56);
+c2d.fillStyle = '#34d399';
+c2d.font = 'bold 11px monospace';
+c2d.fillText('TP TARGET (+3.4R • +$2,410.00)', 162, 40);
+for (var i = 0; i < vis; i++) {
+var o = i === 0 ? 190 : pts.at(i - 1);
+var c = pts.at(i);
+drawBar(c2d, 22 + i * 24, o, c, Math.min(o, c) - 8, Math.max(o, c) + 8, 13);
+}
+var cutX = 22 + (vis - 1) * 24 + 6;
+c2d.strokeStyle = '#818cf8';
+c2d.lineWidth = 2;
+c2d.beginPath(); c2d.moveTo(cutX, 10); c2d.lineTo(cutX, cH - 10); c2d.stroke();
+c2d.fillStyle = '#c7d2fe';
+c2d.fillText('✂️ BAR #' + (120 + vis), Math.min(cW - 95, cutX + 8), 22);
+}
+},
+{
+label: 'CLOUD JOURNAL • CTRL+V + VOICE',
+render: function(c2d, cW, cH, p) {
+c2d.clearRect(0, 0, cW, cH);
+c2d.fillStyle = '#111827';
+c2d.strokeStyle = '#4f46e5';
+c2d.fillRect(16, 18, 225, 188);
+c2d.strokeRect(16, 18, 225, 188);
+c2d.fillStyle = '#f8fafc';
+c2d.font = 'bold 11px monospace';
+c2d.fillText('XAUUSD LONG   +$790.00', 28, 44);
+c2d.fillStyle = '#10b981';
+c2d.fillText('✓ Ctrl+V Chart Attached', 28, 72);
+c2d.fillStyle = '#94a3b8';
+c2d.fillText('🎙️ Dictating Voice Note...', 28, 102);
+for (var b = 0; b < 16; b++) {
+var bh = 8 + Math.abs(Math.sin(p * 30 + b * 0.7)) * 34;
+c2d.fillStyle = b % 2 === 0 ? '#4f46e5' : '#10b981';
+c2d.fillRect(28 + b * 12, 180 - bh, 7, bh);
+}
+var sc = Math.min(1, p * 3.5);
+c2d.save();
+c2d.translate(395, 112);
+c2d.scale(sc, sc);
+c2d.fillStyle = '#0f172a';
+c2d.strokeStyle = '#10b981';
+c2d.fillRect(-130, -88, 260, 176);
+c2d.strokeRect(-130, -88, 260, 176);
+c2d.fillStyle = '#34d399';
+c2d.fillText('📸 PASTED SNAPSHOT (1:3.5 R:R)', -116, -64);
+for (var k = 0; k < 8; k++) {
+drawBar(c2d, -110 + k * 28, 30 - k * 7, 16 - k * 7, 8 - k * 7, 38 - k * 7, 14);
+}
+c2d.restore();
+}
+},
+{
+label: '5-AXIS METX SCORE & WHAT-IF AI',
+render: function(c2d, cW, cH, p) {
+c2d.clearRect(0, 0, cW, cH);
+var pts = 18;
+var vis = Math.max(3, Math.floor(p * pts));
+c2d.strokeStyle = '#64748b';
+c2d.setLineDash(new Array(4, 4));
+c2d.beginPath();
+for (var i = 0; i < vis; i++) {
+var x = 26 + i * 28;
+var y = 188 - i * 6.5 + Math.sin(i * 1.3) * 14;
+if (i === 0) c2d.moveTo(x, y); else c2d.lineTo(x, y);
+}
+c2d.stroke();
+c2d.setLineDash(new Array());
+c2d.strokeStyle = '#10b981';
+c2d.lineWidth = 3;
+c2d.beginPath();
+for (var j = 0; j < vis; j++) {
+var gx = 26 + j * 28;
+var gy = 188 - j * 9.4;
+if (j === 0) c2d.moveTo(gx, gy); else c2d.lineTo(gx, gy);
+}
+c2d.stroke();
+c2d.fillStyle = '#34d399';
+c2d.font = 'bold 12px monospace';
+c2d.fillText('WHAT-IF DISCIPLINED EDGE: +$8,120.00', 26, 28);
+c2d.fillStyle = '#818cf8';
+c2d.fillText('METX SCORE: ' + Math.round(62 + p * 27) + ' / 100', 26, 48);
+}
+},
+{
+label: 'PINE SCRIPT v6 • AUTO R:R BOXES',
+render: function(c2d, cW, cH, p) {
+c2d.clearRect(0, 0, cW, cH);
+c2d.fillStyle = 'rgba(239,68,68,0.2)';
 c2d.strokeStyle = '#ef4444';
 c2d.fillRect(22, 20, 210, 28);
 c2d.strokeRect(22, 20, 210, 28);
@@ -1875,8 +1957,8 @@ card.appendChild(top);
 card.appendChild(rCvs);
 card.appendChild(track);
 var rCtx = rCvs.getContext('2d');
-function playLoop(now) {
-var progress = (now % 5000) / 5000;
+function playLoop(nowTs) {
+var progress = (nowTs % 5000) / 5000;
 fill.style.width = (progress * 100).toFixed(1) + '%';
 r.render(rCtx, rCvs.width, rCvs.height, progress);
 requestAnimationFrame(playLoop);
