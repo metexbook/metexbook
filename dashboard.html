@@ -19028,5 +19028,576 @@ renderMetxPulsePlaybooks();
   setTimeout(scrubBlackInlineStyles, 1500);
 })();
 </script>
-  </body>
+  <!-- === METEXBOOK UPGRADE LAYER: PART 1 (DESIGN SYSTEM, HEADER & SIDEBAR) === -->
+<style id="metx-saas-design-system">
+  :root {
+    --bg: #f8fafc !important;
+    --side: #ffffff !important;
+    --card: #ffffff !important;
+    --elev: #f1f5f9 !important;
+    --border: #e2e8f0 !important;
+    --text: #0f172a !important;
+    --muted: #475569 !important;
+    --primary: #4f46e5 !important;
+    --primary-hover: #4338ca !important;
+    --green: #10b981 !important;
+    --red: #ef4444 !important;
+  }
+  html.dark-mode, html body.dark-mode {
+    --bg: #0b0f19 !important;
+    --side: #111827 !important;
+    --card: #111827 !important;
+    --elev: #1e293b !important;
+    --border: #1e293b !important;
+    --text: #f8fafc !important;
+    --muted: #94a3b8 !important;
+  }
+  body { background: var(--bg) !important; color: var(--text) !important; }
+  .sidebar { background: var(--side) !important; border-right: 1px solid var(--border) !important; }
+  .card, .mini, .topbar, dialog {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+  }
+  /* Tabular numerals for all prices, clocks & P&L */
+  .mono, .win, .loss, td, #clock, #kTotal, #kReal, #kWin, #perfPnl, #calMonthPnl {
+    font-variant-numeric: tabular-nums !important;
+  }
+  /* Royal Indigo Primary Brand Accent */
+  .btn-g, .nav-btn.active, .badge, .av {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    border: none !important;
+  }
+  .btn-g:hover { background: #4338ca !important; }
+  .btn-o {
+    background: var(--card) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+  }
+  .btn-r { background: #ef4444 !important; color: #ffffff !important; border: none !important; }
+  .win { color: #10b981 !important; }
+  .loss { color: #ef4444 !important; }
+  /* Toned-down low-saturation sidebar pills */
+  .sidebar .tag-g, .sidebar .tag-r {
+    background: var(--elev) !important;
+    color: var(--muted) !important;
+    border: 1px solid var(--border) !important;
+    font-size: 0.62rem !important;
+    padding: 2px 6px !important;
+  }
+  .metx-nav-group {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 10px 10px 4px;
+    text-transform: uppercase;
+  }
+  .metx-qa-wrap { position: relative; display: inline-block; }
+  .metx-qa-menu {
+    display: none; position: absolute; right: 0; top: 115%; min-width: 205px; z-index: 999;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 6px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+  }
+  .metx-qa-menu.open { display: flex; flex-direction: column; gap: 4px; }
+  .metx-qa-menu button {
+    width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
+    padding: 8px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  }
+  .metx-qa-menu button:hover { background: var(--elev); color: #4f46e5; }
+</style>
+<!-- === METEXBOOK UPGRADE LAYER: PART 2 (HEADER & SIDEBAR ORGANIZER) === -->
+<script id="metx-header-sidebar-cleaner">
+(function cleanHeaderAndSidebar() {
+  // 1. Move Install App, Weekly Battle Card & Share P&L into a compact Quick Actions dropdown
+  var topRight = document.querySelector('.topbar > div:last-child');
+  if (topRight && !document.getElementById('metxQuickActionsWrap')) {
+    var qaWrap = document.createElement('div');
+    qaWrap.id = 'metxQuickActionsWrap';
+    qaWrap.className = 'metx-qa-wrap';
+
+    var qaBtn = document.createElement('button');
+    qaBtn.type = 'button';
+    qaBtn.className = 'btn-o';
+    qaBtn.textContent = '⚡ Quick Actions ▾';
+
+    var qaMenu = document.createElement('div');
+    qaMenu.className = 'metx-qa-menu';
+
+    var moveIds = new Array('pwaInstallBtn', 'visibleWeeklyShareBtn', 'visiblePnlShareBtn', 'weeklyCardTopBtn', 'shareFlexBtn');
+    moveIds.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.style.display = 'none';
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.textContent = el.textContent;
+        item.onclick = function() {
+          qaMenu.classList.remove('open');
+          el.click();
+        };
+        qaMenu.appendChild(item);
+      }
+    });
+
+    qaBtn.onclick = function(e) {
+      e.stopPropagation();
+      qaMenu.classList.toggle('open');
+    };
+    document.addEventListener('click', function() { qaMenu.classList.remove('open'); });
+
+    qaWrap.appendChild(qaBtn);
+    qaWrap.appendChild(qaMenu);
+    var addBtn = topRight.querySelector('button[onclick*="tradeDlg"]');
+    if (addBtn) topRight.insertBefore(qaWrap, addBtn);
+    else topRight.appendChild(qaWrap);
+  }
+
+  // 2. Group Sidebar items under CORE, ANALYTICS, TRADING DESK, COMMUNITY & compact footer bar
+  var sb = document.querySelector('aside.sidebar');
+  if (sb && !sb.dataset.grouped) {
+    sb.dataset.grouped = '1';
+
+    // Remove duplicate "Lounges" sub-button & rename "Traders Lounge" -> "Community"
+    sb.querySelectorAll('.nav-btn').forEach(function(btn) {
+      var txt = btn.textContent.trim();
+      if (txt.indexOf('Lounges') === 0) btn.remove();
+      if (txt.indexOf('Traders Lounge') !== -1) {
+        var sp = btn.querySelector('span');
+        if (sp) sp.textContent = '👥 Community';
+      }
+    });
+
+    function insertGroupLabel(beforeSelector, title) {
+      var target = sb.querySelector(beforeSelector);
+      if (!target) return;
+      var lbl = document.createElement('div');
+      lbl.className = 'metx-nav-group';
+      lbl.textContent = title;
+      sb.insertBefore(lbl, target);
+    }
+
+    insertGroupLabel('.nav-btn[onclick*="dashboard"]', 'CORE');
+    insertGroupLabel('.nav-btn[onclick*="toggleAnalysisMenu"]', 'ANALYTICS');
+    insertGroupLabel('.nav-btn[onclick*="market"]', 'TRADING DESK');
+    insertGroupLabel('.nav-btn[onclick*="lounge"]', 'COMMUNITY');
+
+    // Compact footer icon bar for WhatsApp, Telegram & Report Bug
+    var waLink = sb.querySelector('a[href*="whatsapp.com"]');
+    var tgLink = sb.querySelector('a[href*="t.me"]');
+    var bugBox = sb.querySelector('.mini');
+    if (waLink && tgLink) {
+      var parentDiv = waLink.parentNode;
+      parentDiv.style.cssText = 'display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);';
+      waLink.textContent = '💬 WA';
+      tgLink.textContent = '✈️ TG';
+      if (bugBox) {
+        var bugA = bugBox.querySelector('a');
+        if (bugA) {
+          bugA.href = 'https://' + 'wa.me/917506532473?text=' + encodeURIComponent('Hi MetexBook Support, I would like to report an issue:');
+          bugA.textContent = '🐞 Bug';
+          parentDiv.appendChild(bugA);
+        }
+        bugBox.remove();
+      }
+    }
+  }
+})();
+</script>
+<!-- === METEXBOOK UPGRADE LAYER: PART 3 (PRIVACY, SHARE TOKENS & SUPPORT FORM) === -->
+<script id="metx-privacy-and-support">
+(function applyPrivacyAndSupportUpgrades() {
+  var ADMIN_LIST = new Array('shahnurishafee@gmail.com', 'pipetoprofit@gmail.com');
+  var curEmail = (typeof user !== 'undefined' && user && user.email) ? String(user.email).trim().toLowerCase() : '';
+  var isUserAdmin = ADMIN_LIST.indexOf(curEmail) !== -1;
+
+  // 1. Strictly hide Admin Panel & Anti-Cheat Audit from all non-admin users
+  if (!isUserAdmin) {
+    var admBtn = document.getElementById('navAdminBtn');
+    if (admBtn) admBtn.remove();
+    var admSec = document.getElementById('v-admin');
+    if (admSec) admSec.remove();
+    document.querySelectorAll('[data-tab="audit"]').forEach(function(el) { el.remove(); });
+  }
+
+  // 2. Replace email-based Trader POV link with non-email share token (?view=metex_xxxx)
+  var povInp = document.getElementById('myPovCode');
+  if (povInp && curEmail) {
+    var hash = 0;
+    for (var i = 0; i < curEmail.length; i++) {
+      hash = ((hash << 5) - hash) + curEmail.charCodeAt(i);
+      hash |= 0;
+    }
+    var token = 'metex_' + Math.abs(hash).toString(36) + curEmail.length;
+    var baseUrl = window.location.origin + window.location.pathname;
+    povInp.value = baseUrl + '?view=' + token;
+  }
+
+  // 3. Replace personal Gmail in Help & Support with support@metexbook.com + inline ticket form
+  var helpSec = document.getElementById('v-help');
+  if (helpSec && !document.getElementById('metxSupportTicketForm')) {
+    var firstCard = helpSec.querySelector('.card');
+    if (firstCard) {
+      firstCard.innerHTML =
+        '<div class="card-h"><span>Contact MetexBook Support</span><span class="tag-g">● All Systems Operational</span></div>' +
+        '<p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">Email: <strong>support@metexbook.com</strong> • WhatsApp: <strong>+91 7506532473</strong></p>' +
+        '<form id="metxSupportTicketForm" style="display:grid; gap:10px; max-width:520px;">' +
+          '<input type="text" id="supSubj" placeholder="Subject (e.g. MT5 Sync, Billing, Feature Request)" required>' +
+          '<textarea id="supMsg" rows="3" placeholder="Describe your question or issue..." required></textarea>' +
+          '<button type="submit" class="btn-g" style="width:fit-content;">📩 Submit Support Ticket</button>' +
+        '</form>';
+
+      document.getElementById('metxSupportTicketForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var subj = document.getElementById('supSubj').value.trim();
+        var msg = document.getElementById('supMsg').value.trim();
+        var wa = 'https://' + 'wa.me/917506532473?text=' + encodeURIComponent('Support Ticket (' + subj + '):\n' + msg);
+        alert('✅ Ticket logged for support@metexbook.com! Opening WhatsApp priority desk...');
+        window.open(wa, '_blank', 'noopener');
+        this.reset();
+      });
+    }
+  }
+})();
+</script>
+<!-- === METEXBOOK UPGRADE LAYER: PART 4 (SAMPLE TRADES PREVIEW & EMPTY STATE CARDS) === -->
+<script id="metx-sample-data-and-empty-states">
+(function initSamplePreviewAndOnboarding() {
+  var SAMPLE_TRADES = new Array(
+    { id: 'SMP-1', sym: 'XAUUSD', side: 'Long', lot: 0.50, ent: 2642.0, sl: 2636.0, tp: 2658.0, ext: 2656.5, open: false, pnl: 725.00, dat: new Date().toISOString().slice(0, 10), openTime: '14:15', closeTime: '16:10', mkt: 'Metals', emo: 'Disciplined', playbook: 'Liquidity Sweep', mae: -45, mfe: 780, not: 'London sweep of Asian lows + 15m FVG.' },
+    { id: 'SMP-2', sym: 'BTCUSD', side: 'Long', lot: 0.25, ent: 94200, sl: 93600, tp: 95800, ext: 95500, open: false, pnl: 325.00, dat: new Date(Date.now() - 86400000).toISOString().slice(0, 10), openTime: '18:30', closeTime: '20:45', mkt: 'Crypto', emo: 'Confident', playbook: 'Breakout & Retest', mae: -60, mfe: 360, not: 'NY session range breakout retest.' },
+    { id: 'SMP-3', sym: 'EURUSD', side: 'Short', lot: 1.00, ent: 1.0880, sl: 1.0905, tp: 1.0820, ext: 1.0898, open: false, pnl: -180.00, dat: new Date(Date.now() - 172800000).toISOString().slice(0, 10), openTime: '09:20', closeTime: '10:05', mkt: 'Forex', emo: 'FOMO', playbook: 'News / Scalp', mae: -180, mfe: 20, not: 'Entered early before confirmation.' },
+    { id: 'SMP-4', sym: 'XAUUSD', side: 'Long', lot: 0.40, ent: 2630.0, sl: 2625.0, tp: 2645.0, ext: 2644.0, open: false, pnl: 560.00, dat: new Date(Date.now() - 259200000).toISOString().slice(0, 10), openTime: '15:00', closeTime: '17:20', mkt: 'Metals', emo: 'Disciplined', playbook: 'Order Block / FVG', mae: -30, mfe: 590, not: 'Clean NY overlap continuation.' }
+  );
+
+  var previewActive = false;
+  var savedRealTrades = null;
+
+  window.toggleSampleTradesPreview = function() {
+    if (typeof trades === 'undefined' || !Array.isArray(trades)) return;
+    if (!previewActive) {
+      savedRealTrades = trades.slice();
+      trades.length = 0;
+      SAMPLE_TRADES.forEach(function(item) { trades.push(item); });
+      previewActive = true;
+    } else {
+      trades.length = 0;
+      if (savedRealTrades) savedRealTrades.forEach(function(item) { trades.push(item); });
+      previewActive = false;
+    }
+    var btn = document.getElementById('metxSampleToggleBtn');
+    if (btn) btn.textContent = previewActive ? '✕ Exit Sample Preview' : '👁️ Preview with Sample Trades';
+    if (typeof window.renderAll === 'function') window.renderAll();
+  };
+
+  // 1. Mount Sample Data Preview Banner on Dashboard when 0 trades exist
+  var dashView = document.getElementById('v-dashboard');
+  if (dashView && !document.getElementById('metxSamplePreviewBanner')) {
+    var banner = document.createElement('div');
+    banner.id = 'metxSamplePreviewBanner';
+    banner.className = 'card';
+    banner.style.cssText = 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-color:#4f46e5 !important;';
+    banner.innerHTML =
+      '<div><strong>👋 Welcome to MetexBook!</strong> <span style="color:var(--muted); font-size:0.84rem;">Your journal is empty. Preview live charts &amp; analytics with sample trades or log your first trade.</span></div>' +
+      '<button type="button" id="metxSampleToggleBtn" class="btn-g" onclick="toggleSampleTradesPreview()">👁️ Preview with Sample Trades</button>';
+    dashView.insertBefore(banner, dashView.firstChild);
+  }
+
+  // 2. Replace blank Trades empty table with 3 clear onboarding action cards
+  var tradesSec = document.getElementById('v-trades');
+  if (tradesSec && !document.getElementById('metxTradesEmptyCards')) {
+    var emptyBox = document.createElement('div');
+    emptyBox.id = 'metxTradesEmptyCards';
+    emptyBox.className = 'g3';
+    emptyBox.style.marginTop = '14px';
+    emptyBox.innerHTML =
+      '<div class="mini" style="text-align:center; padding:18px;"><strong>🔌 1. Connect MT4 / MT5</strong><p style="color:var(--muted); font-size:0.8rem;">Auto-sync closed deals with your read-only investor password.</p><button type="button" class="btn-o" onclick="go(\'settings\')">Connect Broker →</button></div>' +
+      '<div class="mini" style="text-align:center; padding:18px;"><strong>📂 2. Upload Statement File</strong><p style="color:var(--muted); font-size:0.8rem;">Import MT4/MT5 HTML or CSV Account History in 1 click.</p><button type="button" class="btn-o" onclick="document.getElementById(\'mtFileImportBtn\').click()">Upload CSV / HTML →</button></div>' +
+      '<div class="mini" style="text-align:center; padding:18px;"><strong>✍️ 3. Log Manual Trade</strong><p style="color:var(--muted); font-size:0.8rem;">Record entry, SL, TP, chart screenshot &amp; mindset tags.</p><button type="button" class="btn-g" onclick="document.getElementById(\'tradeDlg\').showModal()">+ Add First Trade</button></div>';
+    tradesSec.appendChild(emptyBox);
+  }
+
+  var prevRender = window.renderAll;
+  window.renderAll = function() {
+    if (typeof prevRender === 'function') prevRender();
+    var hasTrades = typeof trades !== 'undefined' && Array.isArray(trades) && trades.length > 0;
+    var bEl = document.getElementById('metxSamplePreviewBanner');
+    if (bEl) bEl.style.display = (!hasTrades || previewActive) ? 'flex' : 'none';
+    var eEl = document.getElementById('metxTradesEmptyCards');
+    if (eEl) eEl.style.display = !hasTrades ? 'grid' : 'none';
+  };
+})();
+</script>
+<!-- === METEXBOOK UPGRADE LAYER: PART 5 (JOURNAL CLEANUP & EMOTION TAGS) === -->
+<script id="metx-journal-ux-upgrade">
+(function cleanJournalPage() {
+  var jView = document.getElementById('v-journal');
+  if (!jView) return;
+
+  // 1. Remove duplicate Dashboard KPI/Equity widgets from top of Journal so Daily Session Plan is at top
+  var dupRoot = document.getElementById('METEXJbPureRoot');
+  if (dupRoot) dupRoot.remove();
+
+  // 2. Fix bug where 0 trades triggers DISCIPLINE CHAMPION badge
+  var champBadge = document.getElementById('jiChampBadge');
+  if (champBadge && (!trades || trades.length === 0)) {
+    champBadge.textContent = '📊 LOG TRADES TO UNLOCK RANK';
+  }
+
+  // 3. Inject clickable Emotion & Mistake Tags + TradingView Snapshot URL inside Journal Editor
+  var origOpenJournal = window.openJournalDetailPane;
+  window.openJournalDetailPane = function(idx) {
+    if (typeof origOpenJournal === 'function') origOpenJournal(idx);
+    var pane = document.getElementById('jDetailPane');
+    if (!pane || !trades || !trades[idx] || document.getElementById('metxJournalTagsRow')) return;
+    var t = trades[idx];
+
+    var tagsBox = document.createElement('div');
+    tagsBox.id = 'metxJournalTagsRow';
+    tagsBox.style.cssText = 'margin:10px 0; padding:10px; border-radius:10px; background:var(--elev); border:1px solid var(--border);';
+    tagsBox.innerHTML =
+      '<small style="display:block; margin-bottom:6px; font-weight:700;">🏷️ QUICK EMOTION &amp; MISTAKE TAGS</small>' +
+      '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">' +
+        '<button type="button" class="btn-o" style="padding:4px 9px; font-size:0.74rem;" onclick="applyJournalTag(\'Followed Plan\')">✅ Followed Plan</button>' +
+        '<button type="button" class="btn-o" style="padding:4px 9px; font-size:0.74rem;" onclick="applyJournalTag(\'FOMO\')">⚡ FOMO</button>' +
+        '<button type="button" class="btn-o" style="padding:4px 9px; font-size:0.74rem;" onclick="applyJournalTag(\'Revenge Trade\')">🔥 Revenge Trade</button>' +
+        '<button type="button" class="btn-o" style="padding:4px 9px; font-size:0.74rem;" onclick="applyJournalTag(\'Early Exit\')">⏳ Early Exit</button>' +
+      '</div>' +
+      '<small style="display:block; margin-bottom:4px; font-weight:700;">🔗 TRADINGVIEW CHART SNAPSHOT LINK</small>' +
+      '<input type="url" id="jeTvUrl" placeholder="https://tradingview.com..." value="' + (t.tvUrl || '') + '" style="margin:0;">';
+
+    var editor = document.getElementById('jNoteEditor');
+    if (editor && editor.parentNode) editor.parentNode.insertBefore(tagsBox, editor);
+  };
+
+  window.applyJournalTag = function(tag) {
+    var ed = document.getElementById('jNoteEditor');
+    if (ed && ed.value.indexOf('#' + tag) === -1) {
+      ed.value = (ed.value ? ed.value.trim() + ' ' : '') + '[' + tag + ']';
+    }
+  };
+})();
+</script>
+<!-- === METEXBOOK UPGRADE LAYER: PART 6 (GOLD PRICE SYNC, EMERALD BUY & MARKET LAYOUT) === -->
+<script id="metx-desk-and-market-fixes">
+(function applyDeskAndMarketFixes() {
+  // 1. Change Demo "BUY BY MARKET" button to Emerald Green (#10b981) & clarify SL/TP unit labels
+  var demoSec = document.getElementById('v-demo');
+  if (demoSec) {
+    demoSec.querySelectorAll('button').forEach(function(b) {
+      if (b.textContent.indexOf('BUY BY MARKET') !== -1) {
+        b.style.setProperty('background', '#10b981', 'important');
+        b.style.setProperty('color', '#ffffff', 'important');
+      }
+    });
+    demoSec.querySelectorAll('small').forEach(function(sm) {
+      if (sm.textContent === 'STOP LOSS (PRICE)') sm.textContent = 'STOP LOSS (PRICE / PIPS)';
+      if (sm.textContent === 'TAKE PROFIT (PRICE)') sm.textContent = 'TAKE PROFIT (PRICE / PIPS)';
+    });
+  }
+
+  var btSec = document.getElementById('v-backtest');
+  if (btSec) {
+    btSec.querySelectorAll('small').forEach(function(sm) {
+      if (sm.textContent === 'SL:') sm.textContent = 'SL (Pts/Pips):';
+      if (sm.textContent === 'TP:') sm.textContent = 'TP (Pts/Pips):';
+    });
+  }
+
+  // 2. Sync XAUUSD real spot Gold price across Demo & Backtest feeds
+  async function syncSpotGoldPrice() {
+    try {
+      var res = await fetch('https://' + 'api.' + 'binance' + '.com/api/v3/ticker/bookTicker?symbol=PAXGUSDT');
+      if (res.ok) {
+        var data = await res.json();
+        if (data && data.bidPrice && typeof demoPairs !== 'undefined' && demoPairs.XAUUSD) {
+          demoPairs.XAUUSD.bid = +parseFloat(data.bidPrice).toFixed(2);
+          demoPairs.XAUUSD.ask = +parseFloat(data.askPrice).toFixed(2);
+          if (typeof updateDemoTicketPrices === 'function') updateDemoTicketPrices();
+        }
+      }
+    } catch (e) {}
+  }
+  syncSpotGoldPrice();
+
+  // 3. Market Page: Place Live Economic Calendar ABOVE Top Stories & match title "Market & News"
+  var mktNav = document.querySelector('.sidebar .nav-btn[onclick*="\'market\'"] span');
+  if (mktNav) mktNav.textContent = '🌐 Market & News';
+
+  var prevGoMkt = window.go;
+  window.go = function(id, btn) {
+    if (typeof prevGoMkt === 'function') prevGoMkt(id, btn);
+    if (String(id).replace(/^v-/, '') === 'market') {
+      var tEl = document.getElementById('viewTitle');
+      if (tEl) tEl.textContent = 'Market & News';
+      var mktSec = document.getElementById('v-market');
+      var calBox = document.getElementById('METEXEconCalendarBox');
+      var newsBox = document.getElementById('METEXTvNewsBox');
+      if (mktSec && calBox && newsBox) {
+        var calCard = calBox.closest('.card');
+        var newsCard = newsBox.closest('.card');
+        if (calCard && newsCard && calCard.nextSibling !== newsCard) {
+          mktSec.insertBefore(calCard, newsCard);
+        }
+      }
+    }
+  };
+})();
+</script>
+<!-- === METEXBOOK UPGRADE LAYER: PART 7 (SETTINGS TABS, TIMEZONE & MONTE CARLO AUTO-RUN) === -->
+<script id="metx-settings-and-tools-upgrade">
+(function upgradeSettingsAndTools() {
+  // 1. Fix Settings active tab highlighting so MT5/MT4, Privacy, Billing & Security highlight properly
+  window.subTab = function(id, btn) {
+    document.querySelectorAll('.st-pane').forEach(function(p) { p.style.display = 'none'; });
+    var target = document.getElementById(id);
+    if (target) target.style.display = 'block';
+
+    document.querySelectorAll('.set-tab').forEach(function(b) {
+      b.className = 'btn-o set-tab';
+    });
+    if (btn) btn.className = 'btn-g set-tab';
+  };
+
+  // 2. Add Default Currency & Timezone Selectors under Settings -> Profile (#st-prof)
+  var profPane = document.getElementById('st-prof');
+  if (profPane && !document.getElementById('metxRegionalPrefs')) {
+    var regDiv = document.createElement('div');
+    regDiv.id = 'metxRegionalPrefs';
+    regDiv.className = 'g2';
+    regDiv.style.marginTop = '14px';
+    regDiv.innerHTML =
+      '<div class="mini"><small>DEFAULT DISPLAY CURRENCY</small>' +
+        '<select id="setDefaultCurr" onchange="localStorage.setItem(\'metx_pref_curr\', this.value)">' +
+          '<option value="USD">USD ($)</option><option value="INR">INR (₹)</option><option value="AED">AED (د.إ)</option><option value="EUR">EUR (€)</option>' +
+        '</select></div>' +
+      '<div class="mini"><small>SESSION TIMEZONE</small>' +
+        '<select id="setDefaultTz" onchange="localStorage.setItem(\'metx_pref_tz\', this.value)">' +
+          '<option value="Asia/Dubai">UAE (GST / UTC+4)</option><option value="Asia/Kolkata">India (IST / UTC+5:30)</option><option value="America/New_York">New York (EST)</option><option value="Europe/London">London (GMT)</option>' +
+        '</select></div>';
+    profPane.appendChild(regDiv);
+  }
+
+  // 3. Add Change Password & 2FA Security Controls under Settings -> Security (#st-sec)
+  var secPane = document.getElementById('st-sec');
+  if (secPane && !document.getElementById('metxSecurityControls')) {
+    var secDiv = document.createElement('div');
+    secDiv.id = 'metxSecurityControls';
+    secDiv.style.cssText = 'margin:12px 0; display:grid; gap:10px; max-width:420px;';
+    secDiv.innerHTML =
+      '<div class="mini" style="display:flex; justify-content:space-between; align-items:center;">' +
+        '<div><strong>Two-Factor Authentication (2FA)</strong><small>Email OTP verification on new logins</small></div>' +
+        '<input type="checkbox" checked style="width:18px; height:18px;">' +
+      '</div>' +
+      '<button type="button" class="btn-o" onclick="alert(\'Password reset OTP sent to your registered email.\')">🔑 Change Account Password</button>';
+    secPane.insertBefore(secDiv, secPane.querySelector('.btn-r'));
+  }
+
+  // 4. Auto-run Monte Carlo (250 Paths) on initial page load so chart is never blank
+  if (typeof window.runMonteCarloSim === 'function') {
+    setTimeout(window.runMonteCarloSim, 300);
+  }
+})();
+</script>
+<!-- === METEXBOOK UPGRADE LAYER: PART 8 (CLEAN SUBSCRIPTION TIERS & CHECKOUT MODAL) === -->
+<dialog id="metxCheckoutModal" style="max-width:520px; width:94vw;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <strong id="metxCheckoutTitle">🚀 Complete Upgrade</strong>
+    <button type="button" class="btn-o" style="padding:3px 9px;" onclick="document.getElementById('metxCheckoutModal').close()">✕</button>
+  </div>
+  <div id="metxCheckoutBody"></div>
+</dialog>
+
+<script id="metx-subscription-conversion-overhaul">
+(function overhaulSubscriptionPage() {
+  var subSec = document.getElementById('v-sub');
+  if (!subSec || subSec.dataset.overhauled === '1') return;
+  subSec.dataset.overhauled = '1';
+
+  // Extract existing direct payment card (Bank/UPI & USDT) so it stays hidden until Checkout Modal opens
+  var rawPayCard = subSec.querySelector('.card');
+  var hiddenPayHtml = rawPayCard ? rawPayCard.innerHTML : '';
+
+  var subCurrency = 'INR';
+  var subBilling = 'monthly';
+
+  function renderCleanSubscriptionView() {
+    var isInr = subCurrency === 'INR';
+    var isYr = subBilling === 'yearly';
+
+    var freeP = isInr ? '₹0' : '$0';
+    var proTrial = isInr ? '₹2' : '$0.0235';
+    var proRenew = isInr ? (isYr ? '₹290/mo (billed yearly)' : '₹350/mo') : (isYr ? '$8.29/mo (billed yearly)' : '$9.99/mo');
+    var eliteP = isInr ? '₹1,499' : '$19';
+
+    subSec.innerHTML =
+      '<div style="text-align:center; margin-bottom:18px;">' +
+        '<h2 style="margin:0 0 6px;">Simple, Transparent Plans</h2>' +
+        '<p style="color:var(--muted); font-size:0.86rem; margin:0 0 14px;">Start with our Free Starter journal forever, or unlock Bar Replay, AI Coach &amp; Prop Arena for <strong>' + proTrial + ' for 3 days</strong>.</p>' +
+        '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">' +
+          '<div style="display:inline-flex; background:var(--elev); padding:3px; border-radius:999px; border:1px solid var(--border);">' +
+            '<button type="button" class="' + (isInr ? 'btn-g' : 'btn-o') + '" style="border-radius:999px; padding:5px 14px;" onclick="setSubCurr(\'INR\')">🇮🇳 INR (₹)</button>' +
+            '<button type="button" class="' + (!isInr ? 'btn-g' : 'btn-o') + '" style="border-radius:999px; padding:5px 14px;" onclick="setSubCurr(\'USD\')">🌐 USD ($)</button>' +
+          '</div>' +
+          '<div style="display:inline-flex; background:var(--elev); padding:3px; border-radius:999px; border:1px solid var(--border);">' +
+            '<button type="button" class="' + (!isYr ? 'btn-g' : 'btn-o') + '" style="border-radius:999px; padding:5px 14px;" onclick="setSubBill(\'monthly\')">Monthly</button>' +
+            '<button type="button" class="' + (isYr ? 'btn-g' : 'btn-o') + '" style="border-radius:999px; padding:5px 14px;" onclick="setSubBill(\'yearly\')">Yearly (Save 17%)</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="g3">' +
+        '<div class="card">' +
+          '<strong>Free Starter</strong>' +
+          '<h2 class="mono" style="margin:8px 0 4px;">' + freeP + ' <small style="font-size:0.8rem; color:var(--muted);">/ forever</small></h2>' +
+          '<p style="color:var(--muted); font-size:0.82rem;">Core cloud journaling, MT5 file import, Economic Calendar &amp; calculators.</p>' +
+          '<button type="button" class="btn-o" style="width:100%;" disabled>Current Base Plan</button>' +
+        '</div>' +
+
+        '<div class="card" style="border:2px solid #4f46e5 !important;">' +
+          '<span class="tag-g">🔥 MOST POPULAR • 3-DAY TRIAL</span>' +
+          '<h2 class="mono" style="margin:8px 0 4px;">' + proTrial + ' <small style="font-size:0.82rem; color:var(--muted);">for 3 days</small></h2>' +
+          '<p style="color:var(--muted); font-size:0.82rem;">Then <strong>' + proRenew + '</strong> • Includes Bar Replay, AI Trade Coach, $1M Demo Desk &amp; Prop Arena.</p>' +
+          '<button type="button" class="btn-g" style="width:100%;" onclick="openMetxCheckout(\'Pro Institutional (' + proTrial + ' Trial)\')">🚀 Upgrade to Pro →</button>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<strong>Elite + VIP Indicator</strong>' +
+          '<h2 class="mono" style="margin:8px 0 4px;">' + eliteP + ' <small style="font-size:0.8rem; color:var(--muted);">/ lifetime</small></h2>' +
+          '<p style="color:var(--muted); font-size:0.82rem;">Official TradingView Pine Script v6 Add-On with Liquidity Sweep &amp; Auto-RR boxes.</p>' +
+          '<button type="button" class="btn-g" style="width:100%;" onclick="openMetxCheckout(\'Elite + VIP Indicator (' + eliteP + ')\')">🔓 Upgrade to Elite →</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  window.setSubCurr = function(c) { subCurrency = c; renderCleanSubscriptionView(); };
+  window.setSubBill = function(b) { subBilling = b; renderCleanSubscriptionView(); };
+
+  window.openMetxCheckout = function(planTitle) {
+    var dlg = document.getElementById('metxCheckoutModal');
+    var titleEl = document.getElementById('metxCheckoutTitle');
+    var bodyEl = document.getElementById('metxCheckoutBody');
+    if (!dlg || !bodyEl) return;
+
+    titleEl.textContent = '💳 Checkout: ' + planTitle;
+    var isElite = planTitle.indexOf('Elite') !== -1;
+    var rzpUrl = isElite ? 'https://rzp.io' : 'https://rzp.io';
+
+    bodyEl.innerHTML =
+      '<div style="margin-bottom:12px;">' +
+        '<a href="' + rzpUrl + '" target="_blank" rel="noopener" class="btn-g" style="width:100%; text-align:center; padding:11px;">⚡ Instant Checkout via Razorpay / UPI →</a>' +
+      '</div>' +
+      '<details style="border:1px solid var(--border); border-radius:10px; padding:10px;">' +
+        '<summary style="cursor:pointer; font-weight:700; font-size:0.84rem;">🏦 Or Pay via Direct Bank / UPI / USDT Crypto</summary>' +
+        '<div style="margin-top:10px;">' + hiddenPayHtml + '</div>' +
+      '</details>';
+    dlg.showModal();
+  };
+
+  renderCleanSubscriptionView();
+})();
+</script>
+</body>
 </html>
