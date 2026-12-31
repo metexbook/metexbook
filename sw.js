@@ -1,9 +1,13 @@
-const CACHE_NAME = 'metexbook-v10';
+const CACHE_NAME = 'metexbook-v11';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/auth.html',
   '/dashboard.html',
+  '/fx-replay-alternative.html',
+  '/position-size-calculator.html',
+  '/prop-firm-consistency-calculator.html',
+  '/copyright.html',
   '/manifest.json',
   '/metexbook-logo.png',
   '/gold-bull-bear.png',
