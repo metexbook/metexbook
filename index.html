@@ -141,9 +141,9 @@
     .hd-tab.active { background: var(--primary); color: #ffffff; }
     .hd-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
     @media (max-width: 720px) { .hd-kpis { grid-template-columns: repeat(2, 1fr); } }
-    .hd-kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
-    .hd-kpi small { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; }
-    .hd-kpi strong { font-size: 1.15rem; display: block; margin-top: 2px; }
+    .hd-kpi { display: flex; flex-direction: column; gap: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .hd-kpi small { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; }
+    .hd-kpi strong { font-size: 1.18rem; display: block; line-height: 1.2; }
     .hd-panels { display: grid; grid-template-columns: 1.35fr 0.9fr 1fr; gap: 12px; }
     @media (max-width: 880px) { .hd-panels { grid-template-columns: 1fr; } }
     .hd-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
@@ -389,11 +389,11 @@
             </div>
           </div>
 
-          <div class="hd-kpis">
-            <div class="hd-kpi"><small>NET REALIZED P&amp;L</small><strong id="hdKpiPnl" class="mono win">+$12,840.50</strong></div>
-            <div class="hd-kpi"><small>WIN RATE</small><strong id="hdKpiWr" class="mono">68.4%</strong></div>
-            <div class="hd-kpi"><small>PROFIT FACTOR</small><strong id="hdKpiPf" class="mono win">2.91</strong></div>
-            <div class="hd-kpi"><small>METX DISCIPLINE SCORE</small><strong id="hdKpiScore" class="mono brand-accent">89 / 100</strong></div>
+            <div class="hd-kpis">
+            <div class="hd-kpi"><small>NET REALIZED P&amp;L</small> <strong id="hdKpiPnl" class="mono win">+$12,840.50</strong></div>
+            <div class="hd-kpi"><small>WIN RATE</small> <strong id="hdKpiWr" class="mono">68.4%</strong></div>
+            <div class="hd-kpi"><small>PROFIT FACTOR</small> <strong id="hdKpiPf" class="mono win">2.91</strong></div>
+            <div class="hd-kpi"><small>METX DISCIPLINE SCORE</small> <strong id="hdKpiScore" class="mono brand-accent">89 / 100</strong></div>
           </div>
           <div class="hd-panels">
             <div class="hd-box">
