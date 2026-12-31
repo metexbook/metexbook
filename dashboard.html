@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
    <title>MetexBook — Institutional Trading Dashboard</title>
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#4f46e5"><meta name="color-scheme" content="light"><style>html,body,.app,.main{background:#f8fafc!important;background-image:none!important;}#v-dashboard #METEXMobileRoyaleWrap,#v-dashboard #METEXQuestsRoadmapRow,#v-dashboard #dashStreakStrip,#v-dashboard #METEXHabitRecoveryRow,#v-dashboard #METEXRpgHudCard{display:none!important;}.badge,.av,.btn-g,.nav-btn.active{background:#4f46e5!important;color:#fff!important;border:none!important;}</style>
 <script>
   if (localStorage.getItem('metx_theme_mode') === 'dark') {
@@ -1439,7 +1440,10 @@ border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
       <button class="nav-btn" onclick="go('settings', this)"><span>⚙ Settings</span></button>
       <button class="nav-btn" onclick="go('help', this)"><span>❓ Help & Support</span></button>
       <button class="nav-btn" onclick="go('sub', this)"><span>👑 Subscription</span></button>
-      <button class="nav-btn" style="color:var(--red);" onclick="logout()"><span>🚪 Sign Out</span></button>
+            <button class="nav-btn" style="color:var(--red);" onclick="logout()"><span>🚪 Sign Out</span></button>
+      <div style="margin-top:8px; text-align:center; font-size:0.72rem; color:var(--muted);">
+        <a href="./copyright.html" target="_blank" rel="noopener" style="color:var(--muted); text-decoration:none;">© 2026 MetexBook • Copyright</a>
+      </div>
     </div>
   </aside>
 
@@ -2909,11 +2913,29 @@ if (!demoTickTimer) demoTickTimer = setInterval(tickDemoMarket, 1000);
           </div>
           <div>
             <small style="color:var(--muted);">INSPECT PEER DASHBOARD (ENTER VIEW-XXXXXX)</small>
-            <div style="display:flex; gap:8px; margin-top:6px;">
+                        <div style="display:flex; gap:8px; margin-top:6px;">
               <input type="text" id="peerCode" placeholder="VIEW-849201" style="margin:0;">
               <button class="btn-g" onclick="alert('Connected to read-only Trader POV preview!')">Unlock</button>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span>🧮 Standalone Web Calculators &amp; Guides</span><span class="tag-g">SHAREABLE TOOLS</span></div>
+        <div class="g3" style="gap:10px;">
+          <a href="./position-size-calculator.html" target="_blank" rel="noopener" class="mini" style="text-decoration:none; color:inherit;">
+            <strong>📏 Position Size Calculator ↗</strong>
+            <small>Open Forex &amp; Gold lot calculator in a new tab</small>
+          </a>
+          <a href="./prop-firm-consistency-calculator.html" target="_blank" rel="noopener" class="mini" style="text-decoration:none; color:inherit;">
+            <strong>📑 30% Consistency Calculator ↗</strong>
+            <small>Verify prop firm payout eligibility in a new tab</small>
+          </a>
+          <a href="./fx-replay-alternative.html" target="_blank" rel="noopener" class="mini" style="text-decoration:none; color:inherit;">
+            <strong>↺ Bar Replay Overview ↗</strong>
+            <small>Shareable backtester &amp; playbook feature page</small>
+          </a>
         </div>
       </div>
     </section>
