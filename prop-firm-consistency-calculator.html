@@ -24,11 +24,11 @@
     <p>Enter your total cycle profit and highest single-day profit to verify if you qualify for a prop firm payout.</p>
 
     <div class="card">
-      <label>Total Net Profit ($)</label>
+      <label for="tot">Total Net Profit ($)</label>
       <input type="number" id="tot" value="3000" />
-      <label>Highest Single-Day Profit ($)</label>
+      <label for="best">Highest Single-Day Profit ($)</label>
       <input type="number" id="best" value="1200" />
-      <label>Firm Consistency Limit (%)</label>
+      <label for="lim">Firm Consistency Limit (%)</label>
       <input type="number" id="lim" value="30" />
       <button onclick="checkRule()">Check Consistency Score</button>
       <div class="res" id="out">Click check to calculate your consistency percentage.</div>
