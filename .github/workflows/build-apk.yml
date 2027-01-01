@@ -28,7 +28,7 @@ jobs:
           cp -f auth.html www/index.html
           rm -f www/package.json www/package-lock.json www/capacitor.config.json
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/app@6 @capacitor/browser@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/app@6 @capacitor/browser@6 @aparajita/capacitor-biometric-auth@^6.0.0
           npx cap add android
           python3 -c '
           p = "android/app/src/main/AndroidManifest.xml"
