@@ -22679,5 +22679,179 @@ window.engageMetxAppLock();
   }, 400);
 })();
 </script>
+  <!-- === METEXBOOK FINAL BIOMETRIC (FINGERPRINT / FACE) & CLEAN SECURITY UI === -->
+<script id="mbx-final-biometric-and-sec-ui">
+(function initFinalBiometricAndSecUi() {
+  var LOCK_KEY = 'mbx_app_lock_cfg_v2';
+  function getCfg() {
+    try {
+      return Object.assign({ enabled: true, biometric: true, pin: '' }, JSON.parse(localStorage.getItem(LOCK_KEY) || '{}'));
+    } catch (e) {
+      return { enabled: true, biometric: true, pin: '' };
+    }
+  }
+  function saveCfg(c) {
+    try { localStorage.setItem(LOCK_KEY, JSON.stringify(c)); } catch (e) {}
+  }
+
+  function el(tag, props, children) {
+    var n = document.createElement(tag);
+    if (props) {
+      Object.keys(props).forEach(function(k) {
+        if (k === 'className') n.className = props[k];
+        else if (k === 'style') n.style.cssText = props[k];
+        else if (k === 'text') n.textContent = props[k];
+        else if (k.indexOf('on') === 0) n[k] = props[k];
+        else n.setAttribute(k, props[k]);
+      });
+    }
+    if (Array.isArray(children)) {
+      children.forEach(function(ch) {
+        if (typeof ch === 'string') n.appendChild(document.createTextNode(ch));
+        else if (ch) n.appendChild(ch);
+      });
+    }
+    return n;
+  }
+
+  // 1. Direct Capacitor 6 Native Android Biometric (Fingerprint / Face) Trigger
+  window.triggerBiometricUnlock = async function() {
+    var overlay = document.getElementById('mbxAppLockScreen');
+    var errEl = overlay ? overlay.querySelector('div[style*="color:#fb7185"], div[style*="color:#38bdf8"]') : null;
+    if (errEl) {
+      errEl.style.color = '#38bdf8';
+      errEl.textContent = 'Opening Fingerprint / Face Sensor...';
+    }
+
+    function unlockNow() {
+      if (errEl) errEl.textContent = '';
+      if (overlay) {
+        overlay.classList.remove('locked');
+        overlay.style.display = 'none';
+      }
+    }
+
+    var opts = {
+      reason: 'Unlock MetexBook',
+      cancelTitle: 'Use PIN / Password',
+      allowDeviceCredential: true,
+      iosFallbackTitle: 'Use PIN / Password',
+      androidTitle: 'MetexBook Security',
+      androidSubtitle: 'Verify Fingerprint or Face to unlock',
+      androidConfirmationRequired: false
+    };
+
+    try {
+      var cap = window.Capacitor || {};
+      var plugins = cap.Plugins || {};
+      var bio = plugins.BiometricAuthNative || plugins.BiometricAuth || plugins.NativeBiometric;
+
+      if (bio && typeof bio.authenticate === 'function') {
+        await bio.authenticate(opts);
+        unlockNow();
+        return;
+      }
+      if (typeof cap.nativePromise === 'function') {
+        await cap.nativePromise('BiometricAuthNative', 'authenticate', opts);
+        unlockNow();
+        return;
+      }
+      if (errEl) {
+        errEl.style.color = '#fb7185';
+        errEl.textContent = 'Rebuild APK with biometric plugin — use PIN or Password for now.';
+      }
+    } catch (err) {
+      if (errEl) {
+        errEl.style.color = '#fb7185';
+        errEl.textContent = ((err && err.message) ? err.message : 'Biometric cancelled') + ' — enter PIN or Password.';
+      }
+    }
+  };
+
+  // 2. Rebuild Clean Settings -> Security Card (Pure DOM, Zero Stripped Tags)
+  function renderCleanSecuritySettings() {
+    var secPane = document.getElementById('st-sec');
+    if (!secPane) return;
+
+    var oldBox = document.getElementById('mbxSecurityLockCard');
+    if (oldBox) oldBox.remove();
+
+    var cfg = getCfg();
+    var badge = el('span', {
+      className: cfg.enabled ? 'tag-g' : 'tag-r',
+      text: cfg.enabled ? '● ENABLED' : '● OFF'
+    });
+
+    var pinInp = el('input', {
+      type: 'password',
+      maxlength: '4',
+      inputmode: 'numeric',
+      placeholder: 'Enter 4-digit PIN (e.g. 2580)',
+      value: cfg.pin || '',
+      style: 'margin-top:6px; letter-spacing:6px; font-weight:800; font-family:monospace;'
+    });
+
+    var bioChk = el('input', { type: 'checkbox', style: 'width:18px; height:18px; min-height:18px; margin:0;' });
+    bioChk.checked = !!cfg.biometric;
+
+    var lockChk = el('input', { type: 'checkbox', style: 'width:18px; height:18px; min-height:18px; margin:0;' });
+    lockChk.checked = !!cfg.enabled;
+
+    var saveBtn = el('button', {
+      type: 'button',
+      className: 'btn-g',
+      style: 'flex:1; padding:10px 14px; font-size:0.82rem;',
+      text: '💾 Save App Lock',
+      onclick: function() {
+        var pinVal = pinInp.value.replace(/\D/g, '').slice(0, 4);
+        var en = lockChk.checked;
+        var bi = bioChk.checked;
+        saveCfg({ enabled: en, biometric: bi, pin: pinVal });
+        badge.className = en ? 'tag-g' : 'tag-r';
+        badge.textContent = en ? '● ENABLED' : '● OFF';
+        alert(en ? '✅ App Lock Saved!' : 'App Lock turned off.');
+      }
+    });
+
+    var testBtn = el('button', {
+      type: 'button',
+      className: 'btn-o',
+      style: 'flex:1; padding:10px 12px; font-size:0.82rem;',
+      text: '🔐 Test Lock Screen',
+      onclick: function() {
+        var pinVal = pinInp.value.replace(/\D/g, '').slice(0, 4);
+        saveCfg({ enabled: true, biometric: bioChk.checked, pin: pinVal });
+        lockChk.checked = true;
+        badge.className = 'tag-g';
+        badge.textContent = '● ENABLED';
+        if (typeof window.engageMetxAppLock === 'function') window.engageMetxAppLock();
+      }
+    });
+
+    var card = el('div', {
+      id: 'mbxSecurityLockCard',
+      className: 'mini',
+      style: 'display:flex; flex-direction:column; gap:12px; padding:14px; margin-bottom:16px; border:1.5px solid #4f46e5; text-align:left;'
+    }, [
+      el('div', { style: 'display:flex; justify-content:space-between; align-items:center;' }, [
+        el('strong', { style: 'font-size:0.95rem;', text: '🔐 App Lock (Biometric & PIN)' }),
+        badge
+      ]),
+      el('div', null, [
+        el('small', { style: 'font-weight:700;', text: 'SET 4-DIGIT APP PIN' }),
+        pinInp
+      ]),
+      el('label', { style: 'display:flex; align-items:center; gap:10px; font-size:0.84rem; font-weight:600;' }, [bioChk, '👆 Enable Fingerprint / Face Recognition']),
+      el('label', { style: 'display:flex; align-items:center; gap:10px; font-size:0.84rem; font-weight:600;' }, [lockChk, '🔒 Require Unlock on App Open']),
+      el('div', { style: 'display:flex; gap:8px; flex-wrap:wrap;' }, [saveBtn, testBtn])
+    ]);
+
+    secPane.insertBefore(card, secPane.firstChild);
+  }
+
+  renderCleanSecuritySettings();
+  setTimeout(renderCleanSecuritySettings, 700);
+})();
+</script>
 </body>
 </html>
