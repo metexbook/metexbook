@@ -21716,5 +21716,180 @@ window.mountExactTradingView();
   };
 })();
 </script>
+  <!-- === DASHBOARD 3-MODE SOURCE FILTER: LIVE DASHBOARD | DEMO | PROP & ARCADE === -->
+<style id="mbx-dash-source-filter-css">
+  #mbxDashSourceBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--card);
+    border: 1.5px solid rgba(79, 70, 229, 0.28);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .mbx-src-pills {
+    display: inline-flex;
+    background: var(--elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .mbx-src-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .mbx-src-btn.active {
+    background: #4f46e5;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
+  }
+</style>
+
+<script id="mbx-dash-source-filter-js">
+(function initDashboardSourceSwitcher() {
+  var activeSource = 'LIVE'; // 'LIVE' | 'DEMO' | 'ARENA'
+
+  function getCurUserEmail() {
+    if (typeof user !== 'undefined' && user && user.email) {
+      return String(user.email).trim().toLowerCase();
+    }
+    try {
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
+      return s && s.email ? String(s.email).trim().toLowerCase() : '';
+    } catch (e) { return ''; }
+  }
+
+  function buildSourceBar() {
+    var dashView = document.getElementById('v-dashboard');
+    if (!dashView || document.getElementById('mbxDashSourceBar')) return;
+
+    var bar = document.createElement('div');
+    bar.id = 'mbxDashSourceBar';
+    bar.innerHTML =
+      '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+        '<strong style="font-size:0.86rem;">📂 Dashboard Data Source:</strong>' +
+        '<span id="mbxDashSourceTag" class="tag-g">● LIVE JOURNAL</span>' +
+      '</div>' +
+      '<div class="mbx-src-pills" id="mbxDashSourcePills">' +
+        '<button type="button" class="mbx-src-btn active" data-src="LIVE">📊 Live Dashboard</button>' +
+        '<button type="button" class="mbx-src-btn" data-src="DEMO">🎮 Demo Account</button>' +
+        '<button type="button" class="mbx-src-btn" data-src="ARENA">🏆 Prop &amp; Arcade</button>' +
+      '</div>';
+
+    dashView.insertBefore(bar, dashView.firstChild);
+
+    bar.querySelectorAll('.mbx-src-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        bar.querySelectorAll('.mbx-src-btn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeSource = btn.getAttribute('data-src');
+        var tag = document.getElementById('mbxDashSourceTag');
+        if (tag) {
+          tag.textContent = activeSource === 'DEMO'
+            ? '● DEMO ACCOUNT'
+            : (activeSource === 'ARENA' ? '● PROP & ARCADE' : '● LIVE JOURNAL');
+        }
+        renderFilteredDashboard();
+      });
+    });
+  }
+
+  function getCleanDatasetForSource(src, baseTrades) {
+    var cleanBase = (baseTrades || []).filter(function(t) {
+      return String(t.id || '').indexOf('ARENA-') !== 0 && t.mkt !== 'Arena';
+    });
+
+    if (src === 'DEMO') {
+      return cleanBase.filter(function(t) {
+        var note = String(t.not || '');
+        var acc = String(t.account || '');
+        return note.indexOf('Demo (') !== -1 || acc === 'Demo' || String(t.id || '').indexOf('DM-') === 0;
+      });
+    }
+
+    if (src === 'ARENA') {
+      var em = getCurUserEmail();
+      var cloudRows = Array.isArray(window.METX_CLOUD_ARENA_ROWS) ? window.METX_CLOUD_ARENA_ROWS : [];
+      var myRows = cloudRows.filter(function(r) {
+        return String(r.user_email || '').trim().toLowerCase() === em;
+      });
+      return myRows.map(function(r) {
+        return {
+          id: 'ARENA-' + r.id,
+          sym: r.symbol,
+          side: r.side === 'BUY' ? 'Long' : 'Short',
+          lot: Number(r.lots || 0.1),
+          ent: Number(r.entry_price || 0),
+          ext: Number(r.exit_price || 0),
+          open: false,
+          pnl: Number(r.pnl || 0),
+          dat: String(r.created_at || new Date().toISOString()).slice(0, 10),
+          mkt: 'Arena',
+          emo: 'Disciplined',
+          playbook: 'Prop & Arcade',
+          not: 'Prop & Arcade Verified Trade'
+        };
+      });
+    }
+
+    // 'LIVE': Exclude Demo trades so Live Dashboard shows pure Live Journal stats
+    return cleanBase.filter(function(t) {
+      var note = String(t.not || '');
+      var acc = String(t.account || '');
+      return note.indexOf('Demo (') === -1 && acc !== 'Demo' && String(t.id || '').indexOf('DM-') !== 0;
+    });
+  }
+
+  // Intercept renderAll safely so switching between Live / Demo / Prop & Arcade updates all Dashboard cards
+  // WITHOUT ever saving filtered/Arena subsets into `user_trades` in Supabase
+  var prevRenderForSource = window.renderAll;
+  var isRenderingFiltered = false;
+
+  function renderFilteredDashboard() {
+    if (isRenderingFiltered) return;
+    isRenderingFiltered = true;
+
+    var realTrades = window.trades;
+    var originalPush = window.forcePushTradesToCloud;
+
+    try {
+      if (Array.isArray(realTrades)) {
+        // Temporarily block cloud writes while painting a filtered view
+        window.forcePushTradesToCloud = async function() {};
+        window.trades = getCleanDatasetForSource(activeSource, realTrades);
+      }
+      if (typeof prevRenderForSource === 'function') {
+        prevRenderForSource();
+      }
+    } finally {
+      window.trades = realTrades;
+      window.forcePushTradesToCloud = originalPush;
+      isRenderingFiltered = false;
+    }
+  }
+
+  window.renderAll = function() {
+    renderFilteredDashboard();
+  };
+
+  buildSourceBar();
+  setTimeout(function() {
+    buildSourceBar();
+    renderFilteredDashboard();
+  }, 900);
+})();
+</script>
 </body>
 </html>
