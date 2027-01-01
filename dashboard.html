@@ -21232,10 +21232,28 @@ mt5Chart.applyOptions({ width: wrap.clientWidth, height: wrap.clientHeight });
       margin-left: 0 !important;
       overflow: visible !important;
     }
-    #mobMenuBtn, #mbxDrawerCloseX, #mobOverlay {
+    #mobMenuBtn, #mbxDrawerCloseX, #mobOverlay, #appMoreSheet, #appMoreBackdrop, #appBottomNav {
       display: none !important;
     }
   }
 </style>
+<script>
+(function keepSidebarInsideAppOnDesktop() {
+  function placeSidebar() {
+    var app = document.querySelector('.app');
+    var sb = document.querySelector('aside.sidebar');
+    if (!app || !sb) return;
+    if (window.innerWidth > 820 && !window.matchMedia('(display-mode: standalone)').matches) {
+      if (sb.parentElement !== app) {
+        app.insertBefore(sb, app.firstChild);
+      }
+      sb.classList.remove('mbx-drawer-visible', 'mob-open', 'sb-collapsed');
+    }
+  }
+  placeSidebar();
+  window.addEventListener('resize', placeSidebar);
+  setInterval(placeSidebar, 500);
+})();
+</script>
 </body>
 </html>
