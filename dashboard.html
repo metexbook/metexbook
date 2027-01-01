@@ -9291,7 +9291,7 @@ setInterval(updateKillzones, 1000);
       var expDate = new Date(rec.expiresAt).toLocaleString();
       box.innerHTML =
         '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">' +
-          '<strong class="win">⚡ Active 3-Day ₹1 Pro Trial</strong>' +
+          '<strong class="win">⚡ Active 3-Day ₹2 PRO TRIAL</strong>' +
           '<span class="tag-g">AUTO-RENEWS AT ₹350/MO</span>' +
         '</div>' +
         '<p style="color:var(--muted); font-size:0.82rem; margin:0 0 10px 0;">Trial Ends: <strong>' + expDate + '</strong>. Cancel anytime before this time to stop the ₹350 charge.</p>' +
@@ -16426,7 +16426,7 @@ setInterval(cleanJournalInlineDarkStyles, 1200);
       window.isPro = ok;
       var tTag = document.getElementById('trialTag');
       if (tTag && !ok) {
-        tTag.textContent = 'FREE • ₹1 PRO TRIAL';
+        tTag.textContent = 'FREE • ₹2 PRO TRIAL';
         tTag.className = 'tag-r';
       }
     }, 4000);
