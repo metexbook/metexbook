@@ -22595,5 +22595,89 @@ window.engageMetxAppLock();
 });
 })();
 </script>
+  <!-- === FIX CAPACITOR 6 NATIVE BIOMETRIC / FACE UNLOCK BRIDGE === -->
+<script id="mbx-biometric-native-fix">
+(function fixCapacitorBiometricBridge() {
+  window.triggerBiometricUnlock = async function() {
+    var overlay = document.getElementById('mbxAppLockScreen');
+    var errEl = overlay ? overlay.querySelector('div[style*="color:#fb7185"]') : null;
+    if (errEl) {
+      errEl.style.color = '#38bdf8';
+      errEl.textContent = 'Scanning Fingerprint / Face...';
+    }
+
+    function onSuccess() {
+      if (errEl) errEl.textContent = '';
+      if (overlay) {
+        overlay.classList.remove('locked');
+        overlay.style.display = 'none';
+      }
+    }
+
+    function onFail(msg) {
+      if (errEl) {
+        errEl.style.color = '#fb7185';
+        errEl.textContent = msg;
+      }
+    }
+
+    try {
+      var cap = window.Capacitor || {};
+      var plugins = cap.Plugins || {};
+      var bio = plugins.BiometricAuthNative || plugins.BiometricAuth || plugins.NativeBiometric;
+
+      if (!bio) {
+        onFail('Biometric plugin not ready — enter your 4-digit PIN or Password.');
+        return;
+      }
+
+      if (typeof bio.authenticate === 'function') {
+        await bio.authenticate({
+          reason: 'Unlock MetexBook',
+          cancelTitle: 'Use PIN / Password',
+          allowDeviceCredential: true,
+          iosFallbackTitle: 'Use PIN / Password',
+          androidTitle: 'MetexBook Security',
+          androidSubtitle: 'Verify Fingerprint or Face to unlock',
+          androidConfirmationRequired: false
+        });
+        onSuccess();
+        return;
+      }
+
+      if (typeof bio.verifyIdentity === 'function') {
+        await bio.verifyIdentity({
+          reason: 'Unlock MetexBook',
+          title: 'MetexBook Security'
+        });
+        onSuccess();
+        return;
+      }
+
+      onFail('Use your 4-digit PIN or Account Password.');
+    } catch (err) {
+      var reason = (err && err.message) ? err.message : 'Biometric cancelled';
+      onFail(reason + ' — use PIN or Password.');
+    }
+  };
+
+  // Re-bind the "👆 Fingerprint / Face" button directly so taps always trigger it
+  setTimeout(function() {
+    var overlay = document.getElementById('mbxAppLockScreen');
+    if (!overlay) return;
+    overlay.querySelectorAll('button').forEach(function(b) {
+      if ((b.textContent || '').indexOf('Fingerprint') !== -1 || (b.textContent || '').trim() === '👆') {
+        b.style.pointerEvents = 'auto';
+        b.style.cursor = 'pointer';
+        b.onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.triggerBiometricUnlock();
+        };
+      }
+    });
+  }, 400);
+})();
+</script>
 </body>
 </html>
