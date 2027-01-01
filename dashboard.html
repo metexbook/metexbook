@@ -22264,5 +22264,170 @@ showAppLockNow();
 });
 })();
 </script>
+  <!-- === FIX SECURITY LOCK UI (PURE DOM) & HIDE BOTTOM SHEET TEXT === -->
+<style id="mbx-sec-ui-fix-css">
+  #appMoreSheet, #appMoreBackdrop {
+    display: none !important;
+  }
+  #mbxSecurityLockCard {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border: 1.5px solid #4f46e5;
+    background: var(--card);
+    text-align: left;
+  }
+  .mbx-sec-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mbx-sec-row input[type="checkbox"] {
+    width: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    margin: 0 !important;
+    accent-color: #4f46e5;
+    flex-shrink: 0;
+  }
+</style>
+
+<script id="mbx-sec-ui-fix-js">
+(function rebuildSecurityCardCleanly() {
+  var LOCK_KEY = 'mbx_app_lock_cfg_v1';
+  function getCfg() {
+    try {
+      return Object.assign({ enabled: false, biometric: true, pin: '' }, JSON.parse(localStorage.getItem(LOCK_KEY) || '{}'));
+    } catch (e) {
+      return { enabled: false, biometric: true, pin: '' };
+    }
+  }
+  function setCfg(c) {
+    try { localStorage.setItem(LOCK_KEY, JSON.stringify(c)); } catch (e) {}
+  }
+
+  function el(tag, props, children) {
+    var n = document.createElement(tag);
+    if (props) {
+      Object.keys(props).forEach(function(k) {
+        if (k === 'className') n.className = props[k];
+        else if (k === 'style') n.style.cssText = props[k];
+        else if (k === 'text') n.textContent = props[k];
+        else if (k.indexOf('on') === 0) n[k] = props[k];
+        else n.setAttribute(k, props[k]);
+      });
+    }
+    if (Array.isArray(children)) {
+      children.forEach(function(ch) {
+        if (typeof ch === 'string') n.appendChild(document.createTextNode(ch));
+        else if (ch) n.appendChild(ch);
+      });
+    }
+    return n;
+  }
+
+  function mountCleanSecurityBox() {
+    var secPane = document.getElementById('st-sec');
+    if (!secPane) return;
+
+    var oldBox = document.getElementById('mbxSecurityLockCard');
+    if (oldBox) oldBox.remove();
+
+    var cfg = getCfg();
+
+    var badge = el('span', {
+      id: 'mbxSecLockBadge',
+      className: cfg.enabled ? 'tag-g' : 'tag-r',
+      text: cfg.enabled ? '● ENABLED' : '● OFF'
+    });
+
+    var pinInp = el('input', {
+      type: 'password',
+      id: 'mbxSetPinInp',
+      maxlength: '4',
+      inputmode: 'numeric',
+      placeholder: 'Enter 4-digit PIN (e.g. 2580)',
+      value: cfg.pin || '',
+      style: 'margin-top:6px; letter-spacing:6px; font-weight:800; font-family:monospace;'
+    });
+
+    var bioChk = el('input', { type: 'checkbox', id: 'mbxBioChk' });
+    bioChk.checked = !!cfg.biometric;
+
+    var lockChk = el('input', { type: 'checkbox', id: 'mbxLockEnableChk' });
+    lockChk.checked = !!cfg.enabled;
+
+    var saveBtn = el('button', {
+      type: 'button',
+      className: 'btn-g',
+      style: 'flex:1; padding:10px 14px; font-size:0.82rem;',
+      text: '💾 Save App Lock',
+      onclick: function() {
+        var pinVal = pinInp.value.replace(/\D/g, '').slice(0, 4);
+        var enableOn = lockChk.checked;
+        var bioOn = bioChk.checked;
+        if (enableOn && pinVal.length !== 4 && !bioOn) {
+          alert('Enter a 4-digit PIN or enable Fingerprint / Face Recognition first.');
+          return;
+        }
+        setCfg({ enabled: enableOn, biometric: bioOn, pin: pinVal });
+        badge.className = enableOn ? 'tag-g' : 'tag-r';
+        badge.textContent = enableOn ? '● ENABLED' : '● OFF';
+        alert(enableOn ? '✅ App Security Lock Enabled!' : 'App Security Lock turned off.');
+      }
+    });
+
+    var testBtn = el('button', {
+      type: 'button',
+      className: 'btn-o',
+      style: 'flex:1; padding:10px 12px; font-size:0.82rem;',
+      text: '🔐 Test Lock Screen',
+      onclick: function() {
+        var pinVal = pinInp.value.replace(/\D/g, '').slice(0, 4) || '1234';
+        setCfg({ enabled: true, biometric: bioChk.checked, pin: pinVal });
+        lockChk.checked = true;
+        badge.className = 'tag-g';
+        badge.textContent = '● ENABLED';
+        var lockOverlay = document.getElementById('mbxAppLockScreen');
+        if (lockOverlay) {
+          lockOverlay.classList.add('locked');
+          if (bioChk.checked && typeof window.triggerBiometricUnlock === 'function') {
+            setTimeout(window.triggerBiometricUnlock, 300);
+          }
+        }
+      }
+    });
+
+    var card = el('div', { id: 'mbxSecurityLockCard' }, [
+      el('div', { style: 'display:flex; justify-content:space-between; align-items:center; gap:8px;' }, [
+        el('strong', { style: 'font-size:0.95rem;', text: '🔐 App Lock (Biometric & PIN)' }),
+        badge
+      ]),
+      el('small', {
+        style: 'color:var(--muted); line-height:1.45;',
+        text: 'Protect your journal & balances with Fingerprint, Face Recognition, 4-Digit PIN, or Password.'
+      }),
+      el('div', null, [
+        el('small', { style: 'font-weight:700;', text: 'SET 4-DIGIT APP PIN' }),
+        pinInp
+      ]),
+      el('label', { className: 'mbx-sec-row' }, [bioChk, '👆 Enable Fingerprint / Face Recognition']),
+      el('label', { className: 'mbx-sec-row' }, [lockChk, '🔒 Require Unlock on App Open']),
+      el('div', { style: 'display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;' }, [saveBtn, testBtn])
+    ]);
+
+    secPane.insertBefore(card, secPane.firstChild);
+  }
+
+  mountCleanSecurityBox();
+  setTimeout(mountCleanSecurityBox, 500);
+})();
+</script>
 </body>
 </html>
