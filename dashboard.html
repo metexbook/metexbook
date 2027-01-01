@@ -20202,5 +20202,508 @@ renderAiPatternTagger();
 }, 900);
 })();
 </script>
+  <!-- === METEXBOOK APP PART A: NATIVE MOBILE BOTTOM SHEETS, HAPTICS & JOURNAL CARDS === -->
+<style id="mbx-native-app-part-a-css">
+  @media (display-mode: standalone), (max-width: 820px) {
+    /* 1. Native Android Safe-Area & Touch Feel */
+    body {
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    /* 2. Transform Modals into Smooth Native Bottom Sheets on Mobile */
+    dialog {
+      position: fixed !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      top: auto !important;
+      margin: 0 !important;
+      width: 100vw !important;
+      max-width: 100vw !important;
+      max-height: 88vh !important;
+      overflow-y: auto !important;
+      border-radius: 22px 22px 0 0 !important;
+      border-bottom: none !important;
+      padding: 14px 16px calc(22px + env(safe-area-inset-bottom, 0px)) 16px !important;
+      box-shadow: 0 -16px 44px rgba(15, 23, 42, 0.28) !important;
+      animation: mbxSheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    dialog::before {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.45);
+      margin: 0 auto 12px auto;
+    }
+    @keyframes mbxSheetSlideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Thumb-Friendly Mobile Form Controls (Prevents iOS/Android Auto-Zoom) */
+    dialog input, dialog select, dialog textarea,
+    #v-journal input, #v-journal select, #v-journal textarea {
+      min-height: 44px !important;
+      font-size: 16px !important;
+      border-radius: 11px !important;
+    }
+    dialog button, .btn-g, .btn-r, .btn-o {
+      min-height: 42px;
+      touch-action: manipulation;
+    }
+
+    /* 3. TradeZella-Style Mobile Journal & Trade Feed Cards */
+    .mbx-mob-trade-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease;
+    }
+    .mbx-mob-trade-card:active {
+      transform: scale(0.985);
+    }
+    .mbx-mtc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .mbx-mtc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  }
+</style>
+
+<script id="mbx-native-app-part-a-js">
+(function initNativeMobileAppPolish() {
+  // 1. Subtle Native Haptic Vibration on Primary Trade & Navigation Taps
+  document.addEventListener('click', function(e) {
+    if (!navigator.vibrate) return;
+    var btn = e.target && e.target.closest ? e.target.closest('.btn-g, .btn-r, #appBottomNav button, .metx-mt5-buy, .metx-mt5-sell') : null;
+    if (btn) navigator.vibrate(12);
+  }, { passive: true });
+
+  // 2. Render Clean TradeZella-Style Mobile Cards inside #v-trades on Mobile Screens
+  function renderMobileTradeCards() {
+    if (window.innerWidth > 820) return;
+    var tradesSec = document.getElementById('v-trades');
+    if (!tradesSec) return;
+    var tableEl = tradesSec.querySelector('table');
+    if (!tableEl) return;
+
+    var cardsWrap = document.getElementById('mbxMobileTradesCardsWrap');
+    if (!cardsWrap) {
+      cardsWrap = document.createElement('div');
+      cardsWrap.id = 'mbxMobileTradesCardsWrap';
+      tableEl.parentNode.insertBefore(cardsWrap, tableEl);
+    }
+
+    // Hide wide horizontal table on mobile and show native cards instead
+    tableEl.style.display = 'none';
+    cardsWrap.innerHTML = '';
+
+    var list = (typeof trades !== 'undefined' && Array.isArray(trades)) ? trades : new Array(0);
+    if (!list.length) {
+      var emptyDiv = document.createElement('div');
+      emptyDiv.style.cssText = 'text-align:center; color:var(--muted); padding:24px 12px; font-size:0.86rem;';
+      emptyDiv.textContent = 'No trades logged yet. Tap "+ Add Trade" to log your first setup.';
+      cardsWrap.appendChild(emptyDiv);
+      return;
+    }
+
+    list.forEach(function(t, idx) {
+      var pnl = parseFloat(t.pnl) || 0;
+      var isWin = pnl >= 0;
+      var isBuy = String(t.side || '').toLowerCase() !== 'short';
+
+      var card = document.createElement('div');
+      card.className = 'mbx-mob-trade-card';
+      card.onclick = function() {
+        if (typeof window.go === 'function') window.go('journal');
+        if (typeof window.renderEnhancedJournal === 'function') {
+          setTimeout(function() { window.renderEnhancedJournal(idx); }, 60);
+        }
+      };
+
+      var topRow = document.createElement('div');
+      topRow.className = 'mbx-mtc-top';
+
+      var leftGrp = document.createElement('div');
+      leftGrp.style.cssText = 'display:flex; align-items:center; gap:8px;';
+      var symEl = document.createElement('strong');
+      symEl.style.fontSize = '0.96rem';
+      symEl.textContent = t.sym || 'XAUUSD';
+
+      var sidePill = document.createElement('span');
+      sidePill.className = isBuy ? 'tag-g' : 'tag-r';
+      sidePill.textContent = (isBuy ? 'LONG ' : 'SHORT ') + (t.lot || 0.10) + 'L';
+      leftGrp.appendChild(symEl);
+      leftGrp.appendChild(sidePill);
+
+      var pnlEl = document.createElement('strong');
+      pnlEl.className = 'mono ' + (t.open ? '' : (isWin ? 'win' : 'loss'));
+      pnlEl.style.fontSize = '1rem';
+      pnlEl.textContent = t.open ? 'OPEN' : ((isWin ? '+$' : '-$') + Math.abs(pnl).toFixed(2));
+
+      topRow.appendChild(leftGrp);
+      topRow.appendChild(pnlEl);
+
+      var metaRow = document.createElement('div');
+      metaRow.className = 'mbx-mtc-meta';
+      var leftMeta = document.createElement('span');
+      leftMeta.textContent = (t.dat || '') + ' • Entry: ' + (t.ent || '—') + (t.open ? '' : (' → ' + (t.ext || '—')));
+      var rightMeta = document.createElement('span');
+      rightMeta.style.color = 'var(--primary)';
+      rightMeta.style.fontWeight = '700';
+      rightMeta.textContent = (t.playbook || t.emo || 'Journal') + ' ›';
+
+      metaRow.appendChild(leftMeta);
+      metaRow.appendChild(rightMeta);
+
+      card.appendChild(topRow);
+      card.appendChild(metaRow);
+      cardsWrap.appendChild(card);
+    });
+  }
+
+  var prevRenderPartA = window.renderAll;
+  window.renderAll = function() {
+    if (typeof prevRenderPartA === 'function') prevRenderPartA();
+    renderMobileTradeCards();
+  };
+
+  renderMobileTradeCards();
+  window.addEventListener('resize', renderMobileTradeCards);
+})();
+</script>
+<!-- === END METEXBOOK APP PART A === -->
+  <!-- === METEXBOOK APP PART B: TRUE MT5-STYLE CANVAS CHART & CAPACITOR BRIDGE === -->
+<style id="mbx-mt5-part-b-css">
+  @media (display-mode: standalone), (max-width: 820px) {
+    #mbxMt5CanvasWrap {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 216px);
+      background: #0b0f19;
+      overflow: hidden;
+    }
+    #mbxMt5OhlcHud {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      z-index: 20;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      background: rgba(11, 15, 25, 0.78);
+      padding: 4px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #mbxMt5CountdownTag {
+      position: absolute;
+      bottom: 28px;
+      right: 68px;
+      z-index: 20;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #38bdf8;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 7px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+  }
+</style>
+
+<script id="mbx-mt5-part-b-js">
+(function initMbxTrueMt5Chart() {
+  var isMobileOrApp = window.matchMedia('(display-mode: standalone)').matches || window.innerWidth <= 820;
+  if (!isMobileOrApp) return;
+
+  var mt5Chart = null;
+  var mt5Series = null;
+  var mt5Candles = new Array(0);
+  var mt5Lines = new Array(0);
+  var mt5TickInterval = null;
+  var activeMt5Tf = '15m';
+
+  var TF_SECS = { '1': 60, '5': 300, '15': 900, '60': 3600, '240': 14400, 'D': 86400 };
+  var BINANCE_TF = { '1': '1m', '5': '5m', '15': '15m', '60': '1h', '240': '4h', 'D': '1d' };
+
+  var SYM_META = {
+    XAUUSD: { binance: 'PAXGUSDT', dec: 2, step: 0.45, base: 2650.00 },
+    BTCUSD: { binance: 'BTCUSDT',  dec: 1, step: 25.0, base: 95000.0 },
+    ETHUSD: { binance: 'ETHUSDT',  dec: 2, step: 1.80, base: 3400.00 },
+    EURUSD: { binance: null,       dec: 5, step: 0.00014, base: 1.08500 },
+    GBPUSD: { binance: null,       dec: 5, step: 0.00018, base: 1.27500 },
+    USDJPY: { binance: null,       dec: 3, step: 0.022,   base: 154.500 },
+    NAS100: { binance: null,       dec: 1, step: 4.5,     base: 21200.0 }
+  };
+
+  function ensureLocalLwc(cb) {
+    if (typeof LightweightCharts !== 'undefined') { cb(); return; }
+    var existing = document.getElementById('mbxLocalLwcScript');
+    if (existing) {
+      setTimeout(function() { ensureLocalLwc(cb); }, 150);
+      return;
+    }
+    var s = document.createElement('script');
+    s.id = 'mbxLocalLwcScript';
+    s.src = './lightweight-charts.standalone.production.js';
+    s.onload = cb;
+    document.head.appendChild(s);
+  }
+
+  function getSelectedMt5Key() {
+    var sel = document.getElementById('mt5MobSym');
+    if (!sel) return 'XAUUSD';
+    var raw = (sel.value.split(':')[1] || 'XAUUSD').toUpperCase();
+    if (raw === 'BTCUSDT') return 'BTCUSD';
+    if (raw === 'NSXUSD') return 'NAS100';
+    return SYM_META[raw] ? raw : 'XAUUSD';
+  }
+
+  function updateOhlcHud(bar, dec) {
+    var hud = document.getElementById('mbxMt5OhlcHud');
+    if (!hud || !bar) return;
+    var isUp = bar.close >= bar.open;
+    var col = isUp ? '#10b981' : '#ef4444';
+    hud.innerHTML =
+      '<span>O <strong style="color:' + col + '">' + bar.open.toFixed(dec) + '</strong></span>' +
+      '<span>H <strong style="color:' + col + '">' + bar.high.toFixed(dec) + '</strong></span>' +
+      '<span>L <strong style="color:' + col + '">' + bar.low.toFixed(dec) + '</strong></span>' +
+      '<span>C <strong style="color:' + col + '">' + bar.close.toFixed(dec) + '</strong></span>';
+  }
+
+  function clearMt5PriceLines() {
+    if (!mt5Series) return;
+    for (var i = 0; i < mt5Lines.length; i++) {
+      try { mt5Series.removePriceLine(mt5Lines[i]); } catch (e) {}
+    }
+    mt5Lines = new Array(0);
+  }
+
+  function syncMt5OrderAndSpreadLines() {
+    if (!mt5Series || !mt5Candles.length) return;
+    clearMt5PriceLines();
+
+    var symKey = getSelectedMt5Key();
+    var meta = SYM_META[symKey] || SYM_META.XAUUSD;
+    var lastBar = mt5Candles[mt5Candles.length - 1];
+    var pairLive = (typeof demoPairs !== 'undefined' && demoPairs[symKey]) ? demoPairs[symKey] : null;
+    var bid = pairLive ? pairLive.bid : lastBar.close;
+    var ask = pairLive ? pairLive.ask : +(bid + meta.step).toFixed(meta.dec);
+
+    // Classic MT5 Bid (Blue/Emerald) & Ask (Crimson) Horizontal Lines
+    mt5Lines.push(mt5Series.createPriceLine({
+      price: bid,
+      color: '#38bdf8',
+      lineWidth: 1,
+      lineStyle: 0,
+      axisLabelVisible: true,
+      title: 'BID'
+    }));
+    mt5Lines.push(mt5Series.createPriceLine({
+      price: ask,
+      color: '#ef4444',
+      lineWidth: 1,
+      lineStyle: 2,
+      axisLabelVisible: true,
+      title: 'ASK'
+    }));
+
+    // Draw Active Demo Positions (Entry, SL, TP) directly on MT5 Chart
+    if (typeof demoState !== 'undefined' && demoState && Array.isArray(demoState.positions)) {
+      demoState.positions.forEach(function(pos) {
+        if (pos.sym !== symKey) return;
+        mt5Lines.push(mt5Series.createPriceLine({
+          price: pos.entry,
+          color: '#10b981',
+          lineWidth: 2,
+          lineStyle: 2,
+          axisLabelVisible: true,
+          title: pos.side + ' ' + pos.lots + 'L'
+        }));
+        if (pos.sl !== null) {
+          mt5Lines.push(mt5Series.createPriceLine({
+            price: pos.sl,
+            color: '#ef4444',
+            lineWidth: 1,
+            lineStyle: 2,
+            axisLabelVisible: true,
+            title: 'SL'
+          }));
+        }
+        if (pos.tp !== null) {
+          mt5Lines.push(mt5Series.createPriceLine({
+            price: pos.tp,
+            color: '#38bdf8',
+            lineWidth: 1,
+            lineStyle: 2,
+            axisLabelVisible: true,
+            title: 'TP'
+          }));
+        }
+      });
+    }
+  }
+
+  async function buildAndRenderMt5Chart() {
+    var tvBox = document.getElementById('METEXTvContainer');
+    if (!tvBox) return;
+
+    ensureLocalLwc(async function() {
+      tvBox.innerHTML = '';
+      var wrap = document.createElement('div');
+      wrap.id = 'mbxMt5CanvasWrap';
+
+      var hud = document.createElement('div');
+      hud.id = 'mbxMt5OhlcHud';
+      hud.textContent = 'Loading MT5 feed...';
+
+      var cdTag = document.createElement('div');
+      cdTag.id = 'mbxMt5CountdownTag';
+      cdTag.textContent = '⏱ --:--';
+
+      wrap.appendChild(hud);
+      wrap.appendChild(cdTag);
+      tvBox.appendChild(wrap);
+
+      mt5Chart = LightweightCharts.createChart(wrap, {
+        width: wrap.clientWidth || window.innerWidth,
+        height: wrap.clientHeight || (window.innerHeight - 216),
+        layout: {
+          background: { type: 'solid', color: '#0b0f19' },
+          textColor: '#94a3b8'
+        },
+        grid: {
+          vertLines: { color: '#151e30', style: 1 },
+          horzLines: { color: '#151e30', style: 1 }
+        },
+        crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+        rightPriceScale: { borderColor: '#1e293b', autoScale: true },
+        timeScale: { borderColor: '#1e293b', timeVisible: true, secondsVisible: false }
+      });
+
+      var opts = {
+        upColor: '#10b981',
+        downColor: '#ef4444',
+        borderUpColor: '#10b981',
+        borderDownColor: '#ef4444',
+        wickUpColor: '#10b981',
+        wickDownColor: '#ef4444'
+      };
+      mt5Series = typeof mt5Chart.addCandlestickSeries === 'function'
+        ? mt5Chart.addCandlestickSeries(opts)
+        : mt5Chart.addSeries(LightweightCharts.CandlestickSeries, opts);
+
+      var symKey = getSelectedMt5Key();
+      var meta = SYM_META[symKey] || SYM_META.XAUUSD;
+      var tfCode = document.getElementById('METEXTvTfSelect') ? document.getElementById('METEXTvTfSelect').value : '15';
+      var bTf = BINANCE_TF[tfCode] || '15m';
+      var stepSec = TF_SECS[tfCode] || 900;
+
+      mt5Candles = new Array(0);
+      if (meta.binance) {
+        try {
+          var url = 'https://binance.com' + meta.binance + '&interval=' + bTf + '&limit=180';
+          var res = await fetch(url);
+          if (res.ok) {
+            var rows = await res.json();
+            rows.forEach(function(r) {
+              mt5Candles.push({
+                time: Math.floor(r[0] / 1000),
+                open: +parseFloat(r[1]).toFixed(meta.dec),
+                high: +parseFloat(r[2]).toFixed(meta.dec),
+                low: +parseFloat(r[3]).toFixed(meta.dec),
+                close: +parseFloat(r[4]).toFixed(meta.dec)
+              });
+            });
+          }
+        } catch (e) {}
+      }
+
+      if (!mt5Candles.length) {
+        var pairObj = (typeof demoPairs !== 'undefined' && demoPairs[symKey]) ? demoPairs[symKey] : null;
+        var cur = pairObj ? pairObj.bid : meta.base;
+        var nowSec = Math.floor(Date.now() / 1000);
+        var alignedNow = nowSec - (nowSec % stepSec);
+        for (var k = 0; k < 140; k++) {
+          var c = cur;
+          var o = +(c + (Math.random() - 0.5) * meta.step * 4).toFixed(meta.dec);
+          var h = +(Math.max(o, c) + Math.random() * meta.step * 2).toFixed(meta.dec);
+          var l = +(Math.min(o, c) - Math.random() * meta.step * 2).toFixed(meta.dec);
+          mt5Candles.unshift({ time: alignedNow - k * stepSec, open: o, high: h, low: l, close: c });
+          cur = o;
+        }
+      }
+
+      mt5Series.setData(mt5Candles);
+      mt5Chart.timeScale().fitContent();
+      updateOhlcHud(mt5Candles[mt5Candles.length - 1], meta.dec);
+      syncMt5OrderAndSpreadLines();
+
+      mt5Chart.subscribeCrosshairMove(function(param) {
+        if (!param || !param.seriesData) return;
+        var d = param.seriesData.get(mt5Series);
+        if (d) updateOhlcHud(d, meta.dec);
+        else if (mt5Candles.length) updateOhlcHud(mt5Candles[mt5Candles.length - 1], meta.dec);
+      });
+
+      if (mt5TickInterval) clearInterval(mt5TickInterval);
+mt5TickInterval = setInterval(function() {
+if (!mt5Series || !mt5Candles.length) return;
+var sKey = getSelectedMt5Key();
+var m = SYM_META[sKey] || SYM_META.XAUUSD;
+var liveObj = (typeof demoPairs !== 'undefined' && demoPairs[sKey]) ? demoPairs[sKey] : null;
+var last = mt5Candles[mt5Candles.length - 1];
+if (liveObj && liveObj.bid) {
+last.close = liveObj.bid;
+if (last.close > last.high) last.high = last.close;
+if (last.close < last.low) last.low = last.close;
+mt5Series.update(last);
+updateOhlcHud(last, m.dec);
+syncMt5OrderAndSpreadLines();
+}
+// Update MT5 Candle Close Countdown
+var tfVal = document.getElementById('METEXTvTfSelect') ? document.getElementById('METEXTvTfSelect').value : '15';
+var period = TF_SECS[tfVal] || 900;
+var rem = period - (Math.floor(Date.now() / 1000) % period);
+var mins = Math.floor(rem / 60);
+var secs = rem % 60;
+var tag = document.getElementById('mbxMt5CountdownTag');
+if (tag) tag.textContent = '⏱ ' + (mins < 10 ? '0' + mins : mins) + ':' + (secs < 10 ? '0' + secs : secs);
+}, 1000);
+});
+}
+// Override mountExactTradingView on mobile/app to launch our native MT5 canvas chart
+window.mountExactTradingView = function() {
+buildAndRenderMt5Chart();
+};
+window.addEventListener('resize', function() {
+var wrap = document.getElementById('mbxMt5CanvasWrap');
+if (mt5Chart && wrap && wrap.clientWidth > 0) {
+mt5Chart.applyOptions({ width: wrap.clientWidth, height: wrap.clientHeight });
+}
+});
+})();
+</script>
 </body>
 </html>
