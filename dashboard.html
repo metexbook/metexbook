@@ -21186,10 +21186,16 @@ mt5Chart.applyOptions({ width: wrap.clientWidth, height: wrap.clientHeight });
   document.addEventListener('click', function() { setTimeout(cleanScrollLocks, 80); }, true);
 })();
 </script>
-  <!-- === DESKTOP FULL-HEIGHT FIXED & SCROLLABLE SIDEBAR === -->
+  <!-- === BULLETPROOF DESKTOP FIXED SIDEBAR + MOBILE SCROLL === -->
 <style id="mbx-desktop-sidebar-restore">
-  /* Desktop & Mobile "Desktop Site" (> 820px) */
   @media (min-width: 821px) {
+    html, body, html body .app {
+      transform: none !important;
+      filter: none !important;
+      perspective: none !important;
+      contain: none !important;
+      will-change: auto !important;
+    }
     html, body {
       margin: 0 !important;
       padding: 0 !important;
@@ -21197,36 +21203,6 @@ mt5Chart.applyOptions({ width: wrap.clientWidth, height: wrap.clientHeight });
       overflow-y: auto !important;
       height: auto !important;
       min-height: 100vh !important;
-    }
-    html body .app {
-      display: block !important;
-      width: 100% !important;
-      min-height: 100vh !important;
-      padding-bottom: 34px !important;
-    }
-    html body .app > aside.sidebar,
-    html body > aside.sidebar {
-      position: fixed !important;
-      top: 0 !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: auto !important;
-      transform: none !important;
-      width: 262px !important;
-      min-width: 262px !important;
-      max-width: 262px !important;
-      height: 100vh !important;
-      max-height: 100vh !important;
-      display: flex !important;
-      flex-direction: column !important;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
-      background: var(--side, #ffffff) !important;
-      border-right: 1px solid var(--border, #e2e8f0) !important;
-      pointer-events: auto !important;
-      z-index: 60 !important;
-      padding: 16px 14px 48px !important;
-      box-sizing: border-box !important;
     }
     html body .app > main.main {
       display: block !important;
@@ -21247,39 +21223,50 @@ mt5Chart.applyOptions({ width: wrap.clientWidth, height: wrap.clientHeight });
       display: none !important;
     }
   }
-
-  /* Mobile Browser & Mobile App (<= 820px) */
-  @media (max-width: 820px) {
-    html body > aside.sidebar,
-    html body .app > aside.sidebar {
-      position: fixed !important;
-      top: 0 !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      height: 100dvh !important;
-      max-height: 100dvh !important;
-      overflow-y: auto !important;
-      -webkit-overflow-scrolling: touch !important;
-      padding-bottom: 96px !important;
-    }
-  }
 </style>
 <script>
-(function syncDesktopAndMobileSidebar() {
-  function applySidebarPlacement() {
-    var app = document.querySelector('.app');
+(function lockDesktopSidebarDirectly() {
+  function enforceLayout() {
     var sb = document.querySelector('aside.sidebar');
-    if (!app || !sb) return;
+    var app = document.querySelector('.app');
+    if (!sb) return;
+
     if (window.innerWidth > 820) {
-      if (sb.parentElement !== app) {
-        app.insertBefore(sb, app.firstChild);
+      // Keep sidebar directly under body so no .app style can clip or shift it
+      if (sb.parentElement !== document.body) {
+        document.body.appendChild(sb);
       }
       sb.classList.remove('mbx-drawer-visible', 'mob-open', 'sb-collapsed');
+      // Inline !important styles beat every <style> tag in the entire file
+      sb.style.setProperty('position', 'fixed', 'important');
+      sb.style.setProperty('top', '0px', 'important');
+      sb.style.setProperty('bottom', '0px', 'important');
+      sb.style.setProperty('left', '0px', 'important');
+      sb.style.setProperty('right', 'auto', 'important');
+      sb.style.setProperty('width', '262px', 'important');
+      sb.style.setProperty('min-width', '262px', 'important');
+      sb.style.setProperty('max-width', '262px', 'important');
+      sb.style.setProperty('height', '100vh', 'important');
+      sb.style.setProperty('max-height', '100vh', 'important');
+      sb.style.setProperty('transform', 'none', 'important');
+      sb.style.setProperty('display', 'flex', 'important');
+      sb.style.setProperty('flex-direction', 'column', 'important');
+      sb.style.setProperty('overflow-x', 'hidden', 'important');
+      sb.style.setProperty('overflow-y', 'auto', 'important');
+      sb.style.setProperty('z-index', '999', 'important');
+      sb.style.setProperty('padding', '16px 14px 48px', 'important');
+      sb.style.setProperty('box-sizing', 'border-box', 'important');
+    } else {
+      // Clear desktop inline overrides on mobile so mobile drawer works normally
+      ['position','top','bottom','left','right','width','min-width','max-width','height','max-height','transform','display','flex-direction','overflow-x','overflow-y','z-index','padding'].forEach(function(prop) {
+        sb.style.removeProperty(prop);
+      });
     }
   }
-  applySidebarPlacement();
-  window.addEventListener('resize', applySidebarPlacement);
-  setInterval(applySidebarPlacement, 500);
+
+  enforceLayout();
+  window.addEventListener('resize', enforceLayout);
+  setInterval(enforceLayout, 400);
 })();
 </script>
 </body>
