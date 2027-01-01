@@ -21689,5 +21689,32 @@ window.mountExactTradingView();
   });
 })();
 </script>
+  <!-- === METEXBOOK PERSISTENT SESSION KEEPER (STAYS LOGGED IN UNTIL SIGN OUT) === -->
+<script id="mbx-persistent-login-dashboard">
+(function keepDashboardLoggedInUntilSignOut() {
+  try {
+    localStorage.removeItem('metx_logged_out_lock');
+    localStorage.removeItem('METEX_logged_out_lock');
+    var sess = sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session');
+    if (sess) {
+      localStorage.setItem('metx_session', sess);
+      sessionStorage.setItem('metx_session', sess);
+      document.cookie = 'metx_persist_sess=' + encodeURIComponent(sess) + '; path=/; max-age=31536000; SameSite=Lax';
+    }
+  } catch (e) {}
+
+  var origLogout = window.logout;
+  window.logout = function() {
+    try {
+      document.cookie = 'metx_persist_sess=; path=/; max-age=0';
+      localStorage.removeItem('metx_session');
+      localStorage.removeItem('p2p_fx_session');
+      sessionStorage.removeItem('metx_session');
+    } catch (e) {}
+    if (typeof origLogout === 'function') origLogout();
+    else window.location.replace('./auth.html?logout=1');
+  };
+})();
+</script>
 </body>
 </html>
