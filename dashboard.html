@@ -21534,5 +21534,160 @@ window.mountExactTradingView();
 }
 })();
 </script>
+  <!-- === UNIVERSAL CROSS-DEVICE CLOUD SYNC (LAPTOP <-> MOBILE APP) === -->
+<script id="mbx-cross-device-cloud-sync">
+(function initCrossDeviceCloudSync() {
+  var SB_URL = 'https://supabase.co';
+  var SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
+  var ADMIN_LIST = ['shahnurishafee@gmail.com', 'pipetoprofit@gmail.com'];
+  var sbHeaders = {
+    'apikey': SB_KEY,
+    'Authorization': 'Bearer ' + SB_KEY,
+    'Content-Type': 'application/json'
+  };
+
+  function resolveUserIdentity() {
+    var s = {};
+    try {
+      s = JSON.parse(
+        sessionStorage.getItem('metx_session') ||
+        localStorage.getItem('metx_session') ||
+        sessionStorage.getItem('p2p_fx_session') ||
+        localStorage.getItem('p2p_fx_session') ||
+        '{}'
+      );
+    } catch (e) {}
+    var em = (s.email || (typeof user !== 'undefined' && user && user.email) || '').trim().toLowerCase();
+    var nm = s.name || (typeof user !== 'undefined' && user && user.name) || (em.split('@')[0] || 'Trader');
+    if (em && typeof user !== 'undefined' && user && !user.email) {
+      user.email = em;
+      user.name = nm;
+    }
+    return { email: em, name: nm, isAdmin: ADMIN_LIST.indexOf(em) !== -1 };
+  }
+
+  // 1. Sync Prop & Arcade Ledger + Feed Arena Trades into Prop Evaluation Stats on Every Device
+  window.loadMetxArenaLedger = async function() {
+    var tbody = document.getElementById('metxArenaLedgerBody');
+    var u = resolveUserIdentity();
+    if (!u.email) return;
+
+    try {
+      var query = u.isAdmin
+        ? SB_URL + '/rest/v1/arena_trades?order=created_at.desc&limit=60'
+        : SB_URL + '/rest/v1/arena_trades?user_email=eq.' + encodeURIComponent(u.email) + '&order=created_at.desc&limit=40';
+
+      var res = await fetch(query, { headers: sbHeaders, cache: 'no-store' });
+      if (!res.ok) return;
+      var rows = await res.json();
+      if (!Array.isArray(rows)) return;
+
+      window.METX_CLOUD_ARENA_ROWS = rows;
+
+      // Merge user's cloud Arena trades into local `trades` (in-memory only) if not already present so Prop progress & XP match across devices
+      var myArenaRows = rows.filter(function(r) {
+        return String(r.user_email || '').trim().toLowerCase() === u.email;
+      });
+      if (typeof trades !== 'undefined' && Array.isArray(trades)) {
+        var existingMap = {};
+        trades.forEach(function(t) { existingMap[String(t.id)] = true; });
+        var addedAny = false;
+        myArenaRows.forEach(function(r) {
+          var aid = 'ARENA-' + r.id;
+          if (!existingMap[aid]) {
+            trades.unshift({
+              id: aid,
+              sym: r.symbol,
+              side: r.side === 'BUY' ? 'Long' : 'Short',
+              lot: Number(r.lots || 0.1),
+              ent: Number(r.entry_price || 0),
+              ext: Number(r.exit_price || 0),
+              open: false,
+              pnl: Number(r.pnl || 0),
+              dat: String(r.created_at || new Date().toISOString()).slice(0, 10),
+              mkt: 'Arena',
+              emo: 'Disciplined',
+              playbook: 'Prop & Arcade',
+              not: 'Prop & Arcade Cloud Synced Trade'
+            });
+            addedAny = true;
+          }
+        });
+        if (addedAny && typeof window.renderAll === 'function') {
+          window.renderAll();
+        }
+      }
+
+      if (!tbody) return;
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:10px;" class="muted">No Arena trades synced yet. Log your first trade above!</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function(r) {
+        var dt = new Date(r.created_at).toISOString().replace('T', ' ').slice(0, 16);
+        var pnlVal = Number(r.pnl || 0);
+        var pnlColor = pnlVal >= 0 ? '#10b981' : '#ef4444';
+        var traderLabel = u.isAdmin
+          ? (r.trader_name + ' (' + r.user_email + ')')
+          : ('@' + String(r.trader_name || 'Trader').replace(/[^a-zA-Z0-9_]/g, ''));
+        return '<tr style="border-bottom:1px solid var(--border);">' +
+          '<td class="mono" style="padding:6px;">' + dt + '</td>' +
+          '<td style="padding:6px; font-weight:700;">' + traderLabel + '</td>' +
+          '<td class="mono" style="padding:6px;">' + r.symbol + '</td>' +
+          '<td class="padding:6px; font-weight:800; color:' + (r.side === 'BUY' ? '#10b981' : '#ef4444') + ';">' + r.side + '</td>' +
+          '<td class="mono" style="padding:6px;">' + Number(r.lots).toFixed(2) + '</td>' +
+          '<td class="mono" style="padding:6px;">' + r.entry_price + ' → ' + r.exit_price + '</td>' +
+          '<td class="mono" style="padding:6px; font-weight:800; color:' + pnlColor + ';">' + (pnlVal >= 0 ? '+$' : '-$') + Math.abs(pnlVal).toFixed(2) + '</td>' +
+        '</tr>';
+      }).join('');
+
+      if (typeof window.renderMetxArena === 'function') {
+        window.renderMetxArena();
+      }
+    } catch (e) {}
+  };
+
+  // 2. Sync Main Journal/Dashboard Trades & Demo Account State Across Devices
+  async function syncMainTradesFromCloud() {
+    var u = resolveUserIdentity();
+    if (!u.email || typeof trades === 'undefined' || !Array.isArray(trades)) return;
+
+    try {
+      var res = await fetch(
+        SB_URL + '/rest/v1/user_trades?user_email=eq.' + encodeURIComponent(u.email) + '&select=trades_json',
+        { headers: sbHeaders, cache: 'no-store' }
+      );
+      if (!res.ok) return;
+      var rows = await res.json();
+      if (Array.isArray(rows) && rows.length && Array.isArray(rows[0].trades_json)) {
+        var cloudList = rows[0].trades_json;
+        var currentNonArenaCount = trades.filter(function(t) { return String(t.id).indexOf('ARENA-') !== 0; }).length;
+        if (cloudList.length !== currentNonArenaCount) {
+          var arenaKeep = trades.filter(function(t) { return String(t.id).indexOf('ARENA-') === 0; });
+          trades.length = 0;
+          cloudList.forEach(function(item) { trades.push(item); });
+          arenaKeep.forEach(function(item) { trades.push(item); });
+          if (typeof window.renderAll === 'function') window.renderAll();
+        }
+      }
+    } catch (e) {}
+  }
+
+  // 3. Run initial sync immediately + whenever app resumes or every 15 seconds
+  async function fullCrossDeviceSync() {
+    await syncMainTradesFromCloud();
+    await window.loadMetxArenaLedger();
+  }
+
+  fullCrossDeviceSync();
+  setTimeout(fullCrossDeviceSync, 1200);
+  setInterval(fullCrossDeviceSync, 15000);
+
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) fullCrossDeviceSync();
+  });
+})();
+</script>
 </body>
 </html>
