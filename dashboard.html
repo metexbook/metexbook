@@ -19851,5 +19851,356 @@ setTimeout(mountExactTradingView, 60);
   setInterval(syncMt5DrawerData, 1000);
 })();
 </script>
+  <!-- === METEXBOOK OPTIONS 2 & 3: ISOLATED PROP DRAWDOWN GUARD & AI PATTERN TAGGER === -->
+<style id="mbx-prop-ai-css">
+  #mbxPropGuardStrip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+  #mbxPropGuardStrip.warn {
+    border-color: #f59e0b !important;
+    background: rgba(245, 158, 11, 0.08) !important;
+  }
+  #mbxPropGuardStrip.danger {
+    border-color: var(--red) !important;
+    background: rgba(239, 68, 68, 0.1) !important;
+  }
+  .mbx-pg-bar {
+    height: 7px;
+    background: var(--elev);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .mbx-pg-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .mbx-pattern-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    margin: 3px 4px 3px 0;
+  }
+</style>
+
+<script id="mbx-prop-ai-engine">
+(function initMbxPropGuardAndAiPatterns() {
+  var CFG_KEY = 'mbx_prop_guard_cfg_v1';
+
+  function getGuardCfg() {
+    try {
+      return Object.assign({ acctSize: 50000, dailyPct: 5, trailPct: 10 }, JSON.parse(localStorage.getItem(CFG_KEY) || '{}'));
+    } catch (e) {
+      return { acctSize: 50000, dailyPct: 5, trailPct: 10 };
+    }
+  }
+
+  function saveGuardCfg(cfg) {
+    try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  function createEl(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function(k) {
+        if (k === 'className') node.className = attrs[k];
+        else if (k === 'style') node.style.cssText = attrs[k];
+        else if (k === 'text') node.textContent = attrs[k];
+        else if (k.indexOf('on') === 0 && typeof attrs[k] === 'function') node[k] = attrs[k];
+        else node.setAttribute(k, attrs[k]);
+      });
+    }
+    if (Array.isArray(children)) {
+      children.forEach(function(c) {
+        if (typeof c === 'string') node.appendChild(document.createTextNode(c));
+        else if (c) node.appendChild(c);
+      });
+    }
+    return node;
+  }
+
+  // === OPTION 2: LIVE PROP FIRM TRAILING DRAWDOWN & DAILY LOSS GUARD ===
+  function mountPropGuardStrip() {
+    var dashView = document.getElementById('v-dashboard');
+    if (!dashView || document.getElementById('mbxPropGuardStrip')) return;
+
+    var cfg = getGuardCfg();
+    var sizeSel = createEl('select', {
+      id: 'mbxPgAcctSel',
+      style: 'width:auto; margin:0; padding:4px 8px; font-size:0.76rem; font-weight:700;',
+      onchange: function() {
+        var c = getGuardCfg();
+        c.acctSize = parseFloat(sizeSel.value) || 50000;
+        saveGuardCfg(c);
+        updatePropGuardStrip();
+      }
+    }, new Array(
+      createEl('option', { value: '10000', text: '$10K Prop' }),
+      createEl('option', { value: '25000', text: '$25K Prop' }),
+      createEl('option', { value: '50000', text: '$50K Prop' }),
+      createEl('option', { value: '100000', text: '$100K Prop' }),
+      createEl('option', { value: '200000', text: '$200K Prop' })
+    ));
+    sizeSel.value = String(cfg.acctSize);
+
+    var strip = createEl('div', { id: 'mbxPropGuardStrip' }, [
+      createEl('div', { style: 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;' }, [
+        createEl('div', { style: 'display:flex; align-items:center; gap:8px; flex-wrap:wrap;' }, [
+          createEl('strong', { style: 'font-size:0.9rem;', text: '🛡️ Prop Firm Rule Guard (5% Daily / 10% Trailing)' }),
+          createEl('span', { id: 'mbxPgStatusBadge', className: 'tag-g', text: '● SAFE' })
+        ]),
+        createEl('div', { style: 'display:flex; align-items:center; gap:6px;' }, [
+          createEl('small', { style: 'color:var(--muted);', text: 'Account:' }),
+          sizeSel
+        ])
+      ]),
+      createEl('div', { className: 'g2', style: 'gap:12px;' }, [
+        createEl('div', { className: 'mini', style: 'margin:0;' }, [
+          createEl('div', { style: 'display:flex; justify-content:space-between; font-size:0.78rem;' }, [
+            createEl('span', { text: 'Daily Loss Limit (5%)' }),
+            createEl('strong', { id: 'mbxPgDailyTxt', className: 'win', text: '$0 / $2,500 used' })
+          ]),
+          createEl('div', { className: 'mbx-pg-bar' }, [
+            createEl('div', { id: 'mbxPgDailyFill', className: 'mbx-pg-fill', style: 'width:0%; background:var(--green);' })
+          ])
+        ]),
+        createEl('div', { className: 'mini', style: 'margin:0;' }, [
+          createEl('div', { style: 'display:flex; justify-content:space-between; font-size:0.78rem;' }, [
+            createEl('span', { text: 'Peak Trailing Drawdown (10%)' }),
+            createEl('strong', { id: 'mbxPgTrailTxt', className: 'win', text: '$0 / $5,000 used' })
+          ]),
+          createEl('div', { className: 'mbx-pg-bar' }, [
+            createEl('div', { id: 'mbxPgTrailFill', className: 'mbx-pg-fill', style: 'width:0%; background:var(--green);' })
+          ])
+        ])
+      ])
+    ]);
+
+    var kpiRow = dashView.querySelector('.g4');
+    if (kpiRow) dashView.insertBefore(strip, kpiRow);
+    else dashView.insertBefore(strip, dashView.firstChild);
+  }
+
+  function updatePropGuardStrip() {
+    mountPropGuardStrip();
+    var strip = document.getElementById('mbxPropGuardStrip');
+    if (!strip) return;
+
+    var cfg = getGuardCfg();
+    var maxDaily = cfg.acctSize * (cfg.dailyPct / 100);
+    var maxTrail = cfg.acctSize * (cfg.trailPct / 100);
+
+    var list = (typeof trades !== 'undefined' && Array.isArray(trades))
+      ? trades.filter(function(t) { return !t.open; })
+      : new Array(0);
+
+    var todayIso = new Date().toISOString().slice(0, 10);
+    var todayPnl = 0;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].dat === todayIso) todayPnl += (parseFloat(list[i].pnl) || 0);
+    }
+    var dailyUsed = todayPnl < 0 ? Math.abs(todayPnl) : 0;
+
+    // Peak-to-valley trailing drawdown calculation in chronological order
+    var chrono = list.slice().reverse();
+    var equity = cfg.acctSize;
+    var peakEquity = cfg.acctSize;
+    for (var j = 0; j < chrono.length; j++) {
+      equity += (parseFloat(chrono[j].pnl) || 0);
+      if (equity > peakEquity) peakEquity = equity;
+    }
+    var trailUsed = Math.max(0, peakEquity - equity);
+
+    var dailyPct = Math.min(100, (dailyUsed / Math.max(1, maxDaily)) * 100);
+    var trailPct = Math.min(100, (trailUsed / Math.max(1, maxTrail)) * 100);
+    var highestRisk = Math.max(dailyPct, trailPct);
+
+    var dTxt = document.getElementById('mbxPgDailyTxt');
+    var dFill = document.getElementById('mbxPgDailyFill');
+    var tTxt = document.getElementById('mbxPgTrailTxt');
+    var tFill = document.getElementById('mbxPgTrailFill');
+    var badge = document.getElementById('mbxPgStatusBadge');
+
+    if (dTxt) {
+      dTxt.textContent = '$' + dailyUsed.toFixed(0) + ' / $' + maxDaily.toFixed(0) + ' used';
+      dTxt.className = dailyPct >= 75 ? 'loss' : 'win';
+    }
+    if (dFill) {
+      dFill.style.width = dailyPct.toFixed(1) + '%';
+      dFill.style.background = dailyPct >= 85 ? '#ef4444' : (dailyPct >= 60 ? '#f59e0b' : '#10b981');
+    }
+    if (tTxt) {
+      tTxt.textContent = '$' + trailUsed.toFixed(0) + ' / $' + maxTrail.toFixed(0) + ' used';
+      tTxt.className = trailPct >= 75 ? 'loss' : 'win';
+    }
+    if (tFill) {
+      tFill.style.width = trailPct.toFixed(1) + '%';
+      tFill.style.background = trailPct >= 85 ? '#ef4444' : (trailPct >= 60 ? '#f59e0b' : '#10b981');
+    }
+
+    strip.classList.remove('warn', 'danger');
+    if (badge) {
+      if (highestRisk >= 85) {
+        strip.classList.add('danger');
+        badge.className = 'tag-r';
+        badge.textContent = '🚨 NEAR BREACH (' + highestRisk.toFixed(0) + '%)';
+      } else if (highestRisk >= 60) {
+        strip.classList.add('warn');
+        badge.className = 'tag-r';
+        badge.textContent = '⚠️ CAUTION (' + highestRisk.toFixed(0) + '%)';
+      } else {
+        badge.className = 'tag-g';
+        badge.textContent = '● SAFE (' + (100 - highestRisk).toFixed(0) + '% BUFFER)';
+      }
+    }
+  }
+
+  // === OPTION 3: AUTOMATED AI MISTAKE & SESSION PATTERN TAGGING ===
+  function mountAiPatternCard() {
+    var aiView = document.getElementById('v-ai');
+    if (!aiView || document.getElementById('mbxAiPatternCard')) return;
+
+    var card = createEl('div', { id: 'mbxAiPatternCard', className: 'card' }, [
+      createEl('div', { className: 'card-h' }, [
+        createEl('div', null, [
+          createEl('span', { text: '🧠 AI Behavioral Mistake & Session Pattern Detector' }),
+          createEl('span', { className: 'tag-g', style: 'margin-left:8px;', text: 'AUTO-TAGGING' })
+        ]),
+        createEl('button', {
+          type: 'button',
+          className: 'btn-o',
+          style: 'padding:4px 10px; font-size:0.76rem;',
+          text: '↻ Scan Patterns',
+          onclick: renderAiPatternTagger
+        })
+      ]),
+      createEl('div', { id: 'mbxAiPatternBody' })
+    ]);
+
+    aiView.insertBefore(card, aiView.children[1] || null);
+  }
+
+  function parseMinutes(timeStr) {
+    if (!timeStr || String(timeStr).indexOf(':') === -1) return null;
+    var parts = String(timeStr).split(':');
+    return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+  }
+
+  window.renderAiPatternTagger = function() {
+    mountAiPatternCard();
+    var body = document.getElementById('mbxAiPatternBody');
+    if (!body) return;
+    body.innerHTML = '';
+
+    var list = (typeof trades !== 'undefined' && Array.isArray(trades))
+      ? trades.filter(function(t) { return !t.open; })
+      : new Array(0);
+
+    if (!list.length) {
+      body.appendChild(createEl('div', {
+        className: 'mini',
+        style: 'color:var(--muted);',
+text: 'Log closed trades to automatically detect revenge trading bursts, lot-size spikes, and session win-rate patterns.'
+}));
+return;
+}
+var chrono = list.slice().reverse();
+var revengeCount = 0;
+var revengeLoss = 0;
+var sizeSpikeCount = 0;
+var sessions = {
+'Asian (00–12)': { w: 0, n: 0, pnl: 0 },
+'London (12–17)': { w: 0, n: 0, pnl: 0 },
+'New York (17–24)': { w: 0, n: 0, pnl: 0 }
+};
+for (var i = 0; i < chrono.length; i++) {
+var t = chrono[i];
+var pnl = parseFloat(t.pnl) || 0;
+var lot = parseFloat(t.lot) || 0.1;
+var mins = parseMinutes(t.openTime);
+var hr = mins !== null ? Math.floor(mins / 60) : 14;
+var sesKey = hr < 12 ? 'Asian (00–12)' : (hr < 17 ? 'London (12–17)' : 'New York (17–24)');
+sessions[sesKey].n++;
+sessions[sesKey].pnl += pnl;
+if (pnl > 0) sessions[sesKey].w++;
+if (i > 0) {
+var prev = chrono[i - 1];
+var prevPnl = parseFloat(prev.pnl) || 0;
+var prevLot = parseFloat(prev.lot) || 0.1;
+var prevMins = parseMinutes(prev.closeTime || prev.openTime);
+var sameDay = t.dat && prev.dat && t.dat === prev.dat;
+var quickReentry = sameDay && mins !== null && prevMins !== null && (mins - prevMins >= 0) && (mins - prevMins <= 20);
+if (prevPnl < 0 && (quickReentry || String(t.emo || '').toLowerCase() === 'revenge')) {
+revengeCount++;
+if (pnl < 0) revengeLoss += Math.abs(pnl);
+}
+if (prevPnl < 0 && lot >= prevLot * 1.8) {
+sizeSpikeCount++;
+}
+}
+}
+// Determine strongest session
+var bestSes = 'London (12–17)';
+var bestSesPnl = -Infinity;
+Object.keys(sessions).forEach(function(k) {
+if (sessions[k].n > 0 && sessions[k].pnl > bestSesPnl) {
+bestSesPnl = sessions[k].pnl;
+bestSes = k;
+}
+});
+// Pattern Tag Pills
+var tagsWrap = createEl('div', { style: 'margin-bottom:10px;' });
+tagsWrap.appendChild(createEl('span', {
+className: 'mbx-pattern-chip ' + (revengeCount > 0 ? 'tag-r' : 'tag-g'),
+text: revengeCount > 0 ? ('⚠️ Revenge Re-Entries: ' + revengeCount + ' (-$' + revengeLoss.toFixed(0) + ')') : '✅ Zero Revenge Re-Entries'
+}));
+tagsWrap.appendChild(createEl('span', {
+className: 'mbx-pattern-chip ' + (sizeSpikeCount > 0 ? 'tag-r' : 'tag-g'),
+text: sizeSpikeCount > 0 ? ('⚠️ Post-Loss Lot Spikes: ' + sizeSpikeCount) : '✅ Steady Position Sizing'
+}));
+tagsWrap.appendChild(createEl('span', {
+className: 'mbx-pattern-chip tag-g',
+text: '🏆 Peak Edge: ' + bestSes + ' (' + (bestSesPnl >= 0 ? '+$' : '-$') + Math.abs(bestSesPnl).toFixed(0) + ')'
+}));
+body.appendChild(tagsWrap);
+// Session Cards Row
+var sesGrid = createEl('div', { className: 'g3', style: 'gap:10px;' });
+Object.keys(sessions).forEach(function(k) {
+var st = sessions[k];
+var wr = st.n ? Math.round((st.w / st.n) * 100) : 0;
+sesGrid.appendChild(createEl('div', { className: 'mini', style: 'margin:0;' }, [
+createEl('small', { text: k.toUpperCase() + ' (' + st.n + 'T • ' + wr + '% WR)' }),
+createEl('strong', {
+className: st.pnl >= 0 ? 'win' : 'loss',
+text: (st.pnl >= 0 ? '+$' : '-$') + Math.abs(st.pnl).toFixed(2)
+})
+]));
+});
+body.appendChild(sesGrid);
+};
+// Hook into renderAll safely
+var prevRenderMbx = window.renderAll;
+window.renderAll = function() {
+if (typeof prevRenderMbx === 'function') prevRenderMbx();
+updatePropGuardStrip();
+renderAiPatternTagger();
+};
+updatePropGuardStrip();
+renderAiPatternTagger();
+setTimeout(function() {
+updatePropGuardStrip();
+renderAiPatternTagger();
+}, 900);
+})();
+</script>
 </body>
 </html>
