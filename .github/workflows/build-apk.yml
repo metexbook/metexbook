@@ -24,10 +24,24 @@ jobs:
         run: |
           mkdir -p www
           cp -f *.html *.json *.js *.png www/ 2>/dev/null || true
+          cp -f auth.html www/index.html
           rm -f www/package.json www/package-lock.json www/capacitor.config.json
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/app@6 @capacitor/browser@6
           npx cap add android
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          intent = """            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.metexbook.terminal" android:host="login-callback" />
+            </intent-filter>
+          </activity>"""
+          if "com.metexbook.terminal" not in s:
+              open(p, "w").write(s.replace("</activity>", intent, 1))
+          '
           npx cap sync android
 
       - name: Build Debug APK
