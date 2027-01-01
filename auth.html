@@ -891,13 +891,27 @@
         return;
       }
 
-      var hasOAuthCallback = window.location.hash.indexOf('access_token=') !== -1 ||
+            var hasOAuthCallback = window.location.hash.indexOf('access_token=') !== -1 ||
                              window.location.search.indexOf('code=') !== -1;
+      var oauthHandled = false;
+
+      function handleGoogleReturn(session) {
+        if (oauthHandled || localStorage.getItem('metx_logged_out_lock') === '1') return;
+        if (session && session.user && session.user.email) {
+          oauthHandled = true;
+          syncGoogleOAuthSession(session);
+        }
+      }
+
+      if (hasOAuthCallback) {
+        client.auth.getSession().then(function(res) {
+          if (res && res.data && res.data.session) handleGoogleReturn(res.data.session);
+        });
+      }
 
       client.auth.onAuthStateChange(function(event, session) {
-        if (localStorage.getItem('metx_logged_out_lock') === '1') return;
-        if (event === 'SIGNED_IN' && hasOAuthCallback && session && session.user && session.user.email) {
-          syncGoogleOAuthSession(session);
+        if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && hasOAuthCallback) {
+          handleGoogleReturn(session);
         }
       });
     })();
