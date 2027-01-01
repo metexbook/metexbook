@@ -586,6 +586,248 @@
       </div>
     </div>
   </section>
+<!-- === METEXBOOK OPTION 1: ISOLATED INTERACTIVE LIVE SANDBOX === -->
+<section id="mbx-live-sandbox" class="container" style="padding: 24px 24px 64px;">
+  <style>
+    #mbx-live-sandbox .mbx-sb-card {
+      background: #ffffff;
+      border: 1.5px solid rgba(79, 70, 229, 0.25);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+    #mbx-live-sandbox .mbx-sb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    #mbx-live-sandbox .mbx-sb-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #mbx-live-sandbox .mbx-sb-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    #mbx-live-sandbox .mbx-sb-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    #mbx-live-sandbox .mbx-sb-btn.win-act {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: #10b981;
+      color: #059669;
+    }
+    #mbx-live-sandbox .mbx-sb-btn.loss-act {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: #ef4444;
+      color: #dc2626;
+    }
+    #mbx-live-sandbox .mbx-sb-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+    @media (max-width: 850px) {
+      #mbx-live-sandbox .mbx-sb-grid { grid-template-columns: 1fr; }
+    }
+    #mbx-live-sandbox .mbx-sb-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    #mbx-live-sandbox .mbx-sb-kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    #mbx-live-sandbox .mbx-sb-kpi small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    #mbx-live-sandbox .mbx-sb-kpi strong {
+      font-size: 1.15rem;
+      display: block;
+      margin-top: 3px;
+    }
+    #mbx-live-sandbox .mbx-sb-log {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+    #mbx-live-sandbox .mbx-sb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      font-size: 0.82rem;
+    }
+  </style>
+
+  <div class="sec-head" style="padding-top: 16px; padding-bottom: 24px;">
+    <div class="pill-badge">⚡ INTERACTIVE LIVE SANDBOX • NO SIGNUP REQUIRED</div>
+    <h2>Test the <span class="brand-accent">METX Engine</span> Right Here</h2>
+    <p>Click below to log simulated trades or filter pairs and watch how MetexBook calculates your Discipline Score and Equity Curve in real time.</p>
+  </div>
+
+  <div class="mbx-sb-card">
+    <div class="mbx-sb-head">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="logo-icon">SANDBOX</span>
+        <strong style="font-size:0.95rem;">Live Interactive Journal Demo</strong>
+      </div>
+      <div class="mbx-sb-controls">
+        <button type="button" class="mbx-sb-btn win-act" onclick="mbxSandboxAddTrade(true)">+ Log A+ Setup (+$650)</button>
+        <button type="button" class="mbx-sb-btn loss-act" onclick="mbxSandboxAddTrade(false)">+ Log FOMO Loss (-$240)</button>
+        <button type="button" class="mbx-sb-btn" onclick="mbxSandboxFilter('ALL')">All Pairs</button>
+        <button type="button" class="mbx-sb-btn" onclick="mbxSandboxFilter('XAUUSD')">XAUUSD</button>
+        <button type="button" class="mbx-sb-btn" onclick="mbxSandboxFilter('BTCUSD')">BTCUSD</button>
+        <button type="button" class="mbx-sb-btn" onclick="mbxSandboxReset()">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="mbx-sb-grid">
+      <div>
+        <div class="mbx-sb-kpis">
+          <div class="mbx-sb-kpi"><small>SANDBOX NET P&amp;L</small><strong id="mbxSbPnl" class="mono win">+$1,750</strong></div>
+          <div class="mbx-sb-kpi"><small>WIN RATE</small><strong id="mbxSbWr" class="mono">75.0%</strong></div>
+          <div class="mbx-sb-kpi"><small>METX SCORE</small><strong id="mbxSbScore" class="mono brand-accent">91 / 100</strong></div>
+        </div>
+        <div style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:700; margin-bottom:6px;">
+            <span>📈 Live Sandbox Equity Curve</span>
+            <span id="mbxSbCoachTip" style="color:var(--primary);">AI Tip: 100% Rule Adherence</span>
+          </div>
+          <svg id="mbxSbSvg" viewBox="0 0 360 110" style="width:100%; height:110px; display:block;">
+            <polyline id="mbxSbLine" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" points="10,95 95,70 180,45 265,55 350,20"/>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:0.76rem; font-weight:800; color:var(--muted); margin-bottom:8px;">RECENT SANDBOX TRADES (CLICK BUTTONS ABOVE TO TEST)</div>
+        <div id="mbxSbLogList" class="mbx-sb-log"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var defaultTrades = [
+        { pair: 'XAUUSD', setup: 'London Liquidity Sweep', pnl: 790, disciplined: true },
+        { pair: 'BTCUSD', setup: 'NY Order Block + FVG', pnl: 620, disciplined: true },
+        { pair: 'XAUUSD', setup: 'Chased Candle (FOMO)', pnl: -210, disciplined: false },
+        { pair: 'BTCUSD', setup: 'HTF Break & Retest', pnl: 550, disciplined: true }
+      ];
+      var trades = defaultTrades.slice();
+      var activePair = 'ALL';
+
+      function renderSandbox() {
+        var list = activePair === 'ALL'
+          ? trades
+          : trades.filter(function(t) { return t.pair === activePair; });
+
+        var net = 0, wins = 0, discCount = 0;
+        var eqPoints =;
+        list.forEach(function(t) {
+          net += t.pnl;
+          if (t.pnl > 0) wins++;
+          if (t.disciplined) discCount++;
+          eqPoints.push(net);
+        });
+
+        var wr = list.length ? ((wins / list.length) * 100).toFixed(1) : '0.0';
+        var discRatio = list.length ? (discCount / list.length) : 1;
+        var score = Math.min(99, Math.max(32, Math.round(discRatio * 75 + (wins / Math.max(1, list.length)) * 24)));
+
+        var pnlEl = document.getElementById('mbxSbPnl');
+        pnlEl.textContent = (net >= 0 ? '+$' : '-$') + Math.abs(net).toLocaleString('en-US');
+        pnlEl.className = 'mono ' + (net >= 0 ? 'win' : 'loss');
+        document.getElementById('mbxSbWr').textContent = wr + '%';
+        document.getElementById('mbxSbScore').textContent = score + ' / 100';
+
+        var tipEl = document.getElementById('mbxSbCoachTip');
+        if (discRatio < 0.7) {
+          tipEl.textContent = '⚠️ AI Alert: FOMO entries lowering score';
+          tipEl.style.color = '#dc2626';
+        } else {
+          tipEl.textContent = '✅ AI Coach: Strong discipline edge';
+          tipEl.style.color = '#059669';
+        }
+
+        // Update SVG Equity Polyline
+        var minV = Math.min.apply(null, eqPoints);
+        var maxV = Math.max.apply(null, eqPoints);
+        var span = Math.max(100, maxV - minV);
+        var poly = eqPoints.map(function(val, idx) {
+          var x = 10 + (idx / Math.max(1, eqPoints.length - 1)) * 340;
+          var y = 95 - ((val - minV) / span) * 75;
+          return x.toFixed(1) + ',' + y.toFixed(1);
+        }).join(' ');
+        var lineEl = document.getElementById('mbxSbLine');
+        if (lineEl) {
+          lineEl.setAttribute('points', poly);
+          lineEl.setAttribute('stroke', net >= 0 ? '#10b981' : '#ef4444');
+        }
+
+        // Render Trade Rows
+        var box = document.getElementById('mbxSbLogList');
+        box.innerHTML = list.slice().reverse().map(function(t) {
+          var isWin = t.pnl >= 0;
+          return '<div class="mbx-sb-row">' +
+            '<div><strong>' + t.pair + '</strong> <span style="color:var(--muted);">• ' + t.setup + '</span></div>' +
+            '<span class="mono ' + (isWin ? 'win' : 'loss') + '">' + (isWin ? '+$' : '-$') + Math.abs(t.pnl) + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      window.mbxSandboxAddTrade = function(isWin) {
+        var pair = trades.length % 2 === 0 ? 'XAUUSD' : 'BTCUSD';
+        trades.push(isWin
+          ? { pair: pair, setup: 'A+ Playbook Setup', pnl: 650, disciplined: true }
+          : { pair: pair, setup: 'Tagged: FOMO Entry', pnl: -240, disciplined: false }
+        );
+        renderSandbox();
+      };
+      window.mbxSandboxFilter = function(pair) {
+        activePair = pair;
+        renderSandbox();
+      };
+      window.mbxSandboxReset = function() {
+        trades = defaultTrades.slice();
+        activePair = 'ALL';
+        renderSandbox();
+      };
+
+      renderSandbox();
+    })();
+  </script>
+</section>
+<!-- === END METEXBOOK OPTION 1 === -->
 
   <div class="clean-surface-band">
     <section id="compare" class="container" style="padding-top:34px; padding-bottom:44px;">
