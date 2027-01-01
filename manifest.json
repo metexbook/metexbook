@@ -1,16 +1,16 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "MetexBook",
   "short_name": "METX",
   "description": "MetexBook — Trade • Track • Analyze • Grow. Institutional Forex, Gold & Crypto Trading Journal, Bar Replay Backtester, Live Demo Account & AI Performance Analytics.",
-  "start_url": "/auth.html?app=1",
-  "scope": "/",
+  "start_url": "./auth.html?app=1",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "dir": "ltr",
   "lang": "en",
-  "background_color": "#061826",
+  "background_color": "#051226",
   "theme_color": "#4f46e5",
   "categories": ["finance", "business", "productivity"],
   "prefer_related_applications": false,
@@ -21,23 +21,23 @@
   "handle_links": "preferred",
   "scope_extensions": [
     { "origin": "https://metexbook.com" },
-    { "origin": "https://www.metexbook.com" }
+    { "origin": "https://metexbook.com" }
   ],
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -48,38 +48,22 @@
       "name": "Live Dashboard & Journal",
       "short_name": "Dashboard",
       "description": "Open your live MetexBook dashboard and journal",
-      "url": "/dashboard.html",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "./dashboard.html",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Bar Replay Backtester",
       "short_name": "Backtest",
       "description": "Test Forex and Gold strategies with Bar Replay",
-      "url": "/dashboard.html#backtest",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "./dashboard.html#backtest",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Demo Trading Account",
       "short_name": "Demo",
       "description": "Trade live market prices risk-free",
-      "url": "/dashboard.html#demo",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "MetexBook Mobile Trading Suite"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "MetexBook Desktop Analytics"
+      "url": "./dashboard.html#demo",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
