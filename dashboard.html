@@ -21001,5 +21001,81 @@ mt5Chart.applyOptions({ width: wrap.clientWidth, height: wrap.clientHeight });
 })();
 </script>
 <!-- === END METEXBOOK MOBILE SCROLL & BACK HANDLER === -->
+  <!-- === METEXBOOK FORCE UNLOCK PAGE SCROLL WHEN SIDEBAR CLOSES === -->
+<style id="mbx-always-scroll-fix-css">
+  @media (max-width: 820px), (display-mode: standalone) {
+    html:not(.mbx-lock-chart),
+    body:not(.mbx-lock-chart) {
+      position: static !important;
+      height: auto !important;
+      min-height: 100vh !important;
+      max-height: none !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      touch-action: pan-y !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    body:not(.mbx-lock-chart) .app,
+    body:not(.mbx-lock-chart) main,
+    body:not(.mbx-lock-chart) .main {
+      position: relative !important;
+      height: auto !important;
+      min-height: 100vh !important;
+      max-height: none !important;
+      overflow-y: visible !important;
+      overflow-x: hidden !important;
+      touch-action: pan-y !important;
+      padding-bottom: 96px !important;
+    }
+  }
+</style>
+
+<script id="mbx-always-scroll-fix-js">
+(function forceUnlockPageScrollWhenSidebarCloses() {
+  function unlockScrollNow() {
+    if (document.body.classList.contains('mbx-chart-tab-active')) return;
+    document.documentElement.style.setProperty('overflow-y', 'auto', 'important');
+    document.documentElement.style.setProperty('height', 'auto', 'important');
+    document.documentElement.style.setProperty('position', 'static', 'important');
+
+    document.body.style.setProperty('overflow-y', 'auto', 'important');
+    document.body.style.setProperty('height', 'auto', 'important');
+    document.body.style.setProperty('position', 'static', 'important');
+    document.body.style.setProperty('touch-action', 'pan-y', 'important');
+
+    var appEl = document.querySelector('.app');
+    if (appEl) {
+      appEl.style.setProperty('overflow-y', 'visible', 'important');
+      appEl.style.setProperty('height', 'auto', 'important');
+      appEl.style.setProperty('max-height', 'none', 'important');
+    }
+    var mainEl = document.querySelector('main, .main');
+    if (mainEl) {
+      mainEl.style.setProperty('overflow-y', 'visible', 'important');
+      mainEl.style.setProperty('height', 'auto', 'important');
+      mainEl.style.setProperty('max-height', 'none', 'important');
+    }
+  }
+
+  // Watch for any script trying to set overflow:hidden or position:fixed back onto html/body
+  var obs = new MutationObserver(function() {
+    var sb = document.querySelector('aside.sidebar');
+    var drawerOpen = sb && (sb.classList.contains('mbx-drawer-visible') || sb.classList.contains('mob-open'));
+    if (!drawerOpen) unlockScrollNow();
+  });
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: new Array('style', 'class') });
+  obs.observe(document.body, { attributes: true, attributeFilter: new Array('style', 'class') });
+
+  // Also run right after any click (e.g. closing the sidebar or switching tabs)
+  document.addEventListener('click', function() {
+    setTimeout(unlockScrollNow, 60);
+    setTimeout(unlockScrollNow, 250);
+  }, true);
+
+  unlockScrollNow();
+  setTimeout(unlockScrollNow, 400);
+})();
+</script>
+<!-- === END METEXBOOK FORCE UNLOCK PAGE SCROLL === -->
 </body>
 </html>
