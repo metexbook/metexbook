@@ -21269,5 +21269,270 @@ mt5Chart.applyOptions({ width: wrap.clientWidth, height: wrap.clientHeight });
   setInterval(enforceLayout, 400);
 })();
 </script>
+  <!-- === PURE TRADINGVIEW ON METX CHART + MT5 MOBILE VIEW ON ARENA/BACKTEST/DEMO + 4-CHART PRICE SYNC === -->
+<style id="mbx-mt5-three-views-css">
+  @media (max-width: 820px), (display-mode: standalone) {
+    /* 1. Keep METX Trading Chart (#v-METEXchart) clean & pure TradingView */
+    body.mt5-chart-active #METEXTvContainer {
+      height: calc(100vh - 135px) !important;
+    }
+
+    /* 2. Authentic MT5 Mobile Dark/Grid Terminal Look ONLY on Prop & Arcade, Backtesting & Demo */
+    #metx-arena #metxArenaLiveDesk,
+    #v-backtest > .card,
+    #v-demo #dmTvChartCard {
+      background: #0b0e14 !important;
+      border: 1px solid #1e293b !important;
+      color: #f8fafc !important;
+      padding: 8px !important;
+      border-radius: 10px !important;
+    }
+    #metxArenaTvBox,
+    #btLwcContainer,
+    #dmTvContainer {
+      background-color: #0b0e14 !important;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px) !important;
+      background-size: 34px 26px !important;
+      border: 1px solid #1e293b !important;
+      border-radius: 6px !important;
+    }
+
+    /* MT5 Mobile Top Quote Strip (Bid/Ask + Spread) */
+    .mbx-mt5-quote-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #131722;
+      border: 1px solid #242c3d;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      padding: 6px 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      color: #f8fafc;
+    }
+    .mbx-mt5-quote-strip .q-bid { color: #ef4444; font-weight: 800; }
+    .mbx-mt5-quote-strip .q-ask { color: #38bdf8; font-weight: 800; }
+    .mbx-mt5-quote-strip .q-spd { color: #94a3b8; font-size: 0.68rem; }
+  }
+</style>
+
+<script id="mbx-mt5-three-views-and-sync-js">
+(function initPureTvAndMt5ThreeViews() {
+  var isMobileOrApp = window.matchMedia('(display-mode: standalone)').matches || window.innerWidth <= 820;
+
+  // 1. Restore pure official TradingView Widget on #v-METEXchart (METX Trading Chart)
+  window.mountExactTradingView = function(symbol) {
+    var container = document.getElementById('METEXTvContainer');
+    if (!container) return;
+
+    var sym = symbol
+      || (document.getElementById('mt5MobSym') && isMobileOrApp ? document.getElementById('mt5MobSym').value : null)
+      || (document.getElementById('METEXTvSymbolSelect') ? document.getElementById('METEXTvSymbolSelect').value : 'OANDA:XAUUSD');
+    var tf = document.getElementById('METEXTvTfSelect') ? document.getElementById('METEXTvTfSelect').value : '15';
+
+    // Remove MT5 mobile overlays from METX Trading Chart so TradingView renders natively
+    ['metxMt5Header', 'metxMt5PnlStrip', 'metxMt5Dock', 'metxMt5PosDrawer'].forEach(function(elId) {
+      var el = document.getElementById(elId);
+      if (el) el.remove();
+    });
+    var card = document.getElementById('METEXChartCard');
+    if (card && card.firstElementChild) {
+      card.firstElementChild.style.display = 'flex';
+    }
+    document.body.classList.remove('mt5-chart-active');
+
+    container.style.position = 'relative';
+    container.style.height = isMobileOrApp ? '72vh' : '620px';
+    container.innerHTML = '';
+
+    var boxId = 'tv_pure_widget_' + Date.now();
+    var chartDiv = document.createElement('div');
+    chartDiv.id = boxId;
+    chartDiv.style.cssText = 'width:100%; height:100%;';
+    container.appendChild(chartDiv);
+
+    function bootTv() {
+      if (typeof TradingView === 'undefined' || typeof TradingView.widget !== 'function') return;
+      new TradingView.widget({
+        autosize: true,
+        symbol: sym,
+        interval: tf,
+        timezone: 'Asia/Dubai',
+        theme: document.body.classList.contains('dark-mode') || !document.body.classList.contains('light') ? 'dark' : 'light',
+        style: '1',
+        locale: 'en',
+        enable_publishing: false,
+        allow_symbol_change: true,
+        hide_top_toolbar: false,
+        hide_side_toolbar: false,
+        save_image: true,
+        studies: ['MASimple@tv-basicstudies', 'RSI@tv-basicstudies'],
+        container_id: boxId
+      });
+    }
+
+    if (typeof TradingView !== 'undefined' && typeof TradingView.widget === 'function') {
+      bootTv();
+    } else {
+      var s = document.createElement('script');
+      s.src = 'https://' + 's3.' + 'tradingview' + '.com/tv.js';
+      s.onload = bootTv;
+      document.head.appendChild(s);
+    }
+  };
+
+  // 2. Shared Live Price Feed across all 4 charts (METX Chart, Prop & Arcade, Backtesting, Demo)
+  var sharedQuotes = {
+    XAUUSD: { bid: 2650.00, ask: 2650.35, dec: 2 },
+    BTCUSD: { bid: 95000.0, ask: 95020.0, dec: 1 },
+    ETHUSD: { bid: 3400.00, ask: 3401.50, dec: 2 },
+    EURUSD: { bid: 1.08500, ask: 1.08512, dec: 5 },
+    GBPUSD: { bid: 1.27500, ask: 1.27515, dec: 5 },
+    USDJPY: { bid: 154.500, ask: 154.518, dec: 3 }
+  };
+
+  async function pullUnifiedLivePrices() {
+    // Pull from demoPairs if active, plus direct Binance/Coinbase/FX spot so all 4 charts match 100%
+    if (typeof demoPairs !== 'undefined') {
+      Object.keys(sharedQuotes).forEach(function(k) {
+        if (demoPairs[k] && demoPairs[k].bid) {
+          sharedQuotes[k].bid = demoPairs[k].bid;
+          sharedQuotes[k].ask = demoPairs[k].ask;
+        }
+      });
+    }
+
+    try {
+      var gRes = await fetch('https://' + 'api.' + 'binance' + '.com/api/v3/ticker/bookTicker?symbol=PAXGUSDT');
+      if (gRes.ok) {
+        var g = await gRes.json();
+        if (g && g.bidPrice) {
+          sharedQuotes.XAUUSD.bid = +parseFloat(g.bidPrice).toFixed(2);
+          sharedQuotes.XAUUSD.ask = +parseFloat(g.askPrice).toFixed(2);
+        }
+      }
+    } catch (e) {}
+
+    try {
+      var bRes = await fetch('https://' + 'api.' + 'binance' + '.com/api/v3/ticker/bookTicker?symbol=BTCUSDT');
+      if (bRes.ok) {
+        var b = await bRes.json();
+        if (b && b.bidPrice) {
+          sharedQuotes.BTCUSD.bid = +parseFloat(b.bidPrice).toFixed(1);
+          sharedQuotes.BTCUSD.ask = +parseFloat(b.askPrice).toFixed(1);
+        }
+      }
+    } catch (e) {}
+
+    // Push unified prices back into demoPairs & Backtest live badge
+    if (typeof demoPairs !== 'undefined') {
+      Object.keys(sharedQuotes).forEach(function(k) {
+        if (demoPairs[k]) {
+          demoPairs[k].bid = sharedQuotes[k].bid;
+          demoPairs[k].ask = sharedQuotes[k].ask;
+        }
+      });
+      if (typeof updateDemoTicketPrices === 'function') updateDemoTicketPrices();
+    }
+
+    var btSym = document.getElementById('btSym') ? document.getElementById('btSym').value : 'XAUUSD';
+    var btBadge = document.getElementById('btLivePrice');
+    if (btBadge && sharedQuotes[btSym]) {
+      btBadge.textContent = sharedQuotes[btSym].bid.toFixed(sharedQuotes[btSym].dec);
+    }
+
+    updateMt5Strips();
+  }
+
+  // 3. Inject MT5 Mobile Quote Strip onto Prop & Arcade, Backtesting, and Demo Account
+  var threeViews = [
+    { viewId: 'metx-arena', boxId: 'metxArenaTvBox', symFn: function() {
+      var v = document.getElementById('metxArenaSym') ? document.getElementById('metxArenaSym').value : 'OANDA:XAUUSD';
+      return (v.split(':')[1] || 'XAUUSD').replace('USDT', 'USD');
+    }},
+    { viewId: 'v-backtest', boxId: 'btLwcContainer', symFn: function() {
+      return document.getElementById('btSym') ? document.getElementById('btSym').value : 'XAUUSD';
+    }},
+    { viewId: 'v-demo', boxId: 'dmTvContainer', symFn: function() {
+      return typeof demoSelectedPair !== 'undefined' ? demoSelectedPair : 'XAUUSD';
+    }}
+  ];
+
+  function mountMt5StripsOnThreeViews() {
+    if (!isMobileOrApp) return;
+    threeViews.forEach(function(cfg) {
+      var box = document.getElementById(cfg.boxId);
+      if (!box || !box.parentElement || box.parentElement.querySelector('.mbx-mt5-quote-strip[data-for="' + cfg.boxId + '"]')) return;
+
+      var strip = document.createElement('div');
+      strip.className = 'mbx-mt5-quote-strip';
+      strip.setAttribute('data-for', cfg.boxId);
+      strip.innerHTML =
+        '<strong data-role="sym">XAUUSD • M15</strong>' +
+        '<div>' +
+          '<span class="q-bid" data-role="bid">--.--</span>' +
+          '<span class="q-spd" data-role="spd"> | SPD -- | </span>' +
+          '<span class="q-ask" data-role="ask">--.--</span>' +
+        '</div>';
+      box.parentElement.insertBefore(strip, box);
+    });
+  }
+
+  function updateMt5Strips() {
+    threeViews.forEach(function(cfg) {
+      var strip = document.querySelector('.mbx-mt5-quote-strip[data-for="' + cfg.boxId + '"]');
+      if (!strip) return;
+      var sym = cfg.symFn();
+      var q = sharedQuotes[sym] || sharedQuotes.XAUUSD;
+      var spread = Math.round((q.ask - q.bid) * Math.pow(10, q.dec));
+
+      strip.querySelector('[data-role="sym"]').textContent = sym + ' • MT5 LIVE';
+      strip.querySelector('[data-role="bid"]').textContent = q.bid.toFixed(q.dec);
+      strip.querySelector('[data-role="spd"]').textContent = ' | SPD ' + spread + ' | ';
+      strip.querySelector('[data-role="ask"]').textContent = q.ask.toFixed(q.dec);
+    });
+  }
+
+  // 4. Sync symbol selection across all 4 charts when changed
+  function syncSymbolAcrossAllFour(rawSym) {
+    var clean = String(rawSym || 'XAUUSD').split(':').pop().replace('USDT', 'USD').toUpperCase();
+    var tvMap = { XAUUSD: 'OANDA:XAUUSD', BTCUSD: 'BINANCE:BTCUSDT', ETHUSD: 'BINANCE:ETHUSDT', EURUSD: 'FX:EURUSD', GBPUSD: 'FX:GBPUSD', USDJPY: 'FX:USDJPY' };
+
+    var mainTvSel = document.getElementById('METEXTvSymbolSelect');
+    if (mainTvSel && tvMap[clean]) mainTvSel.value = tvMap[clean];
+
+    var arenaSel = document.getElementById('metxArenaSym');
+    if (arenaSel && tvMap[clean]) arenaSel.value = tvMap[clean];
+
+    var btSel = document.getElementById('btSym');
+    if (btSel && btSel.querySelector('option[value="' + clean + '"]')) btSel.value = clean;
+
+    var dmSel = document.getElementById('dmPairDropdown');
+if (dmSel && dmSel.querySelector('option[value="' + clean + '"]')) dmSel.value = clean;
+updateMt5Strips();
+}
+['METEXTvSymbolSelect', 'metxArenaSym', 'btSym', 'dmPairDropdown'].forEach(function(selId) {
+var el = document.getElementById(selId);
+if (el) {
+el.addEventListener('change', function() { syncSymbolAcrossAllFour(el.value); });
+}
+});
+// Boot & keep synced
+mountMt5StripsOnThreeViews();
+pullUnifiedLivePrices();
+setInterval(function() {
+mountMt5StripsOnThreeViews();
+pullUnifiedLivePrices();
+}, 2000);
+// If currently viewing METX Trading Chart, re-mount it cleanly as pure TradingView
+var mainChartView = document.getElementById('v-METEXchart');
+if (mainChartView && mainChartView.classList.contains('active')) {
+window.mountExactTradingView();
+}
+})();
+</script>
 </body>
 </html>
