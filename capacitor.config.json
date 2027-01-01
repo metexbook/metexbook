@@ -4,13 +4,17 @@
   "webDir": "www",
   "server": {
     "androidScheme": "https",
+    "hostname": "localhost",
     "allowNavigation": [
       "*.supabase.co",
+      "https://google.com",
+      "*.google.com",
+      "*.googleusercontent.com",
       "*.tradingview.com",
       "*.emailjs.com",
       "*.binance.com",
       "*.coinbase.com",
-      "https://er-api.com"
+      "*.er-api.com"
     ]
   },
   "android": {
