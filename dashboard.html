@@ -21891,5 +21891,378 @@ window.mountExactTradingView();
   }, 900);
 })();
 </script>
+  <!-- === METEXBOOK APP SECURITY: BIOMETRIC (FINGERPRINT / FACE), 4-DIGIT PIN & PASSWORD LOCK === -->
+<style id="mbx-app-lock-css">
+  #mbxAppLockScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999999;
+    background: radial-gradient(circle at 50% 35%, #1e1b4b 0%, #090d16 65%, #030712 100%);
+    color: #f8fafc;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px;
+    text-align: center;
+  }
+  #mbxAppLockScreen.locked {
+    display: flex !important;
+  }
+  .mbx-lock-card {
+    width: 100%;
+    max-width: 360px;
+    background: rgba(17, 24, 39, 0.92);
+    border: 1.5px solid rgba(99, 102, 241, 0.45);
+    border-radius: 22px;
+    padding: 24px 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  }
+  .mbx-pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .mbx-pin-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #6366f1;
+    background: transparent;
+    transition: all 0.15s ease;
+  }
+  .mbx-pin-dot.filled {
+    background: #10b981;
+    border-color: #10b981;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+  }
+  .mbx-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .mbx-key-btn {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #f8fafc;
+    font-family: 'Space Mono', monospace;
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 13px 0;
+    border-radius: 12px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .mbx-key-btn:active {
+    background: #4f46e5;
+    transform: scale(0.95);
+  }
+</style>
+
+<script id="mbx-app-lock-js">
+(function initMetexAppSecurityLock() {
+  var SB_URL = 'https://' + 'bukouzlpxmkboyjqlsol.supabase.co';
+  var SB_KEY = 'sb_publishable_4UQ3x4oiPdFkj3gOVeeonQ_WKtxCB2G';
+  var LOCK_KEY = 'mbx_app_lock_cfg_v1';
+  var pinBuffer = '';
+  var unlockMode = 'pin'; // 'pin' | 'password'
+  var lastBgTimestamp = 0;
+
+  function getLockCfg() {
+    try {
+      return Object.assign({ enabled: false, biometric: true, pin: '' }, JSON.parse(localStorage.getItem(LOCK_KEY) || '{}'));
+    } catch (e) {
+      return { enabled: false, biometric: true, pin: '' };
+    }
+  }
+
+  function saveLockCfg(cfg) {
+    try { localStorage.setItem(LOCK_KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  function getUserEmail() {
+    if (typeof user !== 'undefined' && user && user.email) return String(user.email).trim().toLowerCase();
+    try {
+      var s = JSON.parse(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || '{}');
+      return s && s.email ? String(s.email).trim().toLowerCase() : '';
+    } catch (e) { return ''; }
+  }
+
+  // 1. Build Fullscreen App Lock Overlay
+  var lockScreen = document.createElement('div');
+  lockScreen.id = 'mbxAppLockScreen';
+  lockScreen.innerHTML =
+    '<div class="mbx-lock-card">' +
+      '<div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#4f46e5,#0ea5e9);display:grid;place-items:center;margin:0 auto 10px;font-size:1.5rem;">🔐</div>' +
+      '<strong style="font-size:1.15rem;display:block;">MetexBook Locked</strong>' +
+      '<small id="mbxLockSubText" style="color:#94a3b8;font-size:0.78rem;">Verify with Fingerprint, Face, PIN or Password</small>' +
+      '<div id="mbxLockErr" style="color:#fb7185;font-size:0.78rem;font-weight:700;min-height:18px;margin-top:6px;"></div>' +
+
+      '<!-- 4-Digit PIN Mode -->' +
+      '<div id="mbxPinSection">' +
+        '<div class="mbx-pin-dots" id="mbxPinDots">' +
+          '<span class="mbx-pin-dot"></span><span class="mbx-pin-dot"></span><span class="mbx-pin-dot"></span><span class="mbx-pin-dot"></span>' +
+        '</div>' +
+        '<div class="mbx-keypad" id="mbxPinKeypad">' +
+          '<button type="button" class="mbx-key-btn" data-k="1">1</button>' +
+          '<button type="button" class="mbx-key-btn" data-k="2">2</button>' +
+          '<button type="button" class="mbx-key-btn" data-k="3">3</button>' +
+          '<button type="button" class="mbx-key-btn" data-k="4">4</button>' +
+          '<button type="button" class="mbx-key-btn" data-k="5">5</button>' +
+          '<button type="button" class="mbx-key-btn" data-k="6">6</button>' +
+          '<button type="button" class="mbx-key-btn" data-k="7">7</button>' +
+          '<button type="button" class="mbx-key-btn" data-k="8">8</button>' +
+          '<button type="button" class="mbx-key-btn" data-k="9">9</button>' +
+          '<button type="button" class="mbx-key-btn" data-k="bio" style="font-size:1rem;color:#38bdf8;" title="Fingerprint / Face">👆</button>' +
+          '<button type="button" class="mbx-key-btn" data-k="0">0</button>' +
+          '<button type="button" class="mbx-key-btn" data-k="del" style="font-size:1rem;color:#fb7185;">⌫</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<!-- Account Password Mode -->' +
+      '<div id="mbxPassSection" style="display:none;margin-top:12px;">' +
+        '<input type="password" id="mbxUnlockPassInp" placeholder="Enter your account password" style="width:100%;padding:11px;border-radius:10px;background:#0f172a !important;color:#fff !important;border:1px solid #334155 !important;margin-bottom:10px;">' +
+        '<button type="button" id="mbxUnlockPassBtn" style="width:100%;padding:11px;border-radius:10px;background:#4f46e5;color:#fff;border:none;font-weight:800;cursor:pointer;">Unlock Terminal →</button>' +
+      '</div>' +
+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid #1e293b;font-size:0.76rem;">' +
+        '<button type="button" id="mbxToggleUnlockModeBtn" style="background:none;border:none;color:#818cf8;font-weight:700;cursor:pointer;text-decoration:underline;">Use Password Instead</button>' +
+        '<button type="button" onclick="if(typeof logout===\'function\')logout();" style="background:none;border:none;color:#fb7185;font-weight:700;cursor:pointer;">Sign Out</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(lockScreen);
+
+  function updatePinDots() {
+    var dots = lockScreen.querySelectorAll('.mbx-pin-dot');
+    dots.forEach(function(d, idx) {
+      d.classList.toggle('filled', idx < pinBuffer.length);
+    });
+  }
+
+  function unlockSuccess() {
+    pinBuffer = '';
+    updatePinDots();
+    document.getElementById('mbxLockErr').textContent = '';
+    lockScreen.classList.remove('locked');
+  }
+
+  // 2. Native Android Biometric (Fingerprint / Face) + WebAuthn Fallback
+  window.triggerBiometricUnlock = async function() {
+    var cfg = getLockCfg();
+    if (!cfg.biometric) return;
+    var errEl = document.getElementById('mbxLockErr');
+
+    // A. Native Capacitor BiometricAuth Plugin (Android Fingerprint & Face Unlock)
+    try {
+      var capPlugins = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins : {};
+      var bioPlugin = capPlugins.BiometricAuth || capPlugins.NativeBiometric;
+      if (bioPlugin) {
+        if (typeof bioPlugin.authenticate === 'function') {
+          await bioPlugin.authenticate({
+            reason: 'Unlock MetexBook Trading Terminal',
+            cancelTitle: 'Use PIN / Password',
+            allowDeviceCredential: true
+          });
+          unlockSuccess();
+          return;
+        } else if (typeof bioPlugin.verifyIdentity === 'function') {
+          await bioPlugin.verifyIdentity({
+            reason: 'Unlock MetexBook Trading Terminal',
+            title: 'MetexBook Security'
+          });
+          unlockSuccess();
+          return;
+        }
+      }
+    } catch (e) {
+      if (errEl) errEl.textContent = 'Biometric cancelled — enter your 4-digit PIN or Password.';
+      return;
+    }
+
+    // B. Mobile Browser WebAuthn Device Biometric Fallback
+    if (window.PublicKeyCredential && navigator.credentials) {
+      try {
+        var challenge = new Uint8Array(16);
+        window.crypto.getRandomValues(challenge);
+        await navigator.credentials.create({
+          publicKey: {
+            challenge: challenge,
+            rp: { name: 'MetexBook' },
+            user: { id: new Uint8Array([1, 2, 3, 4]), name: getUserEmail() || 'trader@metexbook.com', displayName: 'MetexBook Trader' },
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
+            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+            timeout: 30000
+          }
+        });
+        unlockSuccess();
+      } catch (e2) {}
+    }
+  };
+
+  // Keypad Tap Handler
+  document.getElementById('mbxPinKeypad').addEventListener('click', function(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('button[data-k]') : null;
+    if (!btn) return;
+    var k = btn.getAttribute('data-k');
+    var errEl = document.getElementById('mbxLockErr');
+    errEl.textContent = '';
+
+    if (k === 'bio') {
+      window.triggerBiometricUnlock();
+      return;
+    }
+    if (k === 'del') {
+      pinBuffer = pinBuffer.slice(0, -1);
+      updatePinDots();
+      return;
+    }
+    if (pinBuffer.length < 4) {
+      pinBuffer += k;
+      updatePinDots();
+    }
+    if (pinBuffer.length === 4) {
+      var cfg = getLockCfg();
+      if (cfg.pin && pinBuffer === cfg.pin) {
+        unlockSuccess();
+      } else {
+        errEl.textContent = 'Incorrect PIN. Try again or use Password.';
+        setTimeout(function() {
+          pinBuffer = '';
+          updatePinDots();
+        }, 300);
+      }
+    }
+  });
+
+  // Switch between PIN and Password mode
+  document.getElementById('mbxToggleUnlockModeBtn').onclick = function() {
+    unlockMode = unlockMode === 'pin' ? 'password' : 'pin';
+    document.getElementById('mbxPinSection').style.display = unlockMode === 'pin' ? 'block' : 'none';
+    document.getElementById('mbxPassSection').style.display = unlockMode === 'password' ? 'block' : 'none';
+this.textContent = unlockMode === 'pin' ? 'Use Password Instead' : 'Use 4-Digit PIN Instead';
+document.getElementById('mbxLockErr').textContent = '';
+};
+// Verify Account Password against Supabase
+document.getElementById('mbxUnlockPassBtn').onclick = async function() {
+var passVal = document.getElementById('mbxUnlockPassInp').value;
+var errEl = document.getElementById('mbxLockErr');
+var em = getUserEmail();
+if (!passVal) { errEl.textContent = 'Enter your password.'; return; }
+var btn = this;
+btn.disabled = true;
+btn.textContent = 'Verifying...';
+try {
+var res = await fetch(SB_URL + '/rest/v1/users?email=eq.' + encodeURIComponent(em) + '&select=password', {
+headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+});
+var rows = res.ok ? await res.json() : [];
+var dbPass = (rows && rows.length) ? rows[0].password : '';
+if (dbPass && dbPass === passVal) {
+document.getElementById('mbxUnlockPassInp').value = '';
+unlockSuccess();
+} else if (dbPass === 'google_oauth_user') {
+errEl.textContent = 'This account uses Google Sign-In. Use PIN, Biometric, or Sign Out.';
+} else {
+errEl.textContent = 'Incorrect account password.';
+}
+} catch (e) {
+errEl.textContent = 'Network error verifying password.';
+} finally {
+btn.disabled = false;
+btn.textContent = 'Unlock Terminal →';
+}
+};
+function showAppLockNow() {
+var cfg = getLockCfg();
+if (!cfg.enabled) return;
+pinBuffer = '';
+updatePinDots();
+unlockMode = cfg.pin ? 'pin' : 'password';
+document.getElementById('mbxPinSection').style.display = cfg.pin ? 'block' : 'none';
+document.getElementById('mbxPassSection').style.display = cfg.pin ? 'none' : 'block';
+document.getElementById('mbxToggleUnlockModeBtn').style.display = cfg.pin ? 'inline' : 'none';
+lockScreen.classList.add('locked');
+if (cfg.biometric) {
+setTimeout(window.triggerBiometricUnlock, 350);
+}
+}
+// 3. Inject Security Controls inside Settings -> Security (#st-sec)
+function mountSecuritySettingsCard() {
+var secPane = document.getElementById('st-sec');
+if (!secPane || document.getElementById('mbxSecurityLockCard')) return;
+var cfg = getLockCfg();
+var box = document.createElement('div');
+box.id = 'mbxSecurityLockCard';
+box.className = 'mini';
+box.style.cssText = 'margin-top:14px; border-color:var(--primary); text-align:left;';
+box.innerHTML =
+'' +
+'🔐 App Lock (Fingerprint / Face ID, 4-Digit PIN & Password)' +
+'Protect your trading journal & balances whenever you open or resume the app.' +
+'' + (cfg.enabled ? '● ENABLED' : '● OFF') + '' +
+'' +
+'' +
+'' +
+'SET 4-DIGIT APP PIN' +
+'' +
+'' +
+'' +
+'' +
+'<input type="checkbox" id="mbxBioChk" ' + (cfg.biometric ? 'checked' : '') + ' style="width:16px; height:16px; margin:0;">' +
+'👆 Enable Fingerprint / Face Recognition' +
+'' +
+'' +
+'<input type="checkbox" id="mbxLockEnableChk" ' + (cfg.enabled ? 'checked' : '') + ' style="width:16px; height:16px; margin:0;">' +
+'🔒 Require Unlock on App Open' +
+'' +
+'' +
+'' +
+'' +
+'💾 Save App Lock Settings' +
+'🔐 Test Lock Screen Now' +
+'';
+secPane.insertBefore(box, secPane.firstChild);
+document.getElementById('mbxSaveSecLockBtn').onclick = function() {
+var pinVal = document.getElementById('mbxSetPinInp').value.replace(/\D/g, '').slice(0, 4);
+var enableOn = document.getElementById('mbxLockEnableChk').checked;
+var bioOn = document.getElementById('mbxBioChk').checked;
+if (enableOn && pinVal.length !== 4 && !bioOn) {
+alert('Enter a 4-digit PIN or enable Fingerprint / Face Recognition before turning App Lock ON.');
+return;
+}
+saveLockCfg({ enabled: enableOn, biometric: bioOn, pin: pinVal });
+var badge = document.getElementById('mbxSecLockBadge');
+if (badge) {
+badge.className = enableOn ? 'tag-g' : 'tag-r';
+badge.textContent = enableOn ? '● ENABLED' : '● OFF';
+}
+alert(enableOn ? '✅ App Security Lock Enabled!' : 'App Security Lock turned off.');
+};
+document.getElementById('mbxTestLockNowBtn').onclick = function() {
+var cur = getLockCfg();
+if (!cur.enabled) {
+saveLockCfg({
+enabled: true,
+biometric: document.getElementById('mbxBioChk').checked,
+pin: document.getElementById('mbxSetPinInp').value.replace(/\D/g, '').slice(0, 4) || '1234'
+});
+}
+showAppLockNow();
+};
+}
+// Lock on initial app launch (right after splash screen) & when returning from background > 30s
+mountSecuritySettingsCard();
+setTimeout(showAppLockNow, 150);
+document.addEventListener('visibilitychange', function() {
+if (document.hidden) {
+lastBgTimestamp = Date.now();
+} else if (lastBgTimestamp && (Date.now() - lastBgTimestamp) > 30000) {
+showAppLockNow();
+}
+});
+})();
+</script>
 </body>
 </html>
