@@ -735,7 +735,7 @@
     </div>
   </div>
 
-  <script>
+    <script>
     (function() {
       var defaultTrades = [
         { pair: 'XAUUSD', setup: 'London Liquidity Sweep', pnl: 790, disciplined: true },
@@ -765,21 +765,26 @@
         var score = Math.min(99, Math.max(32, Math.round(discRatio * 75 + (wins / Math.max(1, list.length)) * 24)));
 
         var pnlEl = document.getElementById('mbxSbPnl');
-        pnlEl.textContent = (net >= 0 ? '+$' : '-$') + Math.abs(net).toLocaleString('en-US');
-        pnlEl.className = 'mono ' + (net >= 0 ? 'win' : 'loss');
-        document.getElementById('mbxSbWr').textContent = wr + '%';
-        document.getElementById('mbxSbScore').textContent = score + ' / 100';
+        if (pnlEl) {
+          pnlEl.textContent = (net >= 0 ? '+$' : '-$') + Math.abs(net).toLocaleString('en-US');
+          pnlEl.className = 'mono ' + (net >= 0 ? 'win' : 'loss');
+        }
+        var wrEl = document.getElementById('mbxSbWr');
+        if (wrEl) wrEl.textContent = wr + '%';
+        var scEl = document.getElementById('mbxSbScore');
+        if (scEl) scEl.textContent = score + ' / 100';
 
         var tipEl = document.getElementById('mbxSbCoachTip');
-        if (discRatio < 0.7) {
-          tipEl.textContent = '⚠️ AI Alert: FOMO entries lowering score';
-          tipEl.style.color = '#dc2626';
-        } else {
-          tipEl.textContent = '✅ AI Coach: Strong discipline edge';
-          tipEl.style.color = '#059669';
+        if (tipEl) {
+          if (discRatio < 0.7) {
+            tipEl.textContent = '⚠️ AI Alert: FOMO entries lowering score';
+            tipEl.style.color = '#dc2626';
+          } else {
+            tipEl.textContent = '✅ AI Coach: Strong discipline edge';
+            tipEl.style.color = '#059669';
+          }
         }
 
-        // Update SVG Equity Polyline
         var minV = Math.min.apply(null, eqPoints);
         var maxV = Math.max.apply(null, eqPoints);
         var span = Math.max(100, maxV - minV);
@@ -794,15 +799,16 @@
           lineEl.setAttribute('stroke', net >= 0 ? '#10b981' : '#ef4444');
         }
 
-        // Render Trade Rows
         var box = document.getElementById('mbxSbLogList');
-        box.innerHTML = list.slice().reverse().map(function(t) {
-          var isWin = t.pnl >= 0;
-          return '<div class="mbx-sb-row">' +
-            '<div><strong>' + t.pair + '</strong> <span style="color:var(--muted);">• ' + t.setup + '</span></div>' +
-            '<span class="mono ' + (isWin ? 'win' : 'loss') + '">' + (isWin ? '+$' : '-$') + Math.abs(t.pnl) + '</span>' +
-          '</div>';
-        }).join('');
+        if (box) {
+          box.innerHTML = list.slice().reverse().map(function(t) {
+            var isWin = t.pnl >= 0;
+            return '<div class="mbx-sb-row">' +
+              '<div><strong>' + t.pair + '</strong> <span style="color:var(--muted);">• ' + t.setup + '</span></div>' +
+              '<span class="mono ' + (isWin ? 'win' : 'loss') + '">' + (isWin ? '+$' : '-$') + Math.abs(t.pnl) + '</span>' +
+            '</div>';
+          }).join('');
+        }
       }
 
       window.mbxSandboxAddTrade = function(isWin) {
