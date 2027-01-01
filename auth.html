@@ -1,22 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script>
+      <script>
     (function() {
-      var isLogout = location.search.indexOf('logout=1') !== -1 ||
-                     sessionStorage.getItem('metx_just_logged_out') === '1' ||
-                     localStorage.getItem('metx_logged_out_lock') === '1' ||
-                     sessionStorage.getItem('METEX_just_logged_out') === '1' ||
-                     localStorage.getItem('METEX_logged_out_lock') === '1';
-      if (isLogout) return;
+      var isExplicitLogout = location.search.indexOf('logout=1') !== -1 ||
+                             sessionStorage.getItem('metx_just_logged_out') === '1' ||
+                             sessionStorage.getItem('METEX_just_logged_out') === '1' ||
+                             localStorage.getItem('metx_logged_out_lock') === '1' ||
+                             localStorage.getItem('METEX_logged_out_lock') === '1';
+      if (isExplicitLogout) return;
 
-      var existing = sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session') || sessionStorage.getItem('p2p_fx_session') || localStorage.getItem('p2p_fx_session');
+      function getCookieSession() {
+        var m = document.cookie.match(/(?:^|;\s*)metx_persist_sess=([^;]+)/);
+        if (!m) return '';
+        try { return decodeURIComponent(m[1]); } catch (e) { return ''; }
+      }
+
+      var existing = localStorage.getItem('metx_session') ||
+                     sessionStorage.getItem('metx_session') ||
+                     localStorage.getItem('p2p_fx_session') ||
+                     getCookieSession();
+
       if (existing && (existing.indexOf('@') !== -1 || existing.indexOf('phone') !== -1)) {
+        // Restore session into both storages so dashboard.html never redirects back
+        try {
+          localStorage.setItem('metx_session', existing);
+          sessionStorage.setItem('metx_session', existing);
+        } catch (e) {}
+
         var isApp = window.location.search.indexOf('app=1') !== -1 ||
                     window.matchMedia('(display-mode: standalone)').matches ||
                     document.referrer.indexOf('android-app://') === 0 ||
                     !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) ||
+                    window.location.protocol === 'capacitor:' ||
+                    window.location.protocol === 'file:' ||
                     navigator.standalone === true;
+
         if (isApp) {
           window.MBX_REDIRECT_AFTER_SPLASH = true;
         } else {
@@ -1485,6 +1504,45 @@
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
     }, 460);
   }, 2000);
+})();
+</script>
+    <!-- === METEXBOOK PERSISTENT APP LOGIN GUARD === -->
+<script id="mbx-persistent-login-auth">
+(function enhancePersistentAppLogin() {
+  // Wipe all logout locks as soon as user signs in
+  window.clearLogoutLock = function() {
+    try {
+      sessionStorage.removeItem('metx_just_logged_out');
+      sessionStorage.removeItem('METEX_just_logged_out');
+      sessionStorage.removeItem('p2p_just_logged_out');
+      localStorage.removeItem('metx_logged_out_lock');
+      localStorage.removeItem('METEX_logged_out_lock');
+      localStorage.removeItem('p2p_logged_out_lock');
+    } catch (e) {}
+  };
+
+  var origSaveAndGo = window.saveSessionAndGo;
+  window.saveSessionAndGo = function(userObj) {
+    window.clearLogoutLock();
+    var payload = JSON.stringify({
+      email: userObj.email || '',
+      phone: userObj.phone || '',
+      name: userObj.name || 'Trader',
+      avatar: userObj.avatar_url || userObj.avatar || '',
+      createdAt: userObj.created_at || userObj.createdAt || new Date().toISOString()
+    });
+    try {
+      localStorage.setItem('metx_session', payload);
+      localStorage.setItem('p2p_fx_session', payload);
+      sessionStorage.setItem('metx_session', payload);
+      document.cookie = 'metx_persist_sess=' + encodeURIComponent(payload) + '; path=/; max-age=31536000; SameSite=Lax';
+    } catch (e) {}
+    if (typeof origSaveAndGo === 'function') {
+      origSaveAndGo(userObj);
+    } else {
+      window.location.replace('./dashboard.html');
+    }
+  };
 })();
 </script>
 </body>
