@@ -45,6 +45,25 @@ jobs:
           '
           npx cap sync android
 
+      - name: Set App Launcher Logo from icon-512.png
+        run: |
+          LOGO=""
+          if [ -f "icon-512.png" ]; then
+            LOGO="icon-512.png"
+          elif [ -f "icon-192.png" ]; then
+            LOGO="icon-192.png"
+          fi
+          if [ -n "$LOGO" ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in android/app/src/main/res/mipmap-*; do
+              if [ -d "$dir" ]; then
+                cp -f "$LOGO" "$dir/ic_launcher.png"
+                cp -f "$LOGO" "$dir/ic_launcher_round.png"
+                cp -f "$LOGO" "$dir/ic_launcher_foreground.png"
+              fi
+            done
+          fi
+
       - name: Build Debug APK
         run: |
           cd android
