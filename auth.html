@@ -1322,5 +1322,85 @@
       requestAnimationFrame(render);
     })();
   </script>
+  <!-- === METEXBOOK CAPACITOR NATIVE APP GOOGLE OAUTH & ZERO-BROWSER BRIDGE === -->
+<script id="mbx-capacitor-native-oauth">
+(function initCapacitorNativeGoogleAuth() {
+  var isCapNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  if (!isCapNative) return; // Zero impact on website
+
+  var NATIVE_REDIRECT = 'com.metexbook.terminal://login-callback';
+
+  // 1. Override Google Sign-In inside the Android APK to use native custom scheme
+  window.signInWithGoogle = async function() {
+    if (typeof clearLogoutLock === 'function') clearLogoutLock();
+    var btn = document.getElementById('googleSignInBtn');
+    var client = typeof getSbClient === 'function' ? getSbClient() : null;
+    if (!client) {
+      if (typeof showStatus === 'function') showStatus('Loading auth service...', 'err');
+      return;
+    }
+    if (btn) btn.disabled = true;
+    if (typeof showStatus === 'function') showStatus('Opening Google account picker...', 'ok');
+
+    try {
+      var res = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: NATIVE_REDIRECT,
+          skipBrowserRedirect: true,
+          queryParams: { prompt: 'select_account' }
+        }
+      });
+      if (res.error) throw res.error;
+      if (res.data && res.data.url) {
+        if (window.Capacitor.Plugins && window.Capacitor.Plugins.Browser) {
+          await window.Capacitor.Plugins.Browser.open({ url: res.data.url });
+        } else {
+          window.location.href = res.data.url;
+        }
+      }
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      if (typeof showStatus === 'function') showStatus('Google Sign-In error: ' + err.message, 'err');
+    }
+  };
+
+  // 2. Listen for Android deep-link return (com.metexbook.terminal://login-callback#access_token=...)
+  if (window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+    window.Capacitor.Plugins.App.addListener('appUrlOpen', async function(event) {
+      var urlStr = event && event.url ? event.url : '';
+      if (urlStr.indexOf('com.metexbook.terminal://login-callback') === -1) return;
+
+      try {
+        if (window.Capacitor.Plugins.Browser) {
+          await window.Capacitor.Plugins.Browser.close().catch(function() {});
+        }
+      } catch (e) {}
+
+      var hashPart = urlStr.split('#')[1] || '';
+      var queryPart = urlStr.split('?')[1] ? urlStr.split('?')[1].split('#')[0] : '';
+      var params = new URLSearchParams(hashPart || queryPart);
+      var accessToken = params.get('access_token');
+      var refreshToken = params.get('refresh_token');
+      var authCode = params.get('code');
+
+      var client = typeof getSbClient === 'function' ? getSbClient() : null;
+      if (!client) return;
+
+      if (accessToken && refreshToken) {
+        var sRes = await client.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+        if (sRes && sRes.data && sRes.data.session && typeof syncGoogleOAuthSession === 'function') {
+          syncGoogleOAuthSession(sRes.data.session);
+        }
+      } else if (authCode && typeof client.auth.exchangeCodeForSession === 'function') {
+        var cRes = await client.auth.exchangeCodeForSession(authCode);
+        if (cRes && cRes.data && cRes.data.session && typeof syncGoogleOAuthSession === 'function') {
+          syncGoogleOAuthSession(cRes.data.session);
+        }
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
