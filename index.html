@@ -735,14 +735,14 @@
     </div>
   </div>
 
-    <script>
+      <script>
     (function() {
-      var defaultTrades = [
+      var defaultTrades = new Array(
         { pair: 'XAUUSD', setup: 'London Liquidity Sweep', pnl: 790, disciplined: true },
         { pair: 'BTCUSD', setup: 'NY Order Block + FVG', pnl: 620, disciplined: true },
         { pair: 'XAUUSD', setup: 'Chased Candle (FOMO)', pnl: -210, disciplined: false },
         { pair: 'BTCUSD', setup: 'HTF Break & Retest', pnl: 550, disciplined: true }
-      ];
+      );
       var trades = defaultTrades.slice();
       var activePair = 'ALL';
 
@@ -752,7 +752,7 @@
           : trades.filter(function(t) { return t.pair === activePair; });
 
         var net = 0, wins = 0, discCount = 0;
-        var eqPoints =;
+        var eqPoints = new Array(0);
         list.forEach(function(t) {
           net += t.pnl;
           if (t.pnl > 0) wins++;
