@@ -20705,104 +20705,153 @@ mt5Chart.applyOptions({ width: wrap.clientWidth, height: wrap.clientHeight });
 });
 })();
 </script>
-  <!-- === METEXBOOK MOBILE DRAWER UNSTICK & CLOSE FIX === -->
-<style id="mbx-drawer-unstick-css">
-  @media (max-width: 820px) {
-    #mobOverlay {
+  <!-- === METEXBOOK MOBILE DRAWER CLEAN RESET (NO AUTO-OPEN, NO CLICK BLOCKING) === -->
+<style id="mbx-drawer-clean-reset-css">
+  @media (max-width: 820px), (display-mode: standalone) {
+    #mobOverlay, #appMoreBackdrop {
       position: fixed !important;
       inset: 0 !important;
-      z-index: 10000 !important;
-      background: rgba(15, 23, 42, 0.55) !important;
-      pointer-events: auto !important;
-    }
-    aside.sidebar {
-      z-index: 10002 !important;
-      transition: left 0.22s ease, transform 0.22s ease !important;
-    }
-    aside.sidebar:not(.mob-open) {
-      left: -300px !important;
+      background: rgba(15, 23, 42, 0.5) !important;
+      z-index: 9998 !important;
+      display: none !important;
       pointer-events: none !important;
     }
-    aside.sidebar.mob-open {
+    #mobOverlay.mbx-active-mask {
+      display: block !important;
+      pointer-events: auto !important;
+    }
+
+    aside.sidebar {
+      position: fixed !important;
+      top: 0 !important;
+      bottom: 0 !important;
       left: 0 !important;
+      width: 265px !important;
+      min-width: 265px !important;
+      max-width: 82vw !important;
+      height: 100vh !important;
+      z-index: 9999 !important;
+      transform: translateX(-108%) !important;
+      transition: transform 0.22s ease !important;
+      pointer-events: none !important;
+      box-shadow: none !important;
+    }
+    aside.sidebar.mbx-drawer-visible {
+      transform: translateX(0) !important;
+      pointer-events: auto !important;
+      box-shadow: 10px 0 32px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    #appBottomNav {
+      position: fixed !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      z-index: 10000 !important;
       pointer-events: auto !important;
     }
   }
 </style>
 
-<script id="mbx-drawer-unstick-js">
-(function fixStuckMobileDrawer() {
-  function closeDrawerNow() {
-    var sb = document.querySelector('aside.sidebar');
-    var ov = document.getElementById('mobOverlay');
-    if (sb) sb.classList.remove('mob-open');
+<script id="mbx-drawer-clean-reset-js">
+(function resetMobileDrawerCleanly() {
+  var sb = document.querySelector('aside.sidebar');
+  var ov = document.getElementById('mobOverlay');
+  var moreOv = document.getElementById('appMoreBackdrop');
+  if (moreOv) moreOv.remove();
+
+  // Move overlay directly inside body so no parent z-index traps it
+  if (ov && ov.parentNode !== document.body) {
+    document.body.appendChild(ov);
+  }
+  if (sb && sb.parentNode !== document.body) {
+    document.body.appendChild(sb);
+  }
+
+  function closeMbxDrawer() {
+    if (sb) {
+      sb.classList.remove('mob-open', 'mbx-drawer-visible');
+    }
     if (ov) {
-      ov.classList.remove('open');
+      ov.classList.remove('open', 'mbx-active-mask');
       ov.style.display = 'none';
     }
   }
 
-  function openDrawerNow() {
-    var sb = document.querySelector('aside.sidebar');
-    var ov = document.getElementById('mobOverlay');
+  function openMbxDrawer() {
     if (sb) {
       sb.classList.remove('sb-collapsed');
-      sb.classList.add('mob-open');
+      sb.classList.add('mbx-drawer-visible');
     }
     if (ov) {
       ov.style.display = 'block';
-      ov.classList.add('open');
+      ov.classList.add('mbx-active-mask');
     }
   }
 
-  // 1. Add a visible "✕" close button inside the sidebar header on mobile
-  var logoRow = document.querySelector('aside.sidebar .logo');
+  // Add visible "✕" Close button at top-right of sidebar
+  var logoRow = sb ? sb.querySelector('.logo') : null;
   if (logoRow && !document.getElementById('mbxDrawerCloseX')) {
     logoRow.style.justifyContent = 'space-between';
     var closeX = document.createElement('button');
     closeX.id = 'mbxDrawerCloseX';
     closeX.type = 'button';
     closeX.textContent = '✕';
-    closeX.style.cssText = 'background:var(--elev); border:1px solid var(--border); color:var(--text); border-radius:8px; width:30px; height:30px; font-weight:900; cursor:pointer; margin-left:auto;';
-    closeX.onclick = function(e) {
+    closeX.style.cssText = 'background:var(--elev); border:1px solid var(--border); color:var(--text); border-radius:8px; width:34px; height:34px; font-weight:900; cursor:pointer; margin-left:auto; flex-shrink:0;';
+    closeX.addEventListener('click', function(e) {
       e.stopPropagation();
-      closeDrawerNow();
-    };
+      closeMbxDrawer();
+    });
     logoRow.appendChild(closeX);
   }
 
-  // 2. Make tapping anywhere on the right-side dark backdrop close the drawer
-  var ov = document.getElementById('mobOverlay');
+  // Close when tapping dark backdrop
   if (ov) {
-    ov.onclick = closeDrawerNow;
-    ov.ontouchend = closeDrawerNow;
+    ov.onclick = function() { closeMbxDrawer(); };
   }
 
-  // 3. Ensure every sidebar button closes the drawer right after navigating
-  var sb = document.querySelector('aside.sidebar');
+  // Close drawer cleanly whenever any sidebar menu item is clicked
   if (sb) {
     sb.addEventListener('click', function(e) {
-      var btn = e.target && e.target.closest ? e.target.closest('.nav-btn, a') : null;
-      if (!btn) return;
-      var oc = btn.getAttribute('onclick') || '';
+      var item = e.target && e.target.closest ? e.target.closest('.nav-btn, a') : null;
+      if (!item) return;
+      var oc = item.getAttribute('onclick') || '';
       if (oc.indexOf('toggleAnalysisMenu') !== -1) return;
-      setTimeout(closeDrawerNow, 40);
-    }, true);
+      setTimeout(closeMbxDrawer, 40);
+    });
   }
 
-  // 4. Re-wire top-left Menu button & bottom-right Menu tab cleanly
+  // Re-bind Topbar Menu button cleanly (clone node to wipe old duplicate listeners)
   var topMenuBtn = document.getElementById('mobMenuBtn');
   if (topMenuBtn) {
-    topMenuBtn.onclick = function(e) {
+    var freshTopBtn = topMenuBtn.cloneNode(true);
+    topMenuBtn.parentNode.replaceChild(freshTopBtn, topMenuBtn);
+    freshTopBtn.addEventListener('click', function(e) {
       e.stopPropagation();
-      var sbEl = document.querySelector('aside.sidebar');
-      if (sbEl && sbEl.classList.contains('mob-open')) closeDrawerNow();
-      else openDrawerNow();
-    };
+      if (sb && sb.classList.contains('mbx-drawer-visible')) closeMbxDrawer();
+      else openMbxDrawer();
+    });
   }
 
-  // Start with drawer closed on load
-  closeDrawerNow();
+  // Re-bind Bottom Bar "Menu" button cleanly
+  var nav = document.getElementById('appBottomNav');
+  if (nav) {
+    var menuTab = nav.querySelector('button[data-tab="__drawer__"]');
+    if (menuTab) {
+      var freshMenuTab = menuTab.cloneNode(true);
+      menuTab.parentNode.replaceChild(freshMenuTab, menuTab);
+      freshMenuTab.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (sb && sb.classList.contains('mbx-drawer-visible')) closeMbxDrawer();
+        else openMbxDrawer();
+      });
+    }
+  }
+
+  // Guarantee sidebar starts closed on boot and after delayed layout scripts
+  closeMbxDrawer();
+  setTimeout(closeMbxDrawer, 350);
+  setTimeout(closeMbxDrawer, 1000);
 })();
 </script>
 </body>
