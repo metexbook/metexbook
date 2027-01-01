@@ -22264,5 +22264,64 @@ showAppLockNow();
 });
 })();
 </script>
+  <!-- === METEXBOOK FOOTER SOCIAL MEDIA LINKS (WITH DISCORD) === -->
+<style id="metx-footer-social-css">
+  .metx-social-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .metx-social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--bg, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    color: var(--text, #0f172a);
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: all 0.18s ease;
+  }
+  .metx-social-pill:hover {
+    border-color: var(--primary, #4f46e5);
+    color: var(--primary, #4f46e5);
+    transform: translateY(-2px);
+  }
+</style>
+<script id="metx-footer-social-js">
+(function injectFooterSocialLinks() {
+  var brandCol = document.querySelector('footer .footer-grid > div:first-child');
+  if (!brandCol || document.getElementById('metxSocialLinksRow')) return;
+
+  var socials = [
+    { name: 'WhatsApp', url: 'https://whatsapp.com', icon: '💬' },
+    { name: 'Telegram', url: 'https://t.me', icon: '✈️' },
+    { name: 'Discord', url: 'https://discord.gg', icon: '🎮' },
+    { name: 'Instagram', url: 'https://instagram.com', icon: '📸' },
+    { name: 'X (Twitter)', url: 'https://x.com', icon: '𝕏' },
+    { name: 'YouTube', url: 'https://youtube.com', icon: '▶️' }
+  ];
+
+  var row = document.createElement('div');
+  row.id = 'metxSocialLinksRow';
+  row.className = 'metx-social-row';
+
+  socials.forEach(function(s) {
+    var a = document.createElement('a');
+    a.href = s.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.className = 'metx-social-pill';
+    a.innerHTML = '<span>' + s.icon + '</span><span>' + s.name + '</span>';
+    row.appendChild(a);
+  });
+
+  brandCol.appendChild(row);
+})();
+</script>
 </body>
 </html>
