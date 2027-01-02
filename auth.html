@@ -1545,5 +1545,104 @@
   };
 })();
 </script>
+ <!-- === METEXBOOK AUTH CONVERSION, REDIRECT FUNNEL & 1-TAP GOOGLE PATCH === -->
+<script id="mbx-auth-conversion-patch">
+(function enhanceAuthConversion() {
+  // 1. Preserve ?redirect= parameter (from Position Size Calculator -> Pre-filled Trade Ticket)
+  var params = new URLSearchParams(window.location.search);
+  var rawRedirect = params.get('redirect') || '';
+  // Allow only safe relative internal redirects (e.g., dashboard.html?plan=1...)
+  var safeRedirectTarget = (rawRedirect && /^[a-zA-Z0-9_\-]+\.html(\?[a-zA-Z0-9_=&%.\-+]+)?$/.test(rawRedirect))
+    ? ('./' + rawRedirect)
+    : './dashboard.html';
+
+  // If visitor arrived from a calculator trade plan, highlight it in the welcome banner
+  if (rawRedirect.indexOf('plan=1') !== -1) {
+    var pill = document.querySelector('.welcome-pill strong');
+    var sub = document.querySelector('.welcome-pill small');
+    if (pill) pill.textContent = '📒 TRADE PLAN READY TO SAVE';
+    if (sub) sub.innerHTML = 'Sign in free in 10 seconds to load your calculated lot size &amp; risk into your Journal';
+  }
+
+  // Wrap saveSessionAndGo so it honors safeRedirectTarget after saving session
+  var origSaveSessionAndGo = window.saveSessionAndGo;
+  window.saveSessionAndGo = function(userObj) {
+    if (typeof window.clearLogoutLock === 'function') window.clearLogoutLock();
+    var payload = JSON.stringify({
+      email: userObj.email || '',
+      phone: userObj.phone || '',
+      name: userObj.name || 'Trader',
+      avatar: userObj.avatar_url || userObj.avatar || '',
+      createdAt: userObj.created_at || userObj.createdAt || new Date().toISOString()
+    });
+    try {
+      localStorage.setItem('metx_session', payload);
+      localStorage.setItem('p2p_fx_session', payload);
+      sessionStorage.setItem('metx_session', payload);
+      document.cookie = 'metx_persist_sess=' + encodeURIComponent(payload) + '; path=/; max-age=31536000; SameSite=Lax';
+    } catch (e) {}
+
+    if (safeRedirectTarget !== './dashboard.html') {
+      window.location.replace(safeRedirectTarget);
+      return;
+    }
+    if (typeof origSaveSessionAndGo === 'function') {
+      origSaveSessionAndGo(userObj);
+    } else {
+      window.location.replace('./dashboard.html');
+    }
+  };
+
+  // 2. Auto-Retry Google Sign-In if SDK is still initializing (eliminates "wait 1 second" bounce)
+  var origGoogleSignIn = window.signInWithGoogle;
+  window.signInWithGoogle = async function() {
+    var btn = document.getElementById('googleSignInBtn');
+    if (typeof getSbClient === 'function' && !getSbClient()) {
+      if (btn) btn.disabled = true;
+      if (typeof showStatus === 'function') showStatus('Connecting to Google...', 'ok');
+      var tries = 0;
+      var waitSdk = setInterval(function() {
+        tries++;
+        if (getSbClient()) {
+          clearInterval(waitSdk);
+          if (btn) btn.disabled = false;
+          if (typeof origGoogleSignIn === 'function') origGoogleSignIn();
+        } else if (tries > 20) {
+          clearInterval(waitSdk);
+          if (btn) btn.disabled = false;
+          if (typeof showStatus === 'function') showStatus('Could not reach Google Sign-In. Please check your connection or use Email OTP.', 'err');
+        }
+      }, 150);
+      return;
+    }
+    if (typeof origGoogleSignIn === 'function') origGoogleSignIn();
+  };
+
+  // 3. Add Show / Hide Password Eye Toggle to All Password Fields
+  ['loginPass', 'regPass', 'traderPass'].forEach(function(id) {
+    var inp = document.getElementById(id);
+    if (!inp || inp.dataset.eyeAttached === '1') return;
+    inp.dataset.eyeAttached = '1';
+
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'position:relative; width:100%;';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+    inp.style.paddingRight = '42px';
+
+    var eyeBtn = document.createElement('button');
+    eyeBtn.type = 'button';
+    eyeBtn.textContent = '👁️';
+    eyeBtn.title = 'Show / Hide Password';
+    eyeBtn.style.cssText = 'position:absolute; right:10px; top:50%; transform:translateY(-55%); background:none; border:none; cursor:pointer; font-size:0.95rem; opacity:0.75; padding:4px;';
+    eyeBtn.onclick = function() {
+      var isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      eyeBtn.textContent = isHidden ? '🙈' : '👁️';
+    };
+    wrap.appendChild(eyeBtn);
+  });
+})();
+</script>     
 </body>
 </html>
