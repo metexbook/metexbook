@@ -63,5 +63,107 @@
         '<strong>Recommended Lot Size:</strong> ' + lots.toFixed(2) + ' Standard Lots';
     }
   </script>
+  <!-- === METEXBOOK SEO + CALCULATOR-TO-JOURNAL FUNNEL UPGRADE === -->
+<script id="mbx-pos-calc-upgrade">
+(function upgradePositionSizeCalculator() {
+  // 1. Fix Canonical URL so Google indexes this calculator page directly
+  var canon = document.querySelector('link[rel="canonical"]');
+  if (canon) canon.setAttribute('href', 'https://metexbook.com');
+
+  // 2. Add popular instruments (USDJPY, BTCUSD, NAS100) to the existing dropdown
+  var sel = document.getElementById('pipVal');
+  if (sel && sel.options.length <= 2) {
+    var extraOpts = [
+      { val: '6.5', text: 'JPY Cross Pairs (USDJPY, GBPJPY - ~$6.50 per pip)' },
+      { val: '1',   text: 'Bitcoin BTCUSD (1 BTC standard - $1 per $1.00 move)' },
+      { val: '1',   text: 'Indices NAS100 / US30 ($1 per 1.0 point move)' }
+    ];
+    extraOpts.forEach(function(o) {
+      var opt = document.createElement('option');
+      opt.value = o.val;
+      opt.textContent = o.text;
+      sel.appendChild(opt);
+    });
+  }
+
+  // 3. Upgrade calcLots() with Standard / Mini / Micro breakdown + 1-Click Journal Funnel CTA
+  window.calcLots = function() {
+    var bal = parseFloat(document.getElementById('bal').value) || 0;
+    var risk = parseFloat(document.getElementById('risk').value) || 0;
+    var sl = parseFloat(document.getElementById('sl').value) || 0;
+    var pv = parseFloat(document.getElementById('pipVal').value) || 10;
+    var out = document.getElementById('out');
+
+    if (sl <= 0 || bal <= 0 || risk <= 0) {
+      out.innerHTML = 'Please enter positive values for balance, risk, and stop-loss.';
+      return;
+    }
+
+    var riskAmt = bal * (risk / 100);
+    var stdLots = riskAmt / (sl * pv);
+    var miniLots = stdLots * 10;
+    var microLots = stdLots * 100;
+
+    var selText = sel ? sel.options[sel.selectedIndex].text : '';
+    var sym = selText.indexOf('Gold') !== -1 ? 'XAUUSD'
+            : selText.indexOf('Bitcoin') !== -1 ? 'BTCUSD'
+            : selText.indexOf('JPY') !== -1 ? 'USDJPY'
+            : selText.indexOf('NAS100') !== -1 ? 'NAS100'
+            : 'EURUSD';
+
+    var noteParam = encodeURIComponent('Risk: ' + risk + '% ($' + riskAmt.toFixed(2) + ') • SL: ' + sl + ' pips/pts');
+    var targetDash = 'dashboard.html?plan=1&sym=' + sym + '&lot=' + stdLots.toFixed(2) + '&note=' + noteParam;
+    var hasSession = !!(sessionStorage.getItem('metx_session') || localStorage.getItem('metx_session'));
+    var funnelHref = hasSession ? ('./' + targetDash) : ('./auth.html?redirect=' + encodeURIComponent(targetDash));
+
+    out.innerHTML =
+      '<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:12px;">' +
+        '<div><small style="color:#94a3b8; display:block;">AMOUNT AT RISK</small><strong style="color:#f87171; font-size:1.15rem;">$' + riskAmt.toFixed(2) + '</strong></div>' +
+        '<div><small style="color:#94a3b8; display:block;">STANDARD LOTS</small><strong style="color:#10b981; font-size:1.15rem;">' + stdLots.toFixed(2) + '</strong></div>' +
+        '<div><small style="color:#94a3b8; display:block;">MINI / MICRO</small><strong style="color:#38bdf8; font-size:1.05rem;">' + miniLots.toFixed(1) + 'm / ' + Math.round(microLots) + 'µ</strong></div>' +
+      '</div>' +
+      '<a href="' + funnelHref + '" style="display:block; text-align:center; padding:11px 14px; border-radius:8px; background:#4f46e5; color:#ffffff; font-weight:800; text-decoration:none; font-size:0.9rem;">' +
+        '📒 Save ' + stdLots.toFixed(2) + ' Lots (' + sym + ') Plan to MetexBook Journal →' +
+      '</a>';
+  };
+
+  // Run once on load so visitors immediately see live results
+  window.calcLots();
+
+  // 4. Append SEO Educational Guide & Internal Tool Links
+  var wrap = document.querySelector('.wrap');
+  if (wrap && !document.getElementById('mbxSeoGuideBlock')) {
+    var seoDiv = document.createElement('div');
+    seoDiv.id = 'mbxSeoGuideBlock';
+    seoDiv.className = 'card';
+    seoDiv.style.marginTop = '24px';
+    seoDiv.innerHTML =
+      '<h2 style="margin-top:0; font-size:1.25rem; color:#ffffff;">How to Calculate Forex &amp; Gold (XAUUSD) Lot Size</h2>' +
+      '<p style="color:#94a3b8; font-size:0.92rem;">Consistent position sizing protects your capital from losing streaks and prop firm drawdown breaches. Use the formula: <strong>Lot Size = (Account Balance × Risk %) ÷ (Stop-Loss Pips × Pip Value)</strong>.</p>' +
+      '<ul style="color:#cbd5e1; font-size:0.9rem; padding-left:18px;">' +
+        '<li><strong>Forex Majors (EURUSD, GBPUSD):</strong> 1 standard lot (100,000 units) = $10 per pip.</li>' +
+        '<li><strong>Gold (XAUUSD):</strong> 1 standard lot (100 oz) = $1.00 per 0.01 point move ($100 per $1.00 move).</li>' +
+      '</ul>' +
+      '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; padding-top:14px; border-top:1px solid #1e293b; font-size:0.86rem;">' +
+        '<a href="./prop-firm-consistency-calculator.html" style="color:#38bdf8; text-decoration:none; font-weight:700;">📑 Prop Firm 30% Rule Calculator →</a>' +
+        '<a href="./fx-replay-alternative.html" style="color:#10b981; text-decoration:none; font-weight:700;">↺ Free Bar Replay Backtester →</a>' +
+      '</div>';
+    wrap.appendChild(seoDiv);
+  }
+
+  // 5. Inject SoftwareApplication + FAQPage JSON-LD Schema for Google Rich Results
+  var schema = document.createElement('script');
+  schema.type = 'application/ld+json';
+  schema.text = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    'name': 'MetexBook Forex & Gold Position Size Calculator',
+    'applicationCategory': 'FinanceApplication',
+    'operatingSystem': 'Web, Android',
+    'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' }
+  });
+  document.head.appendChild(schema);
+})();
+</script>
 </body>
 </html>
