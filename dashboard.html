@@ -23626,5 +23626,106 @@ window.engageMetxAppLock();
   }
 })();
 </script>
+  <!-- === METEXBOOK STEP 4: AUTOMATED WEEKLY "MISTAKE COST" RETENTION AUDIT === -->
+<script id="mbx-step4-mistake-cost-audit">
+(function initWeeklyMistakeCostAudit() {
+  function mountWeeklyMistakeAuditCard() {
+    var dashView = document.getElementById('v-dashboard');
+    if (!dashView || document.getElementById('mbxWeeklyMistakeAuditCard')) return;
+
+    var card = document.createElement('div');
+    card.id = 'mbxWeeklyMistakeAuditCard';
+    card.className = 'card';
+    card.style.marginBottom = '16px';
+    card.innerHTML =
+      '<div class="card-h">' +
+        '<div><span>🔍 Weekly "Mistake Cost" Edge Audit</span> <span id="mbxAuditBadge" class="tag-g" style="margin-left:8px;">7-DAY RETENTION</span></div>' +
+        '<button type="button" class="btn-o" style="padding:4px 10px; font-size:0.75rem;" onclick="if(typeof go===\'function\')go(\'ai\')">Full AI Report →</button>' +
+      '</div>' +
+      '<div id="mbxWeeklyMistakeBody" style="font-size:0.84rem; line-height:1.55;"></div>';
+
+    // Place cleanly right below the 4 KPI cards on the Dashboard
+    var kpiRow = dashView.querySelector('.g4');
+    if (kpiRow && kpiRow.nextSibling) {
+      dashView.insertBefore(card, kpiRow.nextSibling);
+    } else {
+      dashView.appendChild(card);
+    }
+  }
+
+  function renderWeeklyMistakeAudit() {
+    mountWeeklyMistakeAuditCard();
+    var body = document.getElementById('mbxWeeklyMistakeBody');
+    var badge = document.getElementById('mbxAuditBadge');
+    if (!body) return;
+
+    var weekAgo = Date.now() - 7 * 86400000;
+    var list = (typeof trades !== 'undefined' && Array.isArray(trades))
+      ? trades.filter(function(t) {
+          if (t.open) return false;
+          if (!t.dat) return true;
+          return new Date(t.dat).getTime() >= weekAgo;
+        })
+      : [];
+
+    if (!list.length) {
+      if (badge) { badge.className = 'tag-g'; badge.textContent = 'READY TO SCAN'; }
+      body.innerHTML = '<span style="color:var(--muted);">Log your trades this week to see how much profit your disciplined setups make vs. emotional leaks.</span>';
+      return;
+    }
+
+    var cleanProfit = 0;
+    var leakCost = 0;
+    var leakTrades = 0;
+    var noSlLosses = 0;
+
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i];
+      var pnl = parseFloat(t.pnl) || 0;
+      var emo = String(t.emo || 'Disciplined').toLowerCase();
+      var isEmotional = (emo === 'fomo' || emo === 'revenge' || emo === 'hesitant');
+
+      if (isEmotional && pnl < 0) {
+        leakCost += Math.abs(pnl);
+        leakTrades++;
+      } else {
+        cleanProfit += pnl;
+      }
+
+      if (pnl < 0 && !(parseFloat(t.sl) > 0)) {
+        noSlLosses++;
+      }
+    }
+
+    var potentialNet = cleanProfit;
+    if (badge) {
+      badge.className = leakCost > 0 ? 'tag-r' : 'tag-g';
+      badge.textContent = leakCost > 0 ? ('-$' + leakCost.toFixed(0) + ' LEAK DETECTED') : '✓ ZERO EMOTIONAL LEAKS';
+    }
+
+    body.innerHTML =
+      '<div class="g3" style="gap:10px; margin-bottom:10px;">' +
+        '<div class="mini" style="margin:0;"><small>DISCIPLINED SETUP P&amp;L</small><strong class="' + (cleanProfit >= 0 ? 'win' : 'loss') + '">' + (cleanProfit >= 0 ? '+$' : '-$') + Math.abs(cleanProfit).toFixed(2) + '</strong></div>' +
+        '<div class="mini" style="margin:0;"><small>MISTAKE / EMOTION COST</small><strong class="loss">-$' + leakCost.toFixed(2) + ' (' + leakTrades + 'T)</strong></div>' +
+        '<div class="mini" style="margin:0;"><small>TRUE POTENTIAL P&amp;L</small><strong class="' + (potentialNet >= 0 ? 'win' : 'loss') + '">' + (potentialNet >= 0 ? '+$' : '-$') + Math.abs(potentialNet).toFixed(2) + '</strong></div>' +
+      '</div>' +
+      '<div style="color:var(--muted); font-size:0.8rem;">' +
+        (leakCost > 0
+          ? '💡 <strong>Actionable Fix:</strong> Cutting FOMO/Revenge trades this week would save <strong>+$' + leakCost.toFixed(2) + '</strong>.'
+          : '🔥 <strong>Elite Discipline:</strong> 100% of your closed trades this week followed your emotional plan.') +
+        (noSlLosses > 0 ? ' • ⚠️ <strong>' + noSlLosses + '</strong> losing trade(s) had no Stop Loss logged.' : '') +
+      '</div>';
+  }
+
+  var prevRenderStep4 = window.renderAll;
+  window.renderAll = function() {
+    if (typeof prevRenderStep4 === 'function') prevRenderStep4();
+    renderWeeklyMistakeAudit();
+  };
+
+  renderWeeklyMistakeAudit();
+  setTimeout(renderWeeklyMistakeAudit, 800);
+})();
+</script>
 </body>
 </html>
