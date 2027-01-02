@@ -22853,5 +22853,120 @@ window.engageMetxAppLock();
   setInterval(upgradeLockScreenBioButton, 600);
 })();
 </script>
+  <!-- === METEXBOOK: CAPACITOR 6 @aparajita/capacitor-biometric-auth v6 FIX === -->
+<script id="mbx-capacitor-biometric-v6-fix">
+(function initCapacitorBiometricV6() {
+  var isRunning = false;
+
+  async function triggerCapacitorBiometric(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    if (isRunning) return;
+    isRunning = true;
+
+    var overlay = document.getElementById('mbxAppLockScreen');
+    var statusEl = document.getElementById('mbxBioLiveStatus') || document.getElementById('mbxLockErr');
+
+    function setStatus(msg, isError) {
+      if (!statusEl) return;
+      statusEl.style.color = isError ? '#fb7185' : '#38bdf8';
+      statusEl.textContent = msg;
+    }
+
+    function unlockDashboard() {
+      isRunning = false;
+      setStatus('', false);
+      if (overlay) {
+        overlay.classList.remove('locked');
+        overlay.style.display = 'none';
+      }
+    }
+
+    setStatus('Opening Fingerprint / Face Sensor...', false);
+
+    // 6-second failsafe so UI never freezes if hardware doesn't respond
+    var timedOut = false;
+    var guardTimer = setTimeout(function() {
+      timedOut = true;
+      isRunning = false;
+      setStatus('Sensor timed out. Enter your 4-Digit PIN or Password.', true);
+    }, 6000);
+
+    function fail(msg) {
+      clearTimeout(guardTimer);
+      isRunning = false;
+      if (!timedOut) {
+        setStatus(msg + ' — enter PIN or Password.', true);
+      }
+    }
+
+    try {
+      var cap = window.Capacitor || {};
+      var plugins = cap.Plugins || {};
+      var bio = plugins.BiometricAuthNative || plugins.BiometricAuth;
+
+      if (!bio) {
+        fail('Biometric plugin not found on this device');
+        return;
+      }
+
+      // 1. Check hardware biometry availability first (required by @aparajita/capacitor-biometric-auth v6)
+      if (typeof bio.checkBiometry === 'function') {
+        var info = await bio.checkBiometry();
+        if (!info || (!info.isAvailable && !info.deviceIsSecure)) {
+          fail(info && info.reason ? info.reason : 'No fingerprint/face enrolled on phone');
+          return;
+        }
+      }
+
+      // 2. Capacitor v6 @aparajita/capacitor-biometric-auth native method is internalAuthenticate
+      var authOptions = {
+        reason: 'Unlock MetexBook',
+        cancelTitle: 'Use PIN / Password',
+        allowDeviceCredential: true,
+        iosFallbackTitle: 'Use PIN / Password',
+        androidTitle: 'MetexBook Security',
+        androidSubtitle: 'Verify Fingerprint or Face to unlock',
+        androidConfirmationRequired: false
+      };
+
+      if (typeof bio.internalAuthenticate === 'function') {
+        await bio.internalAuthenticate(authOptions);
+      } else if (typeof bio.authenticate === 'function') {
+        await bio.authenticate(authOptions);
+      } else {
+        fail('Biometric method unsupported');
+        return;
+      }
+
+      clearTimeout(guardTimer);
+      if (!timedOut) unlockDashboard();
+    } catch (err) {
+      var errMsg = (err && (err.message || err.code)) ? (err.message || err.code) : 'Authentication cancelled';
+      fail(errMsg);
+    }
+  }
+
+  // Override global trigger so auto-unlock on launch & all buttons use this fixed handler
+  window.triggerBiometricUnlock = triggerCapacitorBiometric;
+
+  function bindCleanSingleClick() {
+    var overlay = document.getElementById('mbxAppLockScreen');
+    if (!overlay) return;
+    overlay.querySelectorAll('button').forEach(function(btn) {
+      var label = (btn.textContent || '').trim();
+      if (label.indexOf('Fingerprint') !== -1 || label === '👆') {
+        btn.ontouchend = null;
+        btn.onclick = triggerCapacitorBiometric;
+      }
+    });
+  }
+
+  bindCleanSingleClick();
+  setInterval(bindCleanSingleClick, 700);
+})();
+</script>
 </body>
 </html>
