@@ -23232,5 +23232,64 @@ window.engageMetxAppLock();
   });
 })();
 </script>
+  <!-- === METEXBOOK STEP 1: SAFE PERFORMANCE & STABILITY GUARD === -->
+<script id="mbx-step1-performance-booster">
+(function initSafeMetexPerformanceBooster() {
+  // 1. Prevent overlapping duplicate intervals on heavy background tasks
+  var origSetInterval = window.setInterval;
+  var activeSignatures = {};
+  window.setInterval = function(fn, delay) {
+    if (typeof fn === 'function' && delay >= 400 && delay <= 2000) {
+      var sig = fn.toString().slice(0, 120) + '_' + delay;
+      if (activeSignatures[sig]) {
+        return activeSignatures[sig];
+      }
+      var id = origSetInterval.apply(this, arguments);
+      activeSignatures[sig] = id;
+      return id;
+    }
+    return origSetInterval.apply(this, arguments);
+  };
+
+  // 2. Ensure every tab switch snaps charts & layouts cleanly without breaking active views
+  var origGo = window.go;
+  if (typeof origGo === 'function') {
+    window.go = function(id, btn) {
+      try {
+        origGo.apply(this, arguments);
+      } catch (err) {
+        console.warn('Navigation recovery:', err);
+      }
+      requestAnimationFrame(function() {
+        window.dispatchEvent(new Event('resize'));
+      });
+    };
+  }
+
+  // 3. Pause external price/news polling ONLY when app/tab is minimized in background
+  var origFetch = window.fetch;
+  window.fetch = function(input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+    var isExternalTicker = document.hidden && (
+      url.indexOf('binance.com') !== -1 ||
+      url.indexOf('coinbase.com') !== -1 ||
+      url.indexOf('er-api.com') !== -1 ||
+      url.indexOf('faireconomy.media') !== -1
+    );
+    if (isExternalTicker) {
+      return Promise.resolve(new Response('{}', { status: 200 }));
+    }
+    return origFetch.call(this, input, init);
+  };
+
+  // 4. Resume live quotes immediately when user returns to the tab or Android app
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+      if (typeof syncRealDemoPrices === 'function') syncRealDemoPrices();
+      window.dispatchEvent(new Event('resize'));
+    }
+  });
+})();
+</script>
 </body>
 </html>
