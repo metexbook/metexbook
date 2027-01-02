@@ -50,5 +50,71 @@
         '<strong>Additional Profit Needed:</strong> $' + needed.toFixed(2);
     }
   </script>
+  <!-- === METEXBOOK PROP CONSISTENCY SEO + FUNNEL UPGRADE === -->
+<script id="mbx-prop-calc-upgrade">
+(function upgradePropConsistencyCalculator() {
+  // 1. Fix Canonical URL so Google indexes this page for "Prop Firm 30% Consistency Rule Calculator"
+  var canon = document.querySelector('link[rel="canonical"]');
+  if (canon) canon.setAttribute('href', 'https://metexbook.com');
+
+  // 2. Enhance checkRule() with visual meter & direct Prop Guard signup CTA
+  window.checkRule = function() {
+    var tot = parseFloat(document.getElementById('tot').value) || 0;
+    var best = parseFloat(document.getElementById('best').value) || 0;
+    var lim = parseFloat(document.getElementById('lim').value) || 30;
+    var out = document.getElementById('out');
+
+    if (tot <= 0 || best < 0) {
+      out.innerHTML = 'Enter a positive total net profit.';
+      return;
+    }
+
+    var pct = (best / tot) * 100;
+    var reqTot = best / (lim / 100);
+    var needed = Math.max(0, reqTot - tot);
+    var passed = pct <= lim;
+    var barColor = passed ? '#10b981' : '#ef4444';
+
+    out.style.borderLeftColor = barColor;
+    out.innerHTML =
+      '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
+        '<strong>Consistency Score: <span style="color:' + barColor + ';">' + pct.toFixed(1) + '%</span> (Max ' + lim + '%)</strong>' +
+        '<span style="background:' + (passed ? 'rgba(16,185,129,0.18)' : 'rgba(239,68,68,0.18)') + '; color:' + barColor + '; padding:3px 9px; border-radius:999px; font-size:0.75rem; font-weight:800;">' +
+          (passed ? '✓ PAYOUT ELIGIBLE' : '⚠️ ABOVE ' + lim + '% CAP') +
+        '</span>' +
+      '</div>' +
+      '<div style="height:8px; background:#1e293b; border-radius:99px; overflow:hidden; margin-bottom:10px;">' +
+        '<div style="height:100%; width:' + Math.min(100, pct).toFixed(1) + '%; background:' + barColor + ';"></div>' +
+      '</div>' +
+      '<div style="font-size:0.9rem; margin-bottom:12px;">' +
+        (passed
+          ? 'Your best trading day is safely under the ' + lim + '% consistency threshold.'
+          : 'You need <strong>$' + needed.toFixed(2) + '</strong> in additional steady profit before requesting a payout.') +
+      '</div>' +
+      '<a href="./auth.html" style="display:block; text-align:center; padding:11px 14px; border-radius:8px; background:#4f46e5; color:#ffffff; font-weight:800; text-decoration:none; font-size:0.9rem;">' +
+        '🛡️ Track Daily Drawdown &amp; Consistency Automatically in MetexBook →' +
+      '</a>';
+  };
+
+  window.checkRule();
+
+  // 3. Append SEO Explanation & Internal Links
+  var wrap = document.querySelector('.wrap');
+  if (wrap && !document.getElementById('mbxPropSeoBlock')) {
+    var seoDiv = document.createElement('div');
+    seoDiv.id = 'mbxPropSeoBlock';
+    seoDiv.className = 'card';
+    seoDiv.style.marginTop = '24px';
+    seoDiv.innerHTML =
+      '<h2 style="margin-top:0; font-size:1.25rem; color:#ffffff;">What Is the Prop Firm 30% Consistency Rule?</h2>' +
+      '<p style="color:#94a3b8; font-size:0.92rem;">Many funded prop firms require that no single trading day accounts for more than <strong>30% (or 20%–40%)</strong> of your total cycle profit before approving a payout. MetexBook audits every trade automatically so you never get a payout denied.</p>' +
+      '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; padding-top:14px; border-top:1px solid #1e293b; font-size:0.86rem;">' +
+        '<a href="./position-size-calculator.html" style="color:#38bdf8; text-decoration:none; font-weight:700;">📏 Forex &amp; Gold Position Size Calculator →</a>' +
+        '<a href="./fx-replay-alternative.html" style="color:#10b981; text-decoration:none; font-weight:700;">↺ Free Bar Replay Backtester →</a>' +
+      '</div>';
+    wrap.appendChild(seoDiv);
+  }
+})();
+</script>
 </body>
 </html>
