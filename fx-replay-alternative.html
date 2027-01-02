@@ -33,5 +33,81 @@
       </ul>
     </div>
   </div>
+  <!-- === METEXBOOK SEO COMPARISON & SCHEMA UPGRADE === -->
+<script id="mbx-fx-replay-alt-upgrade">
+(function upgradeFxReplayAlternativePage() {
+  // 1. Fix Canonical URL so Google indexes this comparison page separately
+  var canon = document.querySelector('link[rel="canonical"]');
+  if (canon) canon.setAttribute('href', 'https://metexbook.com');
+
+  // 2. Inject Side-by-Side Comparison Table + FAQ + Internal Links
+  var wrap = document.querySelector('.wrap');
+  if (wrap && !document.getElementById('mbxComparisonSeoBlock')) {
+    var block = document.createElement('div');
+    block.id = 'mbxComparisonSeoBlock';
+    block.innerHTML =
+      '<h2>MetexBook vs. FX Replay: Side-by-Side Comparison</h2>' +
+      '<div class="card" style="overflow-x:auto; padding:0;">' +
+        '<table style="width:100%; border-collapse:collapse; font-size:0.9rem; text-align:left;">' +
+          '<thead>' +
+            '<tr style="background:#0f172a; border-bottom:1px solid #1e293b;">' +
+              '<th style="padding:14px 16px; color:#94a3b8;">Feature</th>' +
+              '<th style="padding:14px 16px; color:#10b981;">⚡ MetexBook (METX)</th>' +
+              '<th style="padding:14px 16px; color:#cbd5e1;">FX Replay</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody>' +
+            '<tr style="border-bottom:1px solid #1e293b;"><td style="padding:13px 16px;"><strong>Starting Price / Trial</strong></td><td style="padding:13px 16px; color:#10b981; font-weight:700;">Free Core + ₹2 (3-Day Pro Trial)</td><td style="padding:13px 16px; color:#f87171;">$35 / month (No Free Plan)</td></tr>' +
+            '<tr style="border-bottom:1px solid #1e293b;"><td style="padding:13px 16px;"><strong>Built-In Cloud Trade Journal</strong></td><td style="padding:13px 16px; color:#10b981; font-weight:700;">✓ Included (Ctrl+V &amp; Voice Notes)</td><td style="padding:13px 16px; color:#f87171;">✕ Requires Separate Journal</td></tr>' +
+            '<tr style="border-bottom:1px solid #1e293b;"><td style="padding:13px 16px;"><strong>Prop Firm 30% Consistency Auditor</strong></td><td style="padding:13px 16px; color:#10b981; font-weight:700;">✓ Automated Live Guard</td><td style="padding:13px 16px; color:#f87171;">✕ Not Included</td></tr>' +
+            '<tr style="border-bottom:1px solid #1e293b;"><td style="padding:13px 16px;"><strong>250-Path Monte Carlo Risk Simulator</strong></td><td style="padding:13px 16px; color:#10b981; font-weight:700;">✓ Built-In</td><td style="padding:13px 16px; color:#f87171;">✕ Not Included</td></tr>' +
+            '<tr><td style="padding:13px 16px;"><strong>Android App + Biometric Lock</strong></td><td style="padding:13px 16px; color:#10b981; font-weight:700;">✓ Web + Standalone App Sync</td><td style="padding:13px 16px; color:#f87171;">✕ Desktop Web Only</td></tr>' +
+          '</tbody>' +
+        '</table>' +
+      '</div>' +
+
+      '<h2>Frequently Asked Questions</h2>' +
+      '<div class="card">' +
+        '<p style="margin-top:0;"><strong style="color:#ffffff;">Can I backtest XAUUSD (Gold) and Crypto on MetexBook?</strong><br>' +
+        'Yes. Load XAUUSD, BTCUSD, ETHUSD, EURUSD, or GBPUSD across 1m to 1D timeframes, slice any historical candle with the scissor tool, and place simulated BUY/SELL orders with Stop Loss and Take Profit lines.</p>' +
+        '<p style="margin-bottom:0;"><strong style="color:#ffffff;">Do my backtest results sync to my trading journal?</strong><br>' +
+        'Yes. With one click, you can log your completed Bar Replay session directly into your MetexBook Journal and Playbook analytics.</p>' +
+      '</div>' +
+
+      '<div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:22px; font-size:0.9rem;">' +
+        '<a href="./position-size-calculator.html" style="color:#38bdf8; text-decoration:none; font-weight:700;">📏 Free Position Size Calculator →</a>' +
+        '<a href="./prop-firm-consistency-calculator.html" style="color:#10b981; text-decoration:none; font-weight:700;">📑 Prop Firm 30% Rule Calculator →</a>' +
+      '</div>';
+    wrap.appendChild(block);
+  }
+
+  // 3. Inject FAQPage Schema for Google Rich Snippets
+  var faqSchema = document.createElement('script');
+  faqSchema.type = 'application/ld+json';
+  faqSchema.text = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': 'Can I backtest XAUUSD (Gold) and Crypto on MetexBook?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes. Load XAUUSD, BTCUSD, ETHUSD, EURUSD, or GBPUSD across 1m to 1D timeframes, slice any historical candle with the scissor tool, and place simulated BUY/SELL orders with Stop Loss and Take Profit lines.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Do my backtest results sync to my trading journal?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes. With one click, you can log your completed Bar Replay session directly into your MetexBook Journal and Playbook analytics.'
+        }
+      }
+    ]
+  });
+  document.head.appendChild(faqSchema);
+})();
+</script>
 </body>
 </html>
