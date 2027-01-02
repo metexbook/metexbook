@@ -2350,5 +2350,97 @@ requestAnimationFrame(playLoop);
   brandCol.appendChild(row);
 })();
 </script>
+  <!-- === METEXBOOK LANDING PAGE CONVERSION, LINK & SEO PATCH === -->
+<script id="mbx-index-conversion-patch">
+(function applyLandingConversionFixes() {
+  // 1. Inject OpenGraph & Twitter Card Meta Tags for WhatsApp / Telegram / X Link Previews
+  var metaTags = [
+    { attr: 'property', key: 'og:title', content: 'MetexBook — Track Trades. Analyze PnL. Master Markets.' },
+    { attr: 'property', key: 'og:description', content: 'Free Forever Cloud Trading Journal + ₹2 Pro Trial (TradingView Bar Replay, AI Trade Coach, $1M Demo Desk & Prop Firm 30% Rule Auditor).' },
+    { attr: 'property', key: 'og:url', content: 'https://metexbook.com' },
+    { attr: 'property', key: 'og:type', content: 'website' },
+    { attr: 'property', key: 'og:image', content: 'https://metexbook.com' },
+    { attr: 'name', key: 'twitter:card', content: 'summary_large_image' },
+    { attr: 'name', key: 'twitter:title', content: 'MetexBook — Institutional Trading Journal & Bar Replay' },
+    { attr: 'name', key: 'twitter:description', content: 'Start with our Free Forever Journal or unlock Bar Replay, AI Coach & Prop Evaluation Arena for ₹2.' }
+  ];
+  metaTags.forEach(function(m) {
+    if (!document.querySelector('meta[' + m.attr + '="' + m.key + '"]')) {
+      var tag = document.createElement('meta');
+      tag.setAttribute(m.attr, m.key);
+      tag.setAttribute('content', m.content);
+      document.head.appendChild(tag);
+    }
+  });
+
+  // 2. Fix All Broken Razorpay, WhatsApp & Telegram Links Across the Page
+  var REAL_RZP_INDICATOR = 'https://rzp.io';
+  var REAL_WA_DIRECT = 'https://wa.me' + encodeURIComponent('Hi MetexBook! I have a question about the ₹2 Pro Trial / TradingView Indicator.');
+  var REAL_WA_GROUP = 'https://whatsapp.com';
+  var REAL_TELEGRAM = 'https://t.me';
+
+  function fixAllLinks() {
+    document.querySelectorAll('a').forEach(function(a) {
+      var href = a.getAttribute('href') || '';
+      var txt = (a.textContent || '').toLowerCase();
+
+      if (href === 'https://rzp.io' || href.indexOf('rzp.io') !== -1 && href.length < 20) {
+        a.setAttribute('href', REAL_RZP_INDICATOR);
+      } else if (href === 'https://wa.me.' || href === 'https://wa.me:' || href === 'https://wa.me') {
+        a.setAttribute('href', REAL_WA_DIRECT);
+      } else if (href === 'https://whatsapp.com' || txt.indexOf('whatsapp group') !== -1) {
+        a.setAttribute('href', REAL_WA_GROUP);
+      } else if (href === 'https://t.me' || txt.indexOf('telegram') !== -1) {
+        a.setAttribute('href', REAL_TELEGRAM);
+      }
+    });
+  }
+  fixAllLinks();
+  setTimeout(fixAllLinks, 600);
+
+  // 3. Fix USD Currency Toggle so it displays clean "$0.99" instead of "$0.0235"
+  var origSetCurr = window.setLandingCurrency;
+  window.setLandingCurrency = function(curr) {
+    if (typeof origSetCurr === 'function') origSetCurr(curr);
+    if (curr === 'USD') {
+      var proAmt = document.getElementById('lpProAmt');
+      var proCta = document.getElementById('lpProCtaBtn');
+      if (proAmt) proAmt.innerHTML = '$0.99 <span style="font-size:0.95rem;">for 3 days</span>';
+      if (proCta) proCta.textContent = '🚀 Try 3 Days for $0.99 →';
+    }
+  };
+
+  // 4. Add "Free Tools" Link to Top Navigation Bar for Instant Calculator Discovery
+  var navLinks = document.getElementById('mainNavLinks');
+  if (navLinks && !document.getElementById('navFreeToolsLink')) {
+    var toolLink = document.createElement('a');
+    toolLink.id = 'navFreeToolsLink';
+    toolLink.href = './position-size-calculator.html';
+    toolLink.textContent = 'Free Calculators';
+    toolLink.style.color = '#4f46e5';
+    toolLink.style.fontWeight = '800';
+    navLinks.insertBefore(toolLink, navLinks.children[2] || null);
+  }
+
+  // 5. Update Outdated FAQ #4 Answer to Match Verified Public Profile (?trader=)
+  document.querySelectorAll('#faq details.faq-item').forEach(function(det) {
+    var sum = det.querySelector('summary');
+    var p = det.querySelector('p');
+    if (sum && p && sum.textContent.toLowerCase().indexOf('verified track record') !== -1) {
+      p.textContent = 'Open Quick Actions → "Copy Verified Public Link" (or Settings → Privacy) inside MetexBook to share your read-only verified Win Rate, Profit Factor, and Equity Curve (?trader=you) while keeping your private notes and balance hidden.';
+    }
+  });
+
+  // 6. Keep Festive Snowfall Strictly to Dec 20 – Jan 2 so Year-Round CPU/Battery Stays Fast
+  var now = new Date();
+  var m = now.getMonth() + 1;
+  var d = now.getDate();
+  var isHolidayWindow = (m === 12 && d >= 20) || (m === 1 && d <= 2);
+  if (!isHolidayWindow) {
+    var snowCvs = document.getElementById('metxFullPageSnow');
+    if (snowCvs) snowCvs.style.display = 'none';
+  }
+})();
+</script>
 </body>
 </html>
